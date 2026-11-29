@@ -207,11 +207,11 @@ namespace CITools.Tools
         {
             stringBuilder.AppendLine("Important notes for generating code:");
             stringBuilder.AppendLine();
-            stringBuilder.AppendLine("- This documentation describes the latest version of the library (9.x). Version 9.0 contains breaking changes compared to 8.x, so code written for older versions may not compile.");
+            stringBuilder.AppendLine("- This documentation describes the latest version of the library (9.x). Version 9.0.0 contains breaking changes compared to 8.x, so code written for older versions may not compile.");
             stringBuilder.AppendLine("- MIDI devices API has been replaced with MIDI endpoints one: use `InputEndpoint`, `OutputEndpoint`, `MidiEndpoint`, `IInputEndpoint`, `IOutputEndpoint`, `EndpointsWatcher` and `EndpointsConnector` instead of `InputDevice`, `OutputDevice`, `MidiDevice`, `IInputDevice`, `IOutputDevice`, `DevicesWatcher` and `DevicesConnector`.");
             stringBuilder.AppendLine("- Information about the device an endpoint belongs to is retrieved via `MidiEndpoint.GetDeviceInformation()`.");
             stringBuilder.AppendLine("- Windows-specific settings are set via `LibraryConfiguration.WindowsConfiguration` (`Melanchall.DryWetMidi.Configuration` namespace).");
-            stringBuilder.AppendLine($"- See [Migration to 9.0]({migrationArticleUrl}) for the full list of changes.");
+            stringBuilder.AppendLine($"- See [Migration to 9.0.0]({migrationArticleUrl}) for the full list of changes.");
             stringBuilder.AppendLine();
         }
 

@@ -2,25 +2,25 @@
 uid: a_develop_migration_to_9
 ---
 
-# Migration to 9.0
+# Migration to 9.0.0
 
-DryWetMIDI 9.0 contains a number of breaking changes compared to 8.x versions. This article lists them and explains how existing code should be updated. The most significant change is that the API for working with MIDI devices has been replaced with the API for working with MIDI **endpoints**.
+DryWetMIDI 9.0.0 contains a number of breaking changes compared to 8.x versions. This article lists them and explains how existing code should be updated. The most significant change is that the API for working with MIDI devices has been replaced with the API for working with MIDI **endpoints**.
 
 If you use an AI assistant to write code with DryWetMIDI, keep in mind that it may have been trained on code for older versions of the library. If the generated code uses types like `InputDevice`, `OutputDevice` or `DevicesWatcher`, it targets the old API and must be updated as described below.
 
 ## Target frameworks
 
-DryWetMIDI 9.0 targets `netstandard2.1`, `net5.0`, `net7.0`, `net8.0` and `net9.0`. Support for `netstandard2.0` and .NET Framework 4.5 (`net45`) has been dropped. If your project targets .NET Framework, you need to migrate it to a modern .NET version to use DryWetMIDI 9.0.
+DryWetMIDI 9.0.0 targets `netstandard2.1`, `net5.0`, `net7.0`, `net8.0` and `net9.0`. Support for `netstandard2.0` and .NET Framework 4.5 (`net45`) has been dropped. If your project targets .NET Framework, you need to migrate it to a modern .NET version to use DryWetMIDI 9.0.0.
 
 ## MIDI devices → MIDI endpoints
 
-A physical or virtual MIDI device can have multiple endpoints (for example, several inputs and outputs), and endpoints are what is actually used to send and receive MIDI data. The old naming called these endpoints "devices", which didn't reflect reality. In 9.0 all such types and members have been renamed to use the word **endpoint**. Information about the device an endpoint belongs to can be retrieved via the [`MidiEndpoint.GetDeviceInformation`](xref:Melanchall.DryWetMidi.Multimedia.MidiEndpoint.GetDeviceInformation) method.
+A physical or virtual MIDI device can have multiple endpoints (for example, several inputs and outputs), and endpoints are what is actually used to send and receive MIDI data. The old naming called these endpoints "devices", which didn't reflect reality. In 9.0.0 all such types and members have been renamed to use the word **endpoint**. Information about the device an endpoint belongs to can be retrieved via the [`MidiEndpoint.GetDeviceInformation`](xref:Melanchall.DryWetMidi.Multimedia.MidiEndpoint.GetDeviceInformation) method.
 
 Old types are still present in the library, but they are empty and marked as obsolete with error (see [OBS21](../../obsolete/obsolete.md#obs21)), so any code using them fails to compile with a message describing the replacement.
 
 ### Renamed types
 
-| 8.x | 9.0 |
+| 8.x | 9.0.0 |
 | --- | --- |
 | `InputDevice` | [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) |
 | `OutputDevice` | [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) |
@@ -38,7 +38,7 @@ Old types are still present in the library, but they are empty and marked as obs
 
 ### Renamed members
 
-| 8.x | 9.0 |
+| 8.x | 9.0.0 |
 | --- | --- |
 | `Playback.OutputDevice` | [`Playback.OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.Playback.OutputEndpoint) |
 | `Recording.InputDevice` | [`Recording.InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.Recording.InputEndpoint) |
@@ -271,7 +271,7 @@ var objectsAtTime = timedObjects.AtTime(new MidiTimeSpan(1000), tempoMap);
 
 ## Asynchronous API
 
-9.0 introduces asynchronous counterparts for I/O operations, for example, [`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and [`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*). This is not a breaking change, but you may want to use the new methods in asynchronous code:
+9.0.0 introduces asynchronous counterparts for I/O operations, for example, [`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and [`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*). This is not a breaking change, but you may want to use the new methods in asynchronous code:
 
 ```csharp
 var midiFile = await MidiFile.ReadAsync("Song.mid", cancellationToken: cancellationToken);

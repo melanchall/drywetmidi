@@ -11,4 +11,4 @@ using var outputEndpoint = OutputEndpoint.GetByName("MIDI Out");
 var playback = midiFile.GetPlayback(outputEndpoint);
 ```
 
-Members referring to devices have been renamed too, for example, `Playback.OutputDevice` became [`Playback.OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.Playback.OutputEndpoint). Please see the [Migration to 9.0](xref:a_develop_migration_to_9) article for the full list of changes.
+Members referring to devices have been renamed too, for example, `Playback.OutputDevice` became [`Playback.OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.Playback.OutputEndpoint). Please see the [Migration to 9.0.0](xref:a_develop_migration_to_9) article for the full list of changes.

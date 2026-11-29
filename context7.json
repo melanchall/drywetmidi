@@ -12,8 +12,8 @@
     "toc.md"
   ],
   "rules": [
-    "This documentation describes DryWetMIDI 9.x. Do not generate code for the 8.x API: many types and members were renamed or removed in 9.0, see the 'Migration to 9.0' article.",
-    "Use InputEndpoint, OutputEndpoint and MidiEndpoint instead of InputDevice, OutputDevice and MidiDevice. The old types do not compile in 9.0.",
+    "This documentation describes DryWetMIDI 9.x. Do not generate code for the 8.x API: many types and members were renamed or removed in 9.0.0, see the 'Migration to 9.0.0' article.",
+    "Use InputEndpoint, OutputEndpoint and MidiEndpoint instead of InputDevice, OutputDevice and MidiDevice. The old types do not compile in 9.0.0.",
     "Use IInputEndpoint and IOutputEndpoint instead of IInputDevice and IOutputDevice.",
     "Use EndpointsWatcher (EndpointAdded/EndpointRemoved events, EndpointAddedRemovedEventArgs.Endpoint) instead of DevicesWatcher (DeviceAdded/DeviceRemoved, DeviceAddedRemovedEventArgs.Device).",
     "Use EndpointsConnector, EndpointsConnectorUtilities.Connect and EndpointsConnectorEventCallback instead of DevicesConnector, DevicesConnectorUtilities and DevicesConnectorEventCallback.",

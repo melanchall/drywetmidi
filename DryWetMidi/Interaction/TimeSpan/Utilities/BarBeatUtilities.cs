@@ -11,7 +11,7 @@ namespace Melanchall.DryWetMidi.Interaction
     /// only to report the replacement at compile time; any usage of it causes a compilation error.
     /// </para>
     /// <para>
-    /// More info in the <see href="xref:a_develop_migration_to_9">Migration to 9.0</see> article.
+    /// More info in the <see href="xref:a_develop_migration_to_9">Migration to 9.0.0</see> article.
     /// </para>
     /// </remarks>
     [Obsolete("OBS22", true)]
