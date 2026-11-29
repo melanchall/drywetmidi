@@ -46,6 +46,22 @@ namespace Melanchall.DryWetMidi.Configuration
         #region Properties
 
 #if !NATIVELESS
+        /// <summary>
+        /// Gets or sets settings that control how DryWetMIDI uses the native MIDI API on Windows.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// These settings are ignored on other operating systems. See <see cref="Configuration.WindowsConfiguration"/>
+        /// to learn when each setting takes effect.
+        /// </para>
+        /// <para>
+        /// You can either change properties of the current instance or assign a new instance:
+        /// </para>
+        /// <code language="csharp">
+        /// LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = false;
+        /// LibraryConfiguration.WindowsConfiguration.SysExBufferSize = 4096;
+        /// </code>
+        /// </remarks>
         public static WindowsConfiguration WindowsConfiguration { get; set; } = new ();
 #endif
 

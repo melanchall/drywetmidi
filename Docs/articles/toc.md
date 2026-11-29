@@ -5,6 +5,7 @@
 ## [Manual build](dev/Manual-build.md)
 ## [Using in Unity](dev/Using-in-Unity.md)
 ## [Nativeless package](dev/Nativeless-package.md)
+## [Migration to 9.0.0](dev/Migration-to-9.md)
 ## [Utilities](dev/Utilities.md)
 ### [CheckDwmApi](dev/Utility-CheckDwmApi.md)
 

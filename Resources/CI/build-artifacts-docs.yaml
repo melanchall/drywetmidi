@@ -52,6 +52,11 @@ steps:
 
 - template: Templates/step-execute-ci-tool.yaml
   parameters:
+    tool: 'GenerateLlmsTxt'
+    toolArguments: '"Docs" "Docs/_site"'
+
+- template: Templates/step-execute-ci-tool.yaml
+  parameters:
     tool: 'CreateOldApiRedirectionPages'
     toolArguments: '"Docs/_site"'
 

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "DryWetMIDI",
+  "description": ".NET library to read, write, process, create, play and record MIDI data, and to send and receive MIDI events via MIDI endpoints",
+  "folders": [
+    "Docs/articles"
+  ],
+  "excludeFolders": [
+    "images"
+  ],
+  "excludeFiles": [
+    "toc.md"
+  ],
+  "rules": [
+    "This documentation describes DryWetMIDI 9.x. Do not generate code for the 8.x API: many types and members were renamed or removed in 9.0.0, see the 'Migration to 9.0.0' article.",
+    "Use InputEndpoint, OutputEndpoint and MidiEndpoint instead of InputDevice, OutputDevice and MidiDevice. The old types do not compile in 9.0.0.",
+    "Use IInputEndpoint and IOutputEndpoint instead of IInputDevice and IOutputDevice.",
+    "Use EndpointsWatcher (EndpointAdded/EndpointRemoved events, EndpointAddedRemovedEventArgs.Endpoint) instead of DevicesWatcher (DeviceAdded/DeviceRemoved, DeviceAddedRemovedEventArgs.Device).",
+    "Use EndpointsConnector, EndpointsConnectorUtilities.Connect and EndpointsConnectorEventCallback instead of DevicesConnector, DevicesConnectorUtilities and DevicesConnectorEventCallback.",
+    "Use Playback.OutputEndpoint, Recording.InputEndpoint, VirtualDevice.InputEndpoint and VirtualDevice.OutputEndpoint instead of the OutputDevice/InputDevice properties.",
+    "GetByIndex and GetDevicesCount were removed: use InputEndpoint.GetAll()/OutputEndpoint.GetAll() or GetByName(name).",
+    "GetProperty/GetSupportedProperties and InputDeviceProperty/OutputDeviceProperty enums were removed: use MidiEndpoint.GetDeviceInformation(), which returns DeviceInformation (Id, Name, Manufacturer, Model, DriverVersion).",
+    "MidiDeviceException was removed: catch Melanchall.DryWetMidi.Common.NativeApiException (MainErrorCode, AdditionalErrorCode) and FeatureNotAvailableException.",
+    "Windows-specific settings (UseWindowsMidiServices, UseWorkerThread, SysExBufferSize, SysExBuffersCount) are set via LibraryConfiguration.WindowsConfiguration from the Melanchall.DryWetMidi.Configuration namespace.",
+    "Use BarBeatTimeSpanUtilities instead of BarBeatUtilities. BarBeatTicksTimeSpan.Bars/Beats and BarBeatFractionTimeSpan.Bars are double.",
+    "To search timed objects at a time use TimedObjectUtilities.AtTime(objects, ITimeSpan, TempoMap) or AtTimeRange; pass new MidiTimeSpan(ticks) for ticks. LengthedObjectPart, StartAtTime and EndAtTime were removed.",
+    "Prefer async I/O methods such as MidiFile.ReadAsync and MidiFile.WriteAsync in asynchronous code.",
+    "Built-in MIDI endpoints and devices (InputEndpoint, OutputEndpoint, MidiEndpoint, VirtualDevice, EndpointsWatcher) are not available in the Melanchall.DryWetMidi.Nativeless package, but IInputEndpoint and IOutputEndpoint are, so custom implementations of them can be used with Playback, Recording and other library API there."
+  ]
+}
