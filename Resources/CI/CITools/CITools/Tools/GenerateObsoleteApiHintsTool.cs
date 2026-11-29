@@ -28,7 +28,7 @@ namespace CITools.Tools
 
                 var content = File.ReadAllText(codeFilePath);
 
-                if (!Regex.IsMatch(content, @"\[Obsolete\("".+""\)\]"))
+                if (!Regex.IsMatch(content, @"\[Obsolete\("".+""(\s*,\s*(true|false))?\)\]"))
                 {
                     Console.WriteLine("- no Obsolete declarations found, skipping...");
                     continue;
@@ -38,7 +38,10 @@ namespace CITools.Tools
                 {
                     var hint = entry.Hint;
                     var link = $"https://melanchall.github.io/drywetmidi/obsolete/obsolete.html#{id.ToLower()}";
-                    var newContent = content.Replace($@"[Obsolete(""{id}"")]", $@"[Obsolete(""{id}: {hint} More info: {link}."")]");
+                    var newContent = Regex.Replace(
+                        content,
+                        $@"\[Obsolete\(""{Regex.Escape(id)}""(?<isError>\s*,\s*(true|false))?\)\]",
+                        match => $@"[Obsolete(""{id}: {hint} More info: {link}.""{match.Groups["isError"].Value})]");
                     if (newContent != content)
                     {
                         Console.WriteLine($"-- hint added: '{id}'");

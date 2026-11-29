@@ -173,6 +173,7 @@
     <Compile Remove="Configuration\MidiConfigurationCheckpointNames.cs" />
     <Compile Remove="Configuration\MidiConfigurationHandle.cs" />
     <Compile Remove="Configuration\LibraryActivityMessageReceivedEventArgs.cs" />
+    <Compile Remove="Configuration\WindowsConfiguration.cs" />
     <Compile Remove="Multimedia\MidiDevice.cs" />
     <Compile Remove="Multimedia\MidiDeviceUtilities.cs" />
     <Compile Remove="Multimedia\InputEndpoint\InputEndpoint.cs" />
@@ -196,6 +197,11 @@
     <Compile Remove="Multimedia\Clock\TickGenerator\TickGeneratorException.cs" />
     <Compile Remove="Multimedia\Clock\TickGenerator\HighPrecisionTickGenerator.cs" />
     <Compile Remove="Multimedia\ErrorOccurredEventArgs.cs" />
+    <Compile Remove="Multimedia\Obsolete\InputDevice.cs" />
+    <Compile Remove="Multimedia\Obsolete\OutputDevice.cs" />
+    <Compile Remove="Multimedia\Obsolete\MidiDevice.cs" />
+    <Compile Remove="Multimedia\Obsolete\DevicesWatcher.cs" />
+    <Compile Remove="Multimedia\Obsolete\DeviceAddedRemovedEventArgs.cs" />
   </ItemGroup>
 
   <ItemGroup Label="Resources">

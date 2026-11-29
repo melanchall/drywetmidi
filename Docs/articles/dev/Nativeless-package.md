@@ -19,7 +19,8 @@ First one is the version containing all the features of the library and you shou
 * [MidiTimeCodeReceivedEventArgs](xref:Melanchall.DryWetMidi.Multimedia.MidiTimeCodeReceivedEventArgs);
 * [OutputEndpoint](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint);
 * [TickGeneratorException](xref:Melanchall.DryWetMidi.Multimedia.TickGeneratorException);
-* [HighPrecisionTickGenerator](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator).
+* [HighPrecisionTickGenerator](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator);
+* [`WindowsConfiguration`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration) (along with the [`LibraryConfiguration.WindowsConfiguration`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.WindowsConfiguration) property).
 
 Also, the default tick generator for [Playback](xref:Melanchall.DryWetMidi.Multimedia.Playback) is [RegularPrecisionTickGenerator](xref:Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator) instead of [HighPrecisionTickGenerator](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator).
 

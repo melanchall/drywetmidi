@@ -1,4 +1,14 @@
 {
+  "OBS22": {
+    "Hint": "Use BarBeatTimeSpanUtilities class.",
+    "ObsoleteFromVersion": "9.0.0",
+    "InLibrary": true
+  },
+  "OBS21": {
+    "Hint": "MIDI devices API has been replaced by MIDI endpoints one. Use InputEndpoint instead of InputDevice, OutputEndpoint instead of OutputDevice, MidiEndpoint instead of MidiDevice, IInputEndpoint and IOutputEndpoint instead of IInputDevice and IOutputDevice, EndpointsWatcher instead of DevicesWatcher, EndpointsConnector instead of DevicesConnector (Device and Devices are replaced with Endpoint and Endpoints in other type names too).",
+    "ObsoleteFromVersion": "9.0.0",
+    "InLibrary": true
+  },
   "OBS20": {
     "Hint": "Use general AtTime method from TimedObjectUtilities.",
     "ObsoleteFromVersion": "9.0.0",

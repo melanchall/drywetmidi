@@ -1,0 +1,10 @@
+* `InputDevice`
+* `OutputDevice`
+* `MidiDevice`
+* `IInputDevice`
+* `IOutputDevice`
+* `DevicesWatcher`
+* `DeviceAddedRemovedEventArgs`
+* `DevicesConnector`
+* `DevicesConnectorUtilities`
+* `DevicesConnectorEventCallback`
