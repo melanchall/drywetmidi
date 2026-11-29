@@ -1,4 +1,5 @@
 ﻿using Melanchall.DryWetMidi.Common;
+using Melanchall.DryWetMidi.Configuration;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
 using Melanchall.DryWetMidi.Tests.Attributes;
@@ -38,6 +39,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 
         [TimingCritical]
+        [WinOnly]
         [Test]
         public void SendEvent_SysEx_SysExBufferSettings(
             [Values(32, 64, 128, 256, 1024, 4096)] int bufferSize,
@@ -53,8 +55,8 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                 new[] { new NormalSysExEvent(bytes) },
                 setupInputEndpoint: inputEndpoint =>
                 {
-                    inputEndpoint.SysExBufferSize = bufferSize;
-                    inputEndpoint.SysExBuffersCount = buffersCount;
+                    LibraryConfiguration.WindowsConfiguration.SysExBufferSize = bufferSize;
+                    LibraryConfiguration.WindowsConfiguration.SysExBuffersCount = buffersCount;
                 });
         }
 

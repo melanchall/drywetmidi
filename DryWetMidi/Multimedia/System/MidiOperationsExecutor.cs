@@ -52,8 +52,8 @@ namespace Melanchall.DryWetMidi.Multimedia
         private MidiOperationsExecutor()
             : this(
                 RuntimeInformation.IsOSPlatform(OSPlatform.Windows) &&
-                LibraryConfiguration.UseWindowsMidiServices &&
-                LibraryConfiguration.UseWorkerThread,
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices &&
+                LibraryConfiguration.WindowsConfiguration.UseWorkerThread,
                 CommonApi.Api_InitializeWindowsApartment,
                 CommonApi.Api_UninitializeWindowsApartment)
         {

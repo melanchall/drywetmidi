@@ -30,7 +30,7 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
 
             try
             {
-                LibraryConfiguration.UseWindowsMidiServices = useWms;
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
 
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Invalid endpoints multi-client access availability.");
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsWatcherApiAvailable(), "Invalid endpoints watcher API availability.");
@@ -39,7 +39,7 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
             finally
             {
                 MidiConfiguration.ResetHandle();
-                LibraryConfiguration.UseWindowsMidiServices = oldUseWms;
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
             }
         }
 
@@ -80,9 +80,9 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
             ClassicAssert.IsTrue(apiType == ApiType.WinMM || apiType == ApiType.WindowsMidiServices, "Invalid API type.");
 
             if (apiType == ApiType.WindowsMidiServices)
-                ClassicAssert.IsTrue(LibraryConfiguration.IsWorkerThreadUsed, "Worker thread is not used for WMS.");
+                ClassicAssert.IsTrue(LibraryConfiguration.WindowsConfiguration.IsWorkerThreadUsed, "Worker thread is not used for WMS.");
             else
-                ClassicAssert.IsFalse(LibraryConfiguration.IsWorkerThreadUsed, "Worker thread is used for WinMM.");
+                ClassicAssert.IsFalse(LibraryConfiguration.WindowsConfiguration.IsWorkerThreadUsed, "Worker thread is used for WinMM.");
         }
 
         [NativeApiRequired]
@@ -95,7 +95,7 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
 
             try
             {
-                LibraryConfiguration.UseWindowsMidiServices = useWms;
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
 
                 ClassicAssert.AreEqual(
                     useWms ? ApiType.WindowsMidiServices : ApiType.WinMM,
@@ -103,14 +103,14 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
                     "Invalid API type.");
 
                 if (useWms)
-                    ClassicAssert.IsTrue(LibraryConfiguration.IsWorkerThreadUsed, "Worker thread is not used for WMS.");
+                    ClassicAssert.IsTrue(LibraryConfiguration.WindowsConfiguration.IsWorkerThreadUsed, "Worker thread is not used for WMS.");
                 else
-                    ClassicAssert.IsFalse(LibraryConfiguration.IsWorkerThreadUsed, "Worker thread is used for WinMM.");
+                    ClassicAssert.IsFalse(LibraryConfiguration.WindowsConfiguration.IsWorkerThreadUsed, "Worker thread is used for WinMM.");
             }
             finally
             {
                 MidiConfiguration.ResetHandle();
-                LibraryConfiguration.UseWindowsMidiServices = oldUseWms;
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
             }
         }
 
@@ -181,7 +181,7 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
 
         private bool ResetEnvironment()
         {
-            var oldUseWms = LibraryConfiguration.UseWindowsMidiServices;
+            var oldUseWms = LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices;
             MidiConfiguration.ResetHandle();
             MidiOperationsExecutor.ResetInstance();
             return oldUseWms;

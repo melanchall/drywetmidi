@@ -1,9 +1,11 @@
 ﻿using Melanchall.DryWetMidi.Common;
+using Melanchall.DryWetMidi.Configuration;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
 using Melanchall.DryWetMidi.Tests.Attributes;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
+using System;
 
 namespace Melanchall.DryWetMidi.Tests.Multimedia
 {
@@ -82,6 +84,32 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                 {
                     ClassicAssert.Throws<NativeApiException>(() => inputEndpoint2.StartEventsListening());
                 }
+            }
+        }
+
+        [TimingCritical]
+        [WinOnly]
+        [Test]
+        public void SysExBufferSize_Invalid([Values(0, 16, 31)] int bufferSize)
+        {
+            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
+            {
+                ClassicAssert.Throws<ArgumentOutOfRangeException>(
+                    () => LibraryConfiguration.WindowsConfiguration.SysExBufferSize = bufferSize,
+                    "There is no exception.");
+            }
+        }
+
+        [TimingCritical]
+        [WinOnly]
+        [Test]
+        public void SysExBuffersCount_Invalid([Values(0, 1)] int buffersCount)
+        {
+            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
+            {
+                ClassicAssert.Throws<ArgumentOutOfRangeException>(
+                    () => LibraryConfiguration.WindowsConfiguration.SysExBuffersCount = buffersCount,
+                    "There is no exception.");
             }
         }
 

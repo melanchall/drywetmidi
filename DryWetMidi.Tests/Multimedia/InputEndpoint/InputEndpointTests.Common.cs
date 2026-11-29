@@ -432,56 +432,6 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
             }
         }
 
-        [TimingCritical]
-        [Test]
-        public void SysExBufferSize_Invalid([Values(0, 16, 31)] int bufferSize)
-        {
-            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
-            {
-                ClassicAssert.Throws<ArgumentOutOfRangeException>(
-                    () => inputEndpoint.SysExBufferSize = bufferSize,
-                    "There is no exception.");
-            }
-        }
-
-        [TimingCritical]
-        [Test]
-        public void SysExBufferSize_AfterStartEventListening()
-        {
-            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
-            {
-                inputEndpoint.StartEventsListening();
-                ClassicAssert.Throws<InvalidOperationException>(
-                    () => inputEndpoint.SysExBufferSize = 128,
-                    "There is no exception.");
-            }
-        }
-
-        [TimingCritical]
-        [Test]
-        public void SysExBuffersCount_Invalid([Values(0, 1)] int buffersCount)
-        {
-            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
-            {
-                ClassicAssert.Throws<ArgumentOutOfRangeException>(
-                    () => inputEndpoint.SysExBuffersCount = buffersCount,
-                    "There is no exception.");
-            }
-        }
-
-        [TimingCritical]
-        [Test]
-        public void SysExBuffersCount_AfterStartEventListening()
-        {
-            using (var inputEndpoint = InputEndpoint.GetByName(MidiEndpoints.A))
-            {
-                inputEndpoint.StartEventsListening();
-                ClassicAssert.Throws<InvalidOperationException>(
-                    () => inputEndpoint.SysExBuffersCount = 128,
-                    "There is no exception.");
-            }
-        }
-
         [VirtualDeviceApiRequired]
         [Test]
         public void AccessInputEndpointAfterSomeDeviceRemoval([Values(1, 5)] int previousCount)

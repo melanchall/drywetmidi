@@ -4,7 +4,6 @@ using Melanchall.DryWetMidi.Core;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 
@@ -21,12 +20,6 @@ namespace Melanchall.DryWetMidi.Multimedia
     public sealed class InputEndpoint : MidiEndpoint, IInputEndpoint
     {
         #region Constants
-
-        private const int DefaultSysExBufferSize = 2048;
-        private const int MinSysExBufferSize = 32;
-
-        private const int DefaultSysExBufferCount = 5;
-        private const int MinSysExBufferCount = 2;
 
         private const int ChannelParametersBufferSize = 2;
         private static readonly int MidiTimeCodeComponentsCount = EnumHelper.GetValues<MidiTimeCodeComponent>().Length;
@@ -59,9 +52,6 @@ namespace Melanchall.DryWetMidi.Multimedia
         private InputEndpointApi.Callback_Win? _callbackWin;
         private InputEndpointApi.BytesReceivedCallback? _bytesReceivedCallback;
         private InputEndpointApi.Callback_Mac? _callbackMac;
-
-        private int _sysExBufferSize = DefaultSysExBufferSize;
-        private int _sysExBuffersCount = DefaultSysExBufferCount;
 
         private readonly byte[] _channelParametersBuffer = new byte[ChannelParametersBufferSize];
 
@@ -206,68 +196,6 @@ namespace Melanchall.DryWetMidi.Multimedia
                 lock (_eventProcessingLock)
                 {
                     _bytesToMidiEventConverter.SilentNoteOnPolicy = value;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the size, in bytes, of each buffer used to receive system exclusive events.
-        /// The default value is 2048 bytes.
-        /// </summary>
-        /// <remarks>
-        /// This property is applicable only on Windows when <see cref="LibraryConfiguration.GetApiType"/> returns
-        /// <see cref="ApiType.WinMM"/>.
-        /// </remarks>
-        /// <exception cref="ArgumentOutOfRangeException">The value is less than 32.</exception>
-        /// <exception cref="InvalidOperationException">The value is changed after event listening has started.</exception>
-        public int SysExBufferSize
-        {
-            get { return _sysExBufferSize; }
-            set
-            {
-                ThrowIfArgument.IsLessThan(
-                    nameof(value),
-                    value,
-                    MinSysExBufferSize,
-                    $"System-exclusive event buffer size is less than {MinSysExBufferSize}.");
-
-                lock (_handleLock)
-                {
-                    if (Handle.OpenedEndpointHandle != IntPtr.Zero)
-                        throw new InvalidOperationException("System-exclusive event buffer size cannot be changed since event listening has started.");
-
-                    _sysExBufferSize = value;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the number of buffers used to receive system exclusive events.
-        /// The default value is 5.
-        /// </summary>
-        /// <remarks>
-        /// This property is applicable only on Windows when <see cref="LibraryConfiguration.GetApiType"/> returns
-        /// <see cref="ApiType.WinMM"/>.
-        /// </remarks>
-        /// <exception cref="ArgumentOutOfRangeException">The value is less than 2.</exception>
-        /// <exception cref="InvalidOperationException">The value is changed after event listening has started.</exception>
-        public int SysExBuffersCount
-        {
-            get { return _sysExBuffersCount; }
-            set
-            {
-                ThrowIfArgument.IsLessThan(
-                    nameof(value),
-                    value,
-                    MinSysExBufferCount,
-                    $"System-exclusive event buffers count is less than {MinSysExBufferCount}.");
-
-                lock (_handleLock)
-                {
-                    if (Handle.OpenedEndpointHandle != IntPtr.Zero)
-                        throw new InvalidOperationException("System-exclusive event buffers count cannot be changed since event listening has started.");
-
-                    _sysExBuffersCount = value;
                 }
             }
         }
@@ -432,7 +360,7 @@ namespace Melanchall.DryWetMidi.Multimedia
                         {
                             _callbackWin = OnMessage_Win;
                             _bytesReceivedCallback = OnBytesReceived;
-                            var result = InputEndpointApi.Api_OpenEndpoint_Win(Handle.DangerousGetHandle(), sessionHandle, _callbackWin, _bytesReceivedCallback, SysExBufferSize, SysExBuffersCount, out rawHandle, out errorCode);
+                            var result = InputEndpointApi.Api_OpenEndpoint_Win(Handle.DangerousGetHandle(), sessionHandle, _callbackWin, _bytesReceivedCallback, LibraryConfiguration.WindowsConfiguration.SysExBufferSize, LibraryConfiguration.WindowsConfiguration.SysExBuffersCount, out rawHandle, out errorCode);
                             NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
                         }
                         break;

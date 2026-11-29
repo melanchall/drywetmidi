@@ -46,46 +46,7 @@ namespace Melanchall.DryWetMidi.Configuration
         #region Properties
 
 #if !NATIVELESS
-        /// <summary>
-        /// Gets or sets whether Windows MIDI Services is preferred as the native MIDI API on Windows.
-        /// The default value is <c>true</c>.
-        /// </summary>
-        /// <remarks>
-        /// Setting this property to <c>true</c> does not guarantee that Windows MIDI Services will be used.
-        /// It is used only when the API is available on the current system; see <see cref="GetApiType"/>.
-        /// </remarks>
-        public static bool UseWindowsMidiServices
-        {
-            get => MidiConfiguration.UseWindowsMidiServices;
-            set => MidiConfiguration.UseWindowsMidiServices = value;
-        }
-
-        /// <summary>
-        /// Gets or sets whether native MIDI API operations are executed on a worker thread.
-        /// The default value is <c>true</c>.
-        /// </summary>
-        /// <remarks>
-        /// When Windows MIDI Services is used, enabling this property runs native API operations on a dedicated
-        /// background thread initialized with a Windows multithreaded apartment. This keeps those calls off the
-        /// calling application's threads and provides the threading context expected by Windows MIDI Services.
-        /// See <see href="https://microsoft.github.io/MIDI/kb/moving-from-winmm-to-wms">Windows MIDI Services threading guidance</see>.
-        /// The worker thread is not used when another native MIDI API is selected.
-        /// </remarks>
-        public static bool UseWorkerThread { get; set; } = true;
-
-        /// <summary>
-        /// Gets a value indicating whether native MIDI API operations are currently executed on a worker thread.
-        /// </summary>
-        /// <exception cref="FeatureNotAvailableException">The current operating system is not supported.</exception>
-        public static bool IsWorkerThreadUsed
-        {
-            get
-            {
-                NativeApiUtilities.EnsureOsIsSupported();
-                MidiConfiguration.GetConfigurationHandle();
-                return MidiOperationsExecutor.Instance.IsWorkerThreadUsed;
-            }
-        }
+        public static WindowsConfiguration WindowsConfiguration { get; set; } = new ();
 #endif
 
         #endregion
@@ -188,7 +149,7 @@ namespace Melanchall.DryWetMidi.Configuration
                 return false;
 
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                return UseWindowsMidiServices && AreWindowsMidiServicesAvailable();
+                return WindowsConfiguration.UseWindowsMidiServices && AreWindowsMidiServicesAvailable();
 
             return true;
         }
