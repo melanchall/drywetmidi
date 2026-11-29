@@ -16,8 +16,9 @@ namespace Melanchall.DryWetMidi.Configuration
     /// <see cref="UseWindowsMidiServices"/> and <see cref="UseWorkerThread"/> are read when the native
     /// MIDI API is initialized, that is, when the library API that requires the native MIDI API is used for
     /// the first time. Set them before that moment. <see cref="SysExBufferSize"/> and
-    /// <see cref="SysExBuffersCount"/> are read each time an <see cref="InputEndpoint"/> starts listening
-    /// for events.
+    /// <see cref="SysExBuffersCount"/> are read when an <see cref="InputEndpoint"/> instance starts listening
+    /// for events for the first time, and the buffers are kept until the instance is disposed. To apply new
+    /// values to an endpoint that has already listened for events, dispose it and get a new instance.
     /// </para>
     /// </remarks>
     public sealed class WindowsConfiguration
@@ -103,8 +104,10 @@ namespace Melanchall.DryWetMidi.Configuration
         /// </summary>
         /// <remarks>
         /// This property is applicable only on Windows when <see cref="LibraryConfiguration.GetApiType"/> returns
-        /// <see cref="ApiType.WinMM"/>. The value is read each time an <see cref="InputEndpoint"/> starts
-        /// listening for events, so a new value doesn't affect endpoints that are already listening.
+        /// <see cref="ApiType.WinMM"/>. The value is read when an <see cref="InputEndpoint"/> instance starts
+        /// listening for events for the first time, so a new value doesn't affect instances that have already
+        /// listened for events, even after they stop listening. To apply a new value to such an endpoint,
+        /// dispose it and get a new instance.
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">The value is less than 32.</exception>
         public int SysExBufferSize
@@ -131,8 +134,10 @@ namespace Melanchall.DryWetMidi.Configuration
         /// </summary>
         /// <remarks>
         /// This property is applicable only on Windows when <see cref="LibraryConfiguration.GetApiType"/> returns
-        /// <see cref="ApiType.WinMM"/>. The value is read each time an <see cref="InputEndpoint"/> starts
-        /// listening for events, so a new value doesn't affect endpoints that are already listening.
+        /// <see cref="ApiType.WinMM"/>. The value is read when an <see cref="InputEndpoint"/> instance starts
+        /// listening for events for the first time, so a new value doesn't affect instances that have already
+        /// listened for events, even after they stop listening. To apply a new value to such an endpoint,
+        /// dispose it and get a new instance.
         /// </remarks>
         /// <exception cref="ArgumentOutOfRangeException">The value is less than 2.</exception>
         public int SysExBuffersCount

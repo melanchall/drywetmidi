@@ -25,6 +25,6 @@
     "Use BarBeatTimeSpanUtilities instead of BarBeatUtilities. BarBeatTicksTimeSpan.Bars/Beats and BarBeatFractionTimeSpan.Bars are double.",
     "To search timed objects at a time use TimedObjectUtilities.AtTime(objects, ITimeSpan, TempoMap) or AtTimeRange; pass new MidiTimeSpan(ticks) for ticks. LengthedObjectPart, StartAtTime and EndAtTime were removed.",
     "Prefer async I/O methods such as MidiFile.ReadAsync and MidiFile.WriteAsync in asynchronous code.",
-    "Devices and endpoints API is not available in the Melanchall.DryWetMidi.Nativeless package."
+    "Built-in MIDI endpoints and devices (InputEndpoint, OutputEndpoint, MidiEndpoint, VirtualDevice, EndpointsWatcher) are not available in the Melanchall.DryWetMidi.Nativeless package, but IInputEndpoint and IOutputEndpoint are, so custom implementations of them can be used with Playback, Recording and other library API there."
   ]
 }

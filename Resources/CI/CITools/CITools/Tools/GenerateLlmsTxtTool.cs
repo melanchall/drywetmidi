@@ -18,13 +18,15 @@ namespace CITools.Tools
         private const string TocFileName = "toc.md";
         private const string LlmsTxtFileName = "llms.txt";
         private const string LlmsFullTxtFileName = "llms-full.txt";
+        private const string XrefMapFileName = "xrefmap.yml";
         private const string MigrationArticleUid = "a_develop_migration_to_9";
 
         private static readonly Regex SectionRegex = new(@"^#\s+(?<title>[^\[].*?)\s*$");
         private static readonly Regex TocItemRegex = new(@"^#{2,}\s+\[(?<title>.+?)\]\((?<path>.+?\.md)\)\s*$");
         private static readonly Regex FrontMatterRegex = new(@"\A---\s*\r?\n(?<content>.*?)\r?\n---\s*(\r?\n|\z)", RegexOptions.Singleline);
-        private static readonly Regex UidRegex = new(@"^uid:\s*(?<uid>\S+)\s*$", RegexOptions.Multiline);
-        private static readonly Regex XrefLinkRegex = new(@"\[(?<label>[^\]]*)\]\(xref:(?<uid>[^)#\s]+)(?<anchor>#[^)\s]*)?\)");
+        private static readonly Regex XrefMapUidRegex = new(@"^- uid:\s*(?<uid>\S+)\s*$");
+        private static readonly Regex XrefMapHrefRegex = new(@"^\s+href:\s*(?<href>\S+)\s*$");
+        private static readonly Regex XrefLinkRegex = new(@"\[(?<label>[^\]]*)\]\(xref:(?<uid>[^()#\s]+(\([^()\s]*\))?)(?<anchor>#[^)\s]*)?\)");
         private static readonly Regex RelativeLinkRegex = new(@"\]\((?!https?:|xref:|#|mailto:)(?<path>[^)\s]+?)(?<anchor>#[^)\s]*)?\)");
 
         public void Execute(string[] args)
@@ -46,8 +48,11 @@ namespace CITools.Tools
             var articles = GetArticles(articlesPath);
             Console.WriteLine($"- {articles.Count} articles found");
 
-            var articlesUrls = GetArticlesUrls(articles);
-            var migrationArticleUrl = articlesUrls.TryGetValue(MigrationArticleUid, out var url)
+            Console.WriteLine("Reading xref map...");
+            var xrefUrls = GetXrefUrls(sitePath);
+            Console.WriteLine($"- {xrefUrls.Count} UIDs found");
+
+            var migrationArticleUrl = xrefUrls.TryGetValue(MigrationArticleUid, out var url)
                 ? url
                 : throw new InvalidOperationException($"Migration article with UID '{MigrationArticleUid}' not found.");
 
@@ -62,7 +67,7 @@ namespace CITools.Tools
 
             var llmsFullTxtPath = Path.Combine(sitePath, LlmsFullTxtFileName);
             Console.WriteLine($"Writing '{llmsFullTxtPath}'...");
-            File.WriteAllText(llmsFullTxtPath, GetLlmsFullTxtContent(articles, articlesUrls, migrationArticleUrl));
+            File.WriteAllText(llmsFullTxtPath, GetLlmsFullTxtContent(articles, xrefUrls, migrationArticleUrl));
             Console.WriteLine("- written");
         }
 
@@ -119,19 +124,30 @@ namespace CITools.Tools
             return result;
         }
 
-        private static Dictionary<string, string> GetArticlesUrls(IEnumerable<Article> articles)
+        private static Dictionary<string, string> GetXrefUrls(string sitePath)
         {
-            var result = new Dictionary<string, string>();
+            var xrefMapPath = Path.Combine(sitePath, XrefMapFileName);
+            if (!File.Exists(xrefMapPath))
+                throw new FileNotFoundException($"Xref map file not found at path: '{xrefMapPath}'.");
 
-            foreach (var article in articles)
+            var result = new Dictionary<string, string>();
+            string? uid = null;
+
+            foreach (var line in File.ReadAllLines(xrefMapPath))
             {
-                var frontMatterMatch = FrontMatterRegex.Match(ReadArticle(article.SourcePath));
-                if (!frontMatterMatch.Success)
+                var uidMatch = XrefMapUidRegex.Match(line);
+                if (uidMatch.Success)
+                {
+                    uid = uidMatch.Groups["uid"].Value;
+                    continue;
+                }
+
+                var hrefMatch = XrefMapHrefRegex.Match(line);
+                if (uid == null || !hrefMatch.Success)
                     continue;
 
-                var uidMatch = UidRegex.Match(frontMatterMatch.Groups["content"].Value);
-                if (uidMatch.Success)
-                    result[uidMatch.Groups["uid"].Value] = article.Url;
+                result[uid] = $"{BaseUrl}{hrefMatch.Groups["href"].Value}";
+                uid = null;
             }
 
             return result;
@@ -178,7 +194,7 @@ namespace CITools.Tools
             return stringBuilder.ToString();
         }
 
-        private static string GetLlmsFullTxtContent(IEnumerable<Article> articles, IReadOnlyDictionary<string, string> articlesUrls, string migrationArticleUrl)
+        private static string GetLlmsFullTxtContent(IEnumerable<Article> articles, IReadOnlyDictionary<string, string> xrefUrls, string migrationArticleUrl)
         {
             var stringBuilder = new StringBuilder();
 
@@ -189,7 +205,7 @@ namespace CITools.Tools
             foreach (var article in articles)
             {
                 var content = FrontMatterRegex.Replace(ReadArticle(article.SourcePath), string.Empty);
-                content = ReplaceXrefLinks(content, articlesUrls);
+                content = ReplaceXrefLinks(content, xrefUrls);
                 content = ReplaceRelativeLinks(content, article.Url);
 
                 stringBuilder.AppendLine();
@@ -220,16 +236,21 @@ namespace CITools.Tools
             return File.ReadAllText(path).TrimStart('\uFEFF');
         }
 
-        private static string ReplaceXrefLinks(string content, IReadOnlyDictionary<string, string> articlesUrls)
+        private static string ReplaceXrefLinks(string content, IReadOnlyDictionary<string, string> xrefUrls)
         {
             return XrefLinkRegex.Replace(content, match =>
             {
                 var label = match.Groups["label"].Value;
                 var uid = match.Groups["uid"].Value;
 
-                return articlesUrls.TryGetValue(uid, out var articleUrl)
-                    ? $"[{label}]({articleUrl}{match.Groups["anchor"].Value})"
-                    : label;
+                if (!xrefUrls.TryGetValue(uid, out var url))
+                    return label;
+
+                var anchor = match.Groups["anchor"].Value;
+                if (!string.IsNullOrEmpty(anchor))
+                    url = url.Split('#')[0] + anchor;
+
+                return $"[{label}]({url})";
             });
         }
 
