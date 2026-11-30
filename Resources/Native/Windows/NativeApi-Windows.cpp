@@ -931,22 +931,54 @@ API_EXPORT void API_CALL DeleteOutputEndpointInfo(OutputEndpointInfo* info)
     delete info;
 }
 
-std::wstring ReadStringProp(HDEVINFO hDev, SP_DEVINFO_DATA& devData, const DEVPROPKEY& key)
+using unique_hdevinfo = wil::unique_any_handle_invalid<decltype(&::SetupDiDestroyDeviceInfoList), ::SetupDiDestroyDeviceInfoList>;
+
+// Returns an empty string if the property can't be read; in this case lastError (if specified)
+// receives the Win32 error code describing the failure.
+std::wstring ReadStringProp(HDEVINFO hDev, SP_DEVINFO_DATA& devData, const DEVPROPKEY& key, DWORD* lastError = nullptr)
 {
-    DEVPROPTYPE propType;
+    DEVPROPTYPE propType = DEVPROP_TYPE_EMPTY;
     DWORD bufSize = 0;
-    SetupDiGetDevicePropertyW(hDev, &devData, &key, &propType, nullptr, 0, &bufSize, 0);
-    if (bufSize == 0)
+
+    if (!SetupDiGetDevicePropertyW(hDev, &devData, &key, &propType, nullptr, 0, &bufSize, 0))
+    {
+        DWORD error = GetLastError();
+        if (error != ERROR_INSUFFICIENT_BUFFER)
+        {
+            if (lastError != nullptr)
+                *lastError = error;
+
+            return {};
+        }
+    }
+
+    if (propType != DEVPROP_TYPE_STRING || bufSize < sizeof(wchar_t))
+    {
+        if (lastError != nullptr)
+            *lastError = ERROR_INVALID_DATA;
+
         return {};
+    }
 
     std::vector<BYTE> buf(bufSize);
-    if (!SetupDiGetDevicePropertyW(hDev, &devData, &key, &propType, buf.data(), bufSize, nullptr, 0))
+    if (!SetupDiGetDevicePropertyW(hDev, &devData, &key, &propType, buf.data(), bufSize, &bufSize, 0))
+    {
+        if (lastError != nullptr)
+            *lastError = GetLastError();
+
         return {};
+    }
 
     if (propType != DEVPROP_TYPE_STRING)
-        return {};
+    {
+        if (lastError != nullptr)
+            *lastError = ERROR_INVALID_DATA;
 
-    return std::wstring(reinterpret_cast<const wchar_t*>(buf.data()));
+        return {};
+    }
+
+    auto chars = reinterpret_cast<const wchar_t*>(buf.data());
+    return std::wstring(chars, wcsnlen(chars, bufSize / sizeof(wchar_t)));
 }
 
 API_EXPORT DEVICE_GETDEVICEINFORESULT API_CALL GetDeviceInformation(
@@ -960,6 +992,12 @@ API_EXPORT DEVICE_GETDEVICEINFORESULT API_CALL GetDeviceInformation(
     int* errorCode)
 {
     *errorCode = 0;
+
+    *id = nullptr;
+    *name = nullptr;
+    *manufacturer = nullptr;
+    *model = nullptr;
+    *driverVersion = nullptr;
 
     if (!deviceInfo->deviceId.empty())
     {
@@ -1062,72 +1100,109 @@ API_EXPORT DEVICE_GETDEVICEINFORESULT API_CALL GetDeviceInformation(
     }
     else if (!deviceInfo->devicePath.empty())
     {
-        // TODO: check returns
-
-        HDEVINFO hDev = SetupDiCreateDeviceInfoListExW(nullptr, nullptr, nullptr, nullptr);
-        if (hDev == INVALID_HANDLE_VALUE)
-            return DEVICE_GETDEVICEINFORESULT_FAILEDPREPAREDEVICEINFO;
-
-        SP_DEVICE_INTERFACE_DATA ifaceData{};
-        ifaceData.cbSize = sizeof(ifaceData);
-
-        if (!SetupDiOpenDeviceInterfaceW(hDev, deviceInfo->devicePath.c_str(), 0, &ifaceData))
+        unique_hdevinfo interfaceDeviceInfoSet{ SetupDiCreateDeviceInfoListExW(nullptr, nullptr, nullptr, nullptr) };
+        if (!interfaceDeviceInfoSet)
         {
-            SetupDiDestroyDeviceInfoList(hDev);
+            *errorCode = GetLastError();
+            return DEVICE_GETDEVICEINFORESULT_FAILEDPREPAREDEVICEINFO;
+        }
+
+        SP_DEVICE_INTERFACE_DATA interfaceData{};
+        interfaceData.cbSize = sizeof(interfaceData);
+
+        if (!SetupDiOpenDeviceInterfaceW(interfaceDeviceInfoSet.get(), deviceInfo->devicePath.c_str(), 0, &interfaceData))
+        {
+            *errorCode = GetLastError();
             return DEVICE_GETDEVICEINFORESULT_FAILEDGETDEVICEINFO;
         }
 
-        SP_DEVINFO_DATA devData{};
-        devData.cbSize = sizeof(devData);
-        DWORD reqSize = 0;
-        SetupDiGetDeviceInterfaceDetailW(hDev, &ifaceData, nullptr, 0, &reqSize, &devData);
-
-        deviceInfo->deviceName = ReadStringProp(hDev, devData, DEVPKEY_Device_FriendlyName);
-        if (deviceInfo->deviceName.empty())
-            deviceInfo->deviceName = ReadStringProp(hDev, devData, DEVPKEY_Device_DeviceDesc);
-
-        *name = deviceInfo->deviceName.c_str();
-
-        deviceInfo->deviceManufacturer = ReadStringProp(hDev, devData, DEVPKEY_Device_Manufacturer);
-        *manufacturer = deviceInfo->deviceManufacturer.c_str();
-
-        std::wstring parentInstanceId = ReadStringProp(hDev, devData, DEVPKEY_Device_Parent);
-        SetupDiDestroyDeviceInfoList(hDev);
-
-        // TODO: another error
-        if (parentInstanceId.empty())
-            return DEVICE_GETDEVICEINFORESULT_FAILEDGETPARENTDEVICEINFO;
-
-        deviceInfo->deviceId = parentInstanceId;
-        *id = deviceInfo->deviceId.c_str();
-
-        HDEVINFO hParent = SetupDiCreateDeviceInfoListExW(nullptr, nullptr, nullptr, nullptr);
-        if (hParent == INVALID_HANDLE_VALUE)
-            return DEVICE_GETDEVICEINFORESULT_FAILEDPREPAREPARENTDEVICEINFO;
-
-        SP_DEVINFO_DATA parentData{};
-        parentData.cbSize = sizeof(parentData);
-
-        if (!SetupDiOpenDeviceInfoW(hParent, parentInstanceId.c_str(), nullptr, 0, &parentData))
+        DWORD interfaceDetailSize = 0;
+        if (!SetupDiGetDeviceInterfaceDetailW(interfaceDeviceInfoSet.get(), &interfaceData, nullptr, 0, &interfaceDetailSize, nullptr))
         {
-            SetupDiDestroyDeviceInfoList(hParent);
+            DWORD error = GetLastError();
+            if (error != ERROR_INSUFFICIENT_BUFFER)
+            {
+                *errorCode = error;
+                return DEVICE_GETDEVICEINFORESULT_FAILEDGETDEVICEINTERFACEDETAIL;
+            }
+        }
+
+        if (interfaceDetailSize < sizeof(SP_DEVICE_INTERFACE_DETAIL_DATA_W))
+        {
+            *errorCode = ERROR_INVALID_DATA;
+            return DEVICE_GETDEVICEINFORESULT_FAILEDGETDEVICEINTERFACEDETAIL;
+        }
+
+        std::vector<BYTE> interfaceDetailBuffer(interfaceDetailSize);
+        auto interfaceDetail = reinterpret_cast<PSP_DEVICE_INTERFACE_DETAIL_DATA_W>(interfaceDetailBuffer.data());
+        interfaceDetail->cbSize = sizeof(SP_DEVICE_INTERFACE_DETAIL_DATA_W);
+
+        SP_DEVINFO_DATA interfaceDeviceData{};
+        interfaceDeviceData.cbSize = sizeof(interfaceDeviceData);
+
+        if (!SetupDiGetDeviceInterfaceDetailW(interfaceDeviceInfoSet.get(), &interfaceData, interfaceDetail, interfaceDetailSize, nullptr, &interfaceDeviceData))
+        {
+            *errorCode = GetLastError();
+            return DEVICE_GETDEVICEINFORESULT_FAILEDGETDEVICEINTERFACEDETAIL;
+        }
+
+        std::wstring deviceName = ReadStringProp(interfaceDeviceInfoSet.get(), interfaceDeviceData, DEVPKEY_Device_FriendlyName);
+        if (deviceName.empty())
+            deviceName = ReadStringProp(interfaceDeviceInfoSet.get(), interfaceDeviceData, DEVPKEY_Device_DeviceDesc);
+
+        std::wstring deviceManufacturer = ReadStringProp(interfaceDeviceInfoSet.get(), interfaceDeviceData, DEVPKEY_Device_Manufacturer);
+
+        DWORD parentInstanceIdError = ERROR_SUCCESS;
+        std::wstring parentInstanceId = ReadStringProp(interfaceDeviceInfoSet.get(), interfaceDeviceData, DEVPKEY_Device_Parent, &parentInstanceIdError);
+        if (parentInstanceId.empty())
+        {
+            *errorCode = parentInstanceIdError;
+            return DEVICE_GETDEVICEINFORESULT_FAILEDGETPARENTDEVICEINSTANCEID;
+        }
+
+        interfaceDeviceInfoSet.reset();
+
+        unique_hdevinfo parentDeviceInfoSet{ SetupDiCreateDeviceInfoListExW(nullptr, nullptr, nullptr, nullptr) };
+        if (!parentDeviceInfoSet)
+        {
+            *errorCode = GetLastError();
+            return DEVICE_GETDEVICEINFORESULT_FAILEDPREPAREPARENTDEVICEINFO;
+        }
+
+        SP_DEVINFO_DATA parentDeviceData{};
+        parentDeviceData.cbSize = sizeof(parentDeviceData);
+
+        if (!SetupDiOpenDeviceInfoW(parentDeviceInfoSet.get(), parentInstanceId.c_str(), nullptr, 0, &parentDeviceData))
+        {
+            *errorCode = GetLastError();
             return DEVICE_GETDEVICEINFORESULT_FAILEDGETPARENTDEVICEINFO;
         }
 
-        if (deviceInfo->deviceName.empty())
-            deviceInfo->deviceName = ReadStringProp(hParent, parentData, DEVPKEY_Device_BusReportedDeviceDesc);
-        if (deviceInfo->deviceName.empty())
-            deviceInfo->deviceName = ReadStringProp(hParent, parentData, DEVPKEY_Device_DeviceDesc);
+        std::wstring deviceModel = ReadStringProp(parentDeviceInfoSet.get(), parentDeviceData, DEVPKEY_Device_BusReportedDeviceDesc);
 
+        if (deviceName.empty())
+            deviceName = deviceModel;
+        if (deviceName.empty())
+            deviceName = ReadStringProp(parentDeviceInfoSet.get(), parentDeviceData, DEVPKEY_Device_DeviceDesc);
+
+        if (deviceManufacturer.empty())
+            deviceManufacturer = ReadStringProp(parentDeviceInfoSet.get(), parentDeviceData, DEVPKEY_Device_Manufacturer);
+
+        std::wstring deviceDriverInformation = ReadStringProp(parentDeviceInfoSet.get(), parentDeviceData, DEVPKEY_Device_DriverVersion);
+
+        // Information is cached only after all steps have succeeded, since non-empty deviceId
+        // makes subsequent calls return cached values without querying the system again
+        deviceInfo->deviceId = std::move(parentInstanceId);
+        deviceInfo->deviceName = std::move(deviceName);
+        deviceInfo->deviceManufacturer = std::move(deviceManufacturer);
+        deviceInfo->deviceModel = std::move(deviceModel);
+        deviceInfo->deviceDriverInformation = std::move(deviceDriverInformation);
+
+        *id = deviceInfo->deviceId.c_str();
         *name = deviceInfo->deviceName.c_str();
-
-        deviceInfo->deviceModel = ReadStringProp(hParent, parentData, DEVPKEY_Device_BusReportedDeviceDesc);
+        *manufacturer = deviceInfo->deviceManufacturer.c_str();
         *model = deviceInfo->deviceModel.c_str();
-
-        deviceInfo->deviceDriverInformation = ReadStringProp(hParent, parentData, DEVPKEY_Device_DriverVersion);
         *driverVersion = deviceInfo->deviceDriverInformation.c_str();
-
-        SetupDiDestroyDeviceInfoList(hParent);
     }
 
     return DEVICE_GETDEVICEINFORESULT_OK;
@@ -1260,7 +1335,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             auto getOutputEndpointInfoResult = GetOutputEndpointInfo(endpointId, gtb, group, &outputEndpointInfo, &errorCode);
                             if (getOutputEndpointInfoResult != OUT_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get output endpoint info from EndpointAdded callback (A)");
                                 return;
                             }
 
@@ -1272,7 +1347,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             getOutputEndpointInfoResult = GetOutputEndpointInfo(endpointId, gtb, group, &persistentOutputEndpointInfo, &errorCode);
                             if (getOutputEndpointInfoResult != OUT_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get output endpoint info from EndpointAdded callback (B)");
                                 return;
                             }
 
@@ -1294,7 +1369,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             auto getInputEndpointInfoResult = GetInputEndpointInfo(endpointId, gtb, group, &inputEndpointInfo, &errorCode);
                             if (getInputEndpointInfoResult != IN_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get input endpoint info from EndpointAdded callback (A)");
                                 return;
                             }
 
@@ -1306,7 +1381,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             getInputEndpointInfoResult = GetInputEndpointInfo(endpointId, gtb, group, &persistentInputEndpointInfo, &errorCode);
                             if (getInputEndpointInfoResult != IN_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get input endpoint info from EndpointAdded callback (B)");
                                 return;
                             }
 
