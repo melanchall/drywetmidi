@@ -6,40 +6,49 @@ inputs:
     description: 'Suffix for artifact names'
     required: false
     default: ''
+  job-status:
+    description: 'Status of the calling job (pass job.status); status check functions inside a composite action do not reflect failures of the calling job steps'
+    required: false
+    default: ''
 
 runs:
   using: 'composite'
   steps:
-    - name: Collect crash dump
-      if: failure() && runner.os == 'Windows'
+    - name: Collect crash dumps
+      if: always()
       id: crash-dump
       shell: pwsh
       run: |
-        Write-Host "Checking if a crash dump created..."
+        Write-Host "Checking if crash or hang dumps created..."
         
-        $paths = @("${{ github.workspace }}")
-        if ($env:VSTEST_DUMP_PATH -and (Test-Path $env:VSTEST_DUMP_PATH)) {
-          Write-Host "Dump directory contents:"
-          Get-ChildItem -Path $env:VSTEST_DUMP_PATH -Force -ErrorAction SilentlyContinue
-          $paths += $env:VSTEST_DUMP_PATH
-        }
-
-        $dumpFile = Get-ChildItem -Path $paths -Filter "*.dmp" -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+        $dumpsPath = Join-Path "${{ runner.temp }}" "CrashDumps"
+        $dumpFiles = Get-ChildItem -Path "${{ github.workspace }}" -Filter "*.dmp" -File -Recurse -ErrorAction SilentlyContinue
         
-        if ($dumpFile)
+        if ($dumpFiles)
         {
-          Write-Host "There is a crash dump, setting variables..."
-          "crash-dump-path=$($dumpFile.FullName)" >> $env:GITHUB_OUTPUT
+          Write-Host "There are dumps, copying..."
+          New-Item -Path $dumpsPath -ItemType Directory -Force | Out-Null
+          
+          foreach ($dumpFile in $dumpFiles)
+          {
+            Write-Host "  $($dumpFile.FullName)"
+            $targetDirectory = Join-Path $dumpsPath $dumpFile.Directory.Name
+            New-Item -Path $targetDirectory -ItemType Directory -Force | Out-Null
+            Copy-Item -Path $dumpFile.FullName -Destination $targetDirectory
+            Get-ChildItem -Path $dumpFile.DirectoryName -Filter "Sequence_*.xml" -File -ErrorAction SilentlyContinue | Copy-Item -Destination $targetDirectory
+          }
+          
+          "crash-dump-path=$dumpsPath" >> $env:GITHUB_OUTPUT
           "crash-dump-found=true" >> $env:GITHUB_OUTPUT
         }
         else
         {
-          Write-Host "There are no crash dumps found."
-          echo "crash-dump-found=false" >> $env:GITHUB_OUTPUT
+          Write-Host "There are no dumps found."
+          "crash-dump-found=false" >> $env:GITHUB_OUTPUT
         }
     
     - name:  Collect diagnostic reports
-      if: failure() && runner.os == 'macOS'
+      if: inputs.job-status == 'failure' && runner.os == 'macOS'
       id: diagnostic-reports
       shell: pwsh
       run: |
@@ -52,7 +61,7 @@ runs:
         {
           Write-Host "There are diagnostic reports, copying..."
           Copy-Item -Path "$path" -Destination "${{ runner.temp }}" -Recurse
-          echo "diagnostic-reports-found=true" >> $env: GITHUB_OUTPUT
+          echo "diagnostic-reports-found=true" >> $env:GITHUB_OUTPUT
         }
         else
         {
@@ -61,7 +70,7 @@ runs:
         }
     
     - name: Upload CrashDump artifact
-      if: failure() && runner.os == 'Windows' && steps.crash-dump.outputs.crash-dump-found == 'true'
+      if: always() && steps.crash-dump.outputs.crash-dump-found == 'true'
       uses:  actions/upload-artifact@v4
       with:
         name:  CrashDump${{ inputs.suffix }}_Attempt${{ github.run_attempt }}
@@ -69,7 +78,7 @@ runs:
         if-no-files-found: warn
     
     - name: Upload DiagnosticReports artifact
-      if: failure() && runner.os == 'macOS' && steps.diagnostic-reports.outputs.diagnostic-reports-found == 'true'
+      if: inputs.job-status == 'failure' && runner.os == 'macOS' && steps.diagnostic-reports.outputs.diagnostic-reports-found == 'true'
       uses: actions/upload-artifact@v4
       with: 
         name: DiagnosticReports${{ inputs.suffix }}_Attempt${{ github.run_attempt }}
