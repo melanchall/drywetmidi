@@ -1335,7 +1335,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             auto getOutputEndpointInfoResult = GetOutputEndpointInfo(endpointId, gtb, group, &outputEndpointInfo, &errorCode);
                             if (getOutputEndpointInfoResult != OUT_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get output endpoint info from EndpointAdded callback (A)");
                                 return;
                             }
 
@@ -1347,7 +1347,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             getOutputEndpointInfoResult = GetOutputEndpointInfo(endpointId, gtb, group, &persistentOutputEndpointInfo, &errorCode);
                             if (getOutputEndpointInfoResult != OUT_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get output endpoint info from EndpointAdded callback (B)");
                                 return;
                             }
 
@@ -1369,7 +1369,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             auto getInputEndpointInfoResult = GetInputEndpointInfo(endpointId, gtb, group, &inputEndpointInfo, &errorCode);
                             if (getInputEndpointInfoResult != IN_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get input endpoint info from EndpointAdded callback (A)");
                                 return;
                             }
 
@@ -1381,7 +1381,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                             getInputEndpointInfoResult = GetInputEndpointInfo(endpointId, gtb, group, &persistentInputEndpointInfo, &errorCode);
                             if (getInputEndpointInfoResult != IN_GETINFORESULT_OK)
                             {
-                                // TODO
+                                sessionHandle->configuration->activityCallback(L"Failed to get input endpoint info from EndpointAdded callback (B)");
                                 return;
                             }
 
