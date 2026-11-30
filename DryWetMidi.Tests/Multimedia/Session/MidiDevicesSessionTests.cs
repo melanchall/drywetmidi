@@ -6,7 +6,9 @@ using Melanchall.DryWetMidi.Tests.Utilities;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Threading;
 
 namespace Melanchall.DryWetMidi.Tests.Multimedia
@@ -14,6 +16,78 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
     [TestFixture]
     public sealed partial class MidiDevicesSessionTests
     {
+        #region Nested classes
+
+        private sealed class EndpointCallbacksCounter
+        {
+            private int _inputEndpointsAddedCount;
+            private int _inputEndpointsRemovedCount;
+            private int _outputEndpointsAddedCount;
+            private int _outputEndpointsRemovedCount;
+
+            public EndpointCallbacksCounter()
+            {
+                InputEndpointCallback = OnInputEndpointCallback;
+                OutputEndpointCallback = OnOutputEndpointCallback;
+            }
+
+            public MidiDevicesSessionApi.InputEndpointCallback InputEndpointCallback { get; }
+
+            public MidiDevicesSessionApi.OutputEndpointCallback OutputEndpointCallback { get; }
+
+            public int TotalCount =>
+                Volatile.Read(ref _inputEndpointsAddedCount) +
+                Volatile.Read(ref _inputEndpointsRemovedCount) +
+                Volatile.Read(ref _outputEndpointsAddedCount) +
+                Volatile.Read(ref _outputEndpointsRemovedCount);
+
+            public bool AddedOperationsReceived =>
+                Volatile.Read(ref _inputEndpointsAddedCount) > 0 &&
+                Volatile.Read(ref _outputEndpointsAddedCount) > 0;
+
+            public bool RemovedOperationsReceived =>
+                Volatile.Read(ref _inputEndpointsRemovedCount) > 0 &&
+                Volatile.Read(ref _outputEndpointsRemovedCount) > 0;
+
+            public void Reset()
+            {
+                Interlocked.Exchange(ref _inputEndpointsAddedCount, 0);
+                Interlocked.Exchange(ref _inputEndpointsRemovedCount, 0);
+                Interlocked.Exchange(ref _outputEndpointsAddedCount, 0);
+                Interlocked.Exchange(ref _outputEndpointsRemovedCount, 0);
+            }
+
+            public override string ToString()
+            {
+                return $"input added: {Volatile.Read(ref _inputEndpointsAddedCount)}, " +
+                    $"input removed: {Volatile.Read(ref _inputEndpointsRemovedCount)}, " +
+                    $"output added: {Volatile.Read(ref _outputEndpointsAddedCount)}, " +
+                    $"output removed: {Volatile.Read(ref _outputEndpointsRemovedCount)}";
+            }
+
+            private void OnInputEndpointCallback(IntPtr info, MidiDevicesSessionApi.SESSION_CALLBACKOPERATION operation)
+            {
+                if (operation == MidiDevicesSessionApi.SESSION_CALLBACKOPERATION.SESSION_CALLBACKOPERATION_ENDPOINTADDED)
+                    Interlocked.Increment(ref _inputEndpointsAddedCount);
+                else
+                    Interlocked.Increment(ref _inputEndpointsRemovedCount);
+
+                InputEndpointApi.Api_DeleteEndpointInfo(info);
+            }
+
+            private void OnOutputEndpointCallback(IntPtr info, MidiDevicesSessionApi.SESSION_CALLBACKOPERATION operation)
+            {
+                if (operation == MidiDevicesSessionApi.SESSION_CALLBACKOPERATION.SESSION_CALLBACKOPERATION_ENDPOINTADDED)
+                    Interlocked.Increment(ref _outputEndpointsAddedCount);
+                else
+                    Interlocked.Increment(ref _outputEndpointsRemovedCount);
+
+                OutputEndpointApi.Api_DeleteEndpointInfo(info);
+            }
+        }
+
+        #endregion
+
         #region Delegates
 
         private delegate IntPtr CreateSessionHandleDelegate(
@@ -266,6 +340,65 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 #endif
 
+        [Test]
+        [VirtualDeviceApiRequired]
+        public void CheckMidiDevicesSession_EndpointCallbacksNotInvokedAfterClose([Values(1, 3, 5)] int sessionsCount)
+        {
+            var closedSessionsCallbacksCounters = new List<EndpointCallbacksCounter>();
+
+            for (var i = 0; i < sessionsCount; i++)
+            {
+                var callbacksCounter = new EndpointCallbacksCounter();
+
+                using (OpenSessionAndWaitForInitialEnumeration(callbacksCounter.InputEndpointCallback, callbacksCounter.OutputEndpointCallback))
+                {
+                    AddAndRemoveVirtualDevice(callbacksCounter);
+                    CheckClosedSessionsCallbacksNotInvoked(closedSessionsCallbacksCounters);
+                }
+
+                callbacksCounter.Reset();
+                closedSessionsCallbacksCounters.Add(callbacksCounter);
+            }
+
+            var controlCallbacksCounter = new EndpointCallbacksCounter();
+
+            using (OpenSessionAndWaitForInitialEnumeration(controlCallbacksCounter.InputEndpointCallback, controlCallbacksCounter.OutputEndpointCallback))
+            {
+                AddAndRemoveVirtualDevice(controlCallbacksCounter);
+            }
+
+            CheckClosedSessionsCallbacksNotInvoked(closedSessionsCallbacksCounters);
+        }
+
+        [Test]
+        [VirtualDeviceApiRequired]
+        public void CheckMidiDevicesSession_CollectedEndpointCallbacksNotInvokedAfterClose()
+        {
+            var abandonedCallbacksInvocationsCount = new StrongBox<int>();
+            var abandonedCallbacksReferences = OpenAndCloseSessionWithAbandonedCallbacks(abandonedCallbacksInvocationsCount);
+
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
+
+            foreach (var abandonedCallbackReference in abandonedCallbacksReferences)
+            {
+                ClassicAssert.IsFalse(abandonedCallbackReference.IsAlive, "Endpoint callback of the closed session was not collected.");
+            }
+
+            var controlCallbacksCounter = new EndpointCallbacksCounter();
+
+            using (OpenSessionAndWaitForInitialEnumeration(controlCallbacksCounter.InputEndpointCallback, controlCallbacksCounter.OutputEndpointCallback))
+            {
+                AddAndRemoveVirtualDevice(controlCallbacksCounter);
+            }
+
+            ClassicAssert.AreEqual(
+                0,
+                Volatile.Read(ref abandonedCallbacksInvocationsCount.Value),
+                "Collected endpoint callbacks of the closed session were invoked.");
+        }
+
         #endregion
 
         #region Private methods
@@ -336,6 +469,81 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
             // Finalizer will run eventually
         }
 #endif
+
+        private static MidiDevicesSessionHandle OpenSessionAndWaitForInitialEnumeration(
+            MidiDevicesSessionApi.InputEndpointCallback inputEndpointCallback,
+            MidiDevicesSessionApi.OutputEndpointCallback outputEndpointCallback)
+        {
+            var sessionHandle = new MidiDevicesSessionHandle(CreateSessionHandle(inputEndpointCallback, outputEndpointCallback, 0));
+
+            // Endpoints info retrieval waits for the initial endpoints enumeration
+            // so endpoint added/removed callbacks are enabled after it returns
+            var getEndpointsInfoResult = InputEndpointApi.Api_GetEndpointsInfo(
+                MidiConfiguration.GetConfigurationHandle(),
+                sessionHandle,
+                out var endpointsInfo,
+                out var endpointsCount,
+                out _);
+
+            ClassicAssert.AreEqual(
+                InputEndpointApi.IN_GETALLINFORESULT.IN_GETALLINFORESULT_OK,
+                getEndpointsInfoResult,
+                "Input endpoints info was not retrieved successfully.");
+
+            for (var i = 0; i < endpointsCount; i++)
+            {
+                InputEndpointApi.Api_DeleteEndpointInfo(Marshal.ReadIntPtr(endpointsInfo, i * IntPtr.Size));
+            }
+
+            InputEndpointApi.Api_FreeEndpointsInfo(endpointsInfo, endpointsCount);
+
+            return sessionHandle;
+        }
+
+        private static void AddAndRemoveVirtualDevice(EndpointCallbacksCounter callbacksCounter)
+        {
+            var timeout = DevicesUtilities.EndpointsSearchTimeout;
+
+            using (VirtualDevice.Create(Guid.NewGuid().ToString()))
+            {
+                ClassicAssert.IsTrue(
+                    WaitOperations.Wait(() => callbacksCounter.AddedOperationsReceived, timeout),
+                    $"Open session didn't receive endpoint added callbacks for {timeout} ({callbacksCounter}).");
+            }
+
+            ClassicAssert.IsTrue(
+                WaitOperations.Wait(() => callbacksCounter.RemovedOperationsReceived, timeout),
+                $"Open session didn't receive endpoint removed callbacks for {timeout} ({callbacksCounter}).");
+        }
+
+        private static void CheckClosedSessionsCallbacksNotInvoked(ICollection<EndpointCallbacksCounter> closedSessionsCallbacksCounters)
+        {
+            foreach (var callbacksCounter in closedSessionsCallbacksCounters)
+            {
+                ClassicAssert.AreEqual(
+                    0,
+                    callbacksCounter.TotalCount,
+                    $"Endpoint callbacks of a closed session were invoked ({callbacksCounter}).");
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        private static WeakReference[] OpenAndCloseSessionWithAbandonedCallbacks(StrongBox<int> invocationsCount)
+        {
+            MidiDevicesSessionApi.InputEndpointCallback inputEndpointCallback = (_, _) => Interlocked.Increment(ref invocationsCount.Value);
+            MidiDevicesSessionApi.OutputEndpointCallback outputEndpointCallback = (_, _) => Interlocked.Increment(ref invocationsCount.Value);
+
+            var sessionHandle = OpenSessionAndWaitForInitialEnumeration(inputEndpointCallback, outputEndpointCallback);
+            sessionHandle.Dispose();
+
+            ClassicAssert.IsTrue(sessionHandle.IsClosed, "Session handle is not closed after disposing.");
+
+            return new[]
+            {
+                new WeakReference(inputEndpointCallback),
+                new WeakReference(outputEndpointCallback),
+            };
+        }
 
         private static IntPtr CreateSessionHandle(
             MidiDevicesSessionApi.InputEndpointCallback inputEndpointCallback,
