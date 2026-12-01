@@ -114,3 +114,4 @@ jobs:
         uses: ./.github/actions/collect-logs
         with:
           suffix: _${{ matrix.os }}_${{ matrix.framework }}
+          job-status: ${{ job.status }}

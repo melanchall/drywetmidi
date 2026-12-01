@@ -37,6 +37,8 @@
 #include <memory>
 #include <functional>
 #include <utility>
+#include <chrono>
+#include <thread>
 #include <iostream>
 
 #include <string>
@@ -1221,6 +1223,15 @@ struct EndpointDevicesInfo
     std::vector<OutputEndpointInfo*> outputEndpointsInfo{};
 };
 
+struct WatcherHandlersState
+{
+    std::atomic<char> isClosing{ 0 };
+    std::atomic<int> activeHandlersCount{ 0 };
+    std::atomic<char> isWatcherStopped{ 0 };
+};
+
+#define WATCHER_STOP_TIMEOUT_MS 10000
+
 struct SessionHandle
 {
     const wchar_t* name{};
@@ -1234,7 +1245,10 @@ struct SessionHandle
     winrt::event_token revokeOnWatcherDeviceRemoved;
     winrt::event_token revokeOnWatcherDeviceAdded;
     winrt::event_token revokeOnWatcherEnumerationCompleted;
+    winrt::event_token revokeOnWatcherStopped;
+    std::chrono::steady_clock::time_point watcherStopRequestTime{};
     std::atomic<char> initialEnumerationCompleted{ 0 };
+    std::shared_ptr<WatcherHandlersState> watcherHandlersState = std::make_shared<WatcherHandlersState>();
 
     midi2::MidiSession session{ nullptr };
     std::mutex endpointDevicesLock;
@@ -1424,6 +1438,9 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
 
                     lock.unlock();
 
+                    if (sessionHandle->watcherHandlersState->isClosing.load() != 0)
+                        return;
+
                     for (auto*& inputEndpointInfo : inputEndpointsInfo)
                     {
                         sessionHandle->inputEndpointCallback(std::exchange(inputEndpointInfo, nullptr), SESSION_CALLBACKOPERATION_ENDPOINTADDED);
@@ -1478,6 +1495,9 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
 
                     lock.unlock();
 
+                    if (sessionHandle->watcherHandlersState->isClosing.load() != 0)
+                        return;
+
                     for (auto*& inputEndpointInfo : endpointDevicesInfo.inputEndpointsInfo)
                     {
                         sessionHandle->inputEndpointCallback(std::exchange(inputEndpointInfo, nullptr), SESSION_CALLBACKOPERATION_ENDPOINTREMOVED);
@@ -1502,25 +1522,63 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
                 }
             };
 
-            auto OnWatcherDeviceAdded = [ProcessEndpointAdded](
+            // Watcher handlers can still be running (or be invoked) when the session is being closed, so each
+            // handler is registered as active to let CloseSession wait for it before the session handle is deleted;
+            // the state is shared so handlers invoked after the session is closed don't touch the deleted handle
+            auto watcherHandlersState = sessionHandle->watcherHandlersState;
+
+            auto OnWatcherDeviceAdded = [watcherHandlersState, ProcessEndpointAdded](
                 midi2::Enumeration::MidiEndpointDeviceWatcher const&,
                 midi2::Enumeration::MidiEndpointDeviceInformationAddedEventArgs const& args)
             {
+                watcherHandlersState->activeHandlersCount.fetch_add(1);
+                auto handlerScope = wil::scope_exit([&watcherHandlersState]()
+                {
+                    watcherHandlersState->activeHandlersCount.fetch_sub(1);
+                });
+
+                if (watcherHandlersState->isClosing.load() != 0)
+                    return;
+
                 ProcessEndpointAdded(args.AddedDevice());
             };
 
-            auto OnWatcherDeviceRemoved = [ProcessEndpointRemoved](
+            auto OnWatcherDeviceRemoved = [watcherHandlersState, ProcessEndpointRemoved](
                 midi2::Enumeration::MidiEndpointDeviceWatcher const&,
                 midi2::Enumeration::MidiEndpointDeviceInformationRemovedEventArgs const& args)
             {
+                watcherHandlersState->activeHandlersCount.fetch_add(1);
+                auto handlerScope = wil::scope_exit([&watcherHandlersState]()
+                {
+                    watcherHandlersState->activeHandlersCount.fetch_sub(1);
+                });
+
+                if (watcherHandlersState->isClosing.load() != 0)
+                    return;
+
                 ProcessEndpointRemoved(args.RemovedDevice().EndpointDeviceId());
             };
 
-            auto OnWatcherEnumerationCompleted = [sessionHandle](midi2::Enumeration::MidiEndpointDeviceWatcher const&, winrt::Windows::Foundation::IInspectable const&)
+            auto OnWatcherEnumerationCompleted = [watcherHandlersState, sessionHandle](midi2::Enumeration::MidiEndpointDeviceWatcher const&, winrt::Windows::Foundation::IInspectable const&)
             {
+                watcherHandlersState->activeHandlersCount.fetch_add(1);
+                auto handlerScope = wil::scope_exit([&watcherHandlersState]()
+                {
+                    watcherHandlersState->activeHandlersCount.fetch_sub(1);
+                });
+
+                if (watcherHandlersState->isClosing.load() != 0)
+                    return;
+
                 sessionHandle->initialEnumerationCompleted.store(1);
             };
 
+            auto OnWatcherStopped = [watcherHandlersState](midi2::Enumeration::MidiEndpointDeviceWatcher const&, winrt::Windows::Foundation::IInspectable const&)
+            {
+                watcherHandlersState->isWatcherStopped.store(1);
+            };
+
+            sessionHandle->revokeOnWatcherStopped = sessionHandle->watcher.Stopped(OnWatcherStopped);
             sessionHandle->revokeOnWatcherEnumerationCompleted = sessionHandle->watcher.EnumerationCompleted(OnWatcherEnumerationCompleted);
             sessionHandle->revokeOnWatcherDeviceRemoved = sessionHandle->watcher.Removed(OnWatcherDeviceRemoved);
             sessionHandle->revokeOnWatcherDeviceAdded = sessionHandle->watcher.Added(OnWatcherDeviceAdded);
@@ -1551,14 +1609,91 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
     return SESSION_OPENRESULT_OK;
 }
 
+void StopSessionWatcher(SessionHandle* sessionHandle)
+{
+    auto& watcherHandlersState = sessionHandle->watcherHandlersState;
+    if (watcherHandlersState->isClosing.exchange(1) != 0)
+        return;
+
+    sessionHandle->watcherStopRequestTime = std::chrono::steady_clock::now();
+
+    if (sessionHandle->watcher == nullptr)
+    {
+        watcherHandlersState->isWatcherStopped.store(1);
+        return;
+    }
+
+    try
+    {
+        auto watcherStatus = sessionHandle->watcher.Status();
+
+        if (watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Created)
+        {
+            watcherHandlersState->isWatcherStopped.store(1);
+        }
+        else if (watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Started ||
+            watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::EnumerationCompleted)
+        {
+            sessionHandle->watcher.Stop();
+        }
+    }
+    catch (...)
+    {
+    }
+}
+
+bool IsSessionWatcherStopConfirmed(SessionHandle* sessionHandle)
+{
+    if (sessionHandle->watcherHandlersState->isWatcherStopped.load() != 0)
+        return true;
+
+    try
+    {
+        return sessionHandle->watcher.Status() == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Aborted;
+    }
+    catch (...)
+    {
+        return false;
+    }
+}
+
+bool IsSessionReadyToClose(SessionHandle* sessionHandle)
+{
+    // Handlers which have passed the closing check can still use the session handle, so they must be completed
+    // regardless of the watcher stop timeout
+    if (sessionHandle->watcherHandlersState->activeHandlersCount.load() != 0)
+        return false;
+
+    return
+        IsSessionWatcherStopConfirmed(sessionHandle) ||
+        std::chrono::steady_clock::now() - sessionHandle->watcherStopRequestTime >= std::chrono::milliseconds(WATCHER_STOP_TIMEOUT_MS);
+}
+
+API_EXPORT void API_CALL StopSession_Win(SessionHandle* sessionHandle)
+{
+    StopSessionWatcher(sessionHandle);
+}
+
+API_EXPORT char API_CALL IsSessionReadyToClose_Win(SessionHandle* sessionHandle)
+{
+    return IsSessionReadyToClose(sessionHandle) ? 1 : 0;
+}
+
 API_EXPORT SESSION_CLOSERESULT API_CALL CloseSession(SessionHandle* sessionHandle)
 {
+    StopSessionWatcher(sessionHandle);
+
+    while (!IsSessionReadyToClose(sessionHandle))
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+
     if (sessionHandle->watcher != nullptr)
     {
         try
         {
-            if (sessionHandle->watcher.Status() != winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Stopped)
-                sessionHandle->watcher.Stop();
+            if (sessionHandle->revokeOnWatcherStopped)
+                sessionHandle->watcher.Stopped(sessionHandle->revokeOnWatcherStopped);
 
             if (sessionHandle->revokeOnWatcherEnumerationCompleted)
                 sessionHandle->watcher.EnumerationCompleted(sessionHandle->revokeOnWatcherEnumerationCompleted);
@@ -1568,12 +1703,18 @@ API_EXPORT SESSION_CLOSERESULT API_CALL CloseSession(SessionHandle* sessionHandl
 
             if (sessionHandle->revokeOnWatcherDeviceAdded)
                 sessionHandle->watcher.Added(sessionHandle->revokeOnWatcherDeviceAdded);
-
-            sessionHandle->watcher = nullptr;
         }
         catch (...)
         {
         }
+
+        // The watcher handles events of the underlying device watcher via raw pointers to itself and the
+        // underlying watcher can still raise events until it's stopped, so if stopping is not confirmed,
+        // the watcher is intentionally kept alive instead of being released
+        if (IsSessionWatcherStopConfirmed(sessionHandle))
+            sessionHandle->watcher = nullptr;
+        else
+            winrt::detach_abi(sessionHandle->watcher);
     }
 
     {

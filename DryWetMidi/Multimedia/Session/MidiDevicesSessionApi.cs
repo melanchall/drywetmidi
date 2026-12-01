@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
+using System.Threading;
 using Melanchall.DryWetMidi.Configuration;
 using Melanchall.DryWetMidi.Common;
 
@@ -97,6 +98,14 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial void StopSession_Win(IntPtr handle);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial byte IsSessionReadyToClose_Win(IntPtr handle);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial uint IsSessionWorkerThreadRunning_Mac(IntPtr handle);
 
         [LibraryImport(NativeApi.LibraryName)]
@@ -120,6 +129,12 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern SESSION_CLOSERESULT CloseSession(IntPtr handle);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern void StopSession_Win(IntPtr handle);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern byte IsSessionReadyToClose_Win(IntPtr handle);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern uint IsSessionWorkerThreadRunning_Mac(IntPtr handle);
@@ -178,6 +193,19 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         public static SESSION_CLOSERESULT Api_CloseSession(IntPtr handle)
         {
+            if (CommonApi.Api_GetOsType() == CommonApi.OsType.Windows)
+            {
+                // Endpoint callbacks can call native API via the MIDI operations executor, so in-flight
+                // callbacks must be drained without occupying the executor's worker thread
+                MidiOperationsExecutor.Instance.ExecuteOperation(() =>
+                    StopSession_Win(handle));
+
+                while (!MidiOperationsExecutor.Instance.ExecuteOperation(() => IsSessionReadyToClose_Win(handle) != 0))
+                {
+                    Thread.Sleep(1);
+                }
+            }
+
             return MidiOperationsExecutor.Instance.ExecuteOperation(() =>
                 CloseSession(handle));
         }
