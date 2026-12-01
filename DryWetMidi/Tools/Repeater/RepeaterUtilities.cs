@@ -37,6 +37,8 @@ namespace Melanchall.DryWetMidi.Tools
         /// </exception>
         /// <exception cref="ArgumentException"><see cref="RepeatingSettings.Shift"/> of the <paramref name="settings"/>
         /// is <c>null</c> for fixed-value shift.</exception>
+        /// <exception cref="NotSupportedException"><see cref="RepeatingSettings.ShiftRoundingStep"/> of the <paramref name="settings"/>
+        /// is an instance of the <see cref="MathTimeSpan"/> and shift should be rounded.</exception>
         public static MidiFile Repeat(this MidiFile midiFile, int repeatsNumber, RepeatingSettings? settings = null)
         {
             ThrowIfArgument.IsNull(nameof(midiFile), midiFile);
@@ -70,6 +72,8 @@ namespace Melanchall.DryWetMidi.Tools
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="repeatsNumber"/> is negative.</exception>
         /// <exception cref="ArgumentException"><see cref="RepeatingSettings.Shift"/> of the <paramref name="settings"/>
         /// is <c>null</c> for fixed-value shift.</exception>
+        /// <exception cref="NotSupportedException"><see cref="RepeatingSettings.ShiftRoundingStep"/> of the <paramref name="settings"/>
+        /// is an instance of the <see cref="MathTimeSpan"/> and shift should be rounded.</exception>
         public static TrackChunk Repeat(this TrackChunk trackChunk, int repeatsNumber, TempoMap tempoMap, RepeatingSettings? settings = null)
         {
             ThrowIfArgument.IsNull(nameof(trackChunk), trackChunk);
@@ -103,6 +107,8 @@ namespace Melanchall.DryWetMidi.Tools
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="repeatsNumber"/> is negative.</exception>
         /// <exception cref="ArgumentException"><see cref="RepeatingSettings.Shift"/> of the <paramref name="settings"/>
         /// is <c>null</c> for fixed-value shift.</exception>
+        /// <exception cref="NotSupportedException"><see cref="RepeatingSettings.ShiftRoundingStep"/> of the <paramref name="settings"/>
+        /// is an instance of the <see cref="MathTimeSpan"/> and shift should be rounded.</exception>
         public static ICollection<TrackChunk> Repeat(this IEnumerable<TrackChunk?> trackChunks, int repeatsNumber, TempoMap tempoMap, RepeatingSettings? settings = null)
         {
             ThrowIfArgument.IsNull(nameof(trackChunks), trackChunks);
@@ -136,6 +142,8 @@ namespace Melanchall.DryWetMidi.Tools
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="repeatsNumber"/> is negative.</exception>
         /// <exception cref="ArgumentException"><see cref="RepeatingSettings.Shift"/> of the <paramref name="settings"/>
         /// is <c>null</c> for fixed-value shift.</exception>
+        /// <exception cref="NotSupportedException"><see cref="RepeatingSettings.ShiftRoundingStep"/> of the <paramref name="settings"/>
+        /// is an instance of the <see cref="MathTimeSpan"/> and shift should be rounded.</exception>
         public static ICollection<ITimedObject> Repeat(this IEnumerable<ITimedObject?> timedObjects, int repeatsNumber, TempoMap tempoMap, RepeatingSettings? settings = null)
         {
             ThrowIfArgument.IsNull(nameof(timedObjects), timedObjects);

@@ -16,6 +16,7 @@ namespace Melanchall.DryWetMidi.Core
 
         private static readonly IEventReader MetaEventReader = new MetaEventReader();
         private static readonly ReaderSettings ReaderSettings = new ReaderSettings();
+        private static readonly byte[] EmptyDataBytesBuffer = new byte[1];
 
         #endregion
 
@@ -269,6 +270,16 @@ namespace Melanchall.DryWetMidi.Core
         /// <exception cref="InvalidMetaEventParameterValueException">Value of a meta event's parameter
         /// just read is invalid and that should be treated as error according to the
         /// <see cref="InvalidMetaEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidSystemCommonEventParameterValueException">Value of a system common event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidSystemCommonEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMidiTimeCodeComponentException">MIDI time code component of a <see cref="MidiTimeCodeEvent"/>
+        /// just read is invalid.</exception>
+        /// <exception cref="UnknownChannelEventException">A channel event has unknown status byte and that should be
+        /// treated as error according to the <see cref="UnknownChannelEventPolicy"/> or the <see cref="UnknownChannelEventCallback"/>.</exception>
+        /// <exception cref="InvalidOperationException"><see cref="UnknownChannelEventPolicy"/> is
+        /// <see cref="UnknownChannelEventPolicy.UseCallback"/>, a channel event with unknown status byte is encountered and
+        /// <see cref="UnknownChannelEventCallback"/> is <c>null</c>.</exception>
         /// <exception cref="NotEnoughBytesException">MIDI events data cannot be read since the sub-array <paramref name="bytes"/>
         /// doesn't have enough bytes and that should be treated as error according to the <see cref="NotEnoughBytesPolicy"/>.</exception>
         /// <exception cref="UnexpectedRunningStatusException">Unexpected running status is encountered.</exception>
@@ -284,6 +295,7 @@ namespace Melanchall.DryWetMidi.Core
 
             var result = new List<MidiEvent>();
             byte? channelEventStatusByte = null;
+            long skippedEventsDeltaTime = 0;
 
             try
             {
@@ -309,15 +321,26 @@ namespace Melanchall.DryWetMidi.Core
                     }
 
                     var midiEvent = ReadEvent(statusByte);
+                    if (midiEvent == null)
+                    {
+                        if (_midiReader.Position > _midiReader.Length)
+                            throw new EndOfStreamException("Not enough bytes to skip data of an unknown event.");
+
+                        skippedEventsDeltaTime += deltaTime;
+                        continue;
+                    }
+
                     if (midiEvent is ChannelEvent)
                         channelEventStatusByte = statusByte;
 
-                    if (midiEvent != null)
-                    {
-                        midiEvent.DeltaTime = deltaTime;
-                        result.Add(midiEvent);
-                    }
+                    midiEvent.DeltaTime = skippedEventsDeltaTime + deltaTime;
+                    skippedEventsDeltaTime = 0;
+
+                    result.Add(midiEvent);
                 }
+            }
+            catch (NotEnoughBytesException) when (NotEnoughBytesPolicy == NotEnoughBytesPolicy.Ignore)
+            {
             }
             catch (EndOfStreamException ex)
             {
@@ -344,6 +367,16 @@ namespace Melanchall.DryWetMidi.Core
         /// <exception cref="InvalidMetaEventParameterValueException">Value of a meta event's parameter
         /// just read is invalid and that should be treated as error according to the
         /// <see cref="InvalidMetaEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidSystemCommonEventParameterValueException">Value of a system common event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidSystemCommonEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMidiTimeCodeComponentException">MIDI time code component of a <see cref="MidiTimeCodeEvent"/>
+        /// just read is invalid.</exception>
+        /// <exception cref="UnknownChannelEventException">A channel event has unknown status byte and that should be
+        /// treated as error according to the <see cref="UnknownChannelEventPolicy"/> or the <see cref="UnknownChannelEventCallback"/>.</exception>
+        /// <exception cref="InvalidOperationException"><see cref="UnknownChannelEventPolicy"/> is
+        /// <see cref="UnknownChannelEventPolicy.UseCallback"/>, a channel event with unknown status byte is encountered and
+        /// <see cref="UnknownChannelEventCallback"/> is <c>null</c>.</exception>
         /// <exception cref="NotEnoughBytesException">MIDI events data cannot be read since the sub-array <paramref name="bytes"/>
         /// doesn't have enough bytes and that should be treated as error according to the <see cref="NotEnoughBytesPolicy"/>.</exception>
         /// <exception cref="UnexpectedRunningStatusException">Unexpected running status is encountered.</exception>
@@ -361,17 +394,55 @@ namespace Melanchall.DryWetMidi.Core
         /// Converts the specified status byte and data bytes to an instance of the <see cref="MidiEvent"/>.
         /// </summary>
         /// <param name="statusByte">The status byte of MIDI event.</param>
-        /// <param name="dataBytes">Data bytes of MIDI event (bytes except status byte). Can be <c>null</c>
+        /// <param name="dataBytes">Data bytes of MIDI event (bytes except status byte). Can be an empty array
         /// if MIDI event has no data bytes.</param>
         /// <returns><see cref="MidiEvent"/> read from <paramref name="statusByte"/> and <paramref name="dataBytes"/>.</returns>
-        /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         /// <exception cref="ArgumentNullException"><paramref name="dataBytes"/> is <c>null</c>.</exception>
+        /// <exception cref="InvalidChannelEventParameterValueException">Value of a channel event's parameter
+        /// just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+        /// <see cref="InvalidChannelEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMetaEventParameterValueException">Value of a meta event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidMetaEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidSystemCommonEventParameterValueException">Value of a system common event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidSystemCommonEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMidiTimeCodeComponentException">MIDI time code component of a <see cref="MidiTimeCodeEvent"/>
+        /// just read is invalid.</exception>
+        /// <exception cref="UnknownChannelEventException">A channel event has unknown status byte and that should be
+        /// treated as error according to the <see cref="UnknownChannelEventPolicy"/> or the <see cref="UnknownChannelEventCallback"/>.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// <para>One of the following errors occurred:</para>
+        /// <list type="bullet">
+        /// <item>
+        /// <description>A channel event with unknown status byte is skipped according to the <see cref="UnknownChannelEventPolicy"/>
+        /// or the <see cref="UnknownChannelEventCallback"/>, so there is no MIDI event to return.</description>
+        /// </item>
+        /// <item>
+        /// <description><see cref="UnknownChannelEventPolicy"/> is <see cref="UnknownChannelEventPolicy.UseCallback"/>,
+        /// a channel event with unknown status byte is encountered and <see cref="UnknownChannelEventCallback"/> is <c>null</c>.</description>
+        /// </item>
+        /// </list>
+        /// </exception>
+        /// <exception cref="NotEnoughBytesException">There are not enough bytes to read a MIDI event. The exception is
+        /// thrown regardless of the <see cref="NotEnoughBytesPolicy"/> if an event cannot be read at all;
+        /// <see cref="NotEnoughBytesPolicy.Ignore"/> only allows to read incomplete data of events like text-based
+        /// meta events or system exclusive events.</exception>
+        /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         public MidiEvent Convert(byte statusByte, byte[] dataBytes)
         {
             ThrowIfArgument.IsNull(nameof(dataBytes), dataBytes);
 
-            PrepareReader(dataBytes, 0, dataBytes?.Length ?? 0);
-            return ReadEvent(statusByte);
+            PrepareReader(dataBytes.Length > 0 ? dataBytes : EmptyDataBytesBuffer, 0, dataBytes.Length);
+
+            try
+            {
+                return ReadSingleEvent(statusByte);
+            }
+            catch (EndOfStreamException ex)
+            {
+                throw new NotEnoughBytesException("Not enough bytes to read an event.", ex);
+            }
         }
 
         /// <summary>
@@ -386,6 +457,36 @@ namespace Melanchall.DryWetMidi.Core
         /// <returns><see cref="MidiEvent"/> read from <paramref name="bytes"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="bytes"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException"><paramref name="bytes"/> is an empty array.</exception>
+        /// <exception cref="InvalidChannelEventParameterValueException">Value of a channel event's parameter
+        /// just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+        /// <see cref="InvalidChannelEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMetaEventParameterValueException">Value of a meta event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidMetaEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidSystemCommonEventParameterValueException">Value of a system common event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidSystemCommonEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMidiTimeCodeComponentException">MIDI time code component of a <see cref="MidiTimeCodeEvent"/>
+        /// just read is invalid.</exception>
+        /// <exception cref="UnknownChannelEventException">A channel event has unknown status byte and that should be
+        /// treated as error according to the <see cref="UnknownChannelEventPolicy"/> or the <see cref="UnknownChannelEventCallback"/>.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// <para>One of the following errors occurred:</para>
+        /// <list type="bullet">
+        /// <item>
+        /// <description>A channel event with unknown status byte is skipped according to the <see cref="UnknownChannelEventPolicy"/>
+        /// or the <see cref="UnknownChannelEventCallback"/>, so there is no MIDI event to return.</description>
+        /// </item>
+        /// <item>
+        /// <description><see cref="UnknownChannelEventPolicy"/> is <see cref="UnknownChannelEventPolicy.UseCallback"/>,
+        /// a channel event with unknown status byte is encountered and <see cref="UnknownChannelEventCallback"/> is <c>null</c>.</description>
+        /// </item>
+        /// </list>
+        /// </exception>
+        /// <exception cref="NotEnoughBytesException">There are not enough bytes to read a MIDI event. The exception is
+        /// thrown regardless of the <see cref="NotEnoughBytesPolicy"/> if an event cannot be read at all;
+        /// <see cref="NotEnoughBytesPolicy.Ignore"/> only allows to read incomplete data of events like text-based
+        /// meta events or system exclusive events.</exception>
         /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         public MidiEvent Convert(byte[] bytes)
         {
@@ -395,7 +496,6 @@ namespace Melanchall.DryWetMidi.Core
             return Convert(bytes, 0, bytes.Length);
         }
 
-        // TODO: add all exceptions info on reading
         /// <summary>
         /// Converts sub-array of the specified bytes to an instance of the <see cref="MidiEvent"/>. First byte
         /// at the specified offset is the status byte of MIDI event. If sub-array contains multiple events, only
@@ -423,6 +523,36 @@ namespace Melanchall.DryWetMidi.Core
         /// </item>
         /// </list>
         /// </exception>
+        /// <exception cref="InvalidChannelEventParameterValueException">Value of a channel event's parameter
+        /// just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+        /// <see cref="InvalidChannelEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMetaEventParameterValueException">Value of a meta event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidMetaEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidSystemCommonEventParameterValueException">Value of a system common event's parameter
+        /// just read is invalid and that should be treated as error according to the
+        /// <see cref="InvalidSystemCommonEventParameterValuePolicy"/>.</exception>
+        /// <exception cref="InvalidMidiTimeCodeComponentException">MIDI time code component of a <see cref="MidiTimeCodeEvent"/>
+        /// just read is invalid.</exception>
+        /// <exception cref="UnknownChannelEventException">A channel event has unknown status byte and that should be
+        /// treated as error according to the <see cref="UnknownChannelEventPolicy"/> or the <see cref="UnknownChannelEventCallback"/>.</exception>
+        /// <exception cref="InvalidOperationException">
+        /// <para>One of the following errors occurred:</para>
+        /// <list type="bullet">
+        /// <item>
+        /// <description>A channel event with unknown status byte is skipped according to the <see cref="UnknownChannelEventPolicy"/>
+        /// or the <see cref="UnknownChannelEventCallback"/>, so there is no MIDI event to return.</description>
+        /// </item>
+        /// <item>
+        /// <description><see cref="UnknownChannelEventPolicy"/> is <see cref="UnknownChannelEventPolicy.UseCallback"/>,
+        /// a channel event with unknown status byte is encountered and <see cref="UnknownChannelEventCallback"/> is <c>null</c>.</description>
+        /// </item>
+        /// </list>
+        /// </exception>
+        /// <exception cref="NotEnoughBytesException">There are not enough bytes to read a MIDI event. The exception is
+        /// thrown regardless of the <see cref="NotEnoughBytesPolicy"/> if an event cannot be read at all;
+        /// <see cref="NotEnoughBytesPolicy.Ignore"/> only allows to read incomplete data of events like text-based
+        /// meta events or system exclusive events.</exception>
         /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         public MidiEvent Convert(byte[] bytes, int offset, int length)
         {
@@ -433,19 +563,26 @@ namespace Melanchall.DryWetMidi.Core
 
             PrepareReader(bytes, offset, length);
 
-            long deltaTime = 0;
-
-            if (ReadDeltaTimes)
+            try
             {
-                deltaTime = _midiReader.ReadVlqLongNumber();
-                if (deltaTime < 0)
-                    deltaTime = 0;
-            }
+                long deltaTime = 0;
 
-            var statusByte = _midiReader.ReadByte();
-            var midiEvent = ReadEvent(statusByte);
-            midiEvent.DeltaTime = deltaTime;
-            return midiEvent;
+                if (ReadDeltaTimes)
+                {
+                    deltaTime = _midiReader.ReadVlqLongNumber();
+                    if (deltaTime < 0)
+                        deltaTime = 0;
+                }
+
+                var statusByte = _midiReader.ReadByte();
+                var midiEvent = ReadSingleEvent(statusByte);
+                midiEvent.DeltaTime = deltaTime;
+                return midiEvent;
+            }
+            catch (EndOfStreamException ex)
+            {
+                throw new NotEnoughBytesException("Not enough bytes to read an event.", ex);
+            }
         }
 
         private void PrepareReader(byte[] bytes, int offset, int length)
@@ -454,7 +591,16 @@ namespace Melanchall.DryWetMidi.Core
             _midiReader = new MidiReader(bytes, offset, length, ReaderSettings);
         }
 
-        private MidiEvent ReadEvent(byte statusByte)
+        private MidiEvent ReadSingleEvent(byte statusByte)
+        {
+            var midiEvent = ReadEvent(statusByte);
+            if (midiEvent == null)
+                throw new InvalidOperationException($"MIDI event with status byte '{statusByte}' has been skipped according to the unknown channel event policy.");
+
+            return midiEvent;
+        }
+
+        private MidiEvent? ReadEvent(byte statusByte)
         {
             if (BytesFormat == BytesFormat.Device && statusByte == EventStatusBytes.Global.NormalSysEx)
             {
@@ -466,11 +612,7 @@ namespace Melanchall.DryWetMidi.Core
             if (BytesFormat == BytesFormat.File && statusByte == EventStatusBytes.Global.Meta)
                 eventReader = MetaEventReader;
 
-            var midiEvent = eventReader.Read(_midiReader, ReadingSettings, statusByte);
-            if (midiEvent == null)
-                throw new InvalidOperationException($"MIDI event with status byte '{statusByte}' cannot be read.");
-            
-            return midiEvent;
+            return eventReader.Read(_midiReader, ReadingSettings, statusByte);
         }
 
         private byte[] ReadDeviceSysExBytes()

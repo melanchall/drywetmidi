@@ -61,6 +61,11 @@ namespace Melanchall.DryWetMidi.Tools
         /// Gets or sets a step that should be used to round final shift in case of
         /// <see cref="ShiftRoundingPolicy"/> set to a value other than <see cref="TimeSpanRoundingPolicy.NoRounding"/>.
         /// </summary>
+        /// <remarks>
+        /// <para><see cref="MathTimeSpan"/> is not supported as a rounding step. Repeating will throw
+        /// <see cref="System.NotSupportedException"/> if the step is an instance of the <see cref="MathTimeSpan"/>
+        /// and shift should be rounded.</para>
+        /// </remarks>
         public ITimeSpan? ShiftRoundingStep { get; set; }
 
         /// <summary>
