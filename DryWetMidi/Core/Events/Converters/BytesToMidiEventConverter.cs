@@ -295,6 +295,7 @@ namespace Melanchall.DryWetMidi.Core
 
             var result = new List<MidiEvent>();
             byte? channelEventStatusByte = null;
+            long skippedEventsDeltaTime = 0;
 
             try
             {
@@ -320,14 +321,22 @@ namespace Melanchall.DryWetMidi.Core
                     }
 
                     var midiEvent = ReadEvent(statusByte);
+                    if (midiEvent == null)
+                    {
+                        if (_midiReader.Position > _midiReader.Length)
+                            throw new EndOfStreamException("Not enough bytes to skip data of an unknown event.");
+
+                        skippedEventsDeltaTime += deltaTime;
+                        continue;
+                    }
+
                     if (midiEvent is ChannelEvent)
                         channelEventStatusByte = statusByte;
 
-                    if (midiEvent != null)
-                    {
-                        midiEvent.DeltaTime = deltaTime;
-                        result.Add(midiEvent);
-                    }
+                    midiEvent.DeltaTime = skippedEventsDeltaTime + deltaTime;
+                    skippedEventsDeltaTime = 0;
+
+                    result.Add(midiEvent);
                 }
             }
             catch (NotEnoughBytesException) when (NotEnoughBytesPolicy == NotEnoughBytesPolicy.Ignore)
