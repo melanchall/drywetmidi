@@ -1785,7 +1785,6 @@ namespace Melanchall.DryWetMidi.Tests.Core
             trimBytesCount,
             trimBytesCount > 2 ? null : new[] { new EscapeSysExEvent(new byte[] { 1, 0xF7 }.Take(2 - trimBytesCount).ToArray()) });
 
-        // TODO: handle TimeDivision default/null
         [Test]
         public void Read_NotEnoughBytes_Ignore_HeaderChunkId([Values(1, 2, 3)] int takeBytesCount) => Read_NotEnoughBytes_Ignore(
             new MidiFile(new TrackChunk(new TextEvent("A"))) { TimeDivision = new TicksPerQuarterNoteTimeDivision(80) },
