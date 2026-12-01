@@ -131,10 +131,16 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         {
             var tickGeneratorReference = CreateAndAbandonRunningTickGenerator();
 
-            ForceGarbageCollection();
+            var tickGeneratorFinalized = WaitOperations.Wait(
+                () =>
+                {
+                    ForceGarbageCollection();
+                    return !tickGeneratorReference.TryGetTarget(out _);
+                },
+                WaitTime);
 
-            ClassicAssert.IsFalse(
-                tickGeneratorReference.TryGetTarget(out _),
+            ClassicAssert.IsTrue(
+                tickGeneratorFinalized,
                 "Abandoned running tick generator was not finalized.");
         }
 
