@@ -1171,6 +1171,7 @@ struct SessionHandle
     winrt::event_token revokeOnWatcherDeviceAdded;
     winrt::event_token revokeOnWatcherEnumerationCompleted;
     winrt::event_token revokeOnWatcherStopped;
+    std::chrono::steady_clock::time_point watcherStopRequestTime{};
     std::atomic<char> initialEnumerationCompleted{ 0 };
     std::shared_ptr<WatcherHandlersState> watcherHandlersState = std::make_shared<WatcherHandlersState>();
 
@@ -1533,38 +1534,89 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
     return SESSION_OPENRESULT_OK;
 }
 
+void StopSessionWatcher(SessionHandle* sessionHandle)
+{
+    auto& watcherHandlersState = sessionHandle->watcherHandlersState;
+    if (watcherHandlersState->isClosing.exchange(1) != 0)
+        return;
+
+    sessionHandle->watcherStopRequestTime = std::chrono::steady_clock::now();
+
+    if (sessionHandle->watcher == nullptr)
+    {
+        watcherHandlersState->isWatcherStopped.store(1);
+        return;
+    }
+
+    try
+    {
+        auto watcherStatus = sessionHandle->watcher.Status();
+
+        if (watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Created)
+        {
+            watcherHandlersState->isWatcherStopped.store(1);
+        }
+        else if (watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Started ||
+            watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::EnumerationCompleted)
+        {
+            sessionHandle->watcher.Stop();
+        }
+    }
+    catch (...)
+    {
+    }
+}
+
+bool IsSessionWatcherStopConfirmed(SessionHandle* sessionHandle)
+{
+    if (sessionHandle->watcherHandlersState->isWatcherStopped.load() != 0)
+        return true;
+
+    try
+    {
+        return sessionHandle->watcher.Status() == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Aborted;
+    }
+    catch (...)
+    {
+        return false;
+    }
+}
+
+bool IsSessionReadyToClose(SessionHandle* sessionHandle)
+{
+    // Handlers which have passed the closing check can still use the session handle, so they must be completed
+    // regardless of the watcher stop timeout
+    if (sessionHandle->watcherHandlersState->activeHandlersCount.load() != 0)
+        return false;
+
+    return
+        IsSessionWatcherStopConfirmed(sessionHandle) ||
+        std::chrono::steady_clock::now() - sessionHandle->watcherStopRequestTime >= std::chrono::milliseconds(WATCHER_STOP_TIMEOUT_MS);
+}
+
+API_EXPORT void API_CALL StopSession_Win(SessionHandle* sessionHandle)
+{
+    StopSessionWatcher(sessionHandle);
+}
+
+API_EXPORT char API_CALL IsSessionReadyToClose_Win(SessionHandle* sessionHandle)
+{
+    return IsSessionReadyToClose(sessionHandle) ? 1 : 0;
+}
+
 API_EXPORT SESSION_CLOSERESULT API_CALL CloseSession(SessionHandle* sessionHandle)
 {
-    auto watcherHandlersState = sessionHandle->watcherHandlersState;
-    watcherHandlersState->isClosing.store(1);
+    StopSessionWatcher(sessionHandle);
+
+    while (!IsSessionReadyToClose(sessionHandle))
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
 
     if (sessionHandle->watcher != nullptr)
     {
         try
         {
-            auto watcherStatus = sessionHandle->watcher.Status();
-
-            if (watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Started ||
-                watcherStatus == winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::EnumerationCompleted)
-            {
-                sessionHandle->watcher.Stop();
-            }
-
-            // The watcher handles events of the underlying device watcher via raw pointers to itself and the
-            // underlying watcher can still raise events until it's stopped, so the watcher must not be released
-            // before its Stopped event is raised
-            if (watcherStatus != winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Created)
-            {
-                auto waitStartTime = std::chrono::steady_clock::now();
-
-                while (watcherHandlersState->isWatcherStopped.load() == 0 &&
-                    sessionHandle->watcher.Status() != winrt::Windows::Devices::Enumeration::DeviceWatcherStatus::Aborted &&
-                    std::chrono::steady_clock::now() - waitStartTime < std::chrono::milliseconds(WATCHER_STOP_TIMEOUT_MS))
-                {
-                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
-                }
-            }
-
             if (sessionHandle->revokeOnWatcherStopped)
                 sessionHandle->watcher.Stopped(sessionHandle->revokeOnWatcherStopped);
 
@@ -1576,17 +1628,18 @@ API_EXPORT SESSION_CLOSERESULT API_CALL CloseSession(SessionHandle* sessionHandl
 
             if (sessionHandle->revokeOnWatcherDeviceAdded)
                 sessionHandle->watcher.Added(sessionHandle->revokeOnWatcherDeviceAdded);
-
-            sessionHandle->watcher = nullptr;
         }
         catch (...)
         {
         }
-    }
 
-    while (watcherHandlersState->activeHandlersCount.load() != 0)
-    {
-        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        // The watcher handles events of the underlying device watcher via raw pointers to itself and the
+        // underlying watcher can still raise events until it's stopped, so if stopping is not confirmed,
+        // the watcher is intentionally kept alive instead of being released
+        if (IsSessionWatcherStopConfirmed(sessionHandle))
+            sessionHandle->watcher = nullptr;
+        else
+            winrt::detach_abi(sessionHandle->watcher);
     }
 
     {

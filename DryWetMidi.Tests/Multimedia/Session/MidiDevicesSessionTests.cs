@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace Melanchall.DryWetMidi.Tests.Multimedia
 {
@@ -397,6 +398,73 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                 0,
                 Volatile.Read(ref abandonedCallbacksInvocationsCount.Value),
                 "Collected endpoint callbacks of the closed session were invoked.");
+        }
+
+        [Test]
+        [WinOnly]
+        [VirtualDeviceApiRequired]
+        public void CheckMidiDevicesSession_CloseWhileEndpointCallbackCallsNativeApi()
+        {
+            var timeout = DevicesUtilities.EndpointsSearchTimeout;
+            var closeTimeout = TimeSpan.FromSeconds(30);
+
+            using (var callbackEntered = new ManualResetEventSlim())
+            using (var closeStarted = new ManualResetEventSlim())
+            {
+                var callbackStarted = 0;
+                var getEndpointNameResult = (InputEndpointApi.IN_GETPROPERTYRESULT?)null;
+
+                MidiDevicesSessionApi.InputEndpointCallback inputEndpointCallback = (info, operation) =>
+                {
+                    try
+                    {
+                        if (operation != MidiDevicesSessionApi.SESSION_CALLBACKOPERATION.SESSION_CALLBACKOPERATION_ENDPOINTADDED ||
+                            Interlocked.Exchange(ref callbackStarted, 1) != 0)
+                        {
+                            return;
+                        }
+
+                        callbackEntered.Set();
+                        closeStarted.Wait(timeout);
+
+                        // Give the session close time to start waiting for the in-flight callback
+                        Thread.Sleep(500);
+
+                        getEndpointNameResult = InputEndpointApi.Api_GetEndpointName(info, out _, out _);
+                    }
+                    finally
+                    {
+                        InputEndpointApi.Api_DeleteEndpointInfo(info);
+                    }
+                };
+                MidiDevicesSessionApi.OutputEndpointCallback outputEndpointCallback = (info, _) =>
+                    OutputEndpointApi.Api_DeleteEndpointInfo(info);
+
+                var sessionHandle = OpenSessionAndWaitForInitialEnumeration(inputEndpointCallback, outputEndpointCallback);
+
+                using (VirtualDevice.Create(Guid.NewGuid().ToString()))
+                {
+                    ClassicAssert.IsTrue(
+                        callbackEntered.Wait(timeout),
+                        $"Endpoint added callback was not invoked for {timeout}.");
+
+                    var closeTask = Task.Run(() => sessionHandle.Dispose());
+                    closeStarted.Set();
+
+                    ClassicAssert.IsTrue(
+                        closeTask.Wait(closeTimeout),
+                        $"Session was not closed for {closeTimeout} while an endpoint callback was calling native API.");
+                }
+
+                ClassicAssert.IsTrue(sessionHandle.IsClosed, "Session handle is not closed after disposing.");
+                ClassicAssert.AreEqual(
+                    InputEndpointApi.IN_GETPROPERTYRESULT.IN_GETPROPERTYRESULT_OK,
+                    getEndpointNameResult,
+                    "Endpoint name was not retrieved from the in-flight endpoint callback.");
+
+                GC.KeepAlive(inputEndpointCallback);
+                GC.KeepAlive(outputEndpointCallback);
+            }
         }
 
         #endregion
