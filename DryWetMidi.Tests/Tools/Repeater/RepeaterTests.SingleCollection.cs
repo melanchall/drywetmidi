@@ -11,7 +11,6 @@ using System.Linq;
 
 namespace Melanchall.DryWetMidi.Tests.Tools
 {
-    // TODO: math time span
     [TestFixture]
     public sealed partial class RepeaterTests
     {
@@ -290,6 +289,76 @@ namespace Melanchall.DryWetMidi.Tests.Tools
                         eventTimeTicks + expectedShiftTicks * i))
                     .ToArray());
         }
+
+        [Test]
+        public void CheckRepeat_SingleCollection_SingleTimedEvent_ShiftByFixedValue_MathTimeSpan_Add([Values(1, 10)] int repeatsNumber) => CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            repeatsNumber: repeatsNumber,
+            shift: new MusicalTimeSpan(1, 4).Add(new MidiTimeSpan(10), TimeSpanMode.LengthLength),
+            shiftRoundingStep: null,
+            shiftRoundingPolicy: TimeSpanRoundingPolicy.NoRounding,
+            expectedShift: 106);
+
+        [Test]
+        public void CheckRepeat_SingleCollection_SingleTimedEvent_ShiftByFixedValue_MathTimeSpan_Subtract([Values(1, 10)] int repeatsNumber) => CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            repeatsNumber: repeatsNumber,
+            shift: new MetricTimeSpan(0, 0, 1).Subtract(new MidiTimeSpan(2), TimeSpanMode.LengthLength),
+            shiftRoundingStep: null,
+            shiftRoundingPolicy: TimeSpanRoundingPolicy.NoRounding,
+            expectedShift: 190);
+
+        [Test]
+        public void CheckRepeat_SingleCollection_SingleTimedEvent_ShiftByFixedValue_MathTimeSpan_MidiStep([Values(1, 10)] int repeatsNumber) => CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            repeatsNumber: repeatsNumber,
+            shift: new MusicalTimeSpan(1, 4).Add(new MidiTimeSpan(10), TimeSpanMode.LengthLength),
+            shiftRoundingStep: new MidiTimeSpan(100),
+            shiftRoundingPolicy: TimeSpanRoundingPolicy.RoundUp,
+            expectedShift: 200);
+
+        [Test]
+        public void CheckRepeat_SingleCollection_SingleTimedEvent_ShiftByFixedValue_MathTimeSpan_MetricStep([Values(1, 10)] int repeatsNumber) => CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            repeatsNumber: repeatsNumber,
+            shift: new MusicalTimeSpan(1, 4).Add(new MidiTimeSpan(10), TimeSpanMode.LengthLength),
+            shiftRoundingStep: new MetricTimeSpan(0, 0, 1),
+            shiftRoundingPolicy: TimeSpanRoundingPolicy.RoundUp,
+            expectedShift: 192);
+
+        [Test]
+        public void CheckRepeat_MathTimeSpanShiftRoundingStep([Values(ShiftPolicy.ShiftByFixedValue, ShiftPolicy.ShiftByMaxTime)] ShiftPolicy shiftPolicy)
+        {
+            var repeater = new Repeater();
+            var timedEvents = new[] { new TimedEvent(new TextEvent("A"), 30) };
+            var settings = new RepeatingSettings
+            {
+                ShiftPolicy = shiftPolicy,
+                Shift = new MidiTimeSpan(30),
+                ShiftRoundingPolicy = TimeSpanRoundingPolicy.RoundUp,
+                ShiftRoundingStep = new MusicalTimeSpan(1, 4).Add(new MidiTimeSpan(4), TimeSpanMode.LengthLength)
+            };
+
+            ClassicAssert.Throws<NotSupportedException>(
+                () => repeater.Repeat(timedEvents, 1, TempoMap.Default, settings),
+                "No desired exception on timed objects.");
+
+            ClassicAssert.Throws<NotSupportedException>(
+                () => repeater.Repeat(timedEvents.ToTrackChunk(), 1, TempoMap.Default, settings),
+                "No desired exception on track chunk.");
+
+            ClassicAssert.Throws<NotSupportedException>(
+                () => repeater.Repeat(new[] { timedEvents.ToTrackChunk() }, 1, TempoMap.Default, settings),
+                "No desired exception on track chunks.");
+
+            ClassicAssert.Throws<NotSupportedException>(
+                () => repeater.Repeat(timedEvents.ToFile(), 1, settings),
+                "No desired exception on file.");
+        }
+
+        [Test]
+        public void CheckRepeat_MathTimeSpanShiftRoundingStep_NoRounding([Values(1, 10)] int repeatsNumber) => CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            repeatsNumber: repeatsNumber,
+            shift: new MidiTimeSpan(30),
+            shiftRoundingStep: new MusicalTimeSpan(1, 4).Add(new MidiTimeSpan(4), TimeSpanMode.LengthLength),
+            shiftRoundingPolicy: TimeSpanRoundingPolicy.NoRounding,
+            expectedShift: 30);
 
         [Test]
         public void CheckRepeat_SingleCollection_MultipleTimedEvents_NoShift([Values(1, 10)] long eventTime, [Values(1, 10)] int repeatsNumber) => CheckRepeat(
@@ -595,6 +664,34 @@ namespace Melanchall.DryWetMidi.Tests.Tools
             repeatsNumber: 0,
             settings: null,
             expectedObjects: inputObjects.Select(o => o.Clone()).ToArray());
+
+        private void CheckRepeat_SingleTimedEvent_ShiftByFixedValue(
+            int repeatsNumber,
+            ITimeSpan shift,
+            ITimeSpan shiftRoundingStep,
+            TimeSpanRoundingPolicy shiftRoundingPolicy,
+            long expectedShift)
+        {
+            var eventTime = 10;
+
+            CheckRepeat(
+                inputObjects: new[]
+                {
+                    new TimedEvent(new TextEvent("A"), eventTime),
+                },
+                repeatsNumber: repeatsNumber,
+                settings: new RepeatingSettings
+                {
+                    ShiftPolicy = ShiftPolicy.ShiftByFixedValue,
+                    Shift = shift,
+                    ShiftRoundingPolicy = shiftRoundingPolicy,
+                    ShiftRoundingStep = shiftRoundingStep
+                },
+                expectedObjects: Enumerable
+                    .Range(0, repeatsNumber + 1)
+                    .Select(i => new TimedEvent(new TextEvent("A"), eventTime + expectedShift * i))
+                    .ToArray());
+        }
 
         private void CheckRepeat(
             ICollection<ITimedObject> inputObjects,

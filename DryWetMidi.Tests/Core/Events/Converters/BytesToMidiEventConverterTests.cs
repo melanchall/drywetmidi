@@ -675,6 +675,177 @@ namespace Melanchall.DryWetMidi.Tests.Core
         }
 
         [Test]
+        public void Convert_IncompleteEvent([Values] NotEnoughBytesPolicy notEnoughBytesPolicy)
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.NotEnoughBytesPolicy = notEnoughBytesPolicy;
+
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.Convert(new byte[] { 0x90, 0x40 }),
+                    "No exception on bytes.");
+
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.Convert(new byte[] { 0x00, 0x90, 0x40, 0x00 }, 1, 2),
+                    "No exception on sub-array of bytes.");
+
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.Convert(0x90, new byte[] { 0x40 }),
+                    "No exception on status byte and data bytes.");
+            }
+        }
+
+        [Test]
+        public void Convert_ReadDeltaTimes_IncompleteEvent()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.ReadDeltaTimes = true;
+
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.Convert(new byte[] { 0x00 }),
+                    "No exception on missing status byte.");
+            }
+        }
+
+        [Test]
+        public void Convert_StatusByte_EmptyDataBytes()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                Convert_StatusByte_DataBytes(
+                    bytesToMidiEventConverter,
+                    EventStatusBytes.SystemRealTime.TimingClock,
+                    Array.Empty<byte>(),
+                    new TimingClockEvent());
+
+                Convert_StatusByte_DataBytes(
+                    bytesToMidiEventConverter,
+                    EventStatusBytes.SystemCommon.TuneRequest,
+                    Array.Empty<byte>(),
+                    new TuneRequestEvent());
+
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.Convert(0x90, Array.Empty<byte>()),
+                    "No exception on missing data bytes.");
+            }
+        }
+
+        [Test]
+        public void Convert_UnknownChannelEvent_Skip(
+            [Values(
+                UnknownChannelEventPolicy.SkipStatusByte,
+                UnknownChannelEventPolicy.SkipStatusByteAndOneDataByte,
+                UnknownChannelEventPolicy.SkipStatusByteAndTwoDataBytes)] UnknownChannelEventPolicy unknownChannelEventPolicy)
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.UnknownChannelEventPolicy = unknownChannelEventPolicy;
+
+                ClassicAssert.Throws<InvalidOperationException>(
+                    () => bytesToMidiEventConverter.Convert(new byte[] { 0xF4, 0x01, 0x02 }),
+                    "No exception on bytes.");
+
+                ClassicAssert.Throws<InvalidOperationException>(
+                    () => bytesToMidiEventConverter.Convert(0xF4, new byte[] { 0x01, 0x02 }),
+                    "No exception on status byte and data bytes.");
+            }
+        }
+
+        [Test]
+        public void ConvertMultiple_UnknownChannelEvent_SkipStatusByteAndTwoDataBytes()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.UnknownChannelEventPolicy = UnknownChannelEventPolicy.SkipStatusByteAndTwoDataBytes;
+
+                ConvertMultiple_Bytes(
+                    bytesToMidiEventConverter,
+                    new byte[] { 0x92, 0x12, 0x56, 0xF4, 0x01, 0x02, 0xC3, 0x05 },
+                    new MidiEvent[]
+                    {
+                        new NoteOnEvent((SevenBitNumber)0x12, (SevenBitNumber)0x56)
+                        {
+                            Channel = (FourBitNumber)0x2
+                        },
+                        new ProgramChangeEvent((SevenBitNumber)0x05)
+                        {
+                            Channel = (FourBitNumber)0x3
+                        }
+                    });
+            }
+        }
+
+        [Test]
+        public void ConvertMultiple_UnknownChannelEvent_UseCallback()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.UnknownChannelEventPolicy = UnknownChannelEventPolicy.UseCallback;
+                bytesToMidiEventConverter.UnknownChannelEventCallback = (statusByte, channel) => UnknownChannelEventAction.SkipData(1);
+
+                ConvertMultiple_Bytes(
+                    bytesToMidiEventConverter,
+                    new byte[] { 0xF4, 0x01, 0xC3, 0x05 },
+                    new MidiEvent[]
+                    {
+                        new ProgramChangeEvent((SevenBitNumber)0x05)
+                        {
+                            Channel = (FourBitNumber)0x3
+                        }
+                    });
+            }
+        }
+
+        [Test]
+        public void Convert_UnknownChannelEvent_UseCallback_NullCallback()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.UnknownChannelEventPolicy = UnknownChannelEventPolicy.UseCallback;
+
+                ClassicAssert.Throws<InvalidOperationException>(
+                    () => bytesToMidiEventConverter.Convert(new byte[] { 0xF4, 0x01 }),
+                    "No exception on single event.");
+
+                ClassicAssert.Throws<InvalidOperationException>(
+                    () => bytesToMidiEventConverter.ConvertMultiple(new byte[] { 0xF4, 0x01 }),
+                    "No exception on multiple events.");
+            }
+        }
+
+        [Test]
+        public void ConvertMultiple_Bytes_IncompleteMetaEventSize_Abort()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                ClassicAssert.Throws<NotEnoughBytesException>(
+                    () => bytesToMidiEventConverter.ConvertMultiple(new byte[] { 0x92, 0x12, 0x56, 0xFF, 0x01 }),
+                    "Exception is not thrown.");
+            }
+        }
+
+        [Test]
+        public void ConvertMultiple_Bytes_IncompleteMetaEventSize_Ignore()
+        {
+            using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())
+            {
+                bytesToMidiEventConverter.NotEnoughBytesPolicy = NotEnoughBytesPolicy.Ignore;
+
+                ConvertMultiple_Bytes(
+                    bytesToMidiEventConverter,
+                    new byte[] { 0x92, 0x12, 0x56, 0xFF, 0x01 },
+                    new MidiEvent[]
+                    {
+                        new NoteOnEvent((SevenBitNumber)0x12, (SevenBitNumber)0x56)
+                        {
+                            Channel = (FourBitNumber)0x2
+                        }
+                    });
+            }
+        }
+
+        [Test]
         public void ConvertMultiple_Bytes_VlqNumberOverflow_DeltaTimes_1()
         {
             using (var bytesToMidiEventConverter = new BytesToMidiEventConverter())

@@ -42,6 +42,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </list>
         /// </exception>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="roundingPolicy"/> specified an invalid value.</exception>
+        /// <exception cref="NotSupportedException"><paramref name="step"/> is an instance of the <see cref="MathTimeSpan"/>
+        /// and <paramref name="roundingPolicy"/> is not <see cref="TimeSpanRoundingPolicy.NoRounding"/>.</exception>
         public static ITimeSpan Round(
             this ITimeSpan timeSpan,
             TimeSpanRoundingPolicy roundingPolicy,
