@@ -8,7 +8,6 @@ using NUnit.Framework.Legacy;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Threading;
 
@@ -17,20 +16,6 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
     [TestFixture]
     public sealed partial class OutputEndpointTests
     {
-        #region Setup
-
-        [OneTimeSetUp]
-        public static void GlobalSetup()
-        {
-            var sysExTracesDirectoryPath = GetSysExTracesRootDirectoryPath();
-            if (Directory.Exists(sysExTracesDirectoryPath))
-                Directory.Delete(sysExTracesDirectoryPath, true);
-
-            Directory.CreateDirectory(sysExTracesDirectoryPath);
-        }
-
-        #endregion
-
         #region Test methods
 
         [WinOnly]
@@ -527,46 +512,21 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                     var checkpointDataString = string.Empty;
 #endif
 
-                    try
-                    {
-                        SendReceiveUtilities.CheckTimestampedEvents(
-                            sentEvents,
-                            timestampedEvents,
-                            timeout,
-                            $"Sent events are invalid{checkpointDataString}.");
+                    SendReceiveUtilities.CheckTimestampedEvents(
+                        sentEvents,
+                        timestampedEvents,
+                        timeout,
+                        $"Sent events are invalid{checkpointDataString}.");
 
-                        SendReceiveUtilities.CheckTimestampedEvents(
-                            receivedEvents,
-                            timestampedEvents,
-                            timeout,
-                            $"Received events are invalid{checkpointDataString}.");
+                    SendReceiveUtilities.CheckTimestampedEvents(
+                        receivedEvents,
+                        timestampedEvents,
+                        timeout,
+                        $"Received events are invalid{checkpointDataString}.");
 
-                        checkAction?.Invoke(receivedEvents);
-                    }
-                    catch
-                    {
-                        SaveSysExTraces(inputEndpoint.SysExParts);
-                        throw;
-                    }
+                    checkAction?.Invoke(receivedEvents);
                 }
             }
-        }
-
-        private static void SaveSysExTraces(ICollection<byte[]> sysExParts)
-        {
-            var tracesDirectoryPath = GetSysExTracesDirectoryPath();
-            var fileName = GetSysExTracesFileName("OrphanedSysExParts");
-            var filePath = Path.Combine(tracesDirectoryPath, $"{fileName}.log");
-
-            string GetHexBytesString(byte[] bytes) =>
-                bytes == null || bytes.Length == 0
-                    ? "no data"
-                    : string.Join(" ", bytes.Select(b => Convert.ToString(b, 16).PadLeft(2, '0').ToUpper()));
-
-            File.WriteAllLines(filePath,
-                new[] { $"SysEx parts: {sysExParts?.Count ?? 0}" }
-                .Concat(sysExParts.Select((p, i) => $"Part {i + 1} ({p?.Length ?? 0} byte(s)): {GetHexBytesString(p)}"))
-                .Concat(new[] { $"Full data ({sysExParts.Sum(p => p?.Length ?? 0)} byte(s)): {GetHexBytesString(sysExParts.SelectMany(p => p).ToArray())}" }));
         }
 
         private static string GetCheckpointDataString(ICollection<object> data) =>
@@ -597,39 +557,6 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
             }
             
             return data.ToString();
-        }
-
-        private static string GetSysExTracesFileName(string label)
-        {
-            var testName = GetTestName();
-            var retryCount = TestContext.CurrentContext.CurrentRepeatCount;
-            return $"{testName}{(string.IsNullOrWhiteSpace(label) ? string.Empty : $"_{label}")}_{retryCount}";
-        }
-
-        private static string GetSysExTracesRootDirectoryPath()
-        {
-            var tempPath = Path.GetTempPath();
-
-            var artifactsStagingDirectory = Environment.GetEnvironmentVariable("BUILD_ARTIFACTSTAGINGDIRECTORY");
-            var workspaceDirectory = Environment.GetEnvironmentVariable("GITHUB_WORKSPACE");
-
-            if (!string.IsNullOrWhiteSpace(artifactsStagingDirectory))
-                tempPath = Path.Combine(artifactsStagingDirectory, Environment.GetEnvironmentVariable("BUILD_BUILDID"));
-            else if (!string.IsNullOrWhiteSpace(workspaceDirectory))
-                tempPath = workspaceDirectory;
-
-            return Path.Combine(tempPath, "SysExTraces");
-        }
-
-        private static string GetSysExTracesDirectoryPath()
-        {
-            var rootPath = GetSysExTracesRootDirectoryPath();
-
-            var directoryPath = Path.Combine(rootPath, GetTestName());
-            if (!Directory.Exists(directoryPath))
-                Directory.CreateDirectory(directoryPath);
-
-            return directoryPath;
         }
 
         private static string GetTestName() =>

@@ -57,6 +57,7 @@ namespace Melanchall.CheckDwmApi
             foreach (var (infoType, commandExecutors) in infoProviders)
             {
                 reportWriter.WriteOperationTitle($"Retrieving {infoType}...");
+                var informationRetrieved = false;
 
                 foreach (var (command, arguments, processOutput) in commandExecutors)
                 {
@@ -64,6 +65,9 @@ namespace Melanchall.CheckDwmApi
                     {
                         var commandOutput = ExecuteCommand(command, arguments, reportWriter).Trim();
                         var processedOutput = processOutput(commandOutput.Trim()).Trim();
+
+                        if (string.IsNullOrWhiteSpace(processedOutput))
+                            throw new InvalidOperationException("Command returned no information.");
 
                         switch (infoType)
                         {
@@ -78,15 +82,17 @@ namespace Melanchall.CheckDwmApi
                                 break;
                         }
 
+                        informationRetrieved = true;
                         break;
                     }
                     catch (Exception ex)
                     {
                         reportWriter.WriteOperationSubTitle($"Failed to execute command: {ex.Message}.");
                     }
-
-                    throw new TaskFailedException($"Failed to retrieve {infoType} information.");
                 }
+
+                if (!informationRetrieved)
+                    throw new TaskFailedException($"Failed to retrieve {infoType} information.");
             }
         }
 
@@ -126,12 +132,20 @@ namespace Melanchall.CheckDwmApi
                 new CommandExecutor(
                     "cmd",
                     "/C powershell -NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name\"",
-                    output => output)),
+                    output => output),
+                new CommandExecutor(
+                    "reg",
+                    @"query HKLM\HARDWARE\DESCRIPTION\System\CentralProcessor\0 /v ProcessorNameString",
+                    output => output.Split(["REG_SZ"], StringSplitOptions.None)[1])),
             new InfoProvider(
                 InfoType.Os,
                 new CommandExecutor(
                     "cmd",
-                    "/C powershell -NoProfile -NonInteractive -Command \"$o=Get-CimInstance Win32_OperatingSystem; Write-Output \\\"$($o.Caption) $($o.Version) (Build $($o.BuildNumber))\\\"\"",
+                    "/C powershell -NoProfile -NonInteractive -Command \"$o=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop; Write-Output \\\"$($o.Caption) $($o.Version) (Build $($o.BuildNumber))\\\"\"",
+                    output => output),
+                new CommandExecutor(
+                    "cmd",
+                    "/C ver",
                     output => output))
         ];
 
@@ -203,9 +217,12 @@ namespace Melanchall.CheckDwmApi
             var exited = process.WaitForExit(timeout);
             if (!exited)
             {
-                process.Kill();
+                process.Kill(entireProcessTree: true);
                 throw new TimeoutException($"Command timed out after {timeout}.");
             }
+
+            if (process.ExitCode != 0)
+                throw new InvalidOperationException($"Command exited with code {process.ExitCode}.");
 
             reportWriter.WriteOperationSubTitle("executed");
             return process.StandardOutput.ReadToEnd();

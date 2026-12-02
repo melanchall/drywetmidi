@@ -35,11 +35,3 @@ There are six build configurations available:
 * `ReleaseTest` – for running tests in release mode. The library is optimized and does not contain debug information. Additional tests are enabled in this configuration. Use it to run tests without generating additional files on your machine. [Traces](#traces) are disabled.
 * `ReleaseTestFull` – for running tests in release mode with gathering additional information (playback traces, for example). The library is optimized and does not contain debug information. [Traces](#traces) are generated.
 * `ReleaseNativeless` – the same as `Release` but with native API cut out. Use it to build nativeless version of the library.
-
-### Traces
-
-When you build the library in `Debug` or `ReleaseTestFull` configuration and run tests that use playback functionality, the following happens:
-
-  * `PlaybackTraces` and `SysExTraces` folders are created in the temp folder of your machine (you can get the path to it by calling `Path.GetTempPath()` method);
-  * folders corresponding to separate tests will be inside each one;
-  * inside a test folder files for diagnostics will be created.

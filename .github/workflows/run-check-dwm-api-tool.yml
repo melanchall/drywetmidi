@@ -36,13 +36,16 @@ jobs:
         include:
           - os: windows-11-arm
             framework: Net
-            win-arch: 'arm64'
+          - os: windows-latest
+            framework: Net
           - os: macos-latest
             framework: Net
-            win-arch: 'x64'
+          - os: macos-26-intel
+            framework:  Net
+          - os: ubuntu-latest
+            framework: Net
           - os: ubuntu-24.04-arm
             framework: Net
-            win-arch: 'x64'
     
     steps:    
       - name: Checkout
@@ -50,8 +53,6 @@ jobs:
       
       - name: Copy native libraries
         uses: ./.github/actions/copy-native-libraries
-        with:
-          win-arch: ${{ matrix.win-arch }}
       
       - name: Setup framework
         id: framework
@@ -77,7 +78,7 @@ jobs:
         uses: ./.github/actions/create-ports-windows
         with:
           enabled: 'true'
-          ports-names: 'MIDI A,MIDI B,MIDI C'
+          ports-names: 'TestVirtualMidiDevice'
       
       - name: Run CheckDwmApi tool
         continue-on-error: false
