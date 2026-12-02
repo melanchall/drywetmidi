@@ -1,0 +1,186 @@
+name: Release NuGet Package
+
+on:
+  workflow_call:
+    inputs:
+      build-workflow:
+        description: 'File name of the workflow that builds the package (for example, build-library.yml)'
+        required: true
+        type: string
+      build-run-id:
+        description: 'ID of the build workflow run to take the package from; if empty, the latest successful run on the current branch is used'
+        required: false
+        type: string
+        default: ''
+      package-id:
+        description: 'NuGet package ID'
+        required: true
+        type: string
+      check-prerelease:
+        description: 'Whether the package is a prerelease one'
+        required: true
+        type: boolean
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  prepare:
+    name: Prepare ${{ inputs.package-id }}
+    runs-on: ubuntu-latest
+    outputs:
+      build-run-id: ${{ steps.build-run.outputs.id }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout actions
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      
+      - name: Resolve build run
+        id: build-run
+        timeout-minutes: 180
+        uses: ./.github/actions/resolve-build-run
+        with:
+          build-workflow: ${{ inputs.build-workflow }}
+          build-run-id: ${{ inputs.build-run-id }}
+          branch: ${{ github.ref_name }}
+      
+      - name: Download NuGet package
+        uses: actions/download-artifact@v4
+        with:
+          name: NuGetPackage
+          path: NuGetPackage
+          run-id: ${{ steps.build-run.outputs.id }}
+          github-token: ${{ github.token }}
+      
+      - name: Determine package version
+        id: version
+        shell: pwsh
+        env:
+          PACKAGE_ID: ${{ inputs.package-id }}
+          CHECK_PRERELEASE: ${{ inputs.check-prerelease }}
+        run: |
+          $nupkgs = @(Get-ChildItem -Path "NuGetPackage/*.nupkg")
+          if ($nupkgs.Count -ne 1)
+          {
+              Write-Error "Exactly one .nupkg file expected, found $($nupkgs.Count)."
+              exit 1
+          }
+
+          $nupkgName = $nupkgs[0].Name
+          Write-Host "Package name: $nupkgName"
+
+          if (-not $nupkgName.StartsWith("$env:PACKAGE_ID.", [StringComparison]::OrdinalIgnoreCase))
+          {
+              Write-Error "Package file name doesn't match package ID $env:PACKAGE_ID."
+              exit 1
+          }
+
+          $packageVersion = [IO.Path]::GetFileNameWithoutExtension($nupkgName.Substring("$env:PACKAGE_ID".Length + 1))
+          if ($packageVersion -notmatch '^\d+\.\d+\.\d+(-.+)?$')
+          {
+              Write-Error "Package version '$packageVersion' is invalid."
+              exit 1
+          }
+
+          $isPrerelease = $packageVersion.Contains('-')
+          if ($isPrerelease -ne [bool]::Parse("$env:CHECK_PRERELEASE"))
+          {
+              Write-Error "Package version '$packageVersion' prerelease state doesn't match the expected one ($env:CHECK_PRERELEASE)."
+              exit 1
+          }
+
+          Write-Host "Package ID: $env:PACKAGE_ID"
+          Write-Host "Check prerelease: $env:CHECK_PRERELEASE"
+          Write-Host "Package version: $packageVersion"
+          "version=$packageVersion" >> $env:GITHUB_OUTPUT
+
+          @"
+          ### $env:PACKAGE_ID $packageVersion
+
+          - Build run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ steps.build-run.outputs.id }}
+          - Prerelease: $env:CHECK_PRERELEASE
+          - NuGet: https://www.nuget.org/packages/$env:PACKAGE_ID/$packageVersion
+          "@ >> $env:GITHUB_STEP_SUMMARY
+
+  publish:
+    name: Publish ${{ inputs.package-id }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download NuGet package
+        uses: actions/download-artifact@v4
+        with:
+          name: NuGetPackage
+          path: NuGetPackage
+          run-id: ${{ needs.prepare.outputs.build-run-id }}
+          github-token: ${{ github.token }}
+      
+      - name: Push package to NuGet
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if ("$env:NUGET_API_KEY" -eq "")
+          {
+              Write-Error "NUGET_API_KEY repository secret is not set."
+              exit 1
+          }
+
+          dotnet nuget push "NuGetPackage/*.nupkg" `
+            --api-key "$env:NUGET_API_KEY" `
+            --source "https://api.nuget.org/v3/index.json" `
+            --skip-duplicate
+      
+      - name: Wait for package indexed
+        timeout-minutes: 60
+        shell: pwsh
+        env:
+          PACKAGE_ID: ${{ inputs.package-id }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          CHECK_PRERELEASE: ${{ inputs.check-prerelease }}
+        run: |
+          $serviceIndex = Invoke-RestMethod -Uri "https://api.nuget.org/v3/index.json"
+          $searchServices = @($serviceIndex.resources | Where-Object { $_.'@type' -eq 'SearchQueryService' } | ForEach-Object { $_.'@id' } | Sort-Object -Unique)
+          Write-Host "Search services:"
+          $searchServices | ForEach-Object { Write-Host "    $_" }
+
+          $prerelease = "$env:CHECK_PRERELEASE".ToLowerInvariant()
+
+          while ($true)
+          {
+              Write-Host "Checking if version $env:VERSION is indexed..."
+              $notIndexedServices = @()
+
+              foreach ($searchService in $searchServices)
+              {
+                  try
+                  {
+                      $response = Invoke-RestMethod -Uri "$($searchService)?q=PackageId:$env:PACKAGE_ID&prerelease=$prerelease&semVerLevel=2.0.0"
+                      $package = $response.data | Where-Object { $_.id -eq $env:PACKAGE_ID }
+                      $isIndexed = @($package.versions | Where-Object { $_.version -eq $env:VERSION }).Count -gt 0
+                  }
+                  catch
+                  {
+                      Write-Host "    request to $searchService failed: $($_.Exception.Message)"
+                      $isIndexed = $false
+                  }
+
+                  if (-not $isIndexed)
+                  {
+                      $notIndexedServices += $searchService
+                  }
+              }
+
+              if ($notIndexedServices.Count -eq 0)
+              {
+                  break
+              }
+
+              Write-Host "    not indexed yet by: $($notIndexedServices -join ', ')"
+              Start-Sleep -Seconds 10
+          }
+
+          Write-Host "Version $env:VERSION is indexed."

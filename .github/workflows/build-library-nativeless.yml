@@ -1,0 +1,36 @@
+name: Build nativeless library
+
+run-name: BuildLibrary_Nativeless_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Docs/**'
+      - 'Resources/Scripts/**'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/build-library-nativeless.yml'
+      - '.github/workflows/build-package.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/build-docs/**'
+      - '.github/actions/run-ci-tool/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-package:
+    name: Build NuGet Package
+    uses: ./.github/workflows/build-package.yml
+    with:
+      package-type: 'Nativeless'
+      release-build: true
+      binaries: true

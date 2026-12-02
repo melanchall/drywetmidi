@@ -1,0 +1,46 @@
+name: Release library
+
+run-name: ReleaseLibrary_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      full-build-run-id:
+        description: 'Run ID of "Build library" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+      nativeless-build-run-id:
+        description: 'Run ID of "Build nativeless library" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  release-full:
+    name: Release full library
+    uses: ./.github/workflows/release-package.yml
+    secrets: inherit
+    with:
+      build-workflow: build-library.yml
+      build-run-id: ${{ inputs.full-build-run-id }}
+      package-id: Melanchall.DryWetMidi
+      check-prerelease: false
+
+  release-nativeless:
+    name: Release nativeless library
+    uses: ./.github/workflows/release-package.yml
+    secrets: inherit
+    with:
+      build-workflow: build-library-nativeless.yml
+      build-run-id: ${{ inputs.nativeless-build-run-id }}
+      package-id: Melanchall.DryWetMidi.Nativeless
+      check-prerelease: false

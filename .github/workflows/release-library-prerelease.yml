@@ -1,0 +1,31 @@
+name: Release library prerelease
+
+run-name: ReleaseLibrary_PreRelease_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-run-id:
+        description: 'Run ID of "Build library prerelease" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  release:
+    name: Release library prerelease
+    uses: ./.github/workflows/release-package.yml
+    secrets: inherit
+    with:
+      build-workflow: build-library-prerelease.yml
+      build-run-id: ${{ inputs.build-run-id }}
+      package-id: Melanchall.DryWetMidi
+      check-prerelease: true
