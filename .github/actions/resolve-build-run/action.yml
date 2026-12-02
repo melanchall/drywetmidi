@@ -39,18 +39,21 @@ runs:
 
         while ($runId -eq "")
         {
-            $runs = gh run list `
+            # Branch and status filters of the runs API can miss recent runs for a long time,
+            # so runs are listed without filters and filtered here
+            $allRuns = gh run list `
               --repo "$env:REPOSITORY" `
               --workflow "$env:BUILD_WORKFLOW" `
-              --branch "$env:BRANCH" `
-              --limit 50 `
-              --json databaseId,status | ConvertFrom-Json
+              --limit 200 `
+              --json databaseId,headBranch,status,conclusion | ConvertFrom-Json
 
             if ($LASTEXITCODE -ne 0)
             {
                 Write-Error "Failed to get runs of $env:BUILD_WORKFLOW."
                 exit 1
             }
+
+            $runs = @($allRuns | Where-Object { $_.headBranch -eq "$env:BRANCH" })
 
             $activeRuns = @($runs | Where-Object { $_.status -ne "completed" })
             if ($activeRuns.Count -gt 0)
@@ -60,21 +63,7 @@ runs:
                 continue
             }
 
-            $successfulRuns = @(gh run list `
-              --repo "$env:REPOSITORY" `
-              --workflow "$env:BUILD_WORKFLOW" `
-              --branch "$env:BRANCH" `
-              --status success `
-              --limit 1 `
-              --json databaseId | ConvertFrom-Json)
-
-            if ($LASTEXITCODE -ne 0)
-            {
-                Write-Error "Failed to get successful runs of $env:BUILD_WORKFLOW."
-                exit 1
-            }
-
-            $successfulRun = $successfulRuns | Select-Object -First 1
+            $successfulRun = $runs | Where-Object { $_.conclusion -eq "success" } | Select-Object -First 1
             if ($null -ne $successfulRun)
             {
                 $runId = "$($successfulRun.databaseId)"
