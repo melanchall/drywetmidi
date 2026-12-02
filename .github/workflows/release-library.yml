@@ -15,14 +15,6 @@ on:
         required: false
         type: string
         default: ''
-  # TODO: remove the push trigger after the workflow is merged to the default branch.
-  # Push runs are dry runs: packages are resolved and checked but not pushed to NuGet.
-  push:
-    branches:
-      - copilot/github-actions-library-release
-    paths:
-      - '.github/workflows/release-library.yml'
-      - '.github/workflows/release-package.yml'
 
 concurrency:
   group: ${{ github.workflow }}
@@ -42,7 +34,6 @@ jobs:
       build-run-id: ${{ inputs.full-build-run-id }}
       package-id: Melanchall.DryWetMidi
       check-prerelease: false
-      publish: ${{ github.event_name == 'workflow_dispatch' }}
 
   release-nativeless:
     name: Release nativeless library
@@ -53,4 +44,3 @@ jobs:
       build-run-id: ${{ inputs.nativeless-build-run-id }}
       package-id: Melanchall.DryWetMidi.Nativeless
       check-prerelease: false
-      publish: ${{ github.event_name == 'workflow_dispatch' }}

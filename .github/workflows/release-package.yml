@@ -20,10 +20,6 @@ on:
         description: 'Whether the package is a prerelease one'
         required: true
         type: boolean
-      publish:
-        description: 'Push the package to NuGet; if false, only the package is resolved and checked (dry run)'
-        required: true
-        type: boolean
 
 permissions:
   actions: read
@@ -46,12 +42,8 @@ jobs:
           BUILD_WORKFLOW: ${{ inputs.build-workflow }}
           BUILD_RUN_ID: ${{ inputs.build-run-id }}
           BRANCH: ${{ github.ref_name }}
-          COMMIT: ${{ github.sha }}
-          PUBLISH: ${{ inputs.publish }}
         run: |
           $runId = "$env:BUILD_RUN_ID"
-          $filterByCommit = $env:PUBLISH -ne "true"
-          $commitRunStartDeadline = (Get-Date).AddMinutes(5)
 
           while ($runId -eq "")
           {
@@ -60,33 +52,12 @@ jobs:
                 --workflow "$env:BUILD_WORKFLOW" `
                 --branch "$env:BRANCH" `
                 --limit 50 `
-                --json databaseId,status,conclusion,headSha | ConvertFrom-Json
+                --json databaseId,status,conclusion | ConvertFrom-Json
 
               if ($LASTEXITCODE -ne 0)
               {
                   Write-Error "Failed to get runs of $env:BUILD_WORKFLOW."
                   exit 1
-              }
-
-              # Dry runs (push events) prefer the package built from the same commit
-              if ($filterByCommit)
-              {
-                  $commitRuns = @($runs | Where-Object { $_.headSha -eq $env:COMMIT })
-                  if ($commitRuns.Count -gt 0)
-                  {
-                      $runs = $commitRuns
-                  }
-                  elseif ((Get-Date) -lt $commitRunStartDeadline)
-                  {
-                      Write-Host "Waiting for a run of $env:BUILD_WORKFLOW for commit $env:COMMIT to start..."
-                      Start-Sleep -Seconds 30
-                      continue
-                  }
-                  else
-                  {
-                      Write-Host "No run of $env:BUILD_WORKFLOW for commit $env:COMMIT; the latest successful run on $env:BRANCH will be used."
-                      $filterByCommit = $false
-                  }
               }
 
               $activeRuns = @($runs | Where-Object { $_.status -ne "completed" })
@@ -188,17 +159,13 @@ jobs:
 
           - Build run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ steps.build-run.outputs.id }}
           - Prerelease: $env:CHECK_PRERELEASE
-          - Publish: ${{ inputs.publish }}
+          - NuGet: https://www.nuget.org/packages/$env:PACKAGE_ID/$packageVersion
           "@ >> $env:GITHUB_STEP_SUMMARY
 
   publish:
     name: Publish ${{ inputs.package-id }}
     needs: prepare
-    if: inputs.publish
     runs-on: ubuntu-latest
-    environment:
-      name: nuget
-      url: https://www.nuget.org/packages/${{ inputs.package-id }}/${{ needs.prepare.outputs.version }}
     steps:
       - name: Download NuGet package
         uses: actions/download-artifact@v4
@@ -215,7 +182,7 @@ jobs:
         run: |
           if ("$env:NUGET_API_KEY" -eq "")
           {
-              Write-Error "NUGET_API_KEY secret is not set."
+              Write-Error "NUGET_API_KEY repository secret is not set."
               exit 1
           }
 
