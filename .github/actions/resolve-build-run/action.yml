@@ -44,7 +44,7 @@ runs:
               --workflow "$env:BUILD_WORKFLOW" `
               --branch "$env:BRANCH" `
               --limit 50 `
-              --json databaseId,status,conclusion | ConvertFrom-Json
+              --json databaseId,status | ConvertFrom-Json
 
             if ($LASTEXITCODE -ne 0)
             {
@@ -60,7 +60,21 @@ runs:
                 continue
             }
 
-            $successfulRun = $runs | Where-Object { $_.conclusion -eq "success" } | Select-Object -First 1
+            $successfulRuns = @(gh run list `
+              --repo "$env:REPOSITORY" `
+              --workflow "$env:BUILD_WORKFLOW" `
+              --branch "$env:BRANCH" `
+              --status success `
+              --limit 1 `
+              --json databaseId | ConvertFrom-Json)
+
+            if ($LASTEXITCODE -ne 0)
+            {
+                Write-Error "Failed to get successful runs of $env:BUILD_WORKFLOW."
+                exit 1
+            }
+
+            $successfulRun = $successfulRuns | Select-Object -First 1
             if ($null -ne $successfulRun)
             {
                 $runId = "$($successfulRun.databaseId)"

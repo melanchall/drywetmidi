@@ -172,12 +172,6 @@ jobs:
         with:
           docfx-version: ${{ vars.DOCFX_VERSION || '2.78.0' }}
       
-      - name: Generate doc links
-        if: inputs.release-build
-        shell: pwsh
-        run: |
-          & "${{ github.workspace }}/Resources/Scripts/Generate doc links.ps1"
-      
       - name: Generate obsolete API hints
         if: inputs.release-build
         uses: ./.github/actions/run-ci-tool
@@ -193,6 +187,12 @@ jobs:
           tool: GeneratePlatformSpecificApiDescriptions
           arguments: '"Docs" "DryWetMidi"'
           configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Generate doc links
+        if: inputs.release-build
+        shell: pwsh
+        run: |
+          & "${{ github.workspace }}/Resources/Scripts/Generate doc links.ps1"
       
       - name: Setup nativeless project
         if: inputs.package-type == 'Nativeless'

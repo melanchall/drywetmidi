@@ -73,14 +73,15 @@ jobs:
           git config user.name "$GIT_USER_NAME"
           git config user.email "$GIT_USER_EMAIL"
 
-          if [ -z "$(git status --porcelain)" ]
+          git -c core.autocrlf=false add -A
+
+          if git diff --cached --quiet
           then
               echo "No changes to commit"
               echo "No changes in docs, nothing pushed." >> "$GITHUB_STEP_SUMMARY"
               exit 0
           fi
 
-          git -c core.autocrlf=false add -A
           git commit -q -m 'Updated docs'
           git push --quiet origin HEAD:gh-pages
 
