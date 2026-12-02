@@ -10,6 +10,15 @@ on:
         required: false
         type: string
         default: ''
+  # TODO: remove the push trigger before merging
+  push:
+    branches:
+      - copilot/github-actions-library-release
+    paths:
+      - '.github/workflows/build-library-prerelease.yml'
+      - '.github/workflows/build-native-libs.yml'
+      - '.github/workflows/build-package.yml'
+      - '.github/actions/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
