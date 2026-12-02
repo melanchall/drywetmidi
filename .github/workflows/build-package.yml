@@ -8,11 +8,41 @@ on:
         required: false
         type: string
         default: 'Full'
+      release-build:
+        description: 'Prepare the package for publishing (doc links, obsolete API hints, platform-specific API descriptions, library configuration data)'
+        required: false
+        type: boolean
+        default: false
+      prerelease:
+        description: 'Build a prerelease version of the package'
+        required: false
+        type: boolean
+        default: false
+      prerelease-number:
+        description: 'Prerelease number; if empty, the next number is calculated from the versions published on NuGet'
+        required: false
+        type: string
+        default: ''
+      binaries:
+        description: 'Archive built binaries and publish them as the Binaries artifact'
+        required: false
+        type: boolean
+        default: false
+    outputs:
+      package-version:
+        description: 'Version of the built package'
+        value: ${{ jobs.build-package.outputs.package-version }}
 
 jobs:
   build-package: 
     name: Build NuGet Package
     runs-on: windows-latest
+    outputs:
+      package-version: ${{ steps.package-version.outputs.version }}
+    env:
+      PACKAGE_ID: ${{ inputs.package-type == 'Nativeless' && 'Melanchall.DryWetMidi.Nativeless' || 'Melanchall.DryWetMidi' }}
+      PACKAGE_CONFIGURATION: ${{ inputs.package-type == 'Nativeless' && vars.BUILD_CONFIGURATION_NATIVELESS || vars.BUILD_CONFIGURATION }}
+      BINARIES_SUFFIX: ${{ inputs.package-type == 'Nativeless' && '-nativeless' || '' }}
     steps:
       - name:  Checkout
         uses: actions/checkout@v4
@@ -21,6 +51,7 @@ jobs:
         if: inputs.package-type == 'Full'
         uses: actions/download-artifact@v4
         with:
+          pattern: Native_*
           path: ${{ runner.temp }}/NativeLibraries
       
       - name: Setup metadata
@@ -47,6 +78,80 @@ jobs:
           
           $xml.Save($filePath)
       
+      - name: Get prerelease number
+        id: prerelease-number
+        if: inputs.prerelease
+        shell: pwsh
+        run: |
+          $prereleaseNumber = "${{ inputs.prerelease-number }}"
+          if ($prereleaseNumber -ne "")
+          {
+              Write-Host "Prerelease number is specified explicitly: $prereleaseNumber"
+          }
+          else
+          {
+              $libraryVersion = "${{ vars.LIBRARY_VERSION }}"
+              $packageIdLower = "$env:PACKAGE_ID".ToLowerInvariant()
+              $versionsUri = "https://api.nuget.org/v3-flatcontainer/$packageIdLower/index.json"
+              Write-Host "Getting published versions of $env:PACKAGE_ID from $versionsUri..."
+
+              try
+              {
+                  $versions = (Invoke-RestMethod -Uri $versionsUri).versions
+              }
+              catch
+              {
+                  if ($_.Exception.Response.StatusCode.value__ -ne 404)
+                  {
+                      throw
+                  }
+
+                  $versions = @()
+              }
+
+              $maxPrereleaseNumber = 0
+              $prereleaseVersionPattern = "^$([regex]::Escape($libraryVersion))-prerelease\.?(\d+)$"
+
+              foreach ($version in $versions)
+              {
+                  if ($version -match $prereleaseVersionPattern)
+                  {
+                      $maxPrereleaseNumber = [Math]::Max($maxPrereleaseNumber, [int]$Matches[1])
+                  }
+              }
+
+              Write-Host "Max published prerelease number for $libraryVersion is $maxPrereleaseNumber"
+              $prereleaseNumber = $maxPrereleaseNumber + 1
+          }
+
+          if ($prereleaseNumber -notmatch '^\d+$')
+          {
+              Write-Error "Prerelease number must be a non-negative integer: '$prereleaseNumber'"
+              exit 1
+          }
+
+          Write-Host "Prerelease number is $prereleaseNumber"
+          "number=$prereleaseNumber" >> $env:GITHUB_OUTPUT
+      
+      - name: Setup prerelease version
+        if: inputs.prerelease
+        shell: pwsh
+        run: |
+          $filePath = Resolve-Path "DryWetMidi/Melanchall.DryWetMidi.csproj"
+          $xml = New-Object xml
+          $xml.PreserveWhitespace = $true
+          $xml.Load($filePath)
+          $version = $xml.Project.PropertyGroup[1].Version
+          Write-Host "Current version is $version"
+          Write-Host "Prerelease number is ${{ steps.prerelease-number.outputs.number }}"
+          $newVersion = $version + "-prerelease." + "${{ steps.prerelease-number.outputs.number }}"
+          $xml.Project.PropertyGroup[1].Version = $newVersion
+          Write-Host "New version: $($xml.Project.PropertyGroup[1].Version)"
+          Write-Host "Removing release notes..."
+          $xml.Project.PropertyGroup[1].PackageReleaseNotes = ""
+          Write-Host "Release notes: $($xml.Project.PropertyGroup[1].PackageReleaseNotes)"
+          $xml.Save($filePath)
+      
       - name: Setup framework
         id: framework
         uses: ./.github/actions/setup-framework
@@ -57,43 +162,77 @@ jobs:
           netframework-tfm: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_TFM }}
           netframework-sdk-version: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_SDK_VERSION }}
       
+      - name: Build project for docs
+        if: inputs.release-build
+        run: dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj --configuration ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Install docfx
+        if: inputs.release-build
+        run: dotnet tool install -g docfx --version ${{ vars.DOCFX_VERSION || '2.78.0' }}
+      
+      - name: Setup docs year
+        if: inputs.release-build
+        shell: pwsh
+        run: |
+          $filePath = Resolve-Path "Docs/docfx.json"
+          $content = Get-Content $filePath -Raw
+          Set-Content $filePath -Value ($content -replace '0000', (Get-Date).Year)
+      
+      - name: Build docs
+        if: inputs.release-build
+        run: docfx Docs/docfx.json
+      
+      - name: Generate doc links
+        if: inputs.release-build
+        shell: pwsh
+        run: |
+          & "${{ github.workspace }}/Resources/Scripts/Generate doc links.ps1"
+      
+      - name: Generate obsolete API hints
+        if: inputs.release-build
+        run: dotnet run --project Resources/CI/CITools/CITools/CITools.csproj --configuration ${{ vars.BUILD_CONFIGURATION }} -- GenerateObsoleteApiHints "Docs\obsolete" "DryWetMidi"
+      
+      - name: Generate platform-specific API descriptions
+        if: inputs.release-build
+        run: dotnet run --project Resources/CI/CITools/CITools/CITools.csproj --configuration ${{ vars.BUILD_CONFIGURATION }} -- GeneratePlatformSpecificApiDescriptions "Docs" "DryWetMidi"
+      
       - name: Setup nativeless project
         if: inputs.package-type == 'Nativeless'
         shell: pwsh
         run: |
-          $encoding = [System.Text.Encoding]::UTF8
-          $filePath = Resolve-Path "DryWetMidi\Melanchall.DryWetMidi.csproj"
-          $csproj = [xml]([System.IO.File]::ReadAllText($filePath, $encoding))
+          & "${{ github.workspace }}/Resources/Scripts/Setup nativeless version.ps1" -packageDescription "${{ vars.NATIVELESS_PACKAGE_DESCRIPTION || 'This is the nativeless version of the Melanchall.DryWetMidi package. Please read https://melanchall.github.io/drywetmidi/articles/dev/Nativeless-package.html to learn more.' }}"
       
-          Write-Host "Setting package metadata values..."        
-          $packageGroup = (Select-Xml -Xml $csproj.Project -XPath "//*[@Label='Package']").Node
-          Write-Host "Current 'Package' group:"
-          Write-Host ($packageGroup | Format-Table | Out-String)
-          $packageGroup.PackageId = "Melanchall.DryWetMidi.Nativeless"
-          $description = $packageGroup.Description
-          $readmeNode = (Select-Xml -Xml $packageGroup -XPath "//PackageReadmeFile").Node
-          $packageGroup.RemoveChild($readmeNode)
-          Write-Host "New 'Package' group:"
-          Write-Host ($packageGroup | Format-Table | Out-String)
-                  
-          $nativeGroup = (Select-Xml -Xml $csproj.Project -XPath "//*[@Label='Native']").Node
-          Write-Host "'Native' group will be removed:"
-          Write-Host ($nativeGroup | Format-Table | Out-String)
-          $csproj.Project.RemoveChild($nativeGroup)
-      
-          Write-Host "Removing README pack instruction..."
-          $resourcesGroup = (Select-Xml -Xml $csproj.Project -XPath "//*[@Label='Resources']").Node
-          Write-Host "'Resources' group:"
-          Write-Host ($resourcesGroup | Format-Table | Out-String)
-          $readmeNode = (Select-Xml -Xml $resourcesGroup -XPath "//*[contains(@Include,'README')]").Node
-          Write-Host "'README' node:"
-          Write-Host ($readmeNode | Format-Table | Out-String)
-          $resourcesGroup.RemoveChild($readmeNode)
-                  
-          $csproj.Save($filePath)
-      
-          Write-Host "Setting icon path..."
-          (Get-Content $filePath) -replace 'icon.png', 'icon-nativeless.png' | Set-Content $filePath
+      - name: Set data for LibraryConfiguration
+        if: inputs.release-build
+        shell: pwsh
+        run: |
+          $csprojFilePath = Resolve-Path "DryWetMidi/Melanchall.DryWetMidi.csproj"
+
+          Write-Host "Loading version from '$csprojFilePath'..."
+          $xml = New-Object xml
+          $xml.PreserveWhitespace = $true
+          $xml.Load($csprojFilePath)
+          $version = $xml.Project.PropertyGroup[1].Version
+          Write-Host "Version is '$version'"
+
+          $libraryConfigurationFilePath = Resolve-Path "DryWetMidi/Configuration/LibraryConfiguration.cs"
+
+          Write-Host "Loading LibraryConfiguration content from '$libraryConfigurationFilePath'..."
+          $content = Get-Content -Path $libraryConfigurationFilePath -Raw
+
+          Write-Host "Setting version..."
+          $content = $content -replace 'Version = UnofficialReleaseMarker', "Version = `"$version`""
+
+          Write-Host "Setting commit ID..."
+          $content = $content -replace 'CommitId = UnofficialReleaseMarker', "CommitId = `"${{ github.sha }}`""
+
+          Write-Host "Printing file content:"
+          Write-Host "$content"
+
+          Write-Host "Writing content back..."
+          Set-Content -Path $libraryConfigurationFilePath -Value $content -NoNewline
+
+          Write-Host "Version successfully inlined."
 
       - name: Copy native libraries locally
         if: inputs.package-type == 'Full'
@@ -101,35 +240,74 @@ jobs:
         run: |
           & "${{ github.workspace }}/Resources/Scripts/Copy native binaries locally.ps1" -fromDirectory "${{ runner.temp }}/NativeLibraries"
       
-      - name: Build project (full)
-        if: inputs.package-type == 'Full'
-        run: dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj --configuration ${{ vars.BUILD_CONFIGURATION }}
-        
-      - name: Build project (nativeless)
-        if: inputs.package-type == 'Nativeless'
-        run: dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj --configuration ${{ vars.BUILD_CONFIGURATION_NATIVELESS }}
+      - name: Build project
+        run: |
+          dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj `
+            --configuration ${{ env.PACKAGE_CONFIGURATION }} `
+            -p:ContinuousIntegrationBuild=${{ inputs.release-build }}
       
-      - name: Create NuGet package (full)
-        if: inputs.package-type == 'Full'
+      - name: Create NuGet package
         run:  |
           dotnet pack DryWetMidi/Melanchall.DryWetMidi.csproj `
             --no-build `
             --output NuGetPackage `
-            --configuration ${{ vars.BUILD_CONFIGURATION }} `
+            --configuration ${{ env.PACKAGE_CONFIGURATION }} `
             -p:RepositoryBranch="${{ github.ref_name }}"
-
-      - name: Create NuGet package (nativeless)
-        if: inputs.package-type == 'Nativeless'
-        run:  |
-          dotnet pack DryWetMidi/Melanchall.DryWetMidi.csproj `
-            --no-build `
-            --output NuGetPackage `
-            --configuration ${{ vars.BUILD_CONFIGURATION_NATIVELESS }} `
-            -p:RepositoryBranch="${{ github.ref_name }}"
+      
+      - name: Get package version
+        id: package-version
+        shell: pwsh
+        run: |
+          $nupkg = Get-ChildItem -Path "NuGetPackage/*.nupkg"
+          $packageVersion = [IO.Path]::GetFileNameWithoutExtension($nupkg.Name.Substring("$env:PACKAGE_ID".Length + 1))
+          Write-Host "Package version: $packageVersion"
+          "version=$packageVersion" >> $env:GITHUB_OUTPUT
       
       - name: Upload NuGet package
         uses: actions/upload-artifact@v4
         with:
           name: NuGetPackage
-          path:  NuGetPackage/*.nupkg
+          path: |
+            NuGetPackage/*.nupkg
+            NuGetPackage/*.snupkg
+          if-no-files-found: error
+      
+      - name: Delete pdb files
+        if: inputs.binaries
+        shell: pwsh
+        run: |
+          Get-ChildItem "${{ github.workspace }}" -Include *.pdb -Recurse | Remove-Item -Force
+      
+      - name: Archive binaries
+        if: inputs.binaries
+        shell: pwsh
+        run: |
+          $binariesDirectory = "${{ runner.temp }}/Binaries"
+          New-Item -ItemType Directory -Force -Path $binariesDirectory | Out-Null
+
+          $csproj = [xml](Get-Content "DryWetMidi/Melanchall.DryWetMidi.csproj" -Raw)
+          $targetFrameworks = "$($csproj.Project.PropertyGroup[0].TargetFrameworks)".Split(';', [StringSplitOptions]::RemoveEmptyEntries)
+
+          foreach ($targetFramework in $targetFrameworks)
+          {
+              $archiveFile = "$binariesDirectory/DryWetMIDI.${{ vars.LIBRARY_VERSION }}-bin-$targetFramework$env:BINARIES_SUFFIX.zip"
+              Write-Host "Archiving $targetFramework binaries to '$archiveFile'..."
+              Compress-Archive -Path "DryWetMidi/bin/$env:PACKAGE_CONFIGURATION/$targetFramework/*" -DestinationPath $archiveFile -Force
+          }
+
+          if ("${{ inputs.package-type }}" -eq "Full")
+          {
+              $archiveFile = "$binariesDirectory/DryWetMIDI.${{ vars.LIBRARY_VERSION }}-bin-native.zip"
+              Write-Host "Archiving native binaries to '$archiveFile'..."
+              Compress-Archive -Path "Native/*" -DestinationPath $archiveFile -Force
+          }
+
+          Get-ChildItem $binariesDirectory | Format-Table Name, Length
+      
+      - name: Upload binaries
+        if: inputs.binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: Binaries
+          path: ${{ runner.temp }}/Binaries/*.zip
           if-no-files-found: error

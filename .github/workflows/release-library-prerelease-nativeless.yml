@@ -1,0 +1,40 @@
+name: Release nativeless library prerelease
+
+run-name: ReleaseLibrary_Nativeless_PreRelease_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-run-id:
+        description: 'Run ID of "Build nativeless library prerelease" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+  # TODO: remove the push trigger after the workflow is merged to the default branch.
+  # Push runs are dry runs: the package is resolved and checked but not pushed to NuGet.
+  push:
+    branches:
+      - copilot/github-actions-library-release
+    paths:
+      - '.github/workflows/release-library-prerelease-nativeless.yml'
+      - '.github/workflows/release-package.yml'
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  release:
+    name: Release nativeless library prerelease
+    uses: ./.github/workflows/release-package.yml
+    secrets: inherit
+    with:
+      build-workflow: build-library-prerelease-nativeless.yml
+      build-run-id: ${{ inputs.build-run-id }}
+      package-id: Melanchall.DryWetMidi.Nativeless
+      check-prerelease: true
+      publish: ${{ github.event_name == 'workflow_dispatch' }}

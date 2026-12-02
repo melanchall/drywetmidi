@@ -1,0 +1,36 @@
+name: Build nativeless library prerelease
+
+run-name: BuildLibrary_Nativeless_PreRelease_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease-number:
+        description: 'Prerelease number (leave empty to use the next number after the ones published on NuGet)'
+        required: false
+        type: string
+        default: ''
+  # TODO: remove the push trigger after the workflow is merged to the default branch
+  push:
+    branches:
+      - copilot/github-actions-library-release
+    paths:
+      - '.github/workflows/build-library-prerelease-nativeless.yml'
+      - '.github/workflows/build-package.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-package:
+    name: Build NuGet Package
+    uses: ./.github/workflows/build-package.yml
+    with:
+      package-type: 'Nativeless'
+      release-build: true
+      prerelease: true
+      prerelease-number: ${{ inputs.prerelease-number }}
