@@ -141,7 +141,7 @@ namespace Melanchall.CheckDwmApi
                 InfoType.Os,
                 new CommandExecutor(
                     "cmd",
-                    "/C powershell -NoProfile -NonInteractive -Command \"$o=Get-CimInstance Win32_OperatingSystem; Write-Output \\\"$($o.Caption) $($o.Version) (Build $($o.BuildNumber))\\\"\"",
+                    "/C powershell -NoProfile -NonInteractive -Command \"$o=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop; Write-Output \\\"$($o.Caption) $($o.Version) (Build $($o.BuildNumber))\\\"\"",
                     output => output),
                 new CommandExecutor(
                     "cmd",
