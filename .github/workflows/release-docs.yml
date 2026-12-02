@@ -1,0 +1,92 @@
+name: Release docs
+
+run-name: ReleaseDocs_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-run-id:
+        description: 'Run ID of "Build docs" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    name: Release docs
+    runs-on: ubuntu-latest
+    env:
+      SITE_DIRECTORY: ${{ github.workspace }}/Site
+      PAGES_DIRECTORY: ${{ github.workspace }}/Pages
+    steps:
+      - name: Checkout actions
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      
+      - name: Resolve build run
+        id: build-run
+        timeout-minutes: 180
+        uses: ./.github/actions/resolve-build-run
+        with:
+          build-workflow: build-docs.yml
+          build-run-id: ${{ inputs.build-run-id }}
+          branch: ${{ github.ref_name }}
+      
+      - name: Download docs
+        uses: actions/download-artifact@v4
+        with:
+          name: Docs
+          path: ${{ env.SITE_DIRECTORY }}
+          run-id: ${{ steps.build-run.outputs.id }}
+          github-token: ${{ github.token }}
+      
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: Pages
+      
+      - name: Clear gh-pages
+        working-directory: ${{ env.PAGES_DIRECTORY }}
+        run: |
+          git rm -r -q '*'
+          git checkout HEAD -- .gitignore
+      
+      - name: Copy site files
+        run: cp -a "$SITE_DIRECTORY/." "$PAGES_DIRECTORY/"
+      
+      - name: Push gh-pages
+        working-directory: ${{ env.PAGES_DIRECTORY }}
+        env:
+          GIT_USER_NAME: ${{ vars.GIT_USER_NAME || 'github-actions[bot]' }}
+          GIT_USER_EMAIL: ${{ vars.GIT_USER_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com' }}
+        run: |
+          git config user.name "$GIT_USER_NAME"
+          git config user.email "$GIT_USER_EMAIL"
+
+          if [ -z "$(git status --porcelain)" ]
+          then
+              echo "No changes to commit"
+              echo "No changes in docs, nothing pushed." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+          fi
+
+          git -c core.autocrlf=false add -A
+          git commit -q -m 'Updated docs'
+          git push --quiet origin HEAD:gh-pages
+
+          {
+              echo "### Docs released"
+              echo
+              echo "- Build run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/${{ steps.build-run.outputs.id }}"
+              echo "- Commit: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)"
+          } >> "$GITHUB_STEP_SUMMARY"

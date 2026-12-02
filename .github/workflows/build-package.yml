@@ -166,21 +166,11 @@ jobs:
         if: inputs.release-build
         run: dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj --configuration ${{ vars.BUILD_CONFIGURATION }}
       
-      - name: Install docfx
-        if: inputs.release-build
-        run: dotnet tool install -g docfx --version ${{ vars.DOCFX_VERSION || '2.78.0' }}
-      
-      - name: Setup docs year
-        if: inputs.release-build
-        shell: pwsh
-        run: |
-          $filePath = Resolve-Path "Docs/docfx.json"
-          $content = Get-Content $filePath -Raw
-          Set-Content $filePath -Value ($content -replace '0000', (Get-Date).Year)
-      
       - name: Build docs
         if: inputs.release-build
-        run: docfx Docs/docfx.json
+        uses: ./.github/actions/build-docs
+        with:
+          docfx-version: ${{ vars.DOCFX_VERSION || '2.78.0' }}
       
       - name: Generate doc links
         if: inputs.release-build
@@ -190,11 +180,19 @@ jobs:
       
       - name: Generate obsolete API hints
         if: inputs.release-build
-        run: dotnet run --project Resources/CI/CITools/CITools/CITools.csproj --configuration ${{ vars.BUILD_CONFIGURATION }} -- GenerateObsoleteApiHints "Docs\obsolete" "DryWetMidi"
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GenerateObsoleteApiHints
+          arguments: '"Docs\obsolete" "DryWetMidi"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
       
       - name: Generate platform-specific API descriptions
         if: inputs.release-build
-        run: dotnet run --project Resources/CI/CITools/CITools/CITools.csproj --configuration ${{ vars.BUILD_CONFIGURATION }} -- GeneratePlatformSpecificApiDescriptions "Docs" "DryWetMidi"
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GeneratePlatformSpecificApiDescriptions
+          arguments: '"Docs" "DryWetMidi"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
       
       - name: Setup nativeless project
         if: inputs.package-type == 'Nativeless'

@@ -16,6 +16,8 @@ on:
       - '.github/workflows/build-library-nativeless.yml'
       - '.github/workflows/build-package.yml'
       - '.github/actions/setup-framework/**'
+      - '.github/actions/build-docs/**'
+      - '.github/actions/run-ci-tool/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

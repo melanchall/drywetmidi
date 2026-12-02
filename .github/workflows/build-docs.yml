@@ -1,0 +1,133 @@
+name: Build docs
+
+run-name: BuildDocs_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Docs/**'
+      - 'README.md'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/build-docs.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/build-docs/**'
+      - '.github/actions/run-ci-tool/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    name: Build docs
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Check variables
+        shell: pwsh
+        env:
+          GOOGLE_ANALYTICS_MEASUREMENT_ID_DOCS: ${{ vars.GOOGLE_ANALYTICS_MEASUREMENT_ID_DOCS }}
+        run: |
+          if ("$env:GOOGLE_ANALYTICS_MEASUREMENT_ID_DOCS" -eq "")
+          {
+              Write-Error "GOOGLE_ANALYTICS_MEASUREMENT_ID_DOCS repository variable is not set."
+              exit 1
+          }
+      
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+          netframework-tfm: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_TFM }}
+          netframework-sdk-version: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_SDK_VERSION }}
+      
+      - name: Generate obsolete API hints
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GenerateObsoleteApiHints
+          arguments: '"Docs\obsolete" "DryWetMidi"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Generate platform-specific API descriptions
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GeneratePlatformSpecificApiDescriptions
+          arguments: '"Docs" "DryWetMidi"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Build project
+        run: dotnet build DryWetMidi/Melanchall.DryWetMidi.csproj --configuration ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Setup docs
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: SetupDocs
+          arguments: '"README.md" "Docs"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Generate obsolete API section
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GenerateDocsObsoleteApiSection
+          arguments: '"Docs\obsolete"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Build docs
+        uses: ./.github/actions/build-docs
+        with:
+          docfx-version: ${{ vars.DOCFX_VERSION || '2.78.0' }}
+      
+      - name: Generate llms.txt
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: GenerateLlmsTxt
+          arguments: '"Docs" "Docs/_site"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Create old API redirection pages
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: CreateOldApiRedirectionPages
+          arguments: '"Docs/_site"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Add Google Analytics tag
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: AddGoogleAnalyticsTagForDocs
+          arguments: '"${{ vars.GOOGLE_ANALYTICS_MEASUREMENT_ID_DOCS }}" "Docs/_site"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Setup 404 page
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: Setup404
+          arguments: '"Docs/_site/404.html"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}
+      
+      - name: Upload docs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Docs
+          path: Docs/_site
+          include-hidden-files: true
+          if-no-files-found: error
+      
+      - name: Upload docfx.json
+        uses: actions/upload-artifact@v4
+        with:
+          name: docfx.json
+          path: Docs/docfx.json
+          if-no-files-found: error

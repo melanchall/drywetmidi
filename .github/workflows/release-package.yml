@@ -33,76 +33,19 @@ jobs:
       build-run-id: ${{ steps.build-run.outputs.id }}
       version: ${{ steps.version.outputs.version }}
     steps:
+      - name: Checkout actions
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+      
       - name: Resolve build run
         id: build-run
         timeout-minutes: 180
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BUILD_WORKFLOW: ${{ inputs.build-workflow }}
-          BUILD_RUN_ID: ${{ inputs.build-run-id }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          $runId = "$env:BUILD_RUN_ID"
-
-          while ($runId -eq "")
-          {
-              $runs = gh run list `
-                --repo "${{ github.repository }}" `
-                --workflow "$env:BUILD_WORKFLOW" `
-                --branch "$env:BRANCH" `
-                --limit 50 `
-                --json databaseId,status,conclusion | ConvertFrom-Json
-
-              if ($LASTEXITCODE -ne 0)
-              {
-                  Write-Error "Failed to get runs of $env:BUILD_WORKFLOW."
-                  exit 1
-              }
-
-              $activeRuns = @($runs | Where-Object { $_.status -ne "completed" })
-              if ($activeRuns.Count -gt 0)
-              {
-                  Write-Host "Waiting for active runs of $env:BUILD_WORKFLOW on $env:BRANCH to complete: $($activeRuns.databaseId -join ', ')..."
-                  Start-Sleep -Seconds 30
-                  continue
-              }
-
-              $successfulRun = $runs | Where-Object { $_.conclusion -eq "success" } | Select-Object -First 1
-              if ($null -ne $successfulRun)
-              {
-                  $runId = "$($successfulRun.databaseId)"
-                  break
-              }
-
-              Write-Error "No successful run of $env:BUILD_WORKFLOW found on $env:BRANCH."
-              exit 1
-          }
-
-          $run = gh api "repos/${{ github.repository }}/actions/runs/$runId" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0)
-          {
-              Write-Error "Failed to get run $runId."
-              exit 1
-          }
-
-          if ([IO.Path]::GetFileName($run.path) -ne "$env:BUILD_WORKFLOW")
-          {
-              Write-Error "Run $runId belongs to $($run.path), not to $env:BUILD_WORKFLOW."
-              exit 1
-          }
-
-          if ($run.conclusion -ne "success")
-          {
-              Write-Error "Run $runId is not successful (status: $($run.status), conclusion: $($run.conclusion))."
-              exit 1
-          }
-
-          Write-Host "Build run: $($run.html_url)"
-          Write-Host "Build run name: $($run.display_title)"
-          Write-Host "Build branch: $($run.head_branch)"
-          Write-Host "Build commit: $($run.head_sha)"
-          "id=$runId" >> $env:GITHUB_OUTPUT
+        uses: ./.github/actions/resolve-build-run
+        with:
+          build-workflow: ${{ inputs.build-workflow }}
+          build-run-id: ${{ inputs.build-run-id }}
+          branch: ${{ github.ref_name }}
       
       - name: Download NuGet package
         uses: actions/download-artifact@v4

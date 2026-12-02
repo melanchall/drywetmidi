@@ -1,0 +1,21 @@
+name: 'Run CI Tool'
+description: 'Runs a tool from Resources/CI/CITools'
+
+inputs:
+  tool:
+    description: 'Name of the tool to run'
+    required: true
+  arguments:
+    description: 'Arguments of the tool'
+    required: false
+    default: ''
+  configuration:
+    description: 'Build configuration of the CITools project'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: 'Run CI tool: ${{ inputs.tool }}'
+      shell: pwsh
+      run: dotnet run --project Resources/CI/CITools/CITools/CITools.csproj --configuration ${{ inputs.configuration }} -- ${{ inputs.tool }} ${{ inputs.arguments }}
