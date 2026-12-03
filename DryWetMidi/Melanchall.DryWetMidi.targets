@@ -27,6 +27,8 @@
           <Visible>false</Visible>
           <Link>Melanchall_DryWetMidi_Native.dll</Link>
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
         </None>
       </ItemGroup>
     </When>
@@ -36,6 +38,8 @@
           <Visible>false</Visible>
           <Link>Melanchall_DryWetMidi_Native.dll</Link>
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
         </None>
       </ItemGroup>
     </When>
@@ -49,6 +53,8 @@
       <Visible>false</Visible>
       <Link>Melanchall_DryWetMidi_Native.dylib</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 </Project>
