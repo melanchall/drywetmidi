@@ -1,0 +1,48 @@
+name: Check links
+
+on:
+  workflow_call:
+    inputs:
+      directory:
+        description: 'Directory to search files in'
+        required: true
+        type: string
+      filter:
+        description: 'Search pattern of files to check links in'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    name: Check links (${{ matrix.ref || github.ref_name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Scheduled runs are triggered on the default branch only, so check both master and develop explicitly
+        ref: ${{ github.event_name == 'schedule' && fromJSON('["master", "develop"]') || fromJSON('[""]') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+          netframework-tfm: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_TFM }}
+          netframework-sdk-version: ${{ vars.BUILD_FRAMEWORK_NETFRAMEWORK_SDK_VERSION }}
+      
+      - name: Check links
+        uses: ./.github/actions/run-ci-tool
+        with:
+          tool: CheckLinks
+          arguments: '"${{ inputs.directory }}" "${{ inputs.filter }}"'
+          configuration: ${{ vars.BUILD_CONFIGURATION }}

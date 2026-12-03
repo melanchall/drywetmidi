@@ -6,11 +6,32 @@ namespace CITools.Tools
     [Tool("CheckLinks")]
     internal sealed class CheckLinksTool : ITool
     {
-        private static readonly Regex LinkRegex = new(@"https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9@:%_\+.~#?&\/=]*)");
+        private sealed class LinkCheckResult
+        {
+            public LinkCheckResult(bool isValid, bool isTransientFailure, string? failureReason)
+            {
+                IsValid = isValid;
+                IsTransientFailure = isTransientFailure;
+                FailureReason = failureReason;
+            }
+
+            public bool IsValid { get; }
+
+            public bool IsTransientFailure { get; }
+
+            public string? FailureReason { get; }
+        }
+
+        private const string LinkPathCharacters = @"-a-zA-Z0-9@:%_\+.~#?&\/=";
+
+        private static readonly Regex LinkRegex = new(
+            @"https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9]{1,6}\b" +
+            $@"(?:[{LinkPathCharacters}]|\([{LinkPathCharacters}]*\))*");
         private static readonly Regex WikiRegex = new(@"melanchall\/drywetmidi\/wiki");
 
-        private const int RetriesCount = 3;
-        private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(1);
+        private const int AttemptsCount = 3;
+        private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(5);
+        private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(30);
 
         public void Execute(string[] args)
         {
@@ -24,21 +45,35 @@ namespace CITools.Tools
                 throw new InvalidOperationException($"Directory '{directoryPath}' doesn't exist.");
 
             var files = GetFiles(directoryPath, filter);
-            var httpClient = GetHttpClient();
-            var linksAreValid = CheckLinks(directoryPath, files, httpClient);
 
-            if (!linksAreValid)
+            using var httpClient = GetHttpClient();
+            var failedLinks = CheckLinks(directoryPath, files, httpClient);
+
+            if (failedLinks.Any())
+            {
+                Console.WriteLine("Failed links:");
+
+                foreach (var failedLink in failedLinks)
+                {
+                    Console.WriteLine($"- {failedLink}");
+                }
+
                 throw new InvalidOperationException("There are failed checks.");
+            }
         }
 
         private static HttpClient GetHttpClient()
         {
-            var client = new HttpClient();
+            var client = new HttpClient
+            {
+                Timeout = RequestTimeout
+            };
+
             client.DefaultRequestHeaders.Add("User-Agent", "C# App");
             return client;
         }
 
-        private static bool CheckLinks(
+        private static List<string> CheckLinks(
             string directoryPath,
             string[] files,
             HttpClient httpClient)
@@ -46,14 +81,16 @@ namespace CITools.Tools
             Console.WriteLine("Checking links...");
 
             var filesCount = files.Length;
-            var result = true;
+            var checkedLinks = new Dictionary<string, bool>();
+            var failedLinks = new List<string>();
 
             for (var i = 0; i < filesCount; i++)
             {
                 var filePath = files[i];
-                Console.WriteLine($"[{i + 1}/{filesCount}] {filePath[directoryPath.Length..].Trim('/', '\\')}");
+                var relativeFilePath = Path.GetRelativePath(directoryPath, filePath);
+                Console.WriteLine($"[{i + 1}/{filesCount}] {relativeFilePath}");
 
-                var fileText = File.ReadAllText(filePath);
+                var fileText = File.ReadAllText(filePath).Replace("&amp;", "&");
                 var matches = LinkRegex.Matches(fileText);
                 if (!matches.Any())
                 {
@@ -63,55 +100,81 @@ namespace CITools.Tools
 
                 foreach (Match match in matches)
                 {
-                    var link = match.Value.Trim('.');
+                    var link = match.Value.TrimEnd('.');
                     Console.WriteLine($"- {link}...");
 
-                    if (WikiRegex.IsMatch(link))
+                    if (!checkedLinks.TryGetValue(link, out var linkIsValid))
                     {
-                        Console.WriteLine("-- FAIL: Wiki link is prohibited");
-                        result = false;
-                        continue;
+                        linkIsValid = CheckLink(link, httpClient);
+                        checkedLinks.Add(link, linkIsValid);
                     }
-
-                    var linkIsValid = false;
-                    for (var j = 0; j < RetriesCount && !linkIsValid; j++)
+                    else
                     {
-                        linkIsValid |= CheckLink(link, httpClient);
-                        if (!linkIsValid && j < RetriesCount - 1)
-                        {
-                            Console.WriteLine("-- retrying...");
-                            Thread.Sleep(RetryInterval);
-                        }
+                        Console.WriteLine("-- already checked");
                     }
 
                     if (linkIsValid)
                         Console.WriteLine("-- OK");
                     else
+                    {
                         Console.WriteLine("-- FAIL");
-
-                    result &= linkIsValid;
+                        failedLinks.Add($"{link} ({relativeFilePath})");
+                    }
                 }
             }
 
-            return result;
+            return failedLinks;
         }
 
         private static bool CheckLink(
             string link,
             HttpClient httpClient)
         {
+            if (WikiRegex.IsMatch(link))
+            {
+                Console.WriteLine("-- failed with: Wiki link is prohibited");
+                return false;
+            }
+
+            for (var i = 0; i < AttemptsCount; i++)
+            {
+                var result = GetLinkCheckResult(link, httpClient).GetAwaiter().GetResult();
+                if (result.IsValid)
+                    return true;
+
+                Console.WriteLine($"-- failed with: {result.FailureReason}");
+
+                if (!result.IsTransientFailure || i == AttemptsCount - 1)
+                    break;
+
+                Console.WriteLine("-- retrying...");
+                Thread.Sleep(RetryInterval);
+            }
+
+            return false;
+        }
+
+        private static async Task<LinkCheckResult> GetLinkCheckResult(
+            string link,
+            HttpClient httpClient)
+        {
             try
             {
-                var response = httpClient.GetAsync(link).Result;
-                if (response.StatusCode != HttpStatusCode.OK)
-                    Console.WriteLine($"-- failed with: {response.StatusCode}");
+                using var response = await httpClient.GetAsync(link, HttpCompletionOption.ResponseHeadersRead);
+                if (response.IsSuccessStatusCode)
+                    return new LinkCheckResult(true, false, null);
 
-                return response.StatusCode == HttpStatusCode.OK;
+                var statusCode = response.StatusCode;
+                var isTransientFailure =
+                    statusCode == HttpStatusCode.RequestTimeout ||
+                    statusCode == HttpStatusCode.TooManyRequests ||
+                    (int)statusCode >= 500;
+
+                return new LinkCheckResult(false, isTransientFailure, $"{(int)statusCode} {statusCode}");
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException)
             {
-                Console.WriteLine($"-- failed with: {ex.Message}");
-                return false;
+                return new LinkCheckResult(false, true, ex.Message);
             }
         }
 
@@ -124,11 +187,5 @@ namespace CITools.Tools
             Console.WriteLine($"- {files.Length} files found");
             return files;
         }
-
-        private static void WriteMessage(string message, int level) =>
-            Console.WriteLine($"{AddLevel(message, level)}");
-
-        private static string AddLevel(string message, int level) =>
-            $"{new string('-', level)}{(level > 0 ? " " : null)}{message}";
     }
 }

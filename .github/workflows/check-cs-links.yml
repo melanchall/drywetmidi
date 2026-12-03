@@ -1,0 +1,45 @@
+name: Check cs links
+
+run-name: CheckCsLinks_${{ github.ref_name }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0,9,15,20 * * *'
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/check-cs-links.yml'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/run-ci-tool/**'
+  
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/check-cs-links.yml'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/run-ci-tool/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    name: Check links
+    uses: ./.github/workflows/check-links.yml
+    with:
+      directory: 'DryWetMidi'
+      filter: '*.cs'
