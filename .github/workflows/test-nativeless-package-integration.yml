@@ -40,6 +40,21 @@ jobs:
           - os: windows-11-arm
             framework: Net
             rid: win-arm64
+          - os: macos-latest
+            framework: Net
+            rid: osx-arm64
+          - os: windows-latest
+            framework: Net
+            rid: win-x64
+          - os: macos-26-intel
+            framework:  Net
+            rid: osx-x64
+          - os: ubuntu-latest
+            framework: Net
+            rid: linux-x64
+          - os: ubuntu-24.04-arm
+            framework: Net
+            rid: linux-arm64
     
     steps:
       - name:  Checkout

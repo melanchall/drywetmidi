@@ -22,4 +22,4 @@ runs:
       if: inputs.enabled == 'true' && runner.os == 'Windows'
       shell: pwsh
       run: |
-        & "${{ github.workspace }}/Resources/Scripts/Setup MIDI ports.ps1" -portsNames "${{ inputs.ports-names }}" -arch "${{ inputs.arch }} -"
+        & "${{ github.workspace }}/Resources/Scripts/Setup MIDI ports.ps1" -portsNames "${{ inputs.ports-names }}" -arch "${{ inputs.arch }}"

@@ -44,9 +44,27 @@ jobs:
           - os: windows-11-arm
             framework: Net
             rid: win-arm64
+            appArguments: ''
           - os: macos-latest
             framework: Net
             rid: osx-arm64
+            appArguments: ''
+          - os: windows-latest
+            framework: Net
+            rid: win-x64
+            appArguments: ''
+          - os: macos-26-intel
+            framework:  Net
+            rid: osx-x64
+            appArguments: ''
+          #- os: ubuntu-latest
+          #  framework: Net
+          #  rid: linux-x64
+          #  appArguments: '--no-multimedia'
+          #- os: ubuntu-24.04-arm
+          #  framework: Net
+          #  rid: linux-arm64
+          #  appArguments: '--no-multimedia'
     
     steps:
       - name:  Checkout
@@ -129,10 +147,10 @@ jobs:
         run: |
           $path = Resolve-Path 'Resources/PackageIntegrationTestUtilities/DwmNetConsoleApp/DwmNetConsoleApp/DwmNetConsoleApp.csproj'
           if ("${{ matrix.os }}" -eq "windows-11-arm") {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:None="${{ runner.temp }}\Windows.Devices.Midi2.dll" -p:None="${{ runner.temp }}\Windows.Devices.Midi2.pri" -p:CopyToOutputDirectory=Always
+            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:None="${{ runner.temp }}\Windows.Devices.Midi2.dll" -p:None="${{ runner.temp }}\Windows.Devices.Midi2.pri" -p:CopyToOutputDirectory=Always -- ${{ matrix.appArguments }}
           }
           else {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }}
+            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -- ${{ matrix.appArguments }}
           }
 
       - name: Publish and run
@@ -196,6 +214,8 @@ jobs:
                     Write-Host ""
                     if ($IsWindows) {
                       & "$outputPath/DwmNetConsoleApp.exe"
+                    } elseif ($IsLinux) {
+                      & "$outputPath/DwmNetConsoleApp" --no-multimedia
                     } else {
                       & "$outputPath/DwmNetConsoleApp"
                     }

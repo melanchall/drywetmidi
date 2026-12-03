@@ -60,16 +60,6 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         [TearDown]
         public void TearDown() => Semaphore.Release();
 
-        [OneTimeSetUp]
-        public static void GlobalSetup()
-        {
-            var playbackTracesDirectoryPath = GetPlaybackTracesRootDirectoryPath();
-            if (Directory.Exists(playbackTracesDirectoryPath))
-                Directory.Delete(playbackTracesDirectoryPath, true);
-
-            Directory.CreateDirectory(playbackTracesDirectoryPath);
-        }
-
         #endregion
 
         #region Private methods
@@ -189,85 +179,72 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                         return end - start;
                     }
 
-                    try
+                    setupPlayback?.Invoke(playback);
+
+                    if (repeatsCount > 0)
+                        playback.Loop = true;
+
+                    var actualRepeatsCount = 0;
+                    playback.RepeatStarted += (_, __) =>
                     {
-                        setupPlayback?.Invoke(playback);
+                        actualRepeatsCount++;
+                        if (actualRepeatsCount == repeatsCount)
+                            playback.Loop = false;
+                    };
 
-                        if (repeatsCount > 0)
-                            playback.Loop = true;
-
-                        var actualRepeatsCount = 0;
-                        playback.RepeatStarted += (_, __) =>
-                        {
-                            actualRepeatsCount++;
-                            if (actualRepeatsCount == repeatsCount)
-                                playback.Loop = false;
-                        };
-
-                        var actionsExecutedCount = 0;
-                        var delays = new Dictionary<long, long>();
+                    var actionsExecutedCount = 0;
+                    var delays = new Dictionary<long, long>();
                     
-                        playback.Start();
+                    playback.Start();
 #if TRACE
-                        playback.ActionsTracer.SetStopwatch(stopwatch);
+                    playback.ActionsTracer.SetStopwatch(stopwatch);
 #endif
-                        stopwatch.Start();
+                    stopwatch.Start();
 
-                        delayStopwatch.Start();
-                        delays[0] = Measure(() => afterStart?.Invoke(playback));
+                    delayStopwatch.Start();
+                    delays[0] = Measure(() => afterStart?.Invoke(playback));
 
-                        for (var i = 0; i < actions.Length; i++)
-                        {
-                            var waitTime = actions[i].PeriodMs;
-                            TracePlaybackAction(playback, $"waiting action {i} for {waitTime}...");
-                            WaitOperations.WaitPrecisely(waitTime);
-
-                            TracePlaybackAction(playback, $"performing action {i}...");
-                            var actionDuration = delays[actionTimes[i]] = Measure(() => actions[i].Action(playback));
-                            TracePlaybackAction(playback, $"performed action {i} for {actionDuration}");
-
-                            actionsExecutedCount++;
-                        }
-
-                        var timeout = TimeSpan.FromSeconds(30);
-                        var stopped = WaitOperations.Wait(() => !playback.IsRunning, timeout);
-                        ClassicAssert.IsTrue(stopped, $"{labelString}Playback is running after {timeout}.");
-
-                        WaitOperations.Wait(SendReceiveUtilities.MaximumEventSendReceiveDelay);
-
-                        ClassicAssert.AreEqual(
-                            actions.Length,
-                            actionsExecutedCount,
-                            $"{labelString}Invalid number of actions executed.");
-
-                        foreach (var delay in delays.OrderBy(d => d.Key))
-                        {
-                            foreach (var expectedReceivedEvent in expectedReceivedEvents.Where(e => (int)e.Time.TotalMilliseconds >= delay.Key))
-                            {
-                                expectedReceivedEvent.DelayMs += delay.Value;
-                            }
-                        }
-
-                        SendReceiveUtilities.CheckTimestampedEvents(
-                            receivedEvents,
-                            expectedReceivedEvents.ToList(),
-                            timestampDelta: sendReceiveTimeDelta ?? (useOutputEndpoint
-                                ? SendReceiveUtilities.MaximumEventSendReceiveDelay
-                                : TimeSpan.FromMilliseconds(20)),
-                            label);
-
-                        additionalChecks?.Invoke(playback, receivedEvents);
-                    }
-                    catch
+                    for (var i = 0; i < actions.Length; i++)
                     {
-                        SavePlaybackTraces(
-                            playback,
-                            label,
-                            expectedReceivedEvents,
-                            receivedEvents);
+                        var waitTime = actions[i].PeriodMs;
+                        TracePlaybackAction(playback, $"waiting action {i} for {waitTime}...");
+                        WaitOperations.WaitPrecisely(waitTime);
 
-                        throw;
+                        TracePlaybackAction(playback, $"performing action {i}...");
+                        var actionDuration = delays[actionTimes[i]] = Measure(() => actions[i].Action(playback));
+                        TracePlaybackAction(playback, $"performed action {i} for {actionDuration}");
+
+                        actionsExecutedCount++;
                     }
+
+                    var timeout = TimeSpan.FromSeconds(30);
+                    var stopped = WaitOperations.Wait(() => !playback.IsRunning, timeout);
+                    ClassicAssert.IsTrue(stopped, $"{labelString}Playback is running after {timeout}.");
+
+                    WaitOperations.Wait(SendReceiveUtilities.MaximumEventSendReceiveDelay);
+
+                    ClassicAssert.AreEqual(
+                        actions.Length,
+                        actionsExecutedCount,
+                        $"{labelString}Invalid number of actions executed.");
+
+                    foreach (var delay in delays.OrderBy(d => d.Key))
+                    {
+                        foreach (var expectedReceivedEvent in expectedReceivedEvents.Where(e => (int)e.Time.TotalMilliseconds >= delay.Key))
+                        {
+                            expectedReceivedEvent.DelayMs += delay.Value;
+                        }
+                    }
+
+                    SendReceiveUtilities.CheckTimestampedEvents(
+                        receivedEvents,
+                        expectedReceivedEvents.ToList(),
+                        timestampDelta: sendReceiveTimeDelta ?? (useOutputEndpoint
+                            ? SendReceiveUtilities.MaximumEventSendReceiveDelay
+                            : TimeSpan.FromMilliseconds(20)),
+                        label);
+
+                    additionalChecks?.Invoke(playback, receivedEvents);
                 }
             }
         }

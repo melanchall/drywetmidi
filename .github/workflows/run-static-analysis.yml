@@ -1,0 +1,66 @@
+name: Run static analysis
+
+run-name: RunStaticAnalysis_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - '.github/workflows/run-static-analysis.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-libs:
+    name: Build Native Libraries
+    uses: ./.github/workflows/build-native-libs.yml
+
+  run-resharper:
+    name: Run ReSharper analysis
+    needs: build-native-libs
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy native libraries
+        uses: ./.github/actions/copy-native-libraries
+
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+
+      - name: Install tool
+        run: dotnet tool install -g JetBrains.ReSharper.GlobalTools
+
+      - name: Run analysis
+        run: jb inspectcode Melanchall.DryWetMidi.slnx --properties:Configuration=Debug --include="**\*.cs" --exclude="DryWetMidi.Benchmarks\**.*" -o="ReSharperReport.sarif"
+
+      - name: Upload 'ReSharperReportSarif' artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReSharperReportSarif
+          path: ReSharperReport.sarif
+          if-no-files-found: error
+
+      - name: Convert report to HTML
+        run: dotnet run --project Resources/Utilities/ConvertReSharperReportToHtml/ConvertReSharperReportToHtml/ConvertReSharperReportToHtml.csproj -c Release -- ReSharperReport.sarif ReSharperReport.html ${{ github.ref_name }}
+
+      - name: Upload 'ReSharperReportHtml' artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReSharperReportHtml
+          path: ReSharperReport.html
+          if-no-files-found: error
