@@ -12,7 +12,7 @@ If you have questions regarding the utility, please feel free to create an [issu
 
 First of all, you need to download the utility. You can find the latest version of it in the _Artifacts_ section of the latest successful run of the [Build utilities](https://github.com/melanchall/drywetmidi/actions/workflows/build-utility.yml?query=branch%3Adevelop+is%3Asuccess) workflow on GitHub Actions. Open the topmost run in the list and scroll down to the _Artifacts_ section of the run's summary page.
 
-You'll see the list of published utilities. You need to find `Melanchall.CheckDwmApi-<OS>-<CPU-Arch>.<Version>.zip` artifact which corresponds to your operating system (`<OS>`) and CPU architecture (`<CPU-Arch>`), and click on it to download the ZIP archive with the utility. Please note that you need to be signed in to GitHub to download artifacts. Also artifacts are kept only for a limited period of time, so please always take the latest run.
+You'll see the list of published utilities. You need to find `Melanchall.CheckDwmApi-<OS>-<CPU-Arch>.<Version>` artifact which corresponds to your operating system (`<OS>`) and CPU architecture (`<CPU-Arch>`), and click on it to download the ZIP archive. The downloaded archive contains another ZIP archive (`Melanchall.CheckDwmApi-<OS>-<CPU-Arch>.<Version>.zip`) with the utility itself. Please note that you need to be signed in to GitHub to download artifacts. Also artifacts are kept only for a limited period of time, so please always take the latest run.
 
 If you're unsure what your CPU architecture is, you can execute a command in your command line shell:
 
@@ -39,7 +39,7 @@ Of course, you can see [the source code](https://github.com/melanchall/drywetmid
 > [!WARNING]
 > If you're on Windows, you need to have a virtual MIDI device installed to run the utility. The tool will ask you for the name of a virtual MIDI device to use during the testing process, so you can specify any name and use any application to create a MIDI device (loopMIDI, loopBe1 and so on).
 
-Now you're ready to run the tool. First of all, extract the downloaded archive to any folder you want. After that, navigate to the folder and run the program (just double-click it). On macOS and Linux you may need to make the file executable first by running `chmod +x Melanchall.CheckDwmApi` in the folder.
+Now you're ready to run the tool. First of all, extract the downloaded archive and then the inner `Melanchall.CheckDwmApi-<OS>-<CPU-Arch>.<Version>.zip` archive to any folder you want. After that, navigate to the folder and run the program (just double-click it). On macOS and Linux you may need to make the file executable first by running `chmod +x Melanchall.CheckDwmApi` in the folder.
 
 The utility will guide you through the testing process. You just need to follow the instructions shown in the console window.
 

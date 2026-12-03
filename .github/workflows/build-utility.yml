@@ -70,6 +70,7 @@ jobs:
     env:
       FULL_VERSION: ${{ vars.LIBRARY_VERSION }}.${{ github.run_number }}
       PUBLISH_DIRECTORY: ${{ github.workspace }}/UtilityPublish
+      ARTIFACT_NAME: Melanchall.${{ matrix.project }}-${{ matrix.rid }}.${{ vars.LIBRARY_VERSION }}.${{ github.run_number }}
       ARCHIVE_PATH: ${{ github.workspace }}/Utility/Melanchall.${{ matrix.project }}-${{ matrix.rid }}.${{ vars.LIBRARY_VERSION }}.${{ github.run_number }}.zip
     steps:
       - name: Checkout
@@ -116,8 +117,12 @@ jobs:
           Compress-Archive -Path "$env:PUBLISH_DIRECTORY/*" -DestinationPath "$env:ARCHIVE_PATH" -Force
 
       - name: Upload utility artifact
+        # The archive is uploaded as a regular (zipped) artifact on purpose. Uploading
+        # it unzipped (archive: false) makes browsers (Chrome Safe Browsing) inspect
+        # unsigned executables inside the downloaded ZIP and block the download as dangerous
         uses: actions/upload-artifact@v7
         with:
+          name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.ARCHIVE_PATH }}
-          archive: false
+          compression-level: 0
           if-no-files-found: error
