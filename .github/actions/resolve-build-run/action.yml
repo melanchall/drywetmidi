@@ -40,12 +40,12 @@ runs:
         while ($runId -eq "")
         {
             # Branch and status filters of the runs API can miss recent runs for a long time,
-            # so runs are listed without filters and filtered here
-            $allRuns = gh run list `
-              --repo "$env:REPOSITORY" `
-              --workflow "$env:BUILD_WORKFLOW" `
-              --limit 200 `
-              --json databaseId,headBranch,status,conclusion | ConvertFrom-Json
+            # so all runs are listed and filtered here
+            $allRuns = gh api `
+              --paginate `
+              --slurp `
+              --jq '[.[] | .workflow_runs[] | {databaseId: .id, headBranch: .head_branch, status: .status, conclusion: .conclusion}]' `
+              "repos/$env:REPOSITORY/actions/workflows/$env:BUILD_WORKFLOW/runs?per_page=100" | ConvertFrom-Json
 
             if ($LASTEXITCODE -ne 0)
             {
@@ -53,7 +53,7 @@ runs:
                 exit 1
             }
 
-            $runs = @($allRuns | Where-Object { $_.headBranch -eq "$env:BRANCH" })
+            $runs = @($allRuns | Where-Object { $_.headBranch -ceq "$env:BRANCH" })
 
             $activeRuns = @($runs | Where-Object { $_.status -ne "completed" })
             if ($activeRuns.Count -gt 0)
