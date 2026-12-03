@@ -5,7 +5,7 @@
           Condition="'$(OS)' == 'Windows_NT' and Exists('$(SolutionDir)Native\win_x64\Melanchall_DryWetMidi_Native.dll')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
     </None>
     <None Include="$(SolutionDir)Native\win_arm64\Melanchall_DryWetMidi_Native.dll"
           Condition="'$(OS)' == 'Windows_NT' and (
@@ -14,13 +14,13 @@
                        $([System.String]::Copy('$(PROCESSOR_IDENTIFIER)').ToLower().Contains('arm'))) and Exists('$(SolutionDir)Native\win_arm64\Melanchall_DryWetMidi_Native.dll')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
     </None>
     <None Include="$(SolutionDir)Native\macos_x64_arm64\Melanchall_DryWetMidi_Native.dylib"
           Condition="Exists('$(SolutionDir)Native\macos_x64_arm64\Melanchall_DryWetMidi_Native.dylib')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 </Project>
