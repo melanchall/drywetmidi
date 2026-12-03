@@ -10,15 +10,9 @@ If you have questions regarding the utility, please feel free to create an [issu
 
 ## Downloading the utility
 
-First of all, you need to download the utility. You can find the latest version of it in the _Artifacts_ section of the [latest build](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=85&branchName=develop):
+First of all, you need to download the utility. You can find the latest version of it in the _Artifacts_ section of the latest successful run of the [Build utilities](https://github.com/melanchall/drywetmidi/actions/workflows/build-utility.yml?query=branch%3Adevelop+is%3Asuccess) workflow on GitHub Actions. Open the topmost run in the list and scroll down to the _Artifacts_ section of the run's summary page.
 
-![Artifacts](images/CheckDwmApi-Artifacts.png)
-
-Clicking on the highlighted button you'll see the list of published utilities. You need to find `CheckDwmApi-<OS>-<CPU-Arch>` plate which corresponds to your operating system (`<OS>`) and CPU architecture (`<CPU-Arch>`). Then download a ZIP archive with the utility from the plate's menu:
-
-![CheckDwmApi Download](images/CheckDwmApi-DownloadArtifact.png)
-
-Note that downloaded archive can contain another one archive inside. So after downloading, you may need to extract the outer archive first to get to the inner one which contains the actual utility executable. It's because of how Azure DevOps publishes build artifacts, sorry for the inconvenience.
+You'll see the list of published utilities. You need to find `Melanchall.CheckDwmApi-<OS>-<CPU-Arch>.<Version>.zip` artifact which corresponds to your operating system (`<OS>`) and CPU architecture (`<CPU-Arch>`), and click on it to download the ZIP archive with the utility. Please note that you need to be signed in to GitHub to download artifacts. Also artifacts are kept only for a limited period of time, so please always take the latest run.
 
 If you're unsure what your CPU architecture is, you can execute a command in your command line shell:
 
@@ -38,16 +32,14 @@ If you're unsure what your CPU architecture is, you can execute a command in you
 
 If you see, for example, `AMD64` or `x86_64`, your CPU architecture is `x64`. If you see `ARM64` or `aarch64`, your CPU architecture is `arm64`. In general, Intel and AMD processors use `x64` architecture, while Apple Silicon (M1, M2 and so on) processors use `arm64` architecture.
 
-Of course, you can see [the source code](https://github.com/melanchall/drywetmidi/tree/develop/Utilities/CheckDwmApi) of the utility. Also you can see exact commit from which it was built:
-
-![CheckDwmApi Commit](images/CheckDwmApi-Commit.png)
+Of course, you can see [the source code](https://github.com/melanchall/drywetmidi/tree/develop/Utilities/CheckDwmApi) of the utility. Also you can see exact commit from which it was built at the top of the run's summary page.
 
 ## Running the utility
 
 > [!WARNING]
 > If you're on Windows, you need to have a virtual MIDI device installed to run the utility. The tool will ask you for the name of a virtual MIDI device to use during the testing process, so you can specify any name and use any application to create a MIDI device (loopMIDI, loopBe1 and so on).
 
-Now you're ready to run the tool. First of all, extract the downloaded archive to any folder you want. After that, navigate to the folder and run the program (just double-click it).
+Now you're ready to run the tool. First of all, extract the downloaded archive to any folder you want. After that, navigate to the folder and run the program (just double-click it). On macOS and Linux you may need to make the file executable first by running `chmod +x Melanchall.CheckDwmApi` in the folder.
 
 The utility will guide you through the testing process. You just need to follow the instructions shown in the console window.
 
