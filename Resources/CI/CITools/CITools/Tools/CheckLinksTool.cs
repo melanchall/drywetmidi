@@ -29,6 +29,14 @@ namespace CITools.Tools
             $@"(?:[{LinkPathCharacters}]|\([{LinkPathCharacters}]*\))*");
         private static readonly Regex WikiRegex = new(@"melanchall\/drywetmidi\/wiki");
 
+        // example.com is used for placeholder links in code samples;
+        // StackOverflow rejects requests from CI runners with 403
+        private static readonly string[] IgnoredHosts =
+        {
+            "example.com",
+            "stackoverflow.com"
+        };
+
         private const int AttemptsCount = 3;
         private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(5);
         private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(30);
@@ -103,6 +111,12 @@ namespace CITools.Tools
                     var link = match.Value.TrimEnd('.');
                     Console.WriteLine($"- {link}...");
 
+                    if (IsIgnoredLink(link))
+                    {
+                        Console.WriteLine("-- ignored");
+                        continue;
+                    }
+
                     if (!checkedLinks.TryGetValue(link, out var linkIsValid))
                     {
                         linkIsValid = CheckLink(link, httpClient);
@@ -124,6 +138,17 @@ namespace CITools.Tools
             }
 
             return failedLinks;
+        }
+
+        private static bool IsIgnoredLink(string link)
+        {
+            if (!Uri.TryCreate(link, UriKind.Absolute, out var uri))
+                return false;
+
+            var host = uri.Host;
+            return IgnoredHosts.Any(ignoredHost =>
+                host.Equals(ignoredHost, StringComparison.OrdinalIgnoreCase) ||
+                host.EndsWith($".{ignoredHost}", StringComparison.OrdinalIgnoreCase));
         }
 
         private static bool CheckLink(
