@@ -1,0 +1,115 @@
+name: Build utilities
+
+run-name: BuildUtility_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Utilities/**'
+      - 'Resources/Native/**'
+      - 'Resources/Scripts/Copy native binaries locally.ps1'
+      - 'Melanchall.DryWetMidi.Native.targets'
+      - '.github/workflows/build-utility.yml'
+      - '.github/workflows/build-native-libs.yml'
+      - '.github/actions/copy-native-libraries/**'
+      - '.github/actions/setup-framework/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-libs:
+    name: Build Native Libraries
+    uses: ./.github/workflows/build-native-libs.yml
+
+  build-utility:
+    name: Build ${{ matrix.project }} (${{ matrix.rid }})
+    needs: build-native-libs
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: ReceiveMidiData
+            rid: win-x64
+          - project: ReceiveMidiData
+            rid: win-arm64
+          - project: ReceiveMidiData
+            rid: osx-x64
+          - project: ReceiveMidiData
+            rid: osx-arm64
+          - project: SendMidiData
+            rid: win-x64
+          - project: SendMidiData
+            rid: win-arm64
+          - project: SendMidiData
+            rid: osx-x64
+          - project: SendMidiData
+            rid: osx-arm64
+          - project: CheckDwmApi
+            rid: win-x64
+          - project: CheckDwmApi
+            rid: win-arm64
+          - project: CheckDwmApi
+            rid: linux-x64
+          - project: CheckDwmApi
+            rid: linux-arm64
+          - project: CheckDwmApi
+            rid: osx-x64
+          - project: CheckDwmApi
+            rid: osx-arm64
+    env:
+      FULL_VERSION: ${{ vars.LIBRARY_VERSION }}.${{ github.run_number }}
+      PUBLISH_DIRECTORY: ${{ github.workspace }}/UtilityPublish
+      ARCHIVE_PATH: ${{ github.workspace }}/Utility/Melanchall.${{ matrix.project }}-${{ matrix.rid }}.${{ vars.LIBRARY_VERSION }}.${{ github.run_number }}.zip
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Copy native libraries
+        uses: ./.github/actions/copy-native-libraries
+
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+
+      - name: Publish project
+        shell: pwsh
+        run: |
+          dotnet publish "Utilities/${{ matrix.project }}/Melanchall.${{ matrix.project }}.csproj" `
+            --configuration ${{ vars.BUILD_CONFIGURATION }} `
+            -r ${{ matrix.rid }} `
+            --self-contained `
+            --output "$env:PUBLISH_DIRECTORY" `
+            -property:SolutionDir="${{ github.workspace }}/" `
+            -property:Version=$env:FULL_VERSION
+
+      - name: Delete redundant files
+        shell: pwsh
+        run: |
+          Get-ChildItem "$env:PUBLISH_DIRECTORY" -Include *.pdb,*.xml -Recurse | Remove-Item -Force
+
+      - name: Archive utility
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path (Split-Path "$env:ARCHIVE_PATH") | Out-Null
+          Compress-Archive -Path "$env:PUBLISH_DIRECTORY/*" -DestinationPath "$env:ARCHIVE_PATH" -Force
+
+      - name: Upload utility artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.ARCHIVE_PATH }}
+          archive: false
+          if-no-files-found: error
