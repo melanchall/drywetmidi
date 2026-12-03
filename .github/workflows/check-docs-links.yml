@@ -1,0 +1,45 @@
+name: Check docs links
+
+run-name: CheckDocsLinks_${{ github.ref_name }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0,9,15,20 * * *'
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'Docs/**'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/check-docs-links.yml'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/run-ci-tool/**'
+  
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - 'Docs/**'
+      - 'Resources/CI/CITools/**'
+      - '.github/workflows/check-docs-links.yml'
+      - '.github/workflows/check-links.yml'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/run-ci-tool/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    name: Check links
+    uses: ./.github/workflows/check-links.yml
+    with:
+      directory: 'Docs'
+      filter: '*.md'

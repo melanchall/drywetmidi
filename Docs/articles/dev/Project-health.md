@@ -13,13 +13,13 @@ Here you can see the "health" of the project in terms of whether test pipelines 
 
 **master**
 
-[![Test Core API](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Test/Test%20Core%20API?branchName=master&label=Test%20Core%20API)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=93&branchName=master)  
-[![Test Multimedia API](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Test/Test%20Multimedia%20API?branchName=master&label=Test%20Multimedia%20API)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=92&branchName=master)  
+[![Test Core API](https://github.com/melanchall/drywetmidi/actions/workflows/test-core.yml/badge.svg?branch=master)](https://github.com/melanchall/drywetmidi/actions/workflows/test-core.yml?query=branch%3Amaster)  
+[![Test Multimedia API](https://github.com/melanchall/drywetmidi/actions/workflows/test-mmedia.yml/badge.svg?branch=master)](https://github.com/melanchall/drywetmidi/actions/workflows/test-mmedia.yml?query=branch%3Amaster)  
 
 **develop**
 
-[![Test Core API](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Test/Test%20Core%20API?branchName=develop&label=Test%20Core%20API)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=93&branchName=develop)  
-[![Test Multimedia API](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Test/Test%20Multimedia%20API?branchName=develop&label=Test%20Multimedia%20API)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=92&branchName=develop)  
+[![Test Core API](https://github.com/melanchall/drywetmidi/actions/workflows/test-core.yml/badge.svg?branch=develop)](https://github.com/melanchall/drywetmidi/actions/workflows/test-core.yml?query=branch%3Adevelop)  
+[![Test Multimedia API](https://github.com/melanchall/drywetmidi/actions/workflows/test-mmedia.yml/badge.svg?branch=develop)](https://github.com/melanchall/drywetmidi/actions/workflows/test-mmedia.yml?query=branch%3Adevelop)  
 
 ## Package integration
 
@@ -27,12 +27,12 @@ Package integration tests check that NuGet package installed in .NET application
 
 **master**
 
-[![Test package integration – .NET Framework](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20.NET%20Framework?branchName=master&label=Test%20package%20integration%20-%20.NET%20Framework)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=50&branchName=master)  
-[![Test package integration – .NET](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20.NET?branchName=master&label=Test%20package%20integration%20-%20.NET)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=49&branchName=master)  
-[![Test package integration – Self-contained – .NET](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20Self-contained%20-%20.NET?branchName=master&label=Test%20package%20integration%20-%20Self-contained%20-%20.NET)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=51&branchName=master)
+[![Test package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-package-integration.yml/badge.svg?branch=master)](https://github.com/melanchall/drywetmidi/actions/workflows/test-package-integration.yml?query=branch%3Amaster)  
+[![Test nativeless package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-nativeless-package-integration.yml/badge.svg?branch=master)](https://github.com/melanchall/drywetmidi/actions/workflows/test-nativeless-package-integration.yml?query=branch%3Amaster)  
+[![Test AOT package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-aot-package-integration.yml/badge.svg?branch=master)](https://github.com/melanchall/drywetmidi/actions/workflows/test-aot-package-integration.yml?query=branch%3Amaster)  
 
 **develop**
 
-[![Test package integration – .NET Framework](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20.NET%20Framework?branchName=develop&label=Test%20package%20integration%20-%20.NET%20Framework)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=50&branchName=develop)  
-[![Test package integration – .NET](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20.NET?branchName=develop&label=Test%20package%20integration%20-%20.NET)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=49&branchName=develop)  
-[![Test package integration – Self-contained – .NET](https://dev.azure.com/Melanchall/DryWetMIDI/_apis/build/status/Package%20integration/Test%20package%20integration%20-%20Self-contained%20-%20.NET?branchName=develop&label=Test%20package%20integration%20-%20Self-contained%20-%20.NET)](https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=51&branchName=develop)
+[![Test package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-package-integration.yml/badge.svg?branch=develop)](https://github.com/melanchall/drywetmidi/actions/workflows/test-package-integration.yml?query=branch%3Adevelop)  
+[![Test nativeless package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-nativeless-package-integration.yml/badge.svg?branch=develop)](https://github.com/melanchall/drywetmidi/actions/workflows/test-nativeless-package-integration.yml?query=branch%3Adevelop)  
+[![Test AOT package integration](https://github.com/melanchall/drywetmidi/actions/workflows/test-aot-package-integration.yml/badge.svg?branch=develop)](https://github.com/melanchall/drywetmidi/actions/workflows/test-aot-package-integration.yml?query=branch%3Adevelop)
