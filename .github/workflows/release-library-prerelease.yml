@@ -24,6 +24,10 @@ jobs:
     name: Release library prerelease
     uses: ./.github/workflows/release-package.yml
     secrets: inherit
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     with:
       build-workflow: build-library-prerelease.yml
       build-run-id: ${{ inputs.build-run-id }}

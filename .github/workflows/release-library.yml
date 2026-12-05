@@ -29,6 +29,10 @@ jobs:
     name: Release full library
     uses: ./.github/workflows/release-package.yml
     secrets: inherit
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     with:
       build-workflow: build-library.yml
       build-run-id: ${{ inputs.full-build-run-id }}
@@ -39,6 +43,10 @@ jobs:
     name: Release nativeless library
     uses: ./.github/workflows/release-package.yml
     secrets: inherit
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     with:
       build-workflow: build-library-nativeless.yml
       build-run-id: ${{ inputs.nativeless-build-run-id }}
