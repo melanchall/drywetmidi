@@ -53,6 +53,8 @@ jobs:
       
       - name: Copy native libraries
         uses: ./.github/actions/copy-native-libraries
+        with:
+          wms-preview-package-name: ${{ vars.WMS_PREVIEW_PACKAGE_NAME }}
       
       - name: Setup framework
         id: framework
@@ -70,8 +72,6 @@ jobs:
         with: 
           wms_basic_loopback_installer_url: '${{ vars.WMS_BASIC_LOOPBACK_INSTALLER_URL }}'
           wms_tools_installer_url: '${{ vars.WMS_TOOLS_INSTALLER_URL }}'
-          wms_preview_package_name: '${{ vars.WMS_PREVIEW_PACKAGE_NAME }}'
-          wms_binaries_location: '${{ runner.temp }}'
       
       - name:  Create MIDI ports (Windows, non-WMS)
         if: runner.os == 'Windows' && matrix.os != 'windows-11-arm'
@@ -85,12 +85,7 @@ jobs:
         shell: pwsh
         run: |
           $path = Resolve-Path 'Utilities/CheckDwmApi/Melanchall.CheckDwmApi.csproj'
-          if ("${{ matrix.os }}" -eq "windows-11-arm") {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:SolutionDir="${{ github.workspace }}/" -p:None="${{ runner.temp }}\Windows.Devices.Midi2.dll" -p:None="${{ runner.temp }}\Windows.Devices.Midi2.pri" -p:CopyToOutputDirectory=Always -- -noninteractive -exitontaskfailure
-          }
-          else {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:SolutionDir="${{ github.workspace }}/" -- -noninteractive -exitontaskfailure
-          }
+          dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:SolutionDir="${{ github.workspace }}/" -- -noninteractive -exitontaskfailure
       
       - name: Upload CheckDwmApi report
         if: always()

@@ -30,6 +30,20 @@
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
           <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
         </None>
+        <None Include="$(MSBuildThisFileDirectory)..\runtimes\win-arm64\native\Windows.Devices.Midi2.dll">
+          <Visible>false</Visible>
+          <Link>Windows.Devices.Midi2.dll</Link>
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+        </None>
+        <None Include="$(MSBuildThisFileDirectory)..\runtimes\win-arm64\native\Windows.Devices.Midi2.pri">
+          <Visible>false</Visible>
+          <Link>Windows.Devices.Midi2.pri</Link>
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+        </None>
       </ItemGroup>
     </When>
     <When Condition="$([System.String]::Copy('$(DryWetMidiRuntime)').StartsWith('win'))">
@@ -37,6 +51,20 @@
         <None Include="$(MSBuildThisFileDirectory)..\runtimes\win-x64\native\Melanchall_DryWetMidi_Native.dll">
           <Visible>false</Visible>
           <Link>Melanchall_DryWetMidi_Native.dll</Link>
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+        </None>
+        <None Include="$(MSBuildThisFileDirectory)..\runtimes\win-x64\native\Windows.Devices.Midi2.dll">
+          <Visible>false</Visible>
+          <Link>Windows.Devices.Midi2.dll</Link>
+          <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+          <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+        </None>
+        <None Include="$(MSBuildThisFileDirectory)..\runtimes\win-x64\native\Windows.Devices.Midi2.pri">
+          <Visible>false</Visible>
+          <Link>Windows.Devices.Midi2.pri</Link>
           <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
           <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>

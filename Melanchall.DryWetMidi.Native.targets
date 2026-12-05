@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <DryWetMidiNativeIsWindowsArm64 Condition="'$(OS)' == 'Windows_NT' and (
+        '$(PROCESSOR_ARCHITECTURE)' == 'ARM64' or
+        '$(PROCESSOR_ARCHITEW6432)' == 'ARM64' or
+        $([System.String]::Copy('$(PROCESSOR_IDENTIFIER)').ToLower().Contains('arm')))">true</DryWetMidiNativeIsWindowsArm64>
+  </PropertyGroup>
   <ItemGroup Label="Native">
     <None Include="$(SolutionDir)Native\win_x64\Melanchall_DryWetMidi_Native.dll"
           Condition="'$(OS)' == 'Windows_NT' and Exists('$(SolutionDir)Native\win_x64\Melanchall_DryWetMidi_Native.dll')">
@@ -8,10 +14,31 @@
       <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
     </None>
     <None Include="$(SolutionDir)Native\win_arm64\Melanchall_DryWetMidi_Native.dll"
-          Condition="'$(OS)' == 'Windows_NT' and (
-                       '$(PROCESSOR_ARCHITECTURE)' == 'ARM64' or
-                       '$(PROCESSOR_ARCHITEW6432)' == 'ARM64' or
-                       $([System.String]::Copy('$(PROCESSOR_IDENTIFIER)').ToLower().Contains('arm'))) and Exists('$(SolutionDir)Native\win_arm64\Melanchall_DryWetMidi_Native.dll')">
+          Condition="'$(DryWetMidiNativeIsWindowsArm64)' == 'true' and Exists('$(SolutionDir)Native\win_arm64\Melanchall_DryWetMidi_Native.dll')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\win_x64\Windows.Devices.Midi2.dll"
+          Condition="'$(OS)' == 'Windows_NT' and '$(DryWetMidiNativeIsWindowsArm64)' != 'true' and Exists('$(SolutionDir)Native\win_x64\Windows.Devices.Midi2.dll')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\win_x64\Windows.Devices.Midi2.pri"
+          Condition="'$(OS)' == 'Windows_NT' and '$(DryWetMidiNativeIsWindowsArm64)' != 'true' and Exists('$(SolutionDir)Native\win_x64\Windows.Devices.Midi2.pri')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.dll"
+          Condition="'$(DryWetMidiNativeIsWindowsArm64)' == 'true' and Exists('$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.dll')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.pri"
+          Condition="'$(DryWetMidiNativeIsWindowsArm64)' == 'true' and Exists('$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.pri')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>

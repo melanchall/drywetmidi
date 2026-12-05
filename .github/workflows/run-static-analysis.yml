@@ -34,6 +34,8 @@ jobs:
 
       - name: Copy native libraries
         uses: ./.github/actions/copy-native-libraries
+        with:
+          wms-preview-package-name: ${{ vars.WMS_PREVIEW_PACKAGE_NAME }}
 
       - name: Setup framework
         uses: ./.github/actions/setup-framework

@@ -68,6 +68,8 @@ jobs:
       
       - name: Copy native libraries
         uses: ./.github/actions/copy-native-libraries
+        with:
+          wms-preview-package-name: ${{ vars.WMS_PREVIEW_PACKAGE_NAME }}
       
       - name:  Setup framework
         id: framework
@@ -91,8 +93,6 @@ jobs:
         with: 
           wms_basic_loopback_installer_url: '${{ vars.WMS_BASIC_LOOPBACK_INSTALLER_URL }}'
           wms_tools_installer_url: '${{ vars.WMS_TOOLS_INSTALLER_URL }}'
-          wms_preview_package_name: '${{ vars.WMS_PREVIEW_PACKAGE_NAME }}'
-          wms_binaries_location: 'DryWetMidi.Tests/bin/${{ vars.TEST_BUILD_CONFIGURATION }}/${{ steps.framework.outputs.tfm }}'
       
       - name: Build test data sending utility
         if: runner.os == 'macOS'

@@ -115,8 +115,6 @@ jobs:
         with: 
           wms_basic_loopback_installer_url: '${{ vars.WMS_BASIC_LOOPBACK_INSTALLER_URL }}'
           wms_tools_installer_url: '${{ vars.WMS_TOOLS_INSTALLER_URL }}'
-          wms_preview_package_name: '${{ vars.WMS_PREVIEW_PACKAGE_NAME }}'
-          wms_binaries_location: '${{ runner.temp }}'
 
       - name:  Create MIDI ports (Windows, non-WMS)
         if: runner.os == 'Windows' && matrix.os != 'windows-11-arm'
@@ -146,12 +144,7 @@ jobs:
         shell: pwsh
         run: |
           $path = Resolve-Path 'Resources/PackageIntegrationTestUtilities/DwmAotApp/DwmAotApp/DwmAotApp.csproj'
-          if ("${{ matrix.os }}" -eq "windows-11-arm") {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:None="${{ runner.temp }}\Windows.Devices.Midi2.dll" -p:None="${{ runner.temp }}\Windows.Devices.Midi2.pri" -p:CopyToOutputDirectory=Always -- ${{ matrix.appArguments }}
-          }
-          else {
-            dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -- ${{ matrix.appArguments }}
-          }
+          dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -- ${{ matrix.appArguments }}
 
       - name: Run app after publish
         shell: pwsh
@@ -188,11 +181,6 @@ jobs:
                   if ($LASTEXITCODE -ne 0) {
                     Write-Error "Publish failed with exit code $LASTEXITCODE"
                     exit $LASTEXITCODE
-                  }
-
-                  if ("${{ matrix.os }}" -eq "windows-11-arm") {
-                    Write-Host "Copying WMS binaries to publish folder..."
-                    Copy-Item -Path (Join-Path "${{ runner.temp }}" "Windows.Devices.Midi2.dll"), (Join-Path "${{ runner.temp }}" "Windows.Devices.Midi2.pri") -Destination "$outputPath"
                   }
                   
                   Write-Host "Listing published files..."

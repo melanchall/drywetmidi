@@ -20,6 +20,7 @@ on:
       - '.github/actions/setup-framework/**'
       - '.github/actions/build-docs/**'
       - '.github/actions/run-ci-tool/**'
+      - '.github/actions/copy-native-libraries/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
