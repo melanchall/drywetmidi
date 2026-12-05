@@ -109,6 +109,10 @@ jobs:
     name: Publish ${{ inputs.package-id }}
     needs: prepare
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
     steps:
       - name: Download NuGet package
         uses: actions/download-artifact@v4
@@ -118,17 +122,28 @@ jobs:
           run-id: ${{ needs.prepare.outputs.build-run-id }}
           github-token: ${{ github.token }}
       
+      - name: Check NuGet user
+        shell: pwsh
+        env:
+          NUGET_USER: ${{ secrets.NUGET_USER }}
+        run: |
+          if ("$env:NUGET_USER" -eq "")
+          {
+              Write-Error "NUGET_USER repository secret is not set."
+              exit 1
+          }
+      
+      - name: Login to NuGet
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      
       - name: Push package to NuGet
         shell: pwsh
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
-          if ("$env:NUGET_API_KEY" -eq "")
-          {
-              Write-Error "NUGET_API_KEY repository secret is not set."
-              exit 1
-          }
-
           dotnet nuget push "NuGetPackage/*.nupkg" `
             --api-key "$env:NUGET_API_KEY" `
             --source "https://api.nuget.org/v3/index.json" `

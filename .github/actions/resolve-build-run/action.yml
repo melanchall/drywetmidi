@@ -44,7 +44,6 @@ runs:
             $allRuns = gh api `
               --paginate `
               --slurp `
-              --jq '[.[] | .workflow_runs[] | {databaseId: .id, headBranch: .head_branch, status: .status, conclusion: .conclusion}]' `
               "repos/$env:REPOSITORY/actions/workflows/$env:BUILD_WORKFLOW/runs?per_page=100" | ConvertFrom-Json
 
             if ($LASTEXITCODE -ne 0)
@@ -53,12 +52,12 @@ runs:
                 exit 1
             }
 
-            $runs = @($allRuns | Where-Object { $_.headBranch -ceq "$env:BRANCH" })
+            $runs = @($allRuns | ForEach-Object { $_.workflow_runs } | Where-Object { $_.head_branch -ceq "$env:BRANCH" })
 
             $activeRuns = @($runs | Where-Object { $_.status -ne "completed" })
             if ($activeRuns.Count -gt 0)
             {
-                Write-Host "Waiting for active runs of $env:BUILD_WORKFLOW on $env:BRANCH to complete: $($activeRuns.databaseId -join ', ')..."
+                Write-Host "Waiting for active runs of $env:BUILD_WORKFLOW on $env:BRANCH to complete: $($activeRuns.id -join ', ')..."
                 Start-Sleep -Seconds 30
                 continue
             }
@@ -66,7 +65,7 @@ runs:
             $successfulRun = $runs | Where-Object { $_.conclusion -eq "success" } | Select-Object -First 1
             if ($null -ne $successfulRun)
             {
-                $runId = "$($successfulRun.databaseId)"
+                $runId = "$($successfulRun.id)"
                 break
             }
 
