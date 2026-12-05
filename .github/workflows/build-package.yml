@@ -47,13 +47,6 @@ jobs:
       - name:  Checkout
         uses: actions/checkout@v4
       
-      - name: Download native libraries
-        if: inputs.package-type == 'Full'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: Native_*
-          path: ${{ runner.temp }}/NativeLibraries
-      
       - name: Setup metadata
         shell: pwsh
         run: |
@@ -234,9 +227,9 @@ jobs:
 
       - name: Copy native libraries locally
         if: inputs.package-type == 'Full'
-        shell: pwsh
-        run: |
-          & "${{ github.workspace }}/Resources/Scripts/Copy native binaries locally.ps1" -fromDirectory "${{ runner.temp }}/NativeLibraries"
+        uses: ./.github/actions/copy-native-libraries
+        with:
+          wms-preview-package-name: ${{ vars.WMS_PREVIEW_PACKAGE_NAME }}
       
       - name: Build project
         run: |

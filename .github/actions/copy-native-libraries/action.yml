@@ -1,5 +1,10 @@
 name: 'Copy native libraries locally'
-description: 'Downloads and copies native libraries near csproj files'
+description: 'Downloads and copies native libraries (including Windows.Devices.Midi2 ones) near csproj files'
+
+inputs:
+  wms-preview-package-name:
+    description: 'Path of the Windows.Devices.Midi2 NuGet package within microsoft/MIDI releases downloads (<tag>/<file>.nupkg)'
+    required: true
 
 runs:
   using: 'composite'
@@ -15,3 +20,44 @@ runs:
       shell: pwsh
       run: |
         & "${{ github.workspace }}/Resources/Scripts/Copy native binaries locally.ps1" -fromDirectory "${{ runner.temp }}/NativeLibraries"
+    
+    - name: Copy Windows.Devices.Midi2 libraries locally
+      shell: pwsh
+      run: |
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+        $packageUrl = "https://github.com/microsoft/MIDI/releases/download/${{ inputs.wms-preview-package-name }}"
+        $packagePath = Join-Path "${{ runner.temp }}" "Windows.Devices.Midi2.nupkg"
+
+        Write-Host "Downloading package from $packageUrl..."
+        Invoke-WebRequest -Uri $packageUrl -OutFile $packagePath
+
+        $filesToExtract = @(
+            @{ Rid = "win-x64"; Destination = $(Join-Path "${{ github.workspace }}" "Native/win_x64") },
+            @{ Rid = "win-arm64"; Destination = $(Join-Path "${{ github.workspace }}" "Native/win_arm64") }
+        )
+
+        $package = [System.IO.Compression.ZipFile]::OpenRead($packagePath)
+
+        try {
+            foreach ($fileToExtract in $filesToExtract) {
+                New-Item -ItemType Directory -Force -Path $fileToExtract.Destination | Out-Null
+
+                foreach ($fileName in @("Windows.Devices.Midi2.dll", "Windows.Devices.Midi2.pri")) {
+                    $entryPath = "runtimes/$($fileToExtract.Rid)/native/$fileName"
+                    $entry = $package.Entries | Where-Object { $_.FullName -eq $entryPath }
+
+                    if (-not $entry) {
+                        Write-Error "Entry not found in package: $entryPath"
+                        exit 1
+                    }
+
+                    $destinationPath = Join-Path $fileToExtract.Destination $fileName
+                    [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $destinationPath, $true)
+                    Write-Host "Extracted: $entryPath -> $destinationPath"
+                }
+            }
+        }
+        finally {
+            $package.Dispose()
+        }
