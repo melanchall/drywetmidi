@@ -140,6 +140,7 @@ jobs:
         shell: pwsh
         env:
           DRYWETMIDI_TEST_DISABLE_WMS: ${{ matrix.api == 'WinMM' && 'true' || 'false' }}
+          DRYWETMIDI_TEST_ENDPOINTS_MULTI_CLIENT_ACCESS: ${{ matrix.os == 'windows-11-arm' && 'true' || 'false' }}
         run: |
           dotnet test DryWetMidi.Tests/Melanchall.DryWetMidi.Tests.csproj --blame --blame-hang --blame-hang-timeout 5m --blame-hang-dump-type full --blame-crash --blame-crash-dump-type full --no-build --configuration ${{ vars.TEST_BUILD_CONFIGURATION || 'Release' }} --filter "(FullyQualifiedName~.Multimedia)" --framework ${{ steps.framework.outputs.tfm }} --verbosity normal --diag diagnostic.log --logger "console;verbosity=detailed" --results-directory "${{ github.workspace }}/TestResults" -p:SolutionDir="${{ github.workspace }}/"
       

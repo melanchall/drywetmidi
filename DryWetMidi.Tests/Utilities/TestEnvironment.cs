@@ -11,11 +11,15 @@ namespace Melanchall.DryWetMidi.Tests
 
         public const string DisableWindowsMidiServicesEnvironmentVariableName = "DRYWETMIDI_TEST_DISABLE_WMS";
 
+        public const string TestEndpointsMultiClientAccessEnvironmentVariableName = "DRYWETMIDI_TEST_ENDPOINTS_MULTI_CLIENT_ACCESS";
+
         #endregion
 
         #region Properties
 
         public static bool IsWindowsMidiServicesDisabled { get; } = IsEnvironmentVariableEnabled(DisableWindowsMidiServicesEnvironmentVariableName);
+
+        public static bool IsTestEndpointsMultiClientAccessEnabled { get; } = IsEnvironmentVariableEnabled(TestEndpointsMultiClientAccessEnvironmentVariableName);
 
         #endregion
 
