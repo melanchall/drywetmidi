@@ -153,7 +153,7 @@ Sends note and other events to an output MIDI endpoint. If the `--endpoint` (`-e
 
 Then the tool asks you for data to send. You can specify the data in one of the following formats:
 
-* a note with optional length and velocity: `C4`, `C4 1/8`, `C4 0:0:2 100` and so on;
+* a note with optional length: `C4`, `C4 1/8`, `C4 0:0:2` and so on;
 * a sequence of hex bytes of MIDI events: `90 3C 64` and so on.
 
 ### receive

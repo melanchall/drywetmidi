@@ -30,7 +30,7 @@ If you don't have .NET SDK installed, you can download a standalone bundle for y
 ## Running the command
 
 > [!WARNING]
-> If you're on Windows, you need to have a virtual MIDI device installed to run the command. The tool will ask you for the name of a virtual MIDI device to use during the testing process, so you can specify any name and use any application to create a MIDI device (loopMIDI, loopBe1 and so on).
+> If you're on Windows and the virtual-device API is unavailable, you need to have a virtual MIDI device installed to run the command. The tool will ask you for the name of a virtual MIDI device to use during the testing process, so you can specify any name and use any application to create a MIDI device (loopMIDI, loopBe1 and so on).
 
 Open your command line shell in any folder you want and run:
 

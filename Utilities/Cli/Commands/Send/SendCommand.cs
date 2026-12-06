@@ -15,7 +15,7 @@ namespace Melanchall.DryWetMidi.Cli.Send
                 Description = "Name of the output MIDI endpoint to send data to. If not specified, the endpoint is selected interactively from the list of all output endpoints."
             };
 
-            var command = new Command("send", @"Sends note and other events to the selected output MIDI endpoint. Data to send is entered interactively either as a note (for example, 'C4', 'C4 1/8' or 'C4 0:0:2 100' where optional second and third parts are length and velocity) or as a sequence of hex bytes (for example, '90 3C 64').")
+            var command = new Command("send", @"Sends note and other events to the selected output MIDI endpoint. Data to send is entered interactively either as a note (for example, 'C4', 'C4 1/8' or 'C4 0:0:2' where the optional second part is the length) or as a sequence of hex bytes (for example, '90 3C 64').")
             {
                 endpointOption,
             };
