@@ -114,6 +114,86 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
             }
         }
 
+        [NativeApiRequired]
+        [SimpleApiRequired]
+        [WinOnly]
+        [Test]
+        public void GetWindowsMidiServicesStatus_Win_WmsNotAvailable()
+        {
+            ResetEnvironment();
+
+            var wmsStatus = LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus;
+            Console.WriteLine($"Windows MIDI Services status: {wmsStatus}");
+
+            ClassicAssert.AreNotEqual(WindowsMidiServicesStatus.Available, wmsStatus, "Windows MIDI Services status is Available.");
+            ClassicAssert.AreNotEqual(WindowsMidiServicesStatus.UnsupportedOperatingSystem, wmsStatus, "Windows MIDI Services status is UnsupportedOperatingSystem on Windows.");
+            ClassicAssert.AreEqual(ApiType.WinMM, LibraryConfiguration.GetApiType(), "Invalid API type.");
+        }
+
+        [NativeApiRequired]
+        [AdvancedApiRequired]
+        [WinOnly]
+        [Test]
+        public void GetWindowsMidiServicesStatus_Win_WmsAvailable()
+        {
+            ResetEnvironment();
+
+            var wmsStatus = LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus;
+            Console.WriteLine($"Windows MIDI Services status: {wmsStatus}");
+
+            ClassicAssert.AreEqual(WindowsMidiServicesStatus.Available, wmsStatus, "Invalid Windows MIDI Services status.");
+            ClassicAssert.AreEqual(ApiType.WindowsMidiServices, LibraryConfiguration.GetApiType(), "Invalid API type.");
+        }
+
+        [NativeApiRequired]
+        [WinOnly]
+        [Test]
+        public void GetWindowsMidiServicesStatus_Win_WmsDisabledByConfiguration()
+        {
+            var oldUseWms = ResetEnvironment();
+
+            try
+            {
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = false;
+
+                ClassicAssert.AreEqual(
+                    WindowsMidiServicesStatus.DisabledByConfiguration,
+                    LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus,
+                    "Invalid Windows MIDI Services status.");
+                ClassicAssert.AreEqual(ApiType.WinMM, LibraryConfiguration.GetApiType(), "Invalid API type.");
+            }
+            finally
+            {
+                MidiConfiguration.ResetHandle();
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
+            }
+        }
+
+        [NativeApiRequired]
+        [WinOnly]
+        [Test]
+        public void GetConfigurationSummary_Win_WindowsConfiguration()
+        {
+            ResetEnvironment();
+
+            var summary = LibraryConfiguration.GetConfigurationSummary();
+            Console.WriteLine(summary);
+
+            var wmsStatus = LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus;
+            StringAssert.Contains($"WindowsMidiServicesStatus: {wmsStatus}", summary, "Summary doesn't contain Windows MIDI Services status.");
+            StringAssert.Contains($"UseWindowsMidiServices: {LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices}", summary, "Summary doesn't contain Windows MIDI Services usage setting.");
+        }
+
+        [MacOnly]
+        [Test]
+        public void GetWindowsMidiServicesStatus_Mac()
+        {
+            ClassicAssert.AreEqual(
+                WindowsMidiServicesStatus.UnsupportedOperatingSystem,
+                LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus,
+                "Invalid Windows MIDI Services status.");
+        }
+
         [MacOnly]
         [NativeApiRequired]
         [Test]

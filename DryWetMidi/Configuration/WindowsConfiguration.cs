@@ -1,6 +1,7 @@
 ﻿using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Multimedia;
 using System;
+using System.Runtime.InteropServices;
 
 namespace Melanchall.DryWetMidi.Configuration
 {
@@ -48,6 +49,7 @@ namespace Melanchall.DryWetMidi.Configuration
         /// <para>
         /// Setting this property to <c>true</c> does not guarantee that Windows MIDI Services will be used.
         /// It is used only when the API is available on the current system; see <see cref="LibraryConfiguration.GetApiType"/>.
+        /// Use <see cref="WindowsMidiServicesStatus"/> to learn why Windows MIDI Services can't be used.
         /// If Windows MIDI Services is not used, WinMM is used as the native MIDI API.
         /// </para>
         /// <para>
@@ -95,6 +97,33 @@ namespace Melanchall.DryWetMidi.Configuration
                 NativeApiUtilities.EnsureOsIsSupported();
                 MidiConfiguration.GetConfigurationHandle();
                 return MidiOperationsExecutor.Instance.IsWorkerThreadUsed;
+            }
+        }
+
+        /// <summary>
+        /// Gets the status of Windows MIDI Services which tells whether the API is used by DryWetMIDI and,
+        /// if not, why it can't be used on the current system.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// DryWetMIDI uses Windows MIDI Services only if this property returns <see cref="WindowsMidiServicesStatus.Available"/>;
+        /// otherwise WinMM is used as the native MIDI API. Windows MIDI Services is supported in Full Windows MIDI Services
+        /// API mode only.
+        /// </para>
+        /// <para>
+        /// The status is determined when the native MIDI API is initialized, so getting this property initializes
+        /// the native MIDI API if it has not been initialized yet. On operating systems other than Windows the
+        /// property returns <see cref="WindowsMidiServicesStatus.UnsupportedOperatingSystem"/>.
+        /// </para>
+        /// </remarks>
+        public WindowsMidiServicesStatus WindowsMidiServicesStatus
+        {
+            get
+            {
+                if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                    return WindowsMidiServicesStatus.UnsupportedOperatingSystem;
+
+                return MidiConfigurationApi.Api_GetWmsStatus_Win(MidiConfiguration.GetConfigurationHandle());
             }
         }
 

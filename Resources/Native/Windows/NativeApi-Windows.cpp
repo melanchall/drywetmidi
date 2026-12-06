@@ -219,8 +219,7 @@ struct Configuration
 {
     NativeApiActivityCallback activityCallback;
     bool useWms{ false };
-    bool wmsAvailable{ false };
-    bool wmsInitialized{ false };
+    CONFIGURATION_WMS_STATUS wmsStatus{ CONFIGURATION_WMS_STATUS_DISABLEDBYCONFIGURATION };
     bool basicLoopbackAvailable{ 0 };
     std::mutex pendingLoopbacksLock;
     std::vector<winrt::guid> pendingLoopbacks;
@@ -276,6 +275,96 @@ void QueueLoopbackRemoval(Configuration* configuration, const winrt::guid& assoc
     configuration->pendingLoopbacks.push_back(associationId);
 }
 
+// Windows MIDI Services availability is checked according to the official sample:
+// https://github.com/microsoft/MIDI/blob/main/samples/cpp-winrt/detect-midi-services/main_detect_midi_services.cpp
+
+// Windows 11 24H2 contains an older Windows MIDI Services which never gets the API,
+// so the API must not be used before Windows 11 25H2.
+constexpr DWORD MinWmsWindowsBuildNumber{ 26200 };
+
+// GetVersionEx reports a manifest-dependent version to a process, so RtlGetVersion is used
+// to get the real build number.
+DWORD GetWindowsBuildNumber()
+{
+    using RtlGetVersionProc = LONG(WINAPI*)(PRTL_OSVERSIONINFOW);
+
+    const auto ntdllModule = GetModuleHandleW(L"ntdll.dll");
+    if (ntdllModule == nullptr)
+        return 0;
+
+    const auto rtlGetVersion = reinterpret_cast<RtlGetVersionProc>(GetProcAddress(ntdllModule, "RtlGetVersion"));
+
+    RTL_OSVERSIONINFOW versionInfo{};
+    versionInfo.dwOSVersionInfoSize = sizeof(versionInfo);
+
+    if (rtlGetVersion == nullptr || rtlGetVersion(&versionInfo) != 0)
+        return 0;
+
+    return versionInfo.dwBuildNumber;
+}
+
+CONFIGURATION_WMS_STATUS GetWmsStatus(Configuration* configuration, bool enableAppLocalWmsBootstrap)
+{
+    const auto windowsBuildNumber = GetWindowsBuildNumber();
+    if (windowsBuildNumber < MinWmsWindowsBuildNumber)
+        return CONFIGURATION_WMS_STATUS_UNSUPPORTEDWINDOWSVERSION;
+
+    try
+    {
+        if (enableAppLocalWmsBootstrap)
+        {
+            const auto preloadError = PreloadMidi2Runtime();
+            if (!preloadError.empty())
+                configuration->activityCallback(preloadError.c_str());
+        }
+
+        winrt::hresult_error activationError{};
+        const auto midiApiFactory = winrt::try_get_activation_factory<midi2::MidiApi>(activationError);
+        if (!midiApiFactory)
+        {
+            configuration->activityCallback(FormatError(activationError, L"Windows MIDI Services API not found"));
+            return CONFIGURATION_WMS_STATUS_APINOTFOUND;
+        }
+
+        // EnsureServiceAvailable demand-starts the MIDI service
+        const auto isServiceAvailable = midi2::MidiApi::EnsureServiceAvailable();
+        const auto apiMode = midi2::MidiApi::GetCurrentlySelectedApiMode();
+
+        if (!isServiceAvailable)
+        {
+            return apiMode == midi2::MidiApiMode::LegacyMode
+                ? CONFIGURATION_WMS_STATUS_LEGACYAPIMODE
+                : CONFIGURATION_WMS_STATUS_SERVICEUNAVAILABLE;
+        }
+
+        switch (apiMode)
+        {
+        case midi2::MidiApiMode::FullWindowsMidiServicesMode:
+            return CONFIGURATION_WMS_STATUS_AVAILABLE;
+        case midi2::MidiApiMode::LegacyMode:
+            return CONFIGURATION_WMS_STATUS_LEGACYAPIMODE;
+        case midi2::MidiApiMode::HybridLegacyMode:
+            return CONFIGURATION_WMS_STATUS_HYBRIDLEGACYAPIMODE;
+        default:
+            return CONFIGURATION_WMS_STATUS_UNKNOWNAPIMODE;
+        }
+    }
+    catch (const winrt::hresult_error& e)
+    {
+        configuration->activityCallback(FormatError(e, L"Failed to initialize WMS SDK"));
+    }
+    catch (const std::exception& e)
+    {
+        configuration->activityCallback(FormatError(e, L"Failed to initialize WMS SDK"));
+    }
+    catch (...)
+    {
+        configuration->activityCallback(L"Failed to initialize WMS SDK");
+    }
+
+    return CONFIGURATION_WMS_STATUS_INITIALIZATIONFAILED;
+}
+
 API_EXPORT CONFIGURATION_GETRESULT API_CALL GetConfiguration_Win(
     bool useWms,
     bool enableAppLocalWmsBootstrap,
@@ -292,56 +381,29 @@ API_EXPORT CONFIGURATION_GETRESULT API_CALL GetConfiguration_Win(
 
     if (useWms)
     {
-        try
+        config->wmsStatus = GetWmsStatus(config, enableAppLocalWmsBootstrap);
+
+        if (config->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
         {
-            if (enableAppLocalWmsBootstrap)
+            try
             {
-                const auto preloadError = PreloadMidi2Runtime();
-                if (!preloadError.empty())
-                    config->activityCallback(preloadError.c_str());
+                config->basicLoopbackAvailable = basicLoopback::MidiBasicLoopbackManager::IsTransportAvailable();
             }
-
-            config->wmsAvailable =
-                midi2::MidiApi::EnsureServiceAvailable() &&
-                midi2::MidiApi::GetCurrentlySelectedApiMode() == midi2::MidiApiMode::FullWindowsMidiServicesMode;
-
-            if (config->wmsAvailable)
-                config->wmsInitialized = true;
-        }
-        catch (const winrt::hresult_error& e)
-        {
-            config->activityCallback(FormatError(e, L"Failed to initialize WMS SDK"));
-            config->wmsInitialized = false;
-        }
-        catch (const std::exception& e)
-        {
-            config->activityCallback(FormatError(e, L"Failed to initialize WMS SDK"));
-            config->wmsInitialized = false;
-        }
-        catch (...)
-        {
-            config->activityCallback(L"Failed to initialize WMS SDK");
-            config->wmsInitialized = false;
-        }
-
-        try
-        {
-            config->basicLoopbackAvailable = basicLoopback::MidiBasicLoopbackManager::IsTransportAvailable();
-        }
-        catch (const winrt::hresult_error& e)
-        {
-            config->activityCallback(FormatError(e, L"Basic loopback availability check failed"));
-            config->basicLoopbackAvailable = false;
-        }
-        catch (const std::exception& e)
-        {
-            config->activityCallback(FormatError(e, L"Basic loopback availability check failed"));
-            config->basicLoopbackAvailable = false;
-        }
-        catch (...)
-        {
-            config->activityCallback(L"Basic loopback availability check failed");
-            config->basicLoopbackAvailable = false;
+            catch (const winrt::hresult_error& e)
+            {
+                config->activityCallback(FormatError(e, L"Basic loopback availability check failed"));
+                config->basicLoopbackAvailable = false;
+            }
+            catch (const std::exception& e)
+            {
+                config->activityCallback(FormatError(e, L"Basic loopback availability check failed"));
+                config->basicLoopbackAvailable = false;
+            }
+            catch (...)
+            {
+                config->activityCallback(L"Basic loopback availability check failed");
+                config->basicLoopbackAvailable = false;
+            }
         }
     }
 
@@ -362,7 +424,7 @@ API_EXPORT CONFIGURATION_CLEANUPRESULT API_CALL CleanupConfiguration(Configurati
 
 API_EXPORT CONFIGURATION_API_TYPE API_CALL GetApiType(Configuration* configuration)
 {
-    if (configuration->wmsInitialized)
+    if (configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
         return CONFIGURATION_API_TYPE_WMS;
 
     return CONFIGURATION_API_TYPE_WINMM;
@@ -370,17 +432,17 @@ API_EXPORT CONFIGURATION_API_TYPE API_CALL GetApiType(Configuration* configurati
 
 API_EXPORT bool API_CALL IsVirtualDeviceApiAvailable(Configuration* configuration)
 {
-    return configuration->wmsInitialized && configuration->basicLoopbackAvailable;
+    return configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE && configuration->basicLoopbackAvailable;
 }
 
 API_EXPORT bool API_CALL IsDevicesWatcherApiAvailable(Configuration* configuration)
 {
-    return configuration->wmsInitialized;
+    return configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE;
 }
 
-API_EXPORT bool API_CALL IsWmsInitialized(Configuration* configuration)
+API_EXPORT CONFIGURATION_WMS_STATUS API_CALL GetWmsStatus_Win(Configuration* configuration)
 {
-    return configuration->wmsInitialized;
+    return configuration->wmsStatus;
 }
 
 API_EXPORT void API_CALL CheckNativeApiActivityCallback(Configuration* configuration)
@@ -1095,7 +1157,7 @@ API_EXPORT SESSION_OPENRESULT API_CALL OpenSession_Win(
 
     try
     {
-        if (configuration->wmsInitialized)
+        if (configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
         {
             sessionHandle->session = midi2::MidiSession::Create(name);
 
@@ -1705,7 +1767,7 @@ API_EXPORT IN_GETALLINFORESULT API_CALL GetInputEndpointsInfo(Configuration* con
 
     EnsureWinMmPortsAvailable();
 
-    if (configuration->wmsInitialized)
+    if (configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
     {
         while (sessionHandle->initialEnumerationCompleted.load() == 0)
         {
@@ -2274,7 +2336,7 @@ uint64_t GetAbsoluteNanoseconds()
 
 API_EXPORT IN_GETCURRENTTIMESTAMP API_CALL GetCurrentTimestamp(SessionHandle* sessionHandle, uint64_t* timestamp)
 {
-    if (sessionHandle->configuration->wmsInitialized)
+    if (sessionHandle->configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
     {
         try
         {
@@ -2402,7 +2464,7 @@ API_EXPORT OUT_GETALLINFORESULT API_CALL GetOutputEndpointsInfo_Win(
 
     EnsureWinMmPortsAvailable();
 
-    if (!forceWinMM && configuration->wmsInitialized)
+    if (!forceWinMM && configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
     {
         while (sessionHandle->initialEnumerationCompleted.load() == 0)
         {
@@ -3023,7 +3085,7 @@ API_EXPORT VIRTUAL_OPENRESULT API_CALL OpenVirtualDevice_Win(
     virtualDeviceInfo->name = name;
     virtualDeviceInfo->configuration = configuration;
 
-    if (!configuration->wmsInitialized)
+    if (configuration->wmsStatus != CONFIGURATION_WMS_STATUS_AVAILABLE)
     {
         delete virtualDeviceInfo;
         return VIRTUAL_OPENRESULT_WMSUNAVAILABLE;

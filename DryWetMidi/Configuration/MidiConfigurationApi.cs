@@ -71,8 +71,7 @@ namespace Melanchall.DryWetMidi.Configuration
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
-        [return: MarshalAs(UnmanagedType.U1)]
-        private static partial bool IsWmsInitialized(MidiConfigurationHandle configuration);
+        private static partial WindowsMidiServicesStatus GetWmsStatus_Win(MidiConfigurationHandle configuration);
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -107,8 +106,7 @@ namespace Melanchall.DryWetMidi.Configuration
         private static extern bool IsDevicesWatcherApiAvailable(MidiConfigurationHandle configuration);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
-        [return: MarshalAs(UnmanagedType.U1)]
-        private static extern bool IsWmsInitialized(MidiConfigurationHandle configuration);
+        private static extern WindowsMidiServicesStatus GetWmsStatus_Win(MidiConfigurationHandle configuration);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern void CheckNativeApiActivityCallback(MidiConfigurationHandle configuration);
@@ -178,10 +176,9 @@ namespace Melanchall.DryWetMidi.Configuration
                 IsDevicesWatcherApiAvailable(configuration));
         }
 
-        public static bool Api_IsWmsInitialized(MidiConfigurationHandle configuration)
+        public static WindowsMidiServicesStatus Api_GetWmsStatus_Win(MidiConfigurationHandle configuration)
         {
-            return MidiOperationsExecutor.Instance.ExecuteOperation(() =>
-                IsWmsInitialized(configuration));
+            return GetWmsStatus_Win(configuration);
         }
 
         public static void Api_CheckNativeApiActivityCallback(MidiConfigurationHandle configuration)
