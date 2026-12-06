@@ -45,16 +45,24 @@ jobs:
     uses: ./.github/workflows/build-native-libs.yml
 
   run-tests:
-    name: Run tests (${{ matrix.os }}, ${{ matrix.framework }})
+    name: Run tests (${{ matrix.os }}, ${{ matrix.framework }}${{ matrix.api && format(', {0}', matrix.api) || '' }})
     needs: build-native-libs
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
+    env:
+      RUN_SUFFIX: _${{ matrix.os }}_${{ matrix.framework }}${{ matrix.api && format('_{0}', matrix.api) || '' }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: windows-11-arm
             framework: Net
+            api: WMS
+          # Same runner with Windows MIDI Services installed, but the library is forced
+          # to use WinMM to test the fallback.
+          - os: windows-11-arm
+            framework: Net
+            api: WinMM
           - os: windows-latest
             framework: Net
           - os: macos-latest
@@ -101,7 +109,7 @@ jobs:
           enabled: ${{ runner.os == 'macOS' }}
           tfm: ${{ steps.framework.outputs.tfm }}
           configuration: ${{ vars.TEST_BUILD_CONFIGURATION || 'Release' }}
-          suffix: _${{ matrix.os }}_${{ matrix.framework }}
+          suffix: ${{ env.RUN_SUFFIX }}
 
       - name: Create MIDI ports (Windows, non-WMS)
         if: runner.os == 'Windows' && matrix.os != 'windows-11-arm'
@@ -130,6 +138,8 @@ jobs:
       - name: Run tests
         continue-on-error: false
         shell: pwsh
+        env:
+          DRYWETMIDI_TEST_DISABLE_WMS: ${{ matrix.api == 'WinMM' && 'true' || 'false' }}
         run: |
           dotnet test DryWetMidi.Tests/Melanchall.DryWetMidi.Tests.csproj --blame --blame-hang --blame-hang-timeout 5m --blame-hang-dump-type full --blame-crash --blame-crash-dump-type full --no-build --configuration ${{ vars.TEST_BUILD_CONFIGURATION || 'Release' }} --filter "(FullyQualifiedName~.Multimedia)" --framework ${{ steps.framework.outputs.tfm }} --verbosity normal --diag diagnostic.log --logger "console;verbosity=detailed" --results-directory "${{ github.workspace }}/TestResults" -p:SolutionDir="${{ github.workspace }}/"
       
@@ -137,7 +147,7 @@ jobs:
         if: always()
         uses: ./.github/actions/collect-logs
         with: 
-          suffix: _${{ matrix.os }}_${{ matrix.framework }}
+          suffix: ${{ env.RUN_SUFFIX }}
           job-status: ${{ job.status }}
       
       - name: Upload PlaybackTraces
@@ -145,7 +155,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with: 
-          name: PlaybackTraces_${{ matrix.os }}_${{ matrix.framework }}_Attempt${{ github.run_attempt }}
+          name: PlaybackTraces${{ env.RUN_SUFFIX }}_Attempt${{ github.run_attempt }}
           path: ${{ github.workspace }}/PlaybackTraces
           if-no-files-found: ignore
           
@@ -154,6 +164,6 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with: 
-          name: SysExTraces_${{ matrix.os }}_${{ matrix.framework }}_Attempt${{ github.run_attempt }}
+          name: SysExTraces${{ env.RUN_SUFFIX }}_Attempt${{ github.run_attempt }}
           path: ${{ github.workspace }}/SysExTraces
           if-no-files-found: ignore

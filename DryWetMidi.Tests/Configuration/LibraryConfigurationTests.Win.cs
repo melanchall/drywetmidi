@@ -138,6 +138,25 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
         [NativeApiRequired]
         [WinOnly]
         [Test]
+        public void GetWindowsMidiServicesStatus_Win_WmsDisabledByTestEnvironment()
+        {
+            if (!TestEnvironment.IsWindowsMidiServicesDisabled)
+                Assert.Ignore($"Windows MIDI Services is not disabled via the {TestEnvironment.DisableWindowsMidiServicesEnvironmentVariableName} environment variable.");
+
+            ResetEnvironment();
+
+            ClassicAssert.IsFalse(LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices, "Windows MIDI Services usage is enabled.");
+            ClassicAssert.AreEqual(
+                WindowsMidiServicesStatus.DisabledByConfiguration,
+                LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus,
+                "Invalid Windows MIDI Services status.");
+            ClassicAssert.AreEqual(ApiType.WinMM, LibraryConfiguration.GetApiType(), "Invalid API type.");
+            ClassicAssert.IsFalse(LibraryConfiguration.WindowsConfiguration.IsWorkerThreadUsed, "Worker thread is used for WinMM.");
+        }
+
+        [NativeApiRequired]
+        [WinOnly]
+        [Test]
         public void GetConfigurationSummary_Win_WindowsConfiguration()
         {
             ResetEnvironment();
