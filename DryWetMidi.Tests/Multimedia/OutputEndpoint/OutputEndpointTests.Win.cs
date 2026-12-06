@@ -33,7 +33,10 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
 
                 using (var outputEndpoint2 = OutputEndpoint.GetByName(MidiEndpoints.A))
                 {
-                    ClassicAssert.Throws<NativeApiException>(() => outputEndpoint2.SendEvent(new NoteOnEvent()));
+                    if (TestEnvironment.IsTestEndpointsMultiClientAccessEnabled)
+                        ClassicAssert.DoesNotThrow(() => outputEndpoint2.SendEvent(new NoteOnEvent()), "The second output endpoint could not send an event.");
+                    else
+                        ClassicAssert.Throws<NativeApiException>(() => outputEndpoint2.SendEvent(new NoteOnEvent()), "The second output endpoint sent an event while the endpoint was in use.");
                 }
             }
         }
