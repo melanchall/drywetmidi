@@ -244,10 +244,27 @@ jobs:
 
       - name: Install tool
         shell: pwsh
+        env:
+          # Empty caches guarantee the packages just built are installed rather than cached ones
+          NUGET_PACKAGES: ${{ runner.temp }}/NuGetCache/Packages
+          NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}/NuGetCache/Http
         run: |
+          # Only the artifact feed is used so packages already published on nuget.org can't be installed instead
+          $configPath = "${{ runner.temp }}/NuGet.Config"
+          @"
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="Artifacts" value="${{ runner.temp }}/NuGetPackage" />
+            </packageSources>
+          </configuration>
+          "@ | Set-Content -Path $configPath
+
           dotnet tool install $env:PACKAGE_ID `
             --tool-path "${{ runner.temp }}/Tool" `
-            --add-source "${{ runner.temp }}/NuGetPackage" `
+            --configfile $configPath `
+            --no-http-cache `
             --version $env:VERSION
 
           if ($LASTEXITCODE -ne 0)

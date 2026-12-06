@@ -150,17 +150,17 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
       
-      - name: Push package to NuGet
+      - name: Push RID-specific packages to NuGet
         shell: pwsh
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           PACKAGE_ID: ${{ inputs.package-id }}
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          # RID-specific packages (if any) must be pushed before the main one so
-          # the main package never references packages unavailable on NuGet
+          # RID-specific packages (if any) must be available on NuGet before the main one
+          # is pushed so the main package never references unavailable packages
           $mainNupkgName = "$env:PACKAGE_ID.$env:VERSION.nupkg"
-          $nupkgs = @(Get-ChildItem -Path "NuGetPackage/*.nupkg" | Sort-Object { $_.Name -eq $mainNupkgName }, Name)
+          $nupkgs = @(Get-ChildItem -Path "NuGetPackage/*.nupkg" | Where-Object { $_.Name -ne $mainNupkgName } | Sort-Object Name)
 
           foreach ($nupkg in $nupkgs)
           {
@@ -175,6 +175,89 @@ jobs:
                   Write-Error "Failed to push $($nupkg.Name)."
                   exit 1
               }
+          }
+      
+      - name: Wait for RID-specific packages available
+        timeout-minutes: 60
+        shell: pwsh
+        env:
+          PACKAGE_ID: ${{ inputs.package-id }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          # NuGet processes pushed packages asynchronously, so wait until every
+          # RID-specific package can be downloaded
+          $mainNupkgName = "$env:PACKAGE_ID.$env:VERSION.nupkg"
+          $nupkgs = @(Get-ChildItem -Path "NuGetPackage/*.nupkg" | Where-Object { $_.Name -ne $mainNupkgName } | Sort-Object Name)
+          if ($nupkgs.Count -eq 0)
+          {
+              Write-Host "There are no RID-specific packages."
+              exit 0
+          }
+
+          $serviceIndex = Invoke-RestMethod -Uri "https://api.nuget.org/v3/index.json"
+          $packageBaseAddress = @($serviceIndex.resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' } | ForEach-Object { $_.'@id' })[0].TrimEnd('/')
+          Write-Host "Package base address: $packageBaseAddress"
+
+          $version = "$env:VERSION".ToLowerInvariant()
+          $packagesUrls = @($nupkgs | ForEach-Object {
+              $packageId = $_.Name.Substring(0, $_.Name.Length - ".$env:VERSION.nupkg".Length).ToLowerInvariant()
+              "$packageBaseAddress/$packageId/$version/$packageId.$version.nupkg"
+          })
+
+          while ($true)
+          {
+              $unavailablePackagesUrls = @()
+
+              foreach ($packageUrl in $packagesUrls)
+              {
+                  try
+                  {
+                      Invoke-WebRequest -Uri $packageUrl -Method Head | Out-Null
+                  }
+                  catch
+                  {
+                      $unavailablePackagesUrls += $packageUrl
+                  }
+              }
+
+              if ($unavailablePackagesUrls.Count -eq 0)
+              {
+                  break
+              }
+
+              Write-Host "Not available yet:"
+              $unavailablePackagesUrls | ForEach-Object { Write-Host "    $_" }
+              Start-Sleep -Seconds 10
+          }
+
+          Write-Host "All RID-specific packages are available."
+      
+      - name: Login to NuGet (main package)
+        id: nuget-login-main
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      
+      - name: Push package to NuGet
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login-main.outputs.NUGET_API_KEY }}
+          PACKAGE_ID: ${{ inputs.package-id }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          $mainNupkgName = "$env:PACKAGE_ID.$env:VERSION.nupkg"
+          $nupkg = @(Get-ChildItem -Path "NuGetPackage/*.nupkg" | Where-Object { $_.Name -eq $mainNupkgName })[0]
+
+          Write-Host "Pushing $($nupkg.Name)..."
+          dotnet nuget push "$($nupkg.FullName)" `
+            --api-key "$env:NUGET_API_KEY" `
+            --source "https://api.nuget.org/v3/index.json" `
+            --skip-duplicate
+
+          if ($LASTEXITCODE -ne 0)
+          {
+              Write-Error "Failed to push $($nupkg.Name)."
+              exit 1
           }
       
       - name: Wait for package indexed
