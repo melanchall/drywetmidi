@@ -1,0 +1,36 @@
+﻿using Melanchall.DryWetMidi.Configuration;
+using Melanchall.DryWetMidi.Multimedia;
+using Melanchall.DryWetMidi.Tests.Attributes;
+using NUnit.Framework;
+using NUnit.Framework.Legacy;
+
+namespace Melanchall.DryWetMidi.Tests.Configuration
+{
+    [TestFixture]
+    public sealed partial class LibraryConfigurationTests
+    {
+#if !NATIVELESS
+        [MacOnly]
+        [Test]
+        public void GetWindowsMidiServicesStatus_Mac()
+        {
+            ClassicAssert.AreEqual(
+                WindowsMidiServicesStatus.UnsupportedOperatingSystem,
+                LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus,
+                "Invalid Windows MIDI Services status.");
+        }
+
+        [MacOnly]
+        [NativeApiRequired]
+        [Test]
+        public void GetApiType_Mac()
+        {
+            ResetEnvironment();
+
+            var apiType = LibraryConfiguration.GetApiType();
+            ClassicAssert.AreEqual(ApiType.CoreMidi, apiType, "Invalid API type.");
+            ClassicAssert.IsFalse(MidiOperationsExecutor.Instance.IsWorkerThreadUsed, "Worker thread is used.");
+        }
+#endif
+    }
+}
