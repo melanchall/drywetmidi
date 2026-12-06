@@ -207,14 +207,14 @@ namespace Melanchall.DryWetMidi.Configuration
 
         private static void AddWindowsNativeBackendInfo(List<string> resultLines)
         {
-            var wmsAvailable = AreWindowsMidiServicesAvailable();
-            if (wmsAvailable)
-            {
-                resultLines.Add("- Windows MIDI Services are available and fully functional");
-                return;
-            }
-
-            resultLines.Add("- Windows MIDI Services are not available");
+            resultLines.Add($"- OS description: {RuntimeInformation.OSDescription}");
+            resultLines.Add("- Windows configuration:");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.WindowsMidiServicesStatus)}: {WindowsConfiguration.WindowsMidiServicesStatus}");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.UseWindowsMidiServices)}: {WindowsConfiguration.UseWindowsMidiServices}");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.UseWorkerThread)}: {WindowsConfiguration.UseWorkerThread}");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.IsWorkerThreadUsed)}: {WindowsConfiguration.IsWorkerThreadUsed}");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.SysExBufferSize)}: {WindowsConfiguration.SysExBufferSize}");
+            resultLines.Add($"  - {nameof(WindowsConfiguration.SysExBuffersCount)}: {WindowsConfiguration.SysExBuffersCount}");
         }
 #endif
 

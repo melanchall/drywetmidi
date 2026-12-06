@@ -181,6 +181,7 @@
     <Compile Remove="Configuration\MidiConfigurationHandle.cs" />
     <Compile Remove="Configuration\LibraryActivityMessageReceivedEventArgs.cs" />
     <Compile Remove="Configuration\WindowsConfiguration.cs" />
+    <Compile Remove="Configuration\WindowsMidiServicesStatus.cs" />
     <Compile Remove="Multimedia\MidiDevice.cs" />
     <Compile Remove="Multimedia\MidiDeviceUtilities.cs" />
     <Compile Remove="Multimedia\InputEndpoint\InputEndpoint.cs" />
