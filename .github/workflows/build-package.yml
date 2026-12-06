@@ -74,57 +74,11 @@ jobs:
       - name: Get prerelease number
         id: prerelease-number
         if: inputs.prerelease
-        shell: pwsh
-        run: |
-          $prereleaseNumber = "${{ inputs.prerelease-number }}"
-          if ($prereleaseNumber -ne "")
-          {
-              Write-Host "Prerelease number is specified explicitly: $prereleaseNumber"
-          }
-          else
-          {
-              $libraryVersion = "${{ vars.LIBRARY_VERSION }}"
-              $packageIdLower = "$env:PACKAGE_ID".ToLowerInvariant()
-              $versionsUri = "https://api.nuget.org/v3-flatcontainer/$packageIdLower/index.json"
-              Write-Host "Getting published versions of $env:PACKAGE_ID from $versionsUri..."
-
-              try
-              {
-                  $versions = (Invoke-RestMethod -Uri $versionsUri).versions
-              }
-              catch
-              {
-                  if ($_.Exception.Response.StatusCode.value__ -ne 404)
-                  {
-                      throw
-                  }
-
-                  $versions = @()
-              }
-
-              $maxPrereleaseNumber = 0
-              $prereleaseVersionPattern = "^$([regex]::Escape($libraryVersion))-prerelease\.?(\d+)$"
-
-              foreach ($version in $versions)
-              {
-                  if ($version -match $prereleaseVersionPattern)
-                  {
-                      $maxPrereleaseNumber = [Math]::Max($maxPrereleaseNumber, [int]$Matches[1])
-                  }
-              }
-
-              Write-Host "Max published prerelease number for $libraryVersion is $maxPrereleaseNumber"
-              $prereleaseNumber = $maxPrereleaseNumber + 1
-          }
-
-          if ($prereleaseNumber -notmatch '^\d+$')
-          {
-              Write-Error "Prerelease number must be a non-negative integer: '$prereleaseNumber'"
-              exit 1
-          }
-
-          Write-Host "Prerelease number is $prereleaseNumber"
-          "number=$prereleaseNumber" >> $env:GITHUB_OUTPUT
+        uses: ./.github/actions/get-prerelease-number
+        with:
+          package-id: ${{ env.PACKAGE_ID }}
+          library-version: ${{ vars.LIBRARY_VERSION }}
+          prerelease-number: ${{ inputs.prerelease-number }}
       
       - name: Setup prerelease version
         if: inputs.prerelease
@@ -193,7 +147,8 @@ jobs:
         run: |
           & "${{ github.workspace }}/Resources/Scripts/Setup nativeless version.ps1" -packageDescription "${{ vars.NATIVELESS_PACKAGE_DESCRIPTION || 'This is the nativeless version of the Melanchall.DryWetMidi package. Please read https://melanchall.github.io/drywetmidi/articles/dev/Nativeless-package.html to learn more.' }}"
       
-      - name: Set data for LibraryConfiguration
+      - name: Get library version
+        id: library-version
         if: inputs.release-build
         shell: pwsh
         run: |
@@ -205,25 +160,13 @@ jobs:
           $xml.Load($csprojFilePath)
           $version = $xml.Project.PropertyGroup[1].Version
           Write-Host "Version is '$version'"
+          "version=$version" >> $env:GITHUB_OUTPUT
 
-          $libraryConfigurationFilePath = Resolve-Path "DryWetMidi/Configuration/LibraryConfiguration.cs"
-
-          Write-Host "Loading LibraryConfiguration content from '$libraryConfigurationFilePath'..."
-          $content = Get-Content -Path $libraryConfigurationFilePath -Raw
-
-          Write-Host "Setting version..."
-          $content = $content -replace 'Version = UnofficialReleaseMarker', "Version = `"$version`""
-
-          Write-Host "Setting commit ID..."
-          $content = $content -replace 'CommitId = UnofficialReleaseMarker', "CommitId = `"${{ github.sha }}`""
-
-          Write-Host "Printing file content:"
-          Write-Host "$content"
-
-          Write-Host "Writing content back..."
-          Set-Content -Path $libraryConfigurationFilePath -Value $content -NoNewline
-
-          Write-Host "Version successfully inlined."
+      - name: Set data for LibraryConfiguration
+        if: inputs.release-build
+        uses: ./.github/actions/set-library-configuration-data
+        with:
+          version: ${{ steps.library-version.outputs.version }}
 
       - name: Copy native libraries locally
         if: inputs.package-type == 'Full'

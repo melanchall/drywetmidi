@@ -6,8 +6,8 @@
 ## [Using in Unity](dev/Using-in-Unity.md)
 ## [Nativeless package](dev/Nativeless-package.md)
 ## [Migration to 9.0.0](dev/Migration-to-9.md)
-## [Utilities](dev/Utilities.md)
-### [CheckDwmApi](dev/Utility-CheckDwmApi.md)
+## [DryWetMIDI CLI](dev/Cli.md)
+### [check-api](dev/Cli-check-api.md)
 
 # MIDI file reading/writing
 ## [MIDI file reading](file-reading-writing/MIDI-file-reading.md)

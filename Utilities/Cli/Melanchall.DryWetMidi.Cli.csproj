@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>drywetmidi</AssemblyName>
+    <RootNamespace>Melanchall.DryWetMidi.Cli</RootNamespace>
+    <PublishTrimmed>true</PublishTrimmed>
+    <AssemblyOriginatorKeyFile>strongnamekey.snk</AssemblyOriginatorKeyFile>
+    <SignAssembly>True</SignAssembly>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Tool">
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>drywetmidi</ToolCommandName>
+    <RuntimeIdentifiers>win-x64;win-arm64;osx-x64;osx-arm64;linux-x64;linux-arm64</RuntimeIdentifiers>
+    <PublishSelfContained>true</PublishSelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>Melanchall.DryWetMidi.Cli</PackageId>
+    <Product>DryWetMIDI CLI</Product>
+    <Title>DryWetMIDI CLI</Title>
+    <Authors>melanchall</Authors>
+    <Owners>melanchall</Owners>
+    <Description>Command-line tool built on top of the DryWetMIDI library. Provides commands to check DryWetMIDI functions on the current system (check-api), send data to an output MIDI endpoint (send) and receive data from an input MIDI endpoint (receive).</Description>
+    <PackageTags>midi;drywetmidi;cli;tool</PackageTags>
+    <PackageProjectUrl>https://github.com/melanchall/drywetmidi</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/melanchall/drywetmidi</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <Copyright>Copyright © Melanchall $([System.DateTime]::UtcNow.Year)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\Resources\NuGet\icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DryWetMidi\Melanchall.DryWetMidi.csproj" />
+  </ItemGroup>
+
+  <!-- RID-agnostic builds (dotnet build/run) select native libraries for the current machine -->
+  <Import Project="$(SolutionDir)Melanchall.DryWetMidi.Native.targets" Condition="'$(RuntimeIdentifier)' == ''" />
+
+  <!-- RID-specific builds (dotnet publish/pack -r <RID>) take native libraries for the target RID only -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(SolutionDir)Native\win_x64\</_DwmCliNativeDirectory>
+    <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'win-arm64'">$(SolutionDir)Native\win_arm64\</_DwmCliNativeDirectory>
+    <_DwmCliNativeDirectory Condition="$(RuntimeIdentifier.StartsWith('osx-'))">$(SolutionDir)Native\macos_x64_arm64\</_DwmCliNativeDirectory>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win-'))">
+    <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Melanchall_DryWetMidi_Native.dll" />
+    <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Windows.Devices.Midi2.dll" />
+    <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Windows.Devices.Midi2.pri" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('osx-'))">
+    <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Melanchall_DryWetMidi_Native.dylib" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="@(_DwmCliNativeFile)" Link="%(Filename)%(Extension)" Visible="false">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </None>
+  </ItemGroup>
+
+  <Target Name="_DwmCliCheckNativeFiles" BeforeTargets="BeforeBuild" Condition="'@(_DwmCliNativeFile)' != ''">
+    <Error Condition="!Exists('%(_DwmCliNativeFile.Identity)')"
+           Text="Native file '%(_DwmCliNativeFile.Identity)' required for $(RuntimeIdentifier) not found. Build native libraries and copy them to the Native folder first." />
+  </Target>
+
+</Project>
