@@ -71,7 +71,7 @@ dnx Melanchall.DryWetMidi.Cli check-api
 
 ### Download standalone bundle
 
-If you don't have .NET SDK installed, you can download a standalone bundle of the tool – a ZIP archive containing the `drywetmidi` executable along with native libraries it requires. Bundles are named as `DryWetMIDI.<Version>-cli-<OS>-<CPU-Arch>.zip` where `<OS>` is your operating system (`win`, `osx` or `linux`) and `<CPU-Arch>` is the CPU architecture (`x64` or `arm64`).
+If you don't have .NET SDK installed, you can download a standalone bundle of the tool – a ZIP archive containing the `drywetmidi` executable along with native libraries it requires. Bundles are named as `DryWetMIDI.CLI.<Version>-<OS>-<CPU-Arch>.zip` where `<OS>` is your operating system (`win`, `osx` or `linux`) and `<CPU-Arch>` is the CPU architecture (`x64` or `arm64`).
 
 You can find bundles in the _Assets_ section of a [release on GitHub](https://github.com/melanchall/drywetmidi/releases). The latest development version of bundles can be found in the _Artifacts_ section (the _Binaries_ artifact) of the latest successful run of the [Build CLI](https://github.com/melanchall/drywetmidi/actions/workflows/build-cli.yml?query=branch%3Adevelop+is%3Asuccess) workflow on GitHub Actions. Please note that you need to be signed in to GitHub to download artifacts. Also artifacts are kept only for a limited period of time, so please always take the latest run.
 

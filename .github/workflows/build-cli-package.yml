@@ -167,7 +167,7 @@ jobs:
                   exit 1
               }
 
-              $archivePath = Join-Path $bundlesDirectory "DryWetMIDI.$env:VERSION-cli-$rid.zip"
+              $archivePath = Join-Path $bundlesDirectory "DryWetMIDI.CLI.$env:VERSION-$rid.zip"
               python "$archiveScriptPath" "$publishDirectory" "$archivePath" "$executableName"
 
               if ($LASTEXITCODE -ne 0)
@@ -215,6 +215,8 @@ jobs:
     env:
       VERSION: ${{ needs.build-package.outputs.package-version }}
       EXECUTABLE_NAME: ${{ startsWith(matrix.rid, 'win-') && 'drywetmidi.exe' || 'drywetmidi' }}
+      # RID-specific tools are installed with a .cmd shim on Windows (and a symlink on other OSes)
+      TOOL_SHIM_NAME: ${{ startsWith(matrix.rid, 'win-') && 'drywetmidi.cmd' || 'drywetmidi' }}
     steps:
       - name: Checkout actions
         uses: actions/checkout@v4
@@ -256,7 +258,7 @@ jobs:
       - name: Extract bundle
         shell: pwsh
         run: |
-          $archivePath = "${{ runner.temp }}/Bundles/DryWetMIDI.$env:VERSION-cli-${{ matrix.rid }}.zip"
+          $archivePath = "${{ runner.temp }}/Bundles/DryWetMIDI.CLI.$env:VERSION-${{ matrix.rid }}.zip"
           $destinationPath = "${{ runner.temp }}/Bundle"
 
           if ($IsWindows)
@@ -275,7 +277,7 @@ jobs:
         shell: pwsh
         run: |
           $executables = @(
-              "${{ runner.temp }}/Tool/$env:EXECUTABLE_NAME",
+              "${{ runner.temp }}/Tool/$env:TOOL_SHIM_NAME",
               "${{ runner.temp }}/Bundle/$env:EXECUTABLE_NAME"
           )
 
@@ -316,7 +318,7 @@ jobs:
         shell: pwsh
         working-directory: ${{ runner.temp }}
         run: |
-          & "${{ runner.temp }}/Tool/$env:EXECUTABLE_NAME" check-api --non-interactive
+          & "${{ runner.temp }}/Tool/$env:TOOL_SHIM_NAME" check-api --non-interactive
           if ($LASTEXITCODE -ne 0)
           {
               exit $LASTEXITCODE
