@@ -82,7 +82,10 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
 
                 using (var inputEndpoint2 = InputEndpoint.GetByName(MidiEndpoints.A))
                 {
-                    ClassicAssert.Throws<NativeApiException>(() => inputEndpoint2.StartEventsListening());
+                    if (TestEnvironment.IsTestEndpointsMultiClientAccessEnabled)
+                        ClassicAssert.DoesNotThrow(() => inputEndpoint2.StartEventsListening(), "The second input endpoint could not start listening.");
+                    else
+                        ClassicAssert.Throws<NativeApiException>(() => inputEndpoint2.StartEventsListening(), "The second input endpoint started listening while the endpoint was in use.");
                 }
             }
         }
