@@ -10,6 +10,10 @@ on:
         required: false
         type: string
         default: ''
+  # TODO: temporary trigger to test the workflow on the branch, remove before merging
+  push:
+    branches:
+      - copilot/drywetmidi-cli
 
 concurrency:
   group: ${{ github.workflow }}

@@ -8,6 +8,8 @@ on:
     branches:
       - master
       - develop
+      # TODO: temporary trigger to test the workflow on the branch, remove before merging
+      - copilot/drywetmidi-cli
     paths:
       - 'DryWetMidi/**'
       - 'Utilities/**'
