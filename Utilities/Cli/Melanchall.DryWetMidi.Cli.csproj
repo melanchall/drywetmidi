@@ -31,12 +31,12 @@
     <Copyright>Copyright © Melanchall $([System.DateTime]::UtcNow.Year)</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>icon.png</PackageIcon>
+    <PackageIcon>icon-cli.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
-    <None Include="..\..\Resources\NuGet\icon.png" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\Resources\NuGet\icon-cli.png" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 
   <ItemGroup>
