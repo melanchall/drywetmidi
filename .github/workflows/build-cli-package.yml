@@ -249,7 +249,8 @@ jobs:
           NUGET_PACKAGES: ${{ runner.temp }}/NuGetCache/Packages
           NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}/NuGetCache/Http
         run: |
-          # Only the artifact feed is used so packages already published on nuget.org can't be installed instead
+          # Tool packages are mapped to the artifact feed only, so packages already published on nuget.org can't be installed instead.
+          # nuget.org is still needed for other packages, e.g. the SDK downloads Microsoft.NETCore.App.Host.<rid> on arm64 machines
           $configPath = "${{ runner.temp }}/NuGet.Config"
           @"
           <?xml version="1.0" encoding="utf-8"?>
@@ -257,7 +258,17 @@ jobs:
             <packageSources>
               <clear />
               <add key="Artifacts" value="${{ runner.temp }}/NuGetPackage" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
             </packageSources>
+            <packageSourceMapping>
+              <packageSource key="Artifacts">
+                <package pattern="$env:PACKAGE_ID" />
+                <package pattern="$env:PACKAGE_ID.*" />
+              </packageSource>
+              <packageSource key="nuget.org">
+                <package pattern="*" />
+              </packageSource>
+            </packageSourceMapping>
           </configuration>
           "@ | Set-Content -Path $configPath
 
