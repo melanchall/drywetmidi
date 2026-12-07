@@ -1,0 +1,41 @@
+name: Build CLI
+
+run-name: BuildCli_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'DryWetMidi/**'
+      - 'Utilities/**'
+      - 'Resources/Native/**'
+      - 'Resources/NuGet/**'
+      - 'Resources/Scripts/Copy native binaries locally.ps1'
+      - 'Melanchall.DryWetMidi.Native.targets'
+      - '.github/workflows/build-cli.yml'
+      - '.github/workflows/build-cli-package.yml'
+      - '.github/workflows/build-native-libs.yml'
+      - '.github/actions/copy-native-libraries/**'
+      - '.github/actions/setup-framework/**'
+      - '.github/actions/get-prerelease-number/**'
+      - '.github/actions/set-library-configuration-data/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-libs:
+    name: Build Native Libraries
+    uses: ./.github/workflows/build-native-libs.yml
+
+  build-package:
+    name: Build CLI Package
+    needs: build-native-libs
+    uses: ./.github/workflows/build-cli-package.yml

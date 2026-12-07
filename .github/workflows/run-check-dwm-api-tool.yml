@@ -13,7 +13,7 @@ on:
       - '.github/workflows/run-check-dwm-api-tool.yml'
       - '.github/workflows/build-native-libs.yml'
       - '.github/actions/**'
-      - 'Utilities/CheckDwmApi/**'
+      - 'Utilities/Cli/**'
       - 'Resources/Native/**'
 
 concurrency:
@@ -84,15 +84,15 @@ jobs:
         continue-on-error: false
         shell: pwsh
         run: |
-          $path = Resolve-Path 'Utilities/CheckDwmApi/Melanchall.CheckDwmApi.csproj'
-          dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:SolutionDir="${{ github.workspace }}/" -- -noninteractive -exitontaskfailure
+          $path = Resolve-Path 'Utilities/Cli/Melanchall.DryWetMidi.Cli.csproj'
+          dotnet run --project "$path" --configuration ${{ vars.BUILD_CONFIGURATION }} -p:SolutionDir="${{ github.workspace }}/" -- check-api --non-interactive --fail-on-task-failure
       
       - name: Upload CheckDwmApi report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: CheckDwmApiReport_${{ matrix.os }}_${{ matrix.framework }}_Attempt${{ github.run_attempt }}
-          path: CheckDwmApiReport.txt
+          path: DryWetMidiCheckApiReport.txt
           if-no-files-found: warn
       
       - name:  Collect logs

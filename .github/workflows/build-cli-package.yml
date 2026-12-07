@@ -1,0 +1,361 @@
+name: Build CLI Package
+
+on:
+  workflow_call:
+    inputs:
+      prerelease:
+        description: 'Build a prerelease version of the package'
+        required: false
+        type: boolean
+        default: false
+      prerelease-number:
+        description: 'Prerelease number; if empty, the next number is calculated from the versions published on NuGet'
+        required: false
+        type: string
+        default: ''
+    outputs:
+      package-version:
+        description: 'Version of the built package'
+        value: ${{ jobs.build-package.outputs.package-version }}
+
+env:
+  PACKAGE_ID: Melanchall.DryWetMidi.Cli
+  PROJECT_PATH: Utilities/Cli/Melanchall.DryWetMidi.Cli.csproj
+  RUNTIME_IDENTIFIERS: win-x64;win-arm64;osx-x64;osx-arm64;linux-x64;linux-arm64
+
+jobs:
+  build-package:
+    name: Build CLI Package
+    runs-on: windows-latest
+    outputs:
+      package-version: ${{ steps.package-version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get prerelease number
+        id: prerelease-number
+        if: inputs.prerelease
+        uses: ./.github/actions/get-prerelease-number
+        with:
+          package-id: ${{ env.PACKAGE_ID }}
+          library-version: ${{ vars.LIBRARY_VERSION }}
+          prerelease-number: ${{ inputs.prerelease-number }}
+
+      - name: Get package version
+        id: package-version
+        shell: pwsh
+        run: |
+          $version = "${{ vars.LIBRARY_VERSION }}"
+          if ("${{ inputs.prerelease }}" -eq "true")
+          {
+              $version = "$version-prerelease.${{ steps.prerelease-number.outputs.number }}"
+          }
+
+          Write-Host "Package version: $version"
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Set data for LibraryConfiguration
+        uses: ./.github/actions/set-library-configuration-data
+        with:
+          version: ${{ steps.package-version.outputs.version }}
+
+      - name: Copy native libraries locally
+        uses: ./.github/actions/copy-native-libraries
+        with:
+          wms-preview-package-name: ${{ vars.WMS_PREVIEW_PACKAGE_NAME }}
+
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+
+      - name: Create NuGet packages
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.package-version.outputs.version }}
+          RELEASE_NOTES: ${{ !inputs.prerelease && format('https://github.com/melanchall/drywetmidi/releases/tag/v{0}', vars.LIBRARY_VERSION) || '' }}
+        run: |
+          dotnet pack "$env:PROJECT_PATH" `
+            --configuration ${{ vars.BUILD_CONFIGURATION }} `
+            --output NuGetPackage `
+            -p:SolutionDir="${{ github.workspace }}/" `
+            -p:Version="$env:VERSION" `
+            -p:PackageReleaseNotes="$env:RELEASE_NOTES" `
+            -p:ContinuousIntegrationBuild=true `
+            -p:RepositoryBranch="${{ github.ref_name }}"
+
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+          $expectedPackages = @("$env:PACKAGE_ID.$env:VERSION.nupkg") + ("$env:RUNTIME_IDENTIFIERS".Split(';') | ForEach-Object { "$env:PACKAGE_ID.$_.$env:VERSION.nupkg" })
+          $actualPackages = @(Get-ChildItem -Path "NuGetPackage/*.nupkg" | ForEach-Object { $_.Name })
+          Write-Host "Created packages:"
+          $actualPackages | ForEach-Object { Write-Host "    $_" }
+
+          $missingPackages = @($expectedPackages | Where-Object { $actualPackages -notcontains $_ })
+          if ($missingPackages.Count -gt 0)
+          {
+              Write-Error "Following packages are missing: $($missingPackages -join ', ')"
+              exit 1
+          }
+
+      - name: Upload NuGet packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: NuGetPackage
+          path: NuGetPackage/*.nupkg
+          if-no-files-found: error
+
+      - name: Create bundles
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.package-version.outputs.version }}
+        run: |
+          # Python's zipfile is used to store Unix permissions so the executable
+          # can be run on macOS and Linux right after extracting without chmod
+          $archiveScript = @'
+          import os, sys, zipfile
+          source_directory, archive_path, executable_name = sys.argv[1:4]
+          with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as archive:
+              for root, _, files in os.walk(source_directory):
+                  for file_name in files:
+                      file_path = os.path.join(root, file_name)
+                      entry_name = os.path.relpath(file_path, source_directory).replace(os.sep, '/')
+                      entry = zipfile.ZipInfo.from_file(file_path, entry_name)
+                      entry.create_system = 3
+                      entry.external_attr = (0o100000 | (0o755 if entry_name == executable_name else 0o644)) << 16
+                      entry.compress_type = zipfile.ZIP_DEFLATED
+                      with open(file_path, 'rb') as file:
+                          archive.writestr(entry, file.read())
+          '@
+          $archiveScriptPath = Join-Path "${{ runner.temp }}" "archive.py"
+          Set-Content -Path $archiveScriptPath -Value $archiveScript
+
+          $bundlesDirectory = Join-Path "${{ runner.temp }}" "Bundles"
+          New-Item -ItemType Directory -Force -Path $bundlesDirectory | Out-Null
+
+          foreach ($rid in "$env:RUNTIME_IDENTIFIERS".Split(';'))
+          {
+              Write-Host "Publishing bundle for $rid..."
+              $publishDirectory = Join-Path "${{ runner.temp }}" "Publish/$rid"
+
+              dotnet publish "$env:PROJECT_PATH" `
+                --configuration ${{ vars.BUILD_CONFIGURATION }} `
+                --runtime $rid `
+                --output "$publishDirectory" `
+                -p:SolutionDir="${{ github.workspace }}/" `
+                -p:Version="$env:VERSION" `
+                -p:PublishSingleFile=true `
+                -p:ContinuousIntegrationBuild=true
+
+              if ($LASTEXITCODE -ne 0)
+              {
+                  exit $LASTEXITCODE
+              }
+
+              Get-ChildItem "$publishDirectory" -Include *.pdb,*.xml -Recurse | Remove-Item -Force
+
+              $executableName = if ($rid.StartsWith("win-")) { "drywetmidi.exe" } else { "drywetmidi" }
+              if (-not (Test-Path (Join-Path $publishDirectory $executableName)))
+              {
+                  Write-Error "Executable '$executableName' not found in '$publishDirectory'."
+                  exit 1
+              }
+
+              $archivePath = Join-Path $bundlesDirectory "DryWetMIDI.CLI.$env:VERSION-$rid.zip"
+              python "$archiveScriptPath" "$publishDirectory" "$archivePath" "$executableName"
+
+              if ($LASTEXITCODE -ne 0)
+              {
+                  exit $LASTEXITCODE
+              }
+
+              Write-Host "Bundle created: $archivePath"
+          }
+
+          Get-ChildItem $bundlesDirectory | Format-Table Name, Length
+
+      - name: Upload bundles
+        # Bundles are uploaded as a regular (zipped) artifact on purpose. Uploading them
+        # unzipped (archive: false) makes browsers (Chrome Safe Browsing) inspect
+        # unsigned executables inside the downloaded ZIP and block the download as dangerous
+        uses: actions/upload-artifact@v4
+        with:
+          name: Binaries
+          path: ${{ runner.temp }}/Bundles/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  test-package:
+    name: Test CLI Package (${{ matrix.rid }})
+    needs: build-package
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows-latest
+          - rid: win-arm64
+            os: windows-11-arm
+          - rid: osx-x64
+            os: macos-26-intel
+          - rid: osx-arm64
+            os: macos-latest
+          - rid: linux-x64
+            os: ubuntu-latest
+          - rid: linux-arm64
+            os: ubuntu-24.04-arm
+    env:
+      VERSION: ${{ needs.build-package.outputs.package-version }}
+      EXECUTABLE_NAME: ${{ startsWith(matrix.rid, 'win-') && 'drywetmidi.exe' || 'drywetmidi' }}
+      # RID-specific tools are installed with a .cmd shim on Windows (and a symlink on other OSes)
+      TOOL_SHIM_NAME: ${{ startsWith(matrix.rid, 'win-') && 'drywetmidi.cmd' || 'drywetmidi' }}
+    steps:
+      - name: Checkout actions
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/actions
+
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+
+      - name: Download NuGet packages
+        uses: actions/download-artifact@v4
+        with:
+          name: NuGetPackage
+          path: ${{ runner.temp }}/NuGetPackage
+
+      - name: Download bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: Binaries
+          path: ${{ runner.temp }}/Bundles
+
+      - name: Install tool
+        shell: pwsh
+        env:
+          # Empty caches guarantee the packages just built are installed rather than cached ones
+          NUGET_PACKAGES: ${{ runner.temp }}/NuGetCache/Packages
+          NUGET_HTTP_CACHE_PATH: ${{ runner.temp }}/NuGetCache/Http
+        run: |
+          # Tool packages are mapped to the artifact feed only, so packages already published on nuget.org can't be installed instead.
+          # nuget.org is still needed for other packages, e.g. the SDK downloads Microsoft.NETCore.App.Host.<rid> on arm64 machines
+          $configPath = "${{ runner.temp }}/NuGet.Config"
+          @"
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="Artifacts" value="${{ runner.temp }}/NuGetPackage" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+            </packageSources>
+            <packageSourceMapping>
+              <packageSource key="Artifacts">
+                <package pattern="$env:PACKAGE_ID" />
+                <package pattern="$env:PACKAGE_ID.*" />
+              </packageSource>
+              <packageSource key="nuget.org">
+                <package pattern="*" />
+              </packageSource>
+            </packageSourceMapping>
+          </configuration>
+          "@ | Set-Content -Path $configPath
+
+          dotnet tool install $env:PACKAGE_ID `
+            --tool-path "${{ runner.temp }}/Tool" `
+            --configfile $configPath `
+            --no-http-cache `
+            --version $env:VERSION
+
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+      - name: Extract bundle
+        shell: pwsh
+        run: |
+          $archivePath = "${{ runner.temp }}/Bundles/DryWetMIDI.CLI.$env:VERSION-${{ matrix.rid }}.zip"
+          $destinationPath = "${{ runner.temp }}/Bundle"
+
+          if ($IsWindows)
+          {
+              Expand-Archive -Path $archivePath -DestinationPath $destinationPath -Force
+          }
+          else
+          {
+              # unzip is used since it restores Unix permissions (the executable must be runnable without chmod)
+              unzip -o "$archivePath" -d "$destinationPath"
+          }
+
+          Get-ChildItem $destinationPath | Format-Table Name, Length
+
+      - name: Check tool and bundle
+        shell: pwsh
+        run: |
+          $executables = @(
+              "${{ runner.temp }}/Tool/$env:TOOL_SHIM_NAME",
+              "${{ runner.temp }}/Bundle/$env:EXECUTABLE_NAME"
+          )
+
+          foreach ($executable in $executables)
+          {
+              Write-Host "Checking '$executable'..."
+
+              $version = & $executable --version
+              if ($LASTEXITCODE -ne 0)
+              {
+                  Write-Error "Failed to get version."
+                  exit 1
+              }
+
+              Write-Host "Version: $version"
+              if (-not ("$version" -eq $env:VERSION -or "$version".StartsWith("$env:VERSION+")))
+              {
+                  Write-Error "Version '$version' doesn't match the expected one ($env:VERSION)."
+                  exit 1
+              }
+
+              foreach ($arguments in @(@("--help"), @("check-api", "--help"), @("send", "--help"), @("receive", "--help")))
+              {
+                  Write-Host "Running with '$($arguments -join ' ')'..."
+                  & $executable @arguments
+                  if ($LASTEXITCODE -ne 0)
+                  {
+                      Write-Error "Failed to run with '$($arguments -join ' ')'."
+                      exit 1
+                  }
+              }
+          }
+
+      - name: Run check-api
+        # The step checks that native libraries are packed correctly. Tasks may fail
+        # here due to lack of MIDI devices (on Windows), so the step doesn't fail on task failures;
+        # full checks are performed by the 'Run CheckDwmApi tool' workflow
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          & "${{ runner.temp }}/Tool/$env:TOOL_SHIM_NAME" check-api --non-interactive
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+      - name: Upload check-api report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CheckApiReport_${{ matrix.rid }}_Attempt${{ github.run_attempt }}
+          path: ${{ runner.temp }}/DryWetMidiCheckApiReport.txt
+          if-no-files-found: warn

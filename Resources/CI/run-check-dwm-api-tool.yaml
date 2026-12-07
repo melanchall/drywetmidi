@@ -11,7 +11,7 @@ trigger:
     - 'Resources/CI/Templates/step-create-ports-windows.yaml'
     - 'Resources/CI/Templates/job-build-package.yaml'
     - 'Resources/CI/Templates/step-setup-framework-variables.yaml'
-    - 'Resources/Utilities/CheckDwmApi/*'
+    - 'Utilities/Cli/*'
     - 'Resources/Native/*'
 
 pr: none
@@ -63,5 +63,5 @@ stages:
       timeoutInMinutes: 60
       inputs:
         command: 'run'
-        projects: 'Utilities/CheckDwmApi/Melanchall.CheckDwmApi.csproj'
-        arguments: '--configuration $(BuildConfiguration) -property:SolutionDir="$(Build.SourcesDirectory)/" -- -noninteractive -exitontaskfailure'
+        projects: 'Utilities/Cli/Melanchall.DryWetMidi.Cli.csproj'
+        arguments: '--configuration $(BuildConfiguration) -property:SolutionDir="$(Build.SourcesDirectory)/" -- check-api --non-interactive --fail-on-task-failure'

@@ -1,0 +1,80 @@
+name: 'Get Prerelease Number'
+description: 'Returns the specified prerelease number or calculates the next one from the versions of a package published on NuGet'
+
+inputs:
+  package-id:
+    description: 'NuGet package ID to get published versions of'
+    required: true
+  library-version:
+    description: 'Version (without prerelease suffix) to calculate the prerelease number for'
+    required: true
+  prerelease-number:
+    description: 'Prerelease number; if empty, the next number is calculated from the versions published on NuGet'
+    required: false
+    default: ''
+
+outputs:
+  number:
+    description: 'Prerelease number'
+    value: ${{ steps.prerelease-number.outputs.number }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Get prerelease number
+      id: prerelease-number
+      shell: pwsh
+      env:
+        PACKAGE_ID: ${{ inputs.package-id }}
+        LIBRARY_VERSION: ${{ inputs.library-version }}
+        PRERELEASE_NUMBER: ${{ inputs.prerelease-number }}
+      run: |
+        $prereleaseNumber = "$env:PRERELEASE_NUMBER"
+        if ($prereleaseNumber -ne "")
+        {
+            Write-Host "Prerelease number is specified explicitly: $prereleaseNumber"
+        }
+        else
+        {
+            $libraryVersion = "$env:LIBRARY_VERSION"
+            $packageIdLower = "$env:PACKAGE_ID".ToLowerInvariant()
+            $versionsUri = "https://api.nuget.org/v3-flatcontainer/$packageIdLower/index.json"
+            Write-Host "Getting published versions of $env:PACKAGE_ID from $versionsUri..."
+
+            try
+            {
+                $versions = (Invoke-RestMethod -Uri $versionsUri).versions
+            }
+            catch
+            {
+                if ($_.Exception.Response.StatusCode.value__ -ne 404)
+                {
+                    throw
+                }
+
+                $versions = @()
+            }
+
+            $maxPrereleaseNumber = 0
+            $prereleaseVersionPattern = "^$([regex]::Escape($libraryVersion))-prerelease\.?(\d+)$"
+
+            foreach ($version in $versions)
+            {
+                if ($version -match $prereleaseVersionPattern)
+                {
+                    $maxPrereleaseNumber = [Math]::Max($maxPrereleaseNumber, [int]$Matches[1])
+                }
+            }
+
+            Write-Host "Max published prerelease number for $libraryVersion is $maxPrereleaseNumber"
+            $prereleaseNumber = $maxPrereleaseNumber + 1
+        }
+
+        if ($prereleaseNumber -notmatch '^\d+$')
+        {
+            Write-Error "Prerelease number must be a non-negative integer: '$prereleaseNumber'"
+            exit 1
+        }
+
+        Write-Host "Prerelease number is $prereleaseNumber"
+        "number=$prereleaseNumber" >> $env:GITHUB_OUTPUT

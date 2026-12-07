@@ -1,0 +1,41 @@
+name: 'Set LibraryConfiguration Data'
+description: 'Inlines version and commit ID into the LibraryConfiguration class of the library'
+
+inputs:
+  version:
+    description: 'Version of the library'
+    required: true
+  commit-id:
+    description: 'ID of the commit the library is built from'
+    required: false
+    default: ${{ github.sha }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set data for LibraryConfiguration
+      shell: pwsh
+      env:
+        VERSION: ${{ inputs.version }}
+        COMMIT_ID: ${{ inputs.commit-id }}
+      run: |
+        Write-Host "Version is '$env:VERSION'"
+
+        $libraryConfigurationFilePath = Resolve-Path "DryWetMidi/Configuration/LibraryConfiguration.cs"
+
+        Write-Host "Loading LibraryConfiguration content from '$libraryConfigurationFilePath'..."
+        $content = Get-Content -Path $libraryConfigurationFilePath -Raw
+
+        Write-Host "Setting version..."
+        $content = $content -replace 'Version = UnofficialReleaseMarker', "Version = `"$env:VERSION`""
+
+        Write-Host "Setting commit ID..."
+        $content = $content -replace 'CommitId = UnofficialReleaseMarker', "CommitId = `"$env:COMMIT_ID`""
+
+        Write-Host "Printing file content:"
+        Write-Host "$content"
+
+        Write-Host "Writing content back..."
+        Set-Content -Path $libraryConfigurationFilePath -Value $content -NoNewline
+
+        Write-Host "Version successfully inlined."

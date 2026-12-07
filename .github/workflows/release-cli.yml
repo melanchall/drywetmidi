@@ -1,0 +1,35 @@
+name: Release CLI
+
+run-name: ReleaseCli_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-run-id:
+        description: 'Run ID of "Build CLI" (leave empty to use the latest successful run on the selected branch)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  release:
+    name: Release CLI
+    uses: ./.github/workflows/release-package.yml
+    secrets: inherit
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    with:
+      build-workflow: build-cli.yml
+      build-run-id: ${{ inputs.build-run-id }}
+      package-id: Melanchall.DryWetMidi.Cli
+      check-prerelease: false

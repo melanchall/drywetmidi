@@ -1,0 +1,32 @@
+name: Build CLI prerelease
+
+run-name: BuildCli_PreRelease_${{ github.ref_name }}_${{ vars.LIBRARY_VERSION }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease-number:
+        description: 'Prerelease number (leave empty to use the next number after the ones published on NuGet)'
+        required: false
+        type: string
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-native-libs:
+    name: Build Native Libraries
+    uses: ./.github/workflows/build-native-libs.yml
+
+  build-package:
+    name: Build CLI Package
+    needs: build-native-libs
+    uses: ./.github/workflows/build-cli-package.yml
+    with:
+      prerelease: true
+      prerelease-number: ${{ inputs.prerelease-number }}
