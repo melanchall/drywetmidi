@@ -46,25 +46,39 @@ The native library requires the [Microsoft Visual C++ Redistributable](https://l
 DryWetMIDI uses one of two native MIDI APIs on Windows:
 
 * **Windows MIDI Services** – used if all the following conditions are met:
-  * Windows 11 version 25H2 (build 26200) or later is installed;
+  * Windows 11 version 25H2 (build 26200) or later is installed (see Microsoft's [minimum system requirements](https://microsoft.github.io/MIDI/kb/minimum-requirements/));
   * Windows MIDI Services is installed, its service is available and the system is not in the legacy or hybrid legacy API mode (see [How to change API mode](https://microsoft.github.io/MIDI/kb/how-to-change-api-mode/));
   * [`UseWindowsMidiServices`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.UseWindowsMidiServices) is set to `true` (the default value).
 * **WinMM** – used in all other cases.
 
 You can find out why Windows MIDI Services is not used via the [`WindowsMidiServicesStatus`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.WindowsMidiServicesStatus) property.
 
+Microsoft's minimum requirements do not specify a separate KB update required for the Windows MIDI Services API beyond Windows 11 25H2 or later. Keep Windows up to date, since fixes and features can be delivered through Windows Update. For example, [KB5095093](https://microsoft.github.io/MIDI/kb/how-to-change-api-mode/) introduced the ability to switch API modes through a controlled rollout; it is not stated as a prerequisite for using the API.
+
+If you encounter problems with the newer Windows MIDI Services API, you can have DryWetMIDI use the established WinMM API instead. Set the property before the first use of any library API that requires the native MIDI API:
+
+```csharp
+LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = false;
+```
+
+This switches DryWetMIDI's API, not the system-wide MIDI mode. The virtual device and endpoints watcher APIs will be unavailable, but multi-client access can still work through WinMM when Windows MIDI Services handles the legacy API (see the table below).
+
+The optional **Tools** package from the [Microsoft MIDI releases](https://github.com/microsoft/MIDI/releases) contains utilities such as `midi.exe`, which can help diagnose Windows MIDI Services and MIDI setup problems. Expand the release's **Assets** and choose the Tools installer for your Windows architecture (x64 or ARM64). Follow the release notes for installation and compatibility instructions.
+
 The following table shows what API can be used depending on the Windows version:
 
 | API | Windows 8.1, Windows 10, Windows 11 before 25H2 | Windows 11 25H2 and later (WinMM) | Windows 11 25H2 and later (Windows MIDI Services) |
 | --- | :---: | :---: | :---: |
-| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✔️ | ✔️ | ✔️ |
-| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✔️ | ✔️ | ✔️ |
-| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ❌ | ❌ | ✔️ <sup>1</sup> |
-| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ❌ | ❌ | ✔️ |
-| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✔️ | ✔️ | ✔️ |
-| Access to an endpoint by multiple clients | ❌ | ❌ | ✔️ |
+| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✅ | ✅ | ✅ |
+| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✅ | ✅ | ✅ |
+| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ❌ | ❌ | ✅ <sup>1</sup> |
+| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ❌ | ❌ | ✅ |
+| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✅ | ✅ | ✅ |
+| Access to an endpoint by multiple clients | Conditional <sup>2</sup> | Conditional <sup>2</sup> | ✅ |
 
-<sup>1</sup> The basic loopback transport of Windows MIDI Services must be available.
+<sup>1</sup> The Basic MIDI 1.0 Loopback transport of Windows MIDI Services must be available. If it is missing, expand the **Assets** of a suitable release on the [Microsoft MIDI releases page](https://github.com/microsoft/MIDI/releases), download the **Transports** installer for your Windows architecture (x64 or ARM64), and follow the release notes to install it. The package may contain preview transports.
+
+<sup>2</sup> Multi-client access can work when Windows MIDI Services handles WinMM requests; it depends on the system MIDI mode and endpoint. DryWetMIDI's [`IsEndpointsMultiClientAccessAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsMultiClientAccessAvailable*) currently returns `false` when DryWetMIDI uses WinMM, even if the underlying system provides multi-client access.
 
 Windows Server follows the same rules as the Windows client version with the same build number. For example, Windows Server 2025 (build 26100) is below build 26200, so only WinMM is used there.
 
@@ -74,9 +88,9 @@ DryWetMIDI uses Core MIDI on macOS. All the Multimedia API is available on all s
 
 | API | macOS 10.15 and later (x64), macOS 11 and later (ARM64) |
 | --- | :---: |
-| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✔️ |
-| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✔️ |
-| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ✔️ |
-| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ✔️ |
-| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✔️ |
-| Access to an endpoint by multiple clients | ✔️ |
+| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✅ |
+| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✅ |
+| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ✅ |
+| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ✅ |
+| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✅ |
+| Access to an endpoint by multiple clients | ✅ |
