@@ -444,26 +444,24 @@ API_EXPORT bool API_CALL IsDevicesWatcherApiAvailable(Configuration* configurati
 API_EXPORT bool API_CALL IsEndpointsMultiClientAccessAvailable_Win()
 {
     constexpr auto driversKey = L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Drivers32";
-    constexpr DWORD fullWindowsMidiServicesMode = 0;
+    constexpr DWORD legacyMidiMode = 1;
+    constexpr DWORD hybridLegacyMidiMode = 2;
     constexpr DWORD transferComplete = 1;
     constexpr DWORD registryFlags = RRF_RT_REG_DWORD | RRF_SUBKEY_WOW6464KEY;
 
-    DWORD apiMode = fullWindowsMidiServicesMode;
+    DWORD apiMode = 0;
     DWORD valueSize = sizeof(apiMode);
-    const auto apiModeResult = RegGetValueW(
+
+    // As in Windows MIDI Services itself, a missing or unreadable mode value selects full mode.
+    if (RegGetValueW(
         HKEY_LOCAL_MACHINE,
         driversKey,
         L"UseLegacyMidi",
         registryFlags,
         nullptr,
         &apiMode,
-        &valueSize);
-
-    // A missing mode value selects full Windows MIDI Services mode.
-    if (apiModeResult != ERROR_SUCCESS && apiModeResult != ERROR_FILE_NOT_FOUND)
-        return false;
-
-    if (apiMode != fullWindowsMidiServicesMode)
+        &valueSize) == ERROR_SUCCESS &&
+        (apiMode == legacyMidiMode || apiMode == hybridLegacyMidiMode))
         return false;
 
     DWORD transferState = 0;
@@ -481,15 +479,38 @@ API_EXPORT bool API_CALL IsEndpointsMultiClientAccessAvailable_Win()
 
     wchar_t midiDriver[MAX_PATH]{};
     valueSize = sizeof(midiDriver);
-    return RegGetValueW(
+    if (RegGetValueW(
         HKEY_LOCAL_MACHINE,
         driversKey,
         L"midi1",
         RRF_RT_REG_SZ | RRF_SUBKEY_WOW6464KEY,
         nullptr,
         midiDriver,
-        &valueSize) == ERROR_SUCCESS &&
-        _wcsicmp(midiDriver, L"wdmaud2.drv") == 0;
+        &valueSize) != ERROR_SUCCESS ||
+        _wcsicmp(midiDriver, L"wdmaud2.drv") != 0)
+        return false;
+
+    using unique_service_handle = std::unique_ptr<std::remove_pointer_t<SC_HANDLE>, decltype(&CloseServiceHandle)>;
+
+    const unique_service_handle serviceManager{ OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT), &CloseServiceHandle };
+    if (!serviceManager)
+        return false;
+
+    const unique_service_handle midiService{ OpenServiceW(serviceManager.get(), L"midisrv", SERVICE_QUERY_CONFIG), &CloseServiceHandle };
+    if (!midiService)
+        return false;
+
+    DWORD bytesNeeded = 0;
+    QueryServiceConfigW(midiService.get(), nullptr, 0, &bytesNeeded);
+    if (bytesNeeded == 0)
+        return false;
+
+    std::vector<BYTE> serviceConfigBuffer(bytesNeeded);
+    const auto serviceConfig = reinterpret_cast<QUERY_SERVICE_CONFIGW*>(serviceConfigBuffer.data());
+    if (!QueryServiceConfigW(midiService.get(), serviceConfig, bytesNeeded, &bytesNeeded))
+        return false;
+
+    return serviceConfig->dwStartType != SERVICE_DISABLED;
 }
 
 API_EXPORT CONFIGURATION_WMS_STATUS API_CALL GetWmsStatus_Win(Configuration* configuration)

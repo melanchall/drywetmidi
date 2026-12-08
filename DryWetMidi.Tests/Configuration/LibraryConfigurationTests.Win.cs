@@ -40,28 +40,20 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
         [NativeApiRequired]
         [WinOnly]
         [Test]
-        public void IsEndpointsMultiClientAccessAvailable_Win_LegacySystem([Values] bool useWms)
+        public void IsEndpointsMultiClientAccessAvailable_Win_MatchesTestEnvironment([Values] bool useWms)
         {
-            const int windows11Version24H2BuildNumber = 26100;
             var oldUseWms = ResetEnvironment();
 
             try
             {
-                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = true;
-
-                var wmsStatus = LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus;
-                var isOlderWindows = Environment.OSVersion.Version.Build < windows11Version24H2BuildNumber;
-                if (!isOlderWindows &&
-                    wmsStatus != WindowsMidiServicesStatus.LegacyApiMode &&
-                    wmsStatus != WindowsMidiServicesStatus.HybridLegacyApiMode)
-                    Assert.Ignore("The system is not using the legacy MIDI stack.");
-
-                ResetEnvironment();
                 LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
 
                 var isMultiClientAccessAvailable = LibraryConfiguration.IsEndpointsMultiClientAccessAvailable();
 
-                ClassicAssert.IsFalse(isMultiClientAccessAvailable, "Multi-client access is available on a legacy MIDI system.");
+                ClassicAssert.AreEqual(
+                    TestEnvironment.IsTestEndpointsMultiClientAccessEnabled,
+                    isMultiClientAccessAvailable,
+                    $"Endpoints multi-client access availability doesn't match the {TestEnvironment.TestEndpointsMultiClientAccessEnvironmentVariableName} environment variable.");
             }
             finally
             {
