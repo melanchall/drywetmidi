@@ -42,6 +42,9 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
         [Test]
         public void IsEndpointsMultiClientAccessAvailable_Win_MatchesTestEnvironment([Values] bool useWms)
         {
+            if (!TestEnvironment.IsTestEndpointsMultiClientAccessSpecified)
+                Assert.Ignore($"Expected endpoints multi-client access availability is not specified via the {TestEnvironment.TestEndpointsMultiClientAccessEnvironmentVariableName} environment variable.");
+
             var oldUseWms = ResetEnvironment();
 
             try

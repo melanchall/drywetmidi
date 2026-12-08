@@ -26,7 +26,8 @@ The API is backed by native libraries shipped with the NuGet package for the fol
 
 | OS | Architectures | Minimum version | Native MIDI API |
 | -- | ------------- | --------------- | --------------- |
-| Windows | x64, ARM64 | Windows 8.1 / Windows Server 2012 R2 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
+| Windows | x64 | Windows 8.1 / Windows Server 2012 R2 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
+| Windows | ARM64 | Windows 11 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
 | macOS | x64 (Intel) | macOS 10.15 | Core MIDI |
 | macOS | ARM64 (Apple silicon) | macOS 11 | Core MIDI |
 
@@ -76,7 +77,7 @@ The following table shows what API can be used depending on the Windows version:
 
 <sup>1</sup> The Basic MIDI 1.0 Loopback transport of Windows MIDI Services must be available. If it is missing, expand the **Assets** of a suitable release on the [Microsoft MIDI releases page](https://github.com/microsoft/MIDI/releases), download the **Transports** installer for your Windows architecture (x64 or ARM64), and follow the release notes to install it. The package may contain preview transports.
 
-<sup>2</sup> Multi-client access is available when Windows MIDI Services handles WinMM requests, including on WMS-enabled Windows 11 24H2 systems. It is unavailable in the system-wide legacy and hybrid API modes, and when the MIDI service (`midisrv`) is disabled. [`IsEndpointsMultiClientAccessAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsMultiClientAccessAvailable*) checks this system capability independently of the [`UseWindowsMidiServices`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.UseWindowsMidiServices) setting.
+<sup>2</sup> Multi-client access is available when Windows MIDI Services handles WinMM requests, including on WMS-enabled Windows 11 24H2 systems. It is unavailable in the system-wide legacy and hybrid API modes, and when the MIDI service (`midisrv`) is disabled. [`IsEndpointsMultiClientAccessAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsMultiClientAccessAvailable*) returns `true` if DryWetMIDI uses Windows MIDI Services; otherwise, it checks whether Windows MIDI Services handles WinMM requests, independently of the [`UseWindowsMidiServices`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.UseWindowsMidiServices) setting.
 
 Windows Server follows the same rules as the Windows client version with the same build number. For example, Windows Server 2025 (build 26100) is below build 26200, so only WinMM is used there.
 
