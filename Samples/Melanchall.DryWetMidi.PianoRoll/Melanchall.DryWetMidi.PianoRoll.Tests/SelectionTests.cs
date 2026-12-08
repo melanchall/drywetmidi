@@ -337,7 +337,9 @@ public class SelectionTests
 
             var expectedCount = merge ? (selectNotes ? 2 : 1) : (selectNotes ? 5 : 6);
             Assert.Equal(expectedCount, owner.Notes.NotesForUi.Count);
-            Assert.Equal(expectedCount, owner.MediaCenter.NotesForPlayback.Count);
+            var playbackNotes = owner.MediaCenter.NotesForPlayback.OfType<Note>().ToArray();
+            Assert.Equal(expectedCount, playbackNotes.Length);
+            Assert.All(owner.Notes.NotesForUi, note => Assert.Contains(note.InteractionNote, playbackNotes));
             Assert.DoesNotContain(first, owner.Notes.NotesForUi);
             Assert.DoesNotContain(second, owner.Notes.NotesForUi);
             if (selectNotes)
@@ -358,6 +360,8 @@ public class SelectionTests
                     owner.Notes.NotesForUi.Single(n => n.X == 100).Width);
             else
                 Assert.All(owner.Notes.NotesForUi.Where(n => n != unselected), note => Assert.Equal(50, note.Width));
+
+            return true;
         }, CancellationToken.None);
 
     [Theory]
@@ -397,6 +401,8 @@ public class SelectionTests
             }
             Assert.All(owner.Notes.NotesForUi.Where(n => n != second),
                 note => Assert.Equal(0, note.InteractionNote.Time % 100));
+
+            return true;
         }, CancellationToken.None);
 
     private static NoteViewModel AddNote(MainWindowViewModel owner, double x, int row)

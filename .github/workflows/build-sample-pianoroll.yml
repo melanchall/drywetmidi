@@ -59,8 +59,8 @@ jobs:
             os: ubuntu-24.04-arm
     env:
       EXECUTABLE_NAME: ${{ startsWith(matrix.rid, 'win-') && 'Melanchall.DryWetMidi.PianoRoll.exe' || 'Melanchall.DryWetMidi.PianoRoll' }}
-      PUBLISH_DIRECTORY: ${{ github.workspace }}/../Publish
-      OUTPUT_DIRECTORY: ${{ github.workspace }}/../Output
+      PUBLISH_DIRECTORY: ${{ github.workspace }}/Publish
+      OUTPUT_DIRECTORY: ${{ github.workspace }}/Output
     steps:
       - name: Checkout
         uses: actions/checkout@v4
