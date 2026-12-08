@@ -1,0 +1,329 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.VisualTree;
+using Melanchall.DryWetMidi.Interaction;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Melanchall.DryWetMidi.PianoRoll
+{
+    public class NoteControl : Control
+    {
+        public static readonly StyledProperty<IBrush?> FillProperty =
+            AvaloniaProperty.Register<NoteControl, IBrush?>(nameof(Fill));
+        public static readonly StyledProperty<IBrush> BorderBrushProperty =
+            AvaloniaProperty.Register<NoteControl, IBrush>(nameof(BorderBrush), Brushes.Black);
+        public static readonly StyledProperty<double> ZoomLevelYProperty =
+            AvaloniaProperty.Register<NoteControl, double>(nameof(ZoomLevelY), 1);
+        public static readonly StyledProperty<double> ZoomLevelXProperty =
+            AvaloniaProperty.Register<NoteControl, double>(nameof(ZoomLevelX), 1);
+        public static readonly StyledProperty<bool> IsSelectedProperty =
+            AvaloniaProperty.Register<NoteControl, bool>(nameof(IsSelected));
+        public static readonly StyledProperty<double> NoteYProperty =
+            AvaloniaProperty.Register<NoteControl, double>(nameof(NoteY), -1);
+
+        public IBrush? Fill { get => GetValue(FillProperty); set => SetValue(FillProperty, value); }
+        public IBrush BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
+        public double ZoomLevelY { get => GetValue(ZoomLevelYProperty); set => SetValue(ZoomLevelYProperty, value); }
+        public double ZoomLevelX { get => GetValue(ZoomLevelXProperty); set => SetValue(ZoomLevelXProperty, value); }
+        public bool IsSelected { get => GetValue(IsSelectedProperty); set => SetValue(IsSelectedProperty, value); }
+        public double NoteY { get => GetValue(NoteYProperty); set => SetValue(NoteYProperty, value); }
+
+        private enum DragMode { None, ResizingLeft, ResizingRight, Moving }
+        private DragMode _dragMode;
+        private Point _dragStartCanvas;
+        private double _startLeft, _startTop, _startWidth;
+        private double _previewLeft, _previewTop, _previewWidth;
+        private Canvas? _canvas;
+        private NoteViewModel? _dragNote;
+        private IPointer? _pointer;
+        private ITransform? _originalTransform;
+        private (NoteViewModel Note, double Left, int Row, double Width, NoteControl? Control, ITransform? Transform)[]? _moveNotes;
+        private bool _pointerMoved;
+
+        static NoteControl()
+        {
+            FocusableProperty.OverrideDefaultValue<NoteControl>(true);
+            AffectsRender<NoteControl>(ZoomLevelYProperty, ZoomLevelXProperty, FillProperty, BorderBrushProperty, IsSelectedProperty, NoteYProperty);
+        }
+
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            base.OnPointerPressed(e);
+            if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed ||
+                DataContext is not NoteViewModel note ||
+                note.PianoRollOperations is not MainWindowViewModel owner)
+                return;
+            var canvas = this.GetVisualAncestors().OfType<Canvas>().FirstOrDefault();
+            if (canvas == null || _dragMode != DragMode.None)
+                return;
+            Focus();
+            e.Handled = true;
+            if (e.KeyModifiers.HasFlag(KeyModifiers.Control))
+            {
+                owner.NotesSelectionManager.ToggleNote(note);
+                return;
+            }
+            var x = e.GetPosition(this).X;
+            var mode = IsLeftZone(x) ? DragMode.ResizingLeft :
+                IsRightZone(x) ? DragMode.ResizingRight : DragMode.Moving;
+            if (!note.IsSelected || mode != DragMode.Moving)
+                owner.NotesSelectionManager.SelectSingleNote(note);
+            if (mode == DragMode.Moving)
+            {
+                var items = this.GetVisualAncestors().OfType<ItemsControl>().FirstOrDefault();
+                var controls = items?.GetVisualDescendants().OfType<NoteControl>()
+                    .Where(c => c.DataContext is NoteViewModel)
+                    .ToDictionary(c => (NoteViewModel)c.DataContext!) ?? new Dictionary<NoteViewModel, NoteControl>();
+                _moveNotes = owner.NotesSelectionManager.SelectedNotes.Select(n =>
+                {
+                    controls.TryGetValue(n, out var control);
+                    return (n, n.X, n.Row, n.Width, control, control?.RenderTransform);
+                }).ToArray();
+            }
+            _canvas = canvas;
+            _dragNote = note;
+            _dragMode = mode;
+            _dragStartCanvas = e.GetPosition(canvas);
+            _startLeft = _previewLeft = note.X;
+            _startTop = _previewTop = note.Y;
+            _startWidth = _previewWidth = note.Width;
+            _originalTransform = RenderTransform;
+            _pointerMoved = false;
+            _pointer = e.Pointer;
+            e.Pointer.Capture(this);
+            Cursor = new Cursor(mode == DragMode.Moving ? StandardCursorType.SizeAll : StandardCursorType.SizeWestEast);
+        }
+
+        protected override void OnPointerMoved(PointerEventArgs e)
+        {
+            base.OnPointerMoved(e);
+            if (_dragMode == DragMode.None)
+            {
+                Cursor = new Cursor(IsLeftZone(e.GetPosition(this).X) || IsRightZone(e.GetPosition(this).X)
+                    ? StandardCursorType.SizeWestEast : StandardCursorType.SizeAll);
+                return;
+            }
+            if (!ReferenceEquals(e.Pointer, _pointer) || _canvas == null)
+                return;
+            ApplyDrag(e.GetPosition(_canvas), e.KeyModifiers);
+            e.Handled = true;
+        }
+
+        private void ApplyDrag(Point point, KeyModifiers modifiers)
+        {
+            if (_dragNote?.PianoRollOperations is not MainWindowViewModel owner)
+                return;
+            var dx = point.X - _dragStartCanvas.X;
+            _pointerMoved |= point != _dragStartCanvas;
+            double Snap(double value) => modifiers.HasFlag(KeyModifiers.Shift)
+                ? Math.Max(0, value) : owner.SnapX(Math.Max(0, value), out _);
+            var left = _previewLeft;
+            var top = _previewTop;
+            var width = _previewWidth;
+            switch (_dragMode)
+            {
+                case DragMode.ResizingLeft:
+                    left = Snap(_startLeft + dx);
+                    width = _startLeft + _startWidth - left;
+                    break;
+                case DragMode.ResizingRight:
+                    width = Snap(_startLeft + _startWidth + dx) - _startLeft;
+                    break;
+                case DragMode.Moving:
+                    left = Snap(_startLeft + dx);
+                    var row = Math.Clamp((int)Math.Round((_startTop + point.Y - _dragStartCanvas.Y) /
+                        PianoRollCoordinates.RowHeight), 0, PianoRollCoordinates.TotalRows - 1);
+                    if (_moveNotes is { Length: > 1 })
+                    {
+                        var minimumLeft = _startLeft - _moveNotes.Min(n => n.Left);
+                        var maximumLeft = _startLeft + Math.Max(0,
+                            owner.ProjectWidth - _moveNotes.Max(n => n.Left + n.Width));
+                        if (left < minimumLeft)
+                        {
+                            left = minimumLeft;
+                            if (owner.IsSnappingEnabled && !modifiers.HasFlag(KeyModifiers.Shift))
+                            {
+                                var minimumTime = owner.XToTime(minimumLeft, TimeType.Metric);
+                                left = Math.Min(_startLeft, owner.TimeToX(minimumTime.Round(
+                                    TimeSpanRoundingPolicy.RoundUp, (MidiTimeSpan)0, owner.GridStepSize, owner.TempoMap)));
+                            }
+                        }
+                        else if (left > maximumLeft)
+                        {
+                            left = maximumLeft;
+                            if (owner.IsSnappingEnabled && !modifiers.HasFlag(KeyModifiers.Shift))
+                            {
+                                var maximumTime = owner.XToTime(maximumLeft, TimeType.Metric);
+                                left = Math.Max(_startLeft, owner.TimeToX(maximumTime.Round(
+                                    TimeSpanRoundingPolicy.RoundDown, (MidiTimeSpan)0, owner.GridStepSize, owner.TempoMap)));
+                            }
+                        }
+                        var startRow = (int)(_startTop / PianoRollCoordinates.RowHeight);
+                        var rowDelta = Math.Clamp(row - startRow, -_moveNotes.Min(n => n.Row),
+                            PianoRollCoordinates.TotalRows - 1 - _moveNotes.Max(n => n.Row));
+                        row = startRow + rowDelta;
+                    }
+                    top = row * PianoRollCoordinates.RowHeight;
+                    break;
+            }
+            // Rejected candidates must not replace the last accepted geometry or snap.
+            var minimumWidth = _dragMode == DragMode.Moving ? 1 :
+                Math.Min(_startWidth, PianoRollCoordinates.MinNoteWidth);
+            if (!double.IsFinite(left) || !double.IsFinite(width) || width < minimumWidth)
+                return;
+            if ((_previewTop == 0) != (top == 0))
+                InvalidateVisual();
+            _previewLeft = left;
+            _previewTop = top;
+            _previewWidth = width;
+            SetCurrentValue(WidthProperty, width);
+            RenderTransform = new TranslateTransform(left - _startLeft, top - _startTop);
+            if (_dragMode == DragMode.Moving && _moveNotes != null)
+            {
+                foreach (var item in _moveNotes)
+                {
+                    if (item.Control != null && item.Control != this)
+                        item.Control.RenderTransform = new TranslateTransform(left - _startLeft, top - _startTop);
+                }
+            }
+        }
+
+        protected override void OnPointerReleased(PointerReleasedEventArgs e)
+        {
+            base.OnPointerReleased(e);
+            if (_dragMode == DragMode.None || !ReferenceEquals(e.Pointer, _pointer))
+                return;
+            try
+            {
+                if (_canvas != null && (_pointerMoved || e.GetPosition(_canvas) != _dragStartCanvas))
+                    ApplyDrag(e.GetPosition(_canvas), e.KeyModifiers);
+                var note = _dragNote!;
+                if (note.PianoRollOperations is MainWindowViewModel owner &&
+                    owner.Notes.NotesForUi.Contains(note))
+                {
+                    if (!_pointerMoved && _dragMode == DragMode.Moving)
+                        owner.NotesSelectionManager.SelectSingleNote(note);
+                    else if (_dragMode == DragMode.Moving && _moveNotes != null)
+                    {
+                        var dx = _previewLeft - _startLeft;
+                        var rowDelta = (int)((_previewTop - _startTop) / PianoRollCoordinates.RowHeight);
+                        if (dx != 0 || rowDelta != 0)
+                        {
+                            foreach (var item in _moveNotes.Where(item => owner.Notes.NotesForUi.Contains(item.Note)))
+                                owner.ChangeNote(item.Note, n =>
+                                {
+                                    n.Time = owner.XToTime(item.Left + dx, TimeType.Metric);
+                                    n.Length = owner.WidthToLength(item.Left + dx, item.Width, TimeType.Metric);
+                                    n.Row = item.Row + rowDelta;
+                                    return true;
+                                });
+                        }
+                    }
+                    else if (_previewLeft != _startLeft || _previewTop != _startTop || _previewWidth != _startWidth)
+                        owner.ChangeNote(note, n =>
+                        {
+                            n.Time = owner.XToTime(_previewLeft, TimeType.Metric);
+                            n.Length = owner.WidthToLength(_previewLeft, _previewWidth, TimeType.Metric);
+                            n.Note = owner.GetNote(_previewTop);
+                            return true;
+                        });
+                }
+            }
+            finally
+            {
+                EndDrag();
+            }
+            e.Handled = true;
+        }
+
+        private void EndDrag()
+        {
+            if (_dragMode == DragMode.None)
+                return;
+            _dragMode = DragMode.None;
+            InvalidateVisual();
+            RenderTransform = _originalTransform;
+            if (_moveNotes != null)
+            {
+                foreach (var item in _moveNotes)
+                {
+                    if (item.Control != null && item.Control != this &&
+                        ReferenceEquals(item.Control.DataContext, item.Note))
+                        item.Control.RenderTransform = item.Transform;
+                }
+                _moveNotes = null;
+            }
+            SetCurrentValue(WidthProperty, (DataContext as NoteViewModel)?.Width ?? _startWidth);
+            _dragNote = null;
+            _canvas = null;
+            var pointer = _pointer;
+            _pointer = null;
+            if (ReferenceEquals(pointer?.Captured, this))
+                pointer.Capture(null);
+            Cursor = null;
+        }
+
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            EndDrag();
+            base.OnPointerCaptureLost(e);
+        }
+
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape && _dragMode != DragMode.None)
+            {
+                EndDrag();
+                e.Handled = true;
+            }
+            base.OnKeyDown(e);
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            EndDrag();
+            base.OnDetachedFromVisualTree(e);
+        }
+
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            if (change.Property == DataContextProperty)
+                EndDrag();
+            base.OnPropertyChanged(change);
+        }
+
+        protected override void OnPointerExited(PointerEventArgs e)
+        {
+            if (_dragMode == DragMode.None)
+                Cursor = null;
+            base.OnPointerExited(e);
+        }
+
+        private double SafeZoomX => double.IsFinite(ZoomLevelX) && ZoomLevelX > 0 ? ZoomLevelX : 1;
+        private bool IsLeftZone(double x) => x <= 5 / SafeZoomX;
+        private bool IsRightZone(double x) => x >= Bounds.Width - 5 / SafeZoomX;
+
+        public override void Render(DrawingContext context)
+        {
+            base.Render(context);
+            var width = Bounds.Width;
+            var height = Bounds.Height;
+            var borderX = Math.Min(width, 2 / SafeZoomX);
+            var zoomY = double.IsFinite(ZoomLevelY) && ZoomLevelY > 0 ? ZoomLevelY : 1;
+            var borderY = Math.Min(height, 2 / zoomY);
+            context.FillRectangle(Fill, new Rect(Bounds.Size));
+            // The ruler divider already forms the top edge of the first row.
+            if ((_dragMode == DragMode.None ? NoteY : _previewTop) != 0)
+                context.FillRectangle(BorderBrush, new Rect(0, 0, width, borderY));
+            context.FillRectangle(BorderBrush, new Rect(0, height - borderY, width, borderY));
+            context.FillRectangle(BorderBrush, new Rect(0, 0, borderX, height));
+            context.FillRectangle(BorderBrush, new Rect(width - borderX, 0, borderX, height));
+            if (IsSelected)
+                context.FillRectangle(Brushes.Black, new Rect(0, Math.Max(0, height - 5), width, Math.Min(5, height)));
+        }
+    }
+}

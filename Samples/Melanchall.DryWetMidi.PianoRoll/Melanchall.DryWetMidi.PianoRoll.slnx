@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Melanchall.DryWetMidi.PianoRoll/Melanchall.DryWetMidi.PianoRoll.csproj" />
+  <Project Path="Melanchall.DryWetMidi.PianoRoll.Tests/Melanchall.DryWetMidi.PianoRoll.Tests.csproj" />
+</Solution>

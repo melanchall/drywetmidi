@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Melanchall.DryWetMidi.PianoRoll"
+        x:Class="Melanchall.DryWetMidi.PianoRoll.PianoRollHelpWindow"
+        Title="Piano roll help"
+        Width="420" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource ToolPanelBrush}">
+  <Grid RowDefinitions="Auto,Auto">
+    <ItemsControl x:Name="SectionsItemsControl" Margin="20">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Spacing="12"/></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="local:PianoRollHelpSection">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="White"/>
+            <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Border Grid.Row="1" Classes="DialogFooter">
+      <Button Classes="Dialog" Content="Close" HorizontalAlignment="Right"
+              ToolTip.Tip="Close piano roll help." Click="CloseButton_Click"/>
+    </Border>
+  </Grid>
+</Window>

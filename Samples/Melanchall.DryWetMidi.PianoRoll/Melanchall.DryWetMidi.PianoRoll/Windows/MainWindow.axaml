@@ -1,0 +1,789 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:sys="clr-namespace:System;assembly=netstandard"
+        xmlns:local="clr-namespace:Melanchall.DryWetMidi.PianoRoll"
+        mc:Ignorable="d"
+        d:DesignWidth="800"
+        d:DesignHeight="450"
+        x:Class="Melanchall.DryWetMidi.PianoRoll.MainWindow"
+        x:DataType="local:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Melanchall.DryWetMidi.PianoRoll"
+        x:Name="RootWindow"
+        KeyDown="Window_KeyDown">
+
+  <Window.Resources>
+    <StaticResource x:Key="TimeBrush" ResourceKey="DryWetMidiRedBrush"/>
+    <StaticResource x:Key="RegionBrush" ResourceKey="DryWetMidiBlueBrush"/>
+
+    <local:TimeTypeToDisplayTextConverter x:Key="TimeTypeToText" />
+    <local:GridStepSizeToDisplayTextConverter x:Key="GridStepSizeToText" />
+    <local:TimeToActualViewConverter x:Key="TimeToActualView" />
+    <local:LengthToActualViewConverter x:Key="LengthToActualView" />
+    <local:VelocityToBrushConverter x:Key="VelocityToBrushConverter" />
+
+    <DataTemplate x:Key="EndpointItemTemplate" x:DataType="local:EndpointSelectionItem">
+      <Border Classes.device="{Binding IsGroupHeader}">
+        <TextBlock Text="{Binding DisplayName}"
+                   Classes.endpoint="{Binding IsEnabled}"
+                   Classes.device="{Binding IsGroupHeader}" />
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="SelectedEndpointTemplate" x:DataType="local:EndpointSelectionItem">
+      <TextBlock Text="{Binding DisplayName}" />
+    </DataTemplate>
+    <ControlTheme x:Key="EndpointItemTheme"
+                  TargetType="ComboBoxItem"
+                  BasedOn="{StaticResource {x:Type ComboBoxItem}}"
+                  x:DataType="local:EndpointSelectionItem">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="IsEnabled" Value="{Binding IsEnabled}" />
+    </ControlTheme>
+
+    <ControlTemplate x:Key="EmptyTemplate">
+      <Border Background="Transparent"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch" />
+    </ControlTemplate>
+  </Window.Resources>
+
+  <Window.Styles>
+    <Style Selector="ComboBox.EndpointSelector TextBlock.endpoint">
+      <Setter Property="Margin" Value="16,0,0,0" />
+    </Style>
+    <Style Selector="ComboBox.EndpointSelector TextBlock.device">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="ComboBox.EndpointSelector Border.device">
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="5" />
+    </Style>
+    <Style Selector="ComboBox.EndpointSelector Border">
+      <Setter Property="Padding" Value="5" />
+    </Style>
+    <Style Selector="ComboBox.EndpointSelector ComboBoxItem:nth-child(1) Border.device">
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style Selector="Slider.Zoom">
+      <Setter Property="ClipToBounds" Value="False" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid Name="SliderContainer">
+            <Border Name="PART_RailLine" Background="#3E3E42" CornerRadius="2" />
+
+            <!-- FIXED: Added explicit TemplateBindings to Minimum, Maximum, and Value -->
+            <Track Name="PART_Track"
+                   Minimum="{TemplateBinding Minimum}"
+                   Maximum="{TemplateBinding Maximum}"
+                   Value="{TemplateBinding Value, Mode=TwoWay}"
+                   Orientation="{TemplateBinding Orientation}">
+              <Track.DecreaseButton>
+                <RepeatButton Name="PART_DecreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch" />
+              </Track.DecreaseButton>
+
+              <Track.IncreaseButton>
+                <RepeatButton Name="PART_IncreaseButton"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch" />
+              </Track.IncreaseButton>
+              <Track.Thumb>
+                <Thumb Name="PART_Thumb" Width="10" Height="10" Background="{StaticResource DryWetMidiBlueBrush}">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Ellipse Fill="{TemplateBinding Background}" />
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <!-- Specific orientation adjustments -->
+    <Style Selector="Slider.Zoom[Orientation=Horizontal] /template/ Border#PART_RailLine">
+      <Setter Property="Height" Value="4"/>
+    </Style>
+    <Style Selector="Slider.Zoom[Orientation=Vertical] /template/ Border#PART_RailLine">
+      <Setter Property="Width" Value="4"/>
+    </Style>
+    <Style Selector="Slider.Zoom /template/ RepeatButton">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <!-- FIXED: Removed the invalid Theme="..." assignment line -->
+      <Setter Property="Template">
+        <ControlTemplate>
+          <!-- This transparent container captures click events perfectly -->
+          <Panel Background="Transparent"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch"/>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="ScrollViewer.PianoRollScrollPane">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Grid ColumnDefinitions="*,Auto"
+                RowDefinitions="*,Auto">
+
+            <!-- 1. Content Presenter (Top-Left) -->
+            <ScrollContentPresenter Name="PART_ContentPresenter"
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        ScrollViewer.HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                        ScrollViewer.VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}">
+              <ScrollContentPresenter.GestureRecognizers>
+                <ScrollGestureRecognizer CanHorizontallyScroll="{Binding CanHorizontallyScroll, ElementName=PART_ContentPresenter}"
+                                         CanVerticallyScroll="{Binding CanVerticallyScroll, ElementName=PART_ContentPresenter}" />
+              </ScrollContentPresenter.GestureRecognizers>
+            </ScrollContentPresenter>
+
+            <Grid Grid.Column="1"
+                  Grid.Row="0"
+                  RowDefinitions="*,100"
+                  Width="{DynamicResource ScrollBarSize}">
+
+              <ScrollBar Name="PART_VerticalScrollBar"
+                         Grid.Row="0"
+                         Orientation="Vertical"
+                         ToolTip.Tip="Scroll through pitches."
+                         HorizontalAlignment="Right" />
+
+              <Slider Grid.Row="1"
+                      Orientation="Vertical"
+                      Minimum="{Binding MinZoomY, Mode=OneWay}"
+                      Maximum="{Binding MaxZoomY, Mode=OneWay}"
+                      Value="{Binding ZoomY}"
+                      ToolTip.Tip="Adjust the vertical zoom for pitches."
+                      HorizontalAlignment="Stretch"
+                      Classes="Zoom"/>
+            </Grid>
+
+            <Grid Grid.Column="0"
+                  Grid.Row="1"
+                  ColumnDefinitions="*,100"
+                  Height="{DynamicResource ScrollBarSize}">
+
+              <ScrollBar Name="PART_HorizontalScrollBar"
+                         Grid.Column="0"
+                         Orientation="Horizontal"
+                         ToolTip.Tip="Scroll through time."
+                         VerticalAlignment="Bottom" />
+
+              <Slider Grid.Column="1"
+                      Orientation="Horizontal"
+                      Minimum="{Binding MinZoomX, Mode=OneWay}"
+                      Maximum="{Binding MaxZoomX, Mode=OneWay}"
+                      Value="{Binding ZoomX}"
+                      ToolTip.Tip="Adjust the horizontal zoom for time."
+                      VerticalAlignment="Stretch"
+                      Classes="Zoom"/>
+            </Grid>
+
+            <Panel Grid.Column="1" Grid.Row="1" Background="Transparent" />
+
+          </Grid>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,50,2,*,Auto"
+        IsEnabled="{Binding !IsBusy}"
+        Background="{StaticResource ToolPanelBorderBrush}">
+
+    <!-- Tool bar -->
+    <Border Grid.Row="0"
+            BorderBrush="#121212"
+            BorderThickness="0,0,0,1"
+            Background="{StaticResource ToolPanelBrush}"
+            Padding="10">
+      <Border.Styles>
+        <Style Selector="Border.ToolGroup">
+          <Setter Property="Background" Value="#1C1C1C"/>
+          <Setter Property="BorderBrush" Value="#303030"/>
+          <Setter Property="BorderThickness" Value="1"/>
+          <Setter Property="CornerRadius" Value="8"/>
+          <Setter Property="Padding" Value="12,10"/>
+        </Style>
+        <Style Selector="Grid.GroupHeader">
+          <Setter Property="Margin" Value="0,0,0,10"/>
+          <Setter Property="MinHeight" Value="16"/>
+        </Style>
+        <Style Selector="Button.ToolButton">
+          <Setter Property="Height" Value="32"/>
+          <Setter Property="MinWidth" Value="124"/>
+          <Setter Property="HorizontalAlignment" Value="Stretch"/>
+          <Setter Property="HorizontalContentAlignment" Value="Left"/>
+          <Setter Property="Padding" Value="10,0"/>
+        </Style>
+        <Style Selector="Button.ToolButton Image">
+          <Setter Property="Width" Value="16"/>
+          <Setter Property="Height" Value="16"/>
+        </Style>
+        <Style Selector=":is(Button).Transport">
+          <Setter Property="Width" Value="32"/>
+          <Setter Property="Height" Value="32"/>
+          <Setter Property="Padding" Value="0"/>
+          <Setter Property="CornerRadius" Value="6"/>
+          <Setter Property="HorizontalContentAlignment" Value="Center"/>
+          <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ToggleButton.Transport:checked /template/ ContentPresenter#PART_ContentPresenter">
+          <Setter Property="Background" Value="{StaticResource ToolPanelBrush}"/>
+          <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiBlueBrush}"/>
+        </Style>
+        <Style Selector="ToggleButton.Transport:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+          <Setter Property="Background" Value="#303030"/>
+          <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiBlueBrush}"/>
+        </Style>
+        <Style Selector="ToggleButton.Transport:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+          <Setter Property="Background" Value="#3A3A3A"/>
+          <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiBlueBrush}"/>
+        </Style>
+      </Border.Styles>
+
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+
+        <!-- Notes -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader"><TextBlock Text="TOOLS" Classes="SectionHeader"/></Grid>
+            <StackPanel Spacing="6">
+              <Button Classes="ToolButton" Click="OpenGenerateDataWindow_Click"
+                      ToolTip.Tip="Generate notes (for example, from a scale).">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Image Source="{StaticResource GenerateDataIcon}"/>
+                  <TextBlock Text="Generate" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button Classes="ToolButton" Click="OpenProcessDataWindow_Click"
+                      ToolTip.Tip="Process selected notes, or all notes when nothing is selected.">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Image Source="{StaticResource ProcessDataIcon}"/>
+                  <TextBlock Text="Process" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Transport -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader"><TextBlock Text="TRANSPORT" Classes="SectionHeader"/></Grid>
+            <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6" HorizontalAlignment="Left">
+              <ToggleButton Classes="Transport" IsChecked="{Binding IsPlaying, Mode=TwoWay}" ToolTip.Tip="Start or stop playback (Space).">
+                <ToggleButton.Styles>
+                  <Style Selector="ToggleButton Path">
+                    <Setter Property="Data" Value="M 12,10 L 32,22 L 12,34 Z"/>
+                    <Setter Property="Fill" Value="{StaticResource TransportPlayBrush}"/>
+                    <Setter Property="Width" Value="14"/>
+                    <Setter Property="Height" Value="14"/>
+                    <Setter Property="Stretch" Value="Uniform"/>
+                  </Style>
+                  <Style Selector="ToggleButton:checked Path">
+                    <Setter Property="Data" Value="M 10,10 L 30,10 L 30,30 L 10,30 Z"/>
+                    <Setter Property="Fill" Value="{StaticResource DryWetMidiRedBrush}"/>
+                  </Style>
+                </ToggleButton.Styles>
+                <Path />
+              </ToggleButton>
+              <Button Grid.Column="1" Classes="Transport" Click="MoveToStartButton_Click" ToolTip.Tip="Move the playhead to the start.">
+                <Path Width="14" Height="14" Stretch="Uniform" Fill="#E0E0E0"
+                      Data="M 4,5 L 7,5 L 7,19 L 4,19 Z M 20,5 L 9,12 L 20,19 Z" />
+              </Button>
+              <ToggleButton Grid.Row="1" Classes="Transport" IsChecked="{Binding MediaCenter.IsRecordingEnabled, Mode=TwoWay}" ToolTip.Tip="Enable recording from the selected input while playback is running.">
+                <Ellipse Width="13" Height="13" Fill="{StaticResource DryWetMidiRedBrush}"/>
+              </ToggleButton>
+              <ToggleButton Grid.Row="1" Grid.Column="1" Classes="Transport" ToolTip.Tip="Follow playhead"
+                            AutomationProperties.Name="Follow playhead" IsChecked="{Binding FollowPlayhead, Mode=TwoWay}">
+                <Viewbox Width="15" Height="15">
+                  <Canvas Width="24" Height="24">
+                    <Path Fill="{StaticResource DryWetMidiRedBrush}" Data="M 10,2 L 13,2 L 13,22 L 10,22 Z"/>
+                    <Path Fill="#E0E0E0" Data="M 2,10 L 16,10 L 16,5 L 23,12 L 16,19 L 16,14 L 2,14 Z"/>
+                  </Canvas>
+                </Viewbox>
+              </ToggleButton>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Time -->
+        <Border Classes="ToolGroup" Width="210">
+          <Border.BorderBrush>
+            <SolidColorBrush Color="{StaticResource DryWetMidiRedColor}" Opacity="0.4"/>
+          </Border.BorderBrush>
+          <Grid RowDefinitions="Auto,*,Auto">
+            <Grid Classes="GroupHeader" ColumnDefinitions="*,Auto">
+              <TextBlock Text="TIME" Classes="SectionHeader"/>
+              <Button Classes="HelpButton" Grid.Column="1" Click="HelpButton_Click"
+                      ToolTip.Tip="Open DryWetMIDI time and length documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html"/>
+            </Grid>
+            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+              <TextBlock x:Name="CurrentTime" Classes="Numeric" FontSize="26" HorizontalAlignment="Center"
+                         Foreground="{StaticResource TimeBrush}"/>
+              <TextBlock x:Name="RegionTimes" Text="{Binding RegionTimes}" Classes="Numeric"
+                         IsVisible="{Binding IsRegionSet, Mode=OneWay}" FontSize="11"
+                         Foreground="{StaticResource RegionBrush}" HorizontalAlignment="Center"/>
+            </StackPanel>
+            <ComboBox Grid.Row="2" ItemsSource="{Binding TimeTypes}" SelectedItem="{Binding TimeType}"
+                      ToolTip.Tip="Choose the time format used for the display and piano roll."
+                      HorizontalAlignment="Stretch" SelectionChanged="OnTimeTypeSelectionChanged">
+              <ComboBox.ItemTemplate>
+                <DataTemplate><TextBlock Text="{Binding Converter={StaticResource TimeTypeToText}}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </Grid>
+        </Border>
+
+        <!-- Grid -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader"><TextBlock Text="GRID" Classes="SectionHeader"/></Grid>
+            <Grid Classes="Form" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Text="Step" Classes="Label"/>
+              <ComboBox Grid.Column="1" Width="152" ItemsSource="{Binding GridStepSizes}"
+                        ToolTip.Tip="Choose the grid spacing used for snapping and grid-based operations."
+                        SelectedItem="{Binding GridStepSize, Mode=OneWay}" SelectionChanged="OnGridStepSizeSelectionChanged">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate><TextBlock Text="{Binding Converter={StaticResource GridStepSizeToText}}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Grid.Row="1" Text="Meter" Classes="Label" IsVisible="{Binding IsTimeSignatureSelectable}"/>
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsTimeSignatureSelectable}">
+                <ComboBox Width="72" ItemsSource="{Binding TimeSignatureNumerators}" SelectedItem="{Binding TimeSignatureNumerator}"
+                          ToolTip.Tip="Choose the number of beats per bar."/>
+                <TextBlock Text="/" VerticalAlignment="Center" Foreground="{StaticResource MutedForegroundBrush}"/>
+                <ComboBox Width="72" ItemsSource="{Binding TimeSignatureDenominators}" SelectedItem="{Binding TimeSignatureDenominator}"
+                          ToolTip.Tip="Choose the note value that counts as one beat."/>
+              </StackPanel>
+              <CheckBox Grid.Row="2" Grid.Column="1" Content="Snap to grid" IsChecked="{Binding IsSnappingEnabled}"
+                        ToolTip.Tip="Snap note edits and playback-region boundaries to the grid. Hold Shift to bypass snapping when moving or resizing notes."/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Playback -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader" ColumnDefinitions="*,Auto">
+              <TextBlock Text="PLAYBACK" Classes="SectionHeader"/>
+              <Button Classes="HelpButton" Grid.Column="1" Click="HelpButton_Click"
+                      ToolTip.Tip="Open DryWetMIDI playback documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/playback/Overview.html"/>
+            </Grid>
+            <Grid Classes="Form" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Text="Output" Classes="Label"/>
+              <ComboBox Grid.Column="1" Width="200" PlaceholderText="Select output endpoint…"
+                        ToolTip.Tip="Choose the MIDI output used for playback."
+                        ItemsSource="{Binding MediaCenter.OutputEndpointItems}" MaxDropDownHeight="400"
+                        SelectedValueBinding="{Binding Endpoint}"
+                        SelectedValue="{Binding MediaCenter.SelectedOutputEndpoint, Mode=TwoWay}"
+                        Classes="EndpointSelector"
+                        ItemTemplate="{StaticResource EndpointItemTemplate}"
+                        SelectionBoxItemTemplate="{StaticResource SelectedEndpointTemplate}"
+                        ItemContainerTheme="{StaticResource EndpointItemTheme}"
+                        TextSearch.TextBinding="{Binding SearchText, DataType={x:Type local:EndpointSelectionItem}}"/>
+              <TextBlock Grid.Row="1" Text="Tempo" Classes="Label"/>
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <NumericUpDown Width="110" Minimum="40" Maximum="360" ParsingNumberStyle="Integer"
+                               Value="{Binding TempoBpm}" FormatString="N0" ToolTip.Tip="Set the tempo in beats per minute (40–360 BPM)."/>
+                <TextBlock Text="BPM" Classes="Label" Foreground="{StaticResource MutedForegroundBrush}"/>
+              </StackPanel>
+              <TextBlock Grid.Row="2" Text="Speed" Classes="Label"/>
+              <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Slider Minimum="-10" Maximum="10" Value="{Binding Speed}" TickFrequency="1"
+                        ToolTip.Tip="Adjust playback speed independently of tempo; the multiplier is shown beside the slider."
+                        IsSnapToTickEnabled="True" Margin="0,-8" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Classes="Numeric Label" MinWidth="40" TextAlignment="Right"
+                           Text="{Binding SpeedMultiplier, StringFormat='×{0:0.##}'}"/>
+              </Grid>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Recording -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader" ColumnDefinitions="*,Auto">
+              <TextBlock Text="RECORDING" Classes="SectionHeader"/>
+              <Button Classes="HelpButton" Grid.Column="1" Click="HelpButton_Click"
+                      ToolTip.Tip="Open DryWetMIDI recording documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/recording/Overview.html"/>
+            </Grid>
+            <Grid Classes="Form" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto">
+              <TextBlock Text="Input" Classes="Label"/>
+              <ComboBox Grid.Column="1" Width="200" PlaceholderText="Select input endpoint…"
+                        ToolTip.Tip="Choose the MIDI input used for recording."
+                        ItemsSource="{Binding MediaCenter.InputEndpointItems}" MaxDropDownHeight="400"
+                        SelectedValueBinding="{Binding Endpoint}"
+                        SelectedValue="{Binding MediaCenter.SelectedInputEndpoint, Mode=TwoWay}"
+                        Classes="EndpointSelector"
+                        ItemTemplate="{StaticResource EndpointItemTemplate}"
+                        SelectionBoxItemTemplate="{StaticResource SelectedEndpointTemplate}"
+                        ItemContainerTheme="{StaticResource EndpointItemTheme}"
+                        TextSearch.TextBinding="{Binding SearchText, DataType={x:Type local:EndpointSelectionItem}}"/>
+              <CheckBox Grid.Row="1" Grid.Column="1" Content="Auto-quantize" IsChecked="{Binding IsAutoQuantizeEnabled}"
+                        ToolTip.Tip="Snap recorded note starts and ends to the current grid."/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ZIndex="1"
+          ColumnDefinitions="100,5,*,Auto"
+          Background="{StaticResource ToolPanelBorderBrush}">
+      <Button x:Name="PianoRollHelpButton"
+              Width="34" Height="34" Padding="5"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              AutomationProperties.Name="Piano roll help"
+              ToolTip.Tip="Open piano roll help."
+              Click="PianoRollHelpButton_Click">
+        <Image Source="{StaticResource PianoRollHelpIcon}" Width="24" Height="24"/>
+      </Button>
+      <ScrollViewer x:Name="ScrollRuler"
+                    Grid.Column="2"
+                    HorizontalScrollBarVisibility="Hidden"
+                    VerticalScrollBarVisibility="Hidden">
+        <Grid Background="White">
+
+          <LayoutTransformControl x:Name="MyLayoutTransform2">
+            <LayoutTransformControl.LayoutTransform>
+              <ScaleTransform ScaleX="{Binding ZoomLevelX}" ScaleY="1"/>
+            </LayoutTransformControl.LayoutTransform>
+
+            <Panel Width="{Binding ProjectWidth}">
+
+              <local:PianoRollRuler ZoomLevel="{Binding ZoomLevelX}"
+                                    ToolTip.Tip="Set the playback region."
+                                    GridSteps="{Binding GridSteps}"
+                                    x:Name="PianoRollRuler"
+                                    TimeSignatureNumerator="{Binding TimeSignatureNumerator}"
+                                    TimeSignatureDenominator="{Binding TimeSignatureDenominator}"
+                                    TempoBpm="{Binding TempoBpm}"
+                                    Background="#CCCCCC"
+                                    MainTicksBrush="{StaticResource ToolPanelBorderBrush}"
+                                    SubTicksBrush="#212121"
+                                    SubSubTicksBrush="#BDBDBD"
+                                    ForegroundBrush="{StaticResource ToolPanelBorderBrush}"
+                                    FontFamily="Consolas"
+                                    StartX="{Binding RegionStartX, Mode=TwoWay}"
+                                    EndX="{Binding RegionEndX, Mode=TwoWay}"/>
+            </Panel>
+          </LayoutTransformControl>
+        </Grid>
+      </ScrollViewer>
+
+      <Grid x:Name="PlayheadMarkerLayer" Grid.Column="2" Margin="-6,0,-6,-2" ZIndex="1"
+            ClipToBounds="True" IsHitTestVisible="False">
+        <Path x:Name="PlayheadMarker"
+              HorizontalAlignment="Left" VerticalAlignment="Bottom"
+              Width="12" Height="9" Stretch="Fill"
+              Fill="{StaticResource TimeBrush}"
+              Data="M 0,0 L 12,0 L 6,9 Z">
+          <Path.RenderTransform>
+            <TranslateTransform X="1.5"/>
+          </Path.RenderTransform>
+        </Path>
+      </Grid>
+
+      <Border Grid.Column="3"
+              Background="{StaticResource ToolPanelBorderBrush}"
+              BorderThickness="0"
+              Width="{DynamicResource ScrollBarSize}"/>
+
+    </Grid>
+
+    <Border Grid.Row="2"
+            BorderThickness="0"
+            Background="{StaticResource ToolPanelBorderBrush}"
+            Grid.ColumnSpan="4"/>
+
+    <!-- Middle row -->
+    <Grid Grid.Row="3" ColumnDefinitions="100,5,*">
+
+      <!-- B: fixed width, vertical scroll only -->
+      <ScrollViewer x:Name="ScrollB"
+                    Grid.Column="0"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Hidden"
+                    AllowAutoHide="False">
+        <StackPanel Orientation="Vertical">
+          <LayoutTransformControl x:Name="MyLayoutTransform4">
+            <LayoutTransformControl.LayoutTransform>
+              <ScaleTransform ScaleX="1.0" ScaleY="{Binding ZoomLevelY}"/>
+            </LayoutTransformControl.LayoutTransform>
+
+            <local:PianoKeyboard Keys="{Binding PianoKeys}"
+                                 ZoomLevelY="{Binding ZoomLevelY}"
+                                 x:Name="PianoKeysItemsControl"/>
+
+          </LayoutTransformControl>
+          <Border Background="{StaticResource ToolPanelBorderBrush}"
+                  BorderThickness="0"
+                  Height="{DynamicResource ScrollBarSize}"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <Border Grid.Column="1"
+              Background="{StaticResource ToolPanelBorderBrush}"
+              BorderThickness="0"/>
+
+      <!-- C: remaining space, both scrollbars, drawing canvas -->
+      <ScrollViewer x:Name="ScrollC"
+                    Grid.Column="2"
+                    HorizontalScrollBarVisibility="Auto"
+                    VerticalScrollBarVisibility="Auto"
+                    AllowAutoHide="False"
+                    Classes="PianoRollScrollPane">
+        <!-- Grid stacks rows + canvas in same cell -->
+        <Grid Background="White">
+          <!-- Pitch-aligned background rows -->
+
+          <LayoutTransformControl x:Name="MyLayoutTransform3">
+            <LayoutTransformControl.LayoutTransform>
+              <ScaleTransform ScaleX="1.0" ScaleY="{Binding ZoomLevelY}"/>
+            </LayoutTransformControl.LayoutTransform>
+            <ItemsControl ItemsSource="{Binding PianoKeys}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:PianoKeyViewModel">
+                  <Border Background="{Binding RowBackground}"
+                          BorderThickness="0"
+                          Height="{x:Static local:PianoRollCoordinates.RowHeight}"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </LayoutTransformControl>
+
+          <LayoutTransformControl x:Name="MyLayoutTransform">
+            <LayoutTransformControl.LayoutTransform>
+              <ScaleTransform ScaleX="{Binding ZoomLevelX}" ScaleY="{Binding ZoomLevelY}"/>
+            </LayoutTransformControl.LayoutTransform>
+
+            <Panel Width="{Binding ProjectWidth}">
+
+              <local:PianoRollGrid ZoomLevel="{Binding ZoomLevelX}"
+                                   GridSteps="{Binding GridSteps}"
+                                   TimeSignatureNumerator="{Binding TimeSignatureNumerator}"
+                                   TimeSignatureDenominator="{Binding TimeSignatureDenominator}"
+                                   x:Name="PianoRollGrid"
+                                   Width="{Binding ProjectWidth}"
+                                   TempoBpm="{Binding TempoBpm}"
+                                   MainTicksBrush="{StaticResource ToolPanelBorderBrush}"
+                                   SubTicksBrush="#212121"
+                                   SubSubTicksBrush="#BDBDBD"/>
+
+              <!-- Transparent drawing canvas on top -->
+              <Canvas x:Name="DrawingCanvas"
+                      Background="Transparent"
+                      Focusable="True"
+                      Cursor="Cross"
+                      PointerPressed="OnCanvasPointerPressed"
+                      Width="{Binding ProjectWidth}">
+
+                <!-- Preview rectangle shown while the user drags to draw -->
+                <Border x:Name="DrawPreview"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        Background="#805295D0"
+                        BorderBrush="{StaticResource DryWetMidiBlueBrush}"
+                        BorderThickness="1"
+                        Height="{x:Static local:PianoRollCoordinates.RowHeight}"
+                        Width="0"/>
+
+                <Border x:Name="Region"
+                        IsHitTestVisible="False"
+                        Background="#445295D0"
+                        BorderThickness="0"
+                        Height="{Binding #PianoRollGrid.Bounds.Height}"
+                        Canvas.Left="{Binding RegionStartX, Mode=OneWay}"
+                        Canvas.Top="0"
+                        Width="{Binding RegionWidth, Mode=OneWay}"/>
+
+                <ItemsControl x:Name="NotesItemsControl"
+                      Width="{Binding ProjectWidth}" Height="{Binding #PianoRollGrid.Bounds.Height}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <Canvas />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemContainerTheme>
+                    <ControlTheme x:DataType="local:NoteViewModel" TargetType="ContentPresenter">
+                      <Setter Property="Canvas.Left" Value="{Binding X}" />
+                      <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                    </ControlTheme>
+                  </ItemsControl.ItemContainerTheme>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:NoteViewModel">
+                      <local:NoteControl Width="{Binding Width}" Height="{x:Static local:PianoRollCoordinates.RowHeight}"
+                                         Fill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#00B0FF,#FF8208'}"
+                                         ZoomLevelX="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelX, Mode=OneWay}"
+                                         ZoomLevelY="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelY, Mode=OneWay}"
+                                         NoteY="{Binding Y}"
+                                         BorderBrush="{StaticResource ToolPanelBorderBrush}"
+                                         IsSelected="{Binding IsSelected, Mode=OneWay}"/>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border x:Name="SelectionPreview"
+                        IsVisible="False"
+                        IsHitTestVisible="False"
+                        Background="#405295D0"
+                        BorderBrush="{StaticResource DryWetMidiBlueBrush}"
+                        BorderThickness="1"/>
+              </Canvas>
+
+              <Border x:Name="Playhead"
+                      IsHitTestVisible="False"
+                      RenderTransformOrigin="50%,0%"
+                      Width="3"
+                      Background="{StaticResource TimeBrush}"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Stretch">
+                <Border.RenderTransform>
+                  <TransformGroup>
+                    <ScaleTransform ScaleX="{Binding InverseZoomLevelX}" ScaleY="1.0"/>
+                    <TranslateTransform X="-1.5"/>
+                  </TransformGroup>
+                </Border.RenderTransform>
+              </Border>
+            </Panel>
+          </LayoutTransformControl>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+
+    <Border Grid.Row="4"
+            BorderBrush="{StaticResource ToolPanelBorderBrush}"
+            BorderThickness="0,1,0,0"
+            Background="{StaticResource ToolPanelBrush}"
+            Padding="10,6">
+
+      <Grid ColumnDefinitions="*,2,*,2,*">
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding !NotesSelectionManager.HasSelectedNotes}"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Left"
+                    Grid.Column="0">
+          <TextBlock FontSize="12"
+                     Text="No notes selected"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding NotesSelectionManager.IsSingleNoteSelected}"
+                    VerticalAlignment="Center"
+                    Spacing="10"
+                    HorizontalAlignment="Left"
+                    Grid.Column="0">
+          <TextBlock FontSize="12"
+                     Text="Note"
+                     FontWeight="Bold"/>
+
+          <TextBlock FontSize="12"
+                     Text="{Binding NotesSelectionManager.SelectedNote.Note, Mode=OneWay, StringFormat='{}{0}'}"/>
+
+          <TextBlock FontSize="12"
+                     Text="Time"
+                     FontWeight="Bold"/>
+          
+          <TextBlock FontSize="12">
+            <TextBlock.Text>
+              <MultiBinding Converter="{StaticResource TimeToActualView}"
+                            StringFormat="{}{0}">
+                <Binding Path="NotesSelectionManager.SelectedNote.Time" />
+                <Binding Path="#RootWindow.DataContext" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+
+          <TextBlock FontSize="12"
+                     Text="Length"
+                     FontWeight="Bold"/>
+
+          <TextBlock FontSize="12">
+            <TextBlock.Text>
+              <MultiBinding Converter="{StaticResource LengthToActualView}"
+                            StringFormat="{}{0}">
+                <Binding Path="NotesSelectionManager.SelectedNote.Time" />
+                <Binding Path="NotesSelectionManager.SelectedNote.Length" />
+                <Binding Path="#RootWindow.DataContext" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+        </StackPanel>
+
+        <TextBlock Grid.Column="0"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding NotesSelectionManager.IsMultipleNotesSelected}"
+                   Text="{Binding NotesSelectionManager.SelectionCount, StringFormat='{}{0} notes selected'}"/>
+
+        <Border Grid.Column="1"
+                Background="{StaticResource ToolPanelBorderBrush}"
+                Width="2"
+                VerticalAlignment="Stretch"/>
+
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Margin="10,0"
+                    VerticalAlignment="Center">
+          <Path Width="12"
+                Height="12"
+                Stretch="Uniform"
+                Fill="#E0A030"
+                VerticalAlignment="Center"
+                IsVisible="{Binding MediaCenter.MidiStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                Data="M12,2 L23,21 L1,21 Z M11,9 V15 H13 V9 Z M11,17 V19 H13 V17 Z"/>
+          <TextBlock FontSize="12"
+                     Text="{Binding MediaCenter.MidiStatus}"
+                     Foreground="#C8A060"/>
+          <TextBlock x:Name="OperationStatus"
+                     FontSize="12"
+                     Foreground="{StaticResource DryWetMidiRedBrush}"/>
+          <TextBlock FontSize="12"
+                     Text="{Binding ActiveEvent, Mode=OneWay}"/>
+        </StackPanel>
+
+        <Border Grid.Column="3"
+                Background="{StaticResource ToolPanelBorderBrush}"
+                Width="2"
+                VerticalAlignment="Stretch"/>
+
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10"
+                    Grid.Column="4"
+                    IsVisible="{Binding HasActiveNotes}"
+                    HorizontalAlignment="Right">
+          <TextBlock FontSize="12"
+                     Text="Notes"
+                     FontWeight="Bold"/>
+          <TextBlock Text="{Binding ActiveNotesString, Mode=OneWay}"
+                     FontSize="12" />
+          <TextBlock FontSize="12"
+                     Text="Chord"
+                     FontWeight="Bold"/>
+          <TextBlock Text="{Binding Chord, Mode=OneWay}"
+                     FontSize="12" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+  </Grid>
+
+</Window>

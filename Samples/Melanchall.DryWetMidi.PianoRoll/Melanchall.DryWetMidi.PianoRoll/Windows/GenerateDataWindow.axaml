@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Melanchall.DryWetMidi.PianoRoll"
+        x:DataType="local:GenerateDataWindowViewModel"
+        x:Class="Melanchall.DryWetMidi.PianoRoll.GenerateDataWindow"
+        Title="Generate data"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource ToolPanelBrush}">
+
+  <Grid RowDefinitions="Auto,Auto,Auto">
+    <StackPanel Spacing="4" Margin="20,20,20,0">
+      <TextBlock Text="Generate data" FontSize="18" FontWeight="SemiBold" Foreground="White"/>
+      <TextBlock Text="Choose a source for new notes." Classes="Description"/>
+    </StackPanel>
+
+    <Border Grid.Row="1" Margin="20,16,20,20" Classes="Card"
+            Classes.selected="{Binding IsGenerateByScaleSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+      <StackPanel Spacing="10">
+        <RadioButton x:Name="ScaleOption" Content="By scale" GroupName="MyOptions"
+                     ToolTip.Tip="Generate a sequence of notes from a scale using the current grid step."
+                     FontWeight="SemiBold" Foreground="White"
+                     IsChecked="{Binding IsGenerateByScaleSelected, Mode=TwoWay}"/>
+        <Grid Classes="Form" ColumnDefinitions="90,*" RowDefinitions="Auto,Auto,Auto"
+              Margin="28,0,0,4" IsVisible="{Binding IsGenerateByScaleSelected, Mode=OneWay}">
+          <TextBlock Text="Scale" Classes="Label"/>
+          <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                    ToolTip.Tip="Choose the scale's interval pattern."
+                    ItemsSource="{Binding ScaleIntervals, Mode=OneWay}"
+                    SelectedItem="{Binding SelectedScaleIntervals, Mode=TwoWay}"
+                    DisplayMemberBinding="{Binding (local:ScaleIntervalsInfo).DisplayName}"/>
+          <TextBlock Grid.Row="1" Text="Root note" Classes="Label"/>
+          <ComboBox Grid.Row="1" Grid.Column="1" Width="110"
+                    ToolTip.Tip="Choose the root note of the scale."
+                    ItemsSource="{Binding ScaleRootNotes, Mode=OneWay}"
+                    SelectedItem="{Binding SelectedScaleRootNote, Mode=TwoWay}"/>
+          <TextBlock Grid.Row="2" Text="Intervals" Classes="Label"/>
+          <Border Grid.Row="2" Grid.Column="1" Classes="SubCard" Padding="10,6" IsHitTestVisible="False">
+            <TextBlock Classes="Numeric" FontSize="12" Foreground="#A0C5E5" TextWrapping="Wrap"
+                       Text="{Binding SelectedScaleIntervalsString, Mode=OneWay}"/>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="2" Classes="DialogFooter">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Content="Cancel" Classes="Dialog" Click="CloseButton_Click" ToolTip.Tip="Close without generating notes."/>
+        <Button Content="Generate" Classes="Dialog accent"
+                ToolTip.Tip="Generate notes using the selected source and settings."
+                Command="{Binding ConfirmSelectionCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

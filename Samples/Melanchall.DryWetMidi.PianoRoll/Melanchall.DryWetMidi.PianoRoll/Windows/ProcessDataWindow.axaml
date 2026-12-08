@@ -1,0 +1,296 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Melanchall.DryWetMidi.PianoRoll"
+        x:DataType="local:ProcessDataWindowViewModel"
+        x:Class="Melanchall.DryWetMidi.PianoRoll.ProcessDataWindow"
+        Title="Process data"
+        Width="580" Height="680" MinWidth="480" MinHeight="380"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource ToolPanelBrush}">
+
+  <Window.Styles>
+    <Style Selector="TextBox.TimeSpanInput">
+      <Setter Property="BorderBrush" Value="#5A5A5A"/>
+      <Setter Property="FontFamily" Value="{StaticResource NumericFont}"/>
+      <Setter Property="Width" Value="200"/>
+      <Setter Property="Height" Value="{StaticResource ControlHeight}"/>
+      <Setter Property="Padding" Value="8,0"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Background" Value="{StaticResource ToolPanelBrush}"/>
+      <Setter Property="ToolTip.Tip" Value="Enter any supported DryWetMIDI time-span format."/>
+    </Style>
+    <Style Selector="TextBox.TimeSpanInput:invalid">
+      <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiRedBrush}"/>
+    </Style>
+    <Style Selector="Grid.Form > ComboBox, Grid.Form > NumericUpDown">
+      <Setter Property="Width" Value="200"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+    <Style Selector="Grid.Form > Button.HelpButton">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="RadioButton.Option">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto">
+    <StackPanel Spacing="4" Margin="20,20,20,0">
+      <TextBlock Text="Process data" FontSize="18" FontWeight="SemiBold" Foreground="White"/>
+      <TextBlock Text="Applies to selected notes, or to all notes when nothing is selected." Classes="Description"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" Margin="0,16,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="10" Margin="20,0,20,20">
+
+        <!-- SPLIT -->
+        <Border Classes="Card" Classes.selected="{Binding IsSplitSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <RadioButton Content="Split notes" GroupName="ProcessOptions" Classes="Option"
+                           ToolTip.Tip="Choose a method for splitting notes into parts."
+                           IsChecked="{Binding IsSplitSelected}"/>
+              <Button Grid.Column="1" Classes="HelpButton"
+                      ToolTip.Tip="Open DryWetMIDI object splitting documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html"
+                      Click="HelpButton_Click"/>
+            </Grid>
+            <TextBlock Text="Cut notes into several parts." Classes="Description" Margin="28,-6,0,0"/>
+
+            <StackPanel IsVisible="{Binding IsSplitSelected}" Spacing="6" Margin="28,4,0,2">
+              <Border Classes="SubCard" Classes.selected="{Binding IsSplitAtDistanceSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <RadioButton Content="At a distance" GroupName="SplitOptions" IsChecked="{Binding IsSplitAtDistanceSelected}"
+                                 ToolTip.Tip="Split each note once at a distance from its start or end."/>
+                    <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                            ToolTip.Tip="Open documentation for splitting at a distance."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html#splitobjectsatdistance"/>
+                  </Grid>
+                  <TextBlock Text="Split once, measured from the start or end of each note." Classes="Description" Margin="28,-6,0,0"/>
+                  <Grid Classes="Form" IsVisible="{Binding IsSplitAtDistanceSelected}" Margin="28,6,0,4"
+                        ColumnDefinitions="120,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <TextBlock Text="Measure from" Classes="Label"/>
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding DistanceTargets}" SelectedItem="{Binding From}"
+                              ToolTip.Tip="Choose whether to measure the split distance from the note's start or end."/>
+                    <TextBlock Grid.Row="1" Text="Measure by" Classes="Label"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="16">
+                      <RadioButton Content="Ratio" GroupName="DistanceMeasure" IsChecked="{Binding SplitByRatio}"
+                                   ToolTip.Tip="Measure the split distance as a fraction of each note's length."/>
+                      <RadioButton Content="Time span" GroupName="DistanceMeasure" IsChecked="{Binding IsSplitByAbsoluteTimeSpanSelected}"
+                                   ToolTip.Tip="Measure the split distance using a time span."/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="2" Text="Ratio" Classes="Label" IsVisible="{Binding SplitByRatio}"/>
+                    <NumericUpDown Grid.Row="2" Grid.Column="1" IsVisible="{Binding SplitByRatio}"
+                                   Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00##" Value="{Binding Ratio}"
+                                   ToolTip.Tip="Set the split distance as a fraction of the note's length, from 0 to 1."/>
+                    <TextBlock Grid.Row="3" Text="Length type" Classes="Label" IsVisible="{Binding SplitByRatio}"/>
+                    <ComboBox Grid.Row="3" Grid.Column="1" IsVisible="{Binding SplitByRatio}"
+                              ItemsSource="{Binding LengthTypes}" SelectedItem="{Binding LengthType}"
+                              ToolTip.Tip="Choose the time-span type used to calculate the note length for the ratio."/>
+                    <TextBlock Grid.Row="2" Text="Distance" Classes="Label" IsVisible="{Binding !SplitByRatio}"/>
+                    <local:TimeSpanInput Grid.Row="2" Grid.Column="1" Classes="TimeSpanInput" IsVisible="{Binding !SplitByRatio}"
+                                         ToolTip.Tip="Enter the distance from the chosen end as a DryWetMIDI time span."
+                                         Value="{Binding Distance, Mode=TwoWay}"
+                                         ValidationRequested="{Binding IsDistanceValidationRequested}"/>
+                    <Button Grid.Row="2" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click" IsVisible="{Binding !SplitByRatio}"
+                            ToolTip.Tip="Open documentation for DryWetMIDI time spans."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="SubCard" Classes.selected="{Binding IsSplitByGridSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <RadioButton Content="By grid" GroupName="SplitOptions" IsChecked="{Binding IsSplitByGridSelected}"
+                                 ToolTip.Tip="Split notes at current grid lines, starting at time zero."/>
+                    <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                            ToolTip.Tip="Open documentation for splitting by grid."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html#splitobjectsbygrid"/>
+                  </Grid>
+                  <TextBlock Text="Split where notes cross grid lines, starting at time zero." Classes="Description" Margin="28,-6,0,0"/>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="SubCard" Classes.selected="{Binding IsSplitByPartsNumberSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <RadioButton Content="By number of parts" GroupName="SplitOptions" IsChecked="{Binding IsSplitByPartsNumberSelected}"
+                                 ToolTip.Tip="Divide each note into a chosen number of equal-length parts."/>
+                    <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                            ToolTip.Tip="Open documentation for splitting by number of parts."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html#splitobjectsbypartsnumber"/>
+                  </Grid>
+                  <TextBlock Text="Divide each note into equal-length parts." Classes="Description" Margin="28,-6,0,0"/>
+                  <Grid Classes="Form" IsVisible="{Binding IsSplitByPartsNumberSelected}" Margin="28,6,0,4"
+                        ColumnDefinitions="120,Auto" RowDefinitions="Auto,Auto">
+                    <TextBlock Text="Parts" Classes="Label"/>
+                    <NumericUpDown Grid.Column="1" Minimum="2" Maximum="1000" FormatString="0"
+                                   ToolTip.Tip="Set the number of parts per note (2–1000)."
+                                   ParsingNumberStyle="Integer" Value="{Binding PartsNumber}"/>
+                    <TextBlock Grid.Row="1" Text="Length type" Classes="Label"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding LengthTypes}" SelectedItem="{Binding LengthType}"
+                              ToolTip.Tip="Choose the time-span type used to divide note lengths."/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+
+              <Border Classes="SubCard" Classes.selected="{Binding IsSplitByStepSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <RadioButton Content="By step" GroupName="SplitOptions" IsChecked="{Binding IsSplitByStepSelected}"
+                                 ToolTip.Tip="Split repeatedly at intervals measured from each note's start."/>
+                    <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                            ToolTip.Tip="Open documentation for splitting by step."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html#splitobjectsbystep"/>
+                  </Grid>
+                  <TextBlock Text="Split repeatedly at intervals measured from each note's start." Classes="Description" Margin="28,-6,0,0"/>
+                  <Grid Classes="Form" IsVisible="{Binding IsSplitByStepSelected}" Margin="28,6,0,4" ColumnDefinitions="120,Auto,Auto">
+                    <TextBlock Text="Step" Classes="Label"/>
+                    <local:TimeSpanInput Grid.Column="1" Classes="TimeSpanInput"
+                                         ToolTip.Tip="Enter a positive time span between successive splits."
+                                         Value="{Binding Step, Mode=TwoWay}"
+                                         ValidationRequested="{Binding IsStepValidationRequested}"/>
+                    <Button Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                            ToolTip.Tip="Open documentation for DryWetMIDI time spans."
+                            Tag="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html"/>
+                  </Grid>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- MERGE -->
+        <Border Classes="Card" Classes.selected="{Binding IsMergeSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <RadioButton Content="Merge notes" GroupName="ProcessOptions" Classes="Option" IsChecked="{Binding IsMergeSelected}"
+                           ToolTip.Tip="Merge nearby notes with the same key."/>
+              <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open DryWetMIDI object merging documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/tools/Objects-merging.html"/>
+            </Grid>
+            <TextBlock Text="Merge nearby notes with the same key." Classes="Description" Margin="28,-6,0,0"/>
+            <Grid Classes="Form" IsVisible="{Binding IsMergeSelected}" Margin="28,6,0,4"
+                  ColumnDefinitions="170,Auto,Auto" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Text="Tolerance" Classes="Label"/>
+              <local:TimeSpanInput Grid.Column="1" Classes="TimeSpanInput"
+                                   ToolTip.Tip="Enter the allowed gap between notes to merge as a DryWetMIDI time span."
+                                   Value="{Binding Tolerance, Mode=TwoWay}"
+                                   ValidationRequested="{Binding IsToleranceValidationRequested}"/>
+              <Button Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for DryWetMIDI time spans."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html"/>
+              <TextBlock Grid.Row="1" Text="Velocity merging" Classes="Label"/>
+              <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding VelocityMergingPolicies}" SelectedItem="{Binding VelocityMergingPolicy}"
+                        ToolTip.Tip="Choose how note-on velocities are combined when notes are merged."/>
+              <Button Grid.Row="1" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for velocity merging policies."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.VelocityMergingPolicy.html"/>
+              <TextBlock Grid.Row="2" Text="Off velocity merging" Classes="Label"/>
+              <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding VelocityMergingPolicies}" SelectedItem="{Binding OffVelocityMergingPolicy}"
+                        ToolTip.Tip="Choose how note-off velocities are combined when notes are merged."/>
+              <Button Grid.Row="2" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for velocity merging policies."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.VelocityMergingPolicy.html"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- QUANTIZE -->
+        <Border Classes="Card" Classes.selected="{Binding IsQuantizeSelected}" Tapped="OptionCard_Tapped" DoubleTapped="OptionCard_Tapped">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <RadioButton Content="Quantize notes" GroupName="ProcessOptions" Classes="Option" IsChecked="{Binding IsQuantizeSelected}"
+                           ToolTip.Tip="Quantize notes using the current piano roll grid."/>
+              <Button Grid.Column="1" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open DryWetMIDI quantizer documentation."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/tools/Quantizer.html"/>
+            </Grid>
+            <TextBlock Text="Snap notes to the current piano roll grid." Classes="Description" Margin="28,-6,0,0"/>
+            <Grid Classes="Form" IsVisible="{Binding IsQuantizeSelected}" Margin="28,6,0,4"
+                  ColumnDefinitions="170,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Text="Target" Classes="Label"/>
+              <ComboBox Grid.Column="1" ItemsSource="{Binding QuantizerTargets}" SelectedItem="{Binding QuantizerTarget}"
+                        ToolTip.Tip="Choose whether to quantize note starts, ends, or both."/>
+              <Button Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for quantizer targets."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizerTarget.html"/>
+
+              <TextBlock Grid.Row="1" Text="Quantizing level" Classes="Label"/>
+              <NumericUpDown Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="1" Increment="0.05"
+                             FormatString="0.00##" Value="{Binding QuantizingLevel}" ToolTip.Tip="Set how far notes move toward the grid: 0 means no movement and 1 means full quantization."/>
+              <Button Grid.Row="1" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for quantizing settings."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html"/>
+
+              <TextBlock Grid.Row="2" Text="Distance calculation" Classes="Label"/>
+              <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding LengthTypes}" SelectedItem="{Binding QuantizeDistanceCalculationType}"
+                        ToolTip.Tip="Choose the time-span type used to calculate distance to the grid."/>
+              <Button Grid.Row="2" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for quantizing settings."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html"/>
+
+              <TextBlock Grid.Row="3" Text="Length type" Classes="Label"/>
+              <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding LengthTypes}" SelectedItem="{Binding QuantizeLengthType}"
+                        ToolTip.Tip="Choose the time-span type of the note length to preserve when the opposite end is not fixed."/>
+              <Button Grid.Row="3" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for quantizing settings."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html"/>
+
+              <TextBlock Grid.Row="4" Text="Beyond zero" Classes="Label"/>
+              <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding QuantizingBeyondZeroPolicies}" SelectedItem="{Binding QuantizingBeyondZeroPolicy}"
+                        ToolTip.Tip="Choose what happens if quantization would move a note before time zero."/>
+              <Button Grid.Row="4" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for the beyond-zero policy."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html"/>
+
+              <TextBlock Grid.Row="5" Text="Beyond fixed end" Classes="Label"/>
+              <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding QuantizingBeyondFixedEndPolicies}" SelectedItem="{Binding QuantizingBeyondFixedEndPolicy}"
+                        ToolTip.Tip="Choose what happens if a quantized end would cross the fixed opposite end."/>
+              <Button Grid.Row="5" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for the beyond-fixed-end policy."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingBeyondFixedEndPolicy.html"/>
+
+              <CheckBox Grid.Row="6" Grid.Column="1" Content="Fix opposite end" IsChecked="{Binding FixOppositeEnd}"
+                        ToolTip.Tip="Keep the opposite end of a note fixed when quantizing one end."/>
+              <Button Grid.Row="6" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for quantizing objects with length."
+                      Tag="https://melanchall.github.io/drywetmidi/articles/tools/Quantizer.html#quantizing-ilengthedobject"/>
+
+              <CheckBox Grid.Row="7" Grid.Column="1" Content="Randomize" IsChecked="{Binding IsRandomizingEnabled}"
+                        ToolTip.Tip="Add a random offset to quantized positions within the specified bounds."/>
+              <Button Grid.Row="7" Grid.Column="2" Classes="HelpButton" Click="HelpButton_Click"
+                      ToolTip.Tip="Open documentation for randomization bounds."
+                      Tag="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ConstantBounds.html"/>
+
+              <TextBlock Grid.Row="8" Text="Left bound" Classes="Label" IsVisible="{Binding IsRandomizingEnabled}"/>
+              <local:TimeSpanInput Grid.Row="8" Grid.Column="1" Classes="TimeSpanInput" IsVisible="{Binding IsRandomizingEnabled}"
+                                   ToolTip.Tip="Enter the size of the randomization range to the left as a DryWetMIDI time span."
+                                   Value="{Binding RandomizingLeftBound, Mode=TwoWay}"
+                                   ValidationRequested="{Binding IsRandomizingLeftBoundValidationRequested}"/>
+              <TextBlock Grid.Row="9" Text="Right bound" Classes="Label" IsVisible="{Binding IsRandomizingEnabled}"/>
+              <local:TimeSpanInput Grid.Row="9" Grid.Column="1" Classes="TimeSpanInput" IsVisible="{Binding IsRandomizingEnabled}"
+                                   ToolTip.Tip="Enter the size of the randomization range to the right as a DryWetMIDI time span."
+                                   Value="{Binding RandomizingRightBound, Mode=TwoWay}"
+                                   ValidationRequested="{Binding IsRandomizingRightBoundValidationRequested}"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Border Grid.Row="2" Classes="DialogFooter">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Content="Cancel" Classes="Dialog" Click="CloseButton_Click" ToolTip.Tip="Close without processing notes."/>
+        <Button Content="Apply" Classes="Dialog accent" Command="{Binding ConfirmSelectionCommand}"
+                ToolTip.Tip="Apply the selected operation to selected notes, or all notes if none are selected."
+                CommandParameter="{Binding $parent[Window]}"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

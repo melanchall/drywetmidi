@@ -1,0 +1,94 @@
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.VisualTree;
+using Xunit;
+
+namespace Melanchall.DryWetMidi.PianoRoll.Tests;
+
+public class PianoRollHelpTests
+{
+    private static readonly HeadlessUnitTestSession Session =
+        HeadlessUnitTestSession.GetOrStartForAssembly(typeof(PianoRollHelpTests).Assembly);
+
+    [Fact]
+    public Task CornerButtonOpensAndClosesHelp() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            window.Show();
+            var button = window.FindControl<Button>("PianoRollHelpButton")!;
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+            var ruler = window.FindControl<ScrollViewer>("ScrollRuler")!;
+            Assert.Null(ToolTip.GetTip(canvas));
+            Assert.IsType<Image>(button.Content);
+            Assert.Equal("Open piano roll help.", ToolTip.GetTip(button));
+            Assert.True(button.TranslatePoint(new Point(), window)!.Value.X <
+                        ruler.TranslatePoint(new Point(), window)!.Value.X);
+
+            var point = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value;
+            window.MouseMove(point);
+            window.MouseDown(point, MouseButton.Left);
+            window.MouseUp(point, MouseButton.Left);
+
+            var dialog = Assert.IsType<PianoRollHelpWindow>(Assert.Single(window.OwnedWindows));
+            Assert.NotNull(dialog.Icon);
+            Assert.Equal("Piano roll help", dialog.Title);
+            var help = dialog.GetVisualDescendants().OfType<TextBlock>().Select(text => text.Text).ToArray();
+            var sections = PianoRollHelpContent.GetSections();
+            Assert.Equal("Notes drawing", help[0]);
+            Assert.Equal(sections.SelectMany(section => new[] { section.Title, section.Text }), help.Take(sections.Count * 2));
+            Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), text =>
+                text.Text == "Notes selection" && text.FontWeight == Avalonia.Media.FontWeight.SemiBold);
+            var close = dialog.GetVisualDescendants().OfType<Button>().Single(b => (string?)b.Content == "Close");
+            Assert.Equal("Close piano roll help.", ToolTip.GetTip(close));
+            var closePoint = close.TranslatePoint(new Point(close.Bounds.Width / 2, close.Bounds.Height / 2), dialog)!.Value;
+            dialog.MouseMove(closePoint);
+            dialog.MouseDown(closePoint, MouseButton.Left);
+            dialog.MouseUp(closePoint, MouseButton.Left);
+            Assert.Empty(window.OwnedWindows);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
+    public void HelpSectionsStartWithDrawingAndHaveTitles()
+    {
+        foreach (var isMacOS in new[] { false, true })
+        {
+            var sections = PianoRollHelpContent.GetSections(isMacOS);
+            Assert.Equal(
+                new[] { "Notes drawing", "Notes selection", "Notes editing", "Snapping", "Playhead", "Playback region", "Zooming" },
+                sections.Select(section => section.Title));
+            Assert.Contains("Drag across empty space to draw a note", sections[0].Text);
+        }
+    }
+
+    [Fact]
+    public void HelpKeysFollowOperatingSystem()
+    {
+        var windows = string.Join(" ", PianoRollHelpContent.GetSections(false).Select(section => section.Text));
+        Assert.Contains("Ctrl+click a note", windows);
+        Assert.Contains("hold Ctrl and scroll", windows);
+        Assert.Contains("Hold Shift while", windows);
+        Assert.Contains("Press Delete to remove", windows);
+        Assert.Contains("Press Esc", windows);
+        Assert.DoesNotContain("⌃", windows);
+
+        var mac = string.Join(" ", PianoRollHelpContent.GetSections(true).Select(section => section.Text));
+        Assert.Contains("⌃ Control+click a note", mac);
+        Assert.Contains("hold ⌃ Control and scroll", mac);
+        Assert.Contains("Hold ⇧ Shift while", mac);
+        Assert.Contains("Press fn+Delete (⌦) to remove", mac);
+        Assert.Contains("Press esc", mac);
+        Assert.DoesNotContain("Ctrl", mac);
+    }
+}

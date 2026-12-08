@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+
+namespace Melanchall.DryWetMidi.PianoRoll
+{
+    public record PianoRollHelpSection(string Title, string Text);
+
+    public static class PianoRollHelpContent
+    {
+        public static IReadOnlyList<PianoRollHelpSection> GetSections() =>
+            GetSections(OperatingSystem.IsMacOS());
+
+        public static IReadOnlyList<PianoRollHelpSection> GetSections(bool isMacOS)
+        {
+            var ctrl = isMacOS ? "⌃ Control" : "Ctrl";
+            var shift = isMacOS ? "⇧ Shift" : "Shift";
+            var delete = isMacOS ? "fn+Delete (⌦)" : "Delete";
+            var esc = isMacOS ? "esc" : "Esc";
+
+            return new[]
+            {
+                new PianoRollHelpSection("Notes drawing",
+                    $"Drag across empty space to draw a note in that row. Press {esc} while dragging to cancel."),
+                new PianoRollHelpSection("Notes selection",
+                    $"Click a note to select it. {ctrl}+click a note to add it to or remove it from the selection. " +
+                    $"{ctrl}+drag across empty space to add the notes inside or touching the rectangle to the selection. " +
+                    "Click empty space to clear the selection."),
+                new PianoRollHelpSection("Notes editing",
+                    "Drag a selected note to move all selected notes together. Drag a note's left or right edge to resize it. " +
+                    $"Press {delete} to remove the selected notes. Press {esc} to cancel a move or resize."),
+                new PianoRollHelpSection("Snapping",
+                    "When Snap to grid is enabled, notes and playback region boundaries snap to the selected grid step. " +
+                    $"Hold {shift} while moving or resizing notes to bypass snapping."),
+                new PianoRollHelpSection("Playhead",
+                    "Click empty space in the piano roll to move the playhead there."),
+                new PianoRollHelpSection("Playback region",
+                    "Drag on the ruler to set a playback region, or drag its edges to resize it. Click away from the edges to clear it."),
+                new PianoRollHelpSection("Zooming",
+                    $"Use the zoom sliders, or hold {ctrl} and scroll over the piano roll to zoom horizontally or over the keyboard to zoom vertically."),
+            };
+        }
+    }
+}

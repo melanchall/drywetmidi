@@ -1,0 +1,273 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Melanchall.DryWetMidi.PianoRoll.App"
+             xmlns:local="using:Melanchall.DryWetMidi.PianoRoll"
+             RequestedThemeVariant="Dark">
+  <Application.DataTemplates>
+    <local:ViewLocator/>
+  </Application.DataTemplates>
+
+  <Application.Resources>
+    <!-- Official DryWetMIDI colors -->
+    <Color x:Key="DryWetMidiBlueColor">#5295D0</Color>
+    <Color x:Key="DryWetMidiRedColor">#EC5508</Color>
+    <SolidColorBrush x:Key="DryWetMidiBlueBrush" Color="{StaticResource DryWetMidiBlueColor}"/>
+    <SolidColorBrush x:Key="DryWetMidiRedBrush" Color="{StaticResource DryWetMidiRedColor}"/>
+    <SolidColorBrush x:Key="TransportPlayBrush" Color="#4CAF50"/>
+
+    <!-- Fluent accent shades derived from the DryWetMIDI blue (avoids Fluent's auto-generated hue shift) -->
+    <Color x:Key="SystemAccentColor">#5295D0</Color>
+    <Color x:Key="SystemAccentColorLight1">#6CA5D7</Color>
+    <Color x:Key="SystemAccentColorLight2">#86B5DE</Color>
+    <Color x:Key="SystemAccentColorLight3">#A0C5E5</Color>
+    <Color x:Key="SystemAccentColorDark1">#467FB1</Color>
+    <Color x:Key="SystemAccentColorDark2">#396892</Color>
+    <Color x:Key="SystemAccentColorDark3">#2D5272</Color>
+
+    <SolidColorBrush x:Key="ToolPanelBrush" Color="#262626"/>
+    <SolidColorBrush x:Key="ToolPanelBorderBrush" Color="#181818"/>
+    <SolidColorBrush x:Key="ToolPanelForegroundBrush" Color="#D4D4D4"/>
+    <SolidColorBrush x:Key="MutedForegroundBrush" Color="#8C8C8C"/>
+    <SolidColorBrush x:Key="CardBrush" Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#2E2E2E"/>
+    <SolidColorBrush x:Key="SelectedCardBrush" Color="#1F2730"/>
+
+    <FontFamily x:Key="UiFont">avares://Avalonia.Fonts.Inter/Assets#Inter</FontFamily>
+    <FontFamily x:Key="NumericFont">Cascadia Mono, JetBrains Mono, Consolas, Menlo, monospace</FontFamily>
+    <x:Double x:Key="ControlHeight">30</x:Double>
+
+    <DrawingImage x:Key="PianoRollHelpIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiBlueBrush}"
+                         Geometry="M2,4 C6,3 9,3.5 12,5.5 C15,3.5 18,3 22,4 L22,19 C18,18 15,18.5 12,20.5 C9,18.5 6,18 2,19 Z"/>
+        <GeometryDrawing Brush="#F0F0F0"
+                         Geometry="M3.5,5.5 C6.5,5 9,5.5 11.25,7 L11.25,18.3 C9,17 6.5,16.5 3.5,17 Z M20.5,5.5 C17.5,5 15,5.5 12.75,7 L12.75,18.3 C15,17 17.5,16.5 20.5,17 Z"/>
+      </DrawingGroup>
+    </DrawingImage>
+
+    <!-- Generate data: red "atoms" turning into blue notes from left to right -->
+    <DrawingImage x:Key="GenerateDataIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiRedBrush}">
+          <GeometryDrawing.Geometry>
+            <GeometryGroup>
+              <EllipseGeometry Center="1.6,5" RadiusX="1" RadiusY="1"/>
+              <EllipseGeometry Center="5,5" RadiusX="1.5" RadiusY="1.5"/>
+              <EllipseGeometry Center="1.6,12" RadiusX="1" RadiusY="1"/>
+              <EllipseGeometry Center="5,12" RadiusX="1.5" RadiusY="1.5"/>
+              <EllipseGeometry Center="1.6,19" RadiusX="1" RadiusY="1"/>
+              <EllipseGeometry Center="5,19" RadiusX="1.5" RadiusY="1.5"/>
+            </GeometryGroup>
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiBlueBrush}">
+          <GeometryDrawing.Geometry>
+            <GeometryGroup>
+              <RectangleGeometry Rect="8,3,4,4" RadiusX="1.2" RadiusY="1.2"/>
+              <RectangleGeometry Rect="13.5,3,10.5,4" RadiusX="1.2" RadiusY="1.2"/>
+              <RectangleGeometry Rect="8,10,7,4" RadiusX="1.2" RadiusY="1.2"/>
+              <RectangleGeometry Rect="16.5,10,7.5,4" RadiusX="1.2" RadiusY="1.2"/>
+              <RectangleGeometry Rect="8,17,16,4" RadiusX="1.2" RadiusY="1.2"/>
+            </GeometryGroup>
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingImage>
+
+    <!-- Process data: hammer, wrench and saw standing vertically in a row -->
+    <DrawingImage x:Key="ProcessDataIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <!-- Hammer -->
+        <GeometryDrawing Brush="{StaticResource DryWetMidiRedBrush}"
+                         Geometry="M0.5,2.5 Q0.5,1.5 1.5,1.5 H6.5 Q7.5,1.5 7.5,2.5 V5 Q7.5,6 6.5,6 H5.1 V21.8 Q5.1,23 4,23 Q2.9,23 2.9,21.8 V6 H0.8 Q0.5,6 0.5,5.6 Z"/>
+        <!-- Wrench -->
+        <GeometryDrawing Brush="{StaticResource DryWetMidiBlueBrush}"
+                         Geometry="M9,1.5 L10.8,1.5 L10.8,4.5 L13.2,4.5 L13.2,1.5 L15,1.5 L15,5.2 Q15,7 13.2,7.8 L13.2,21.8 Q13.2,23 12,23 Q10.8,23 10.8,21.8 L10.8,7.8 Q9,7 9,5.2 Z"/>
+        <!-- Saw -->
+        <GeometryDrawing Brush="{StaticResource TransportPlayBrush}">
+          <GeometryDrawing.Geometry>
+            <GeometryGroup FillRule="EvenOdd">
+              <RectangleGeometry Rect="17.2,1.5,6.4,5.7" RadiusX="1.6" RadiusY="1.6"/>
+              <RectangleGeometry Rect="18.9,3,3,2.5" RadiusX="0.8" RadiusY="0.8"/>
+              <PathGeometry Figures="M 18,7.2 L 23.4,7.2 L 21.97,8.3 L 22.97,9.4 L 21.54,10.5 L 22.54,11.6 L 21.11,12.7 L 22.11,13.8 L 20.69,14.9 L 21.69,16.0 L 20.26,17.1 L 21.26,18.2 L 19.83,19.3 L 20.83,20.4 L 19.4,21.5 L 20.4,22.6 L 18,22.6 Z"/>
+            </GeometryGroup>
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingImage>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark"
+                               Accent="#5295D0"
+                               RegionColor="#1E1E1E" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+
+    <!-- One UI font everywhere; monospace only for numeric values -->
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource ToolPanelForegroundBrush}" />
+    </Style>
+    <Style Selector="TextBlock.Label">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="#B4B4B4" />
+    </Style>
+    <Style Selector="TextBlock.SectionHeader">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LetterSpacing" Value="1.2" />
+      <Setter Property="Foreground" Value="{StaticResource MutedForegroundBrush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.Description">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource MutedForegroundBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.Numeric">
+      <Setter Property="FontFamily" Value="{StaticResource NumericFont}" />
+    </Style>
+
+    <!-- Uniform compact control height -->
+    <Style Selector="ComboBox">
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+      <Setter Property="Height" Value="{StaticResource ControlHeight}" />
+      <Setter Property="Padding" Value="10,0,6,0" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="NumericUpDown">
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="NumericUpDown /template/ ButtonSpinner">
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+    </Style>
+    <Style Selector="NumericUpDown /template/ TextBox">
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+      <Setter Property="FontFamily" Value="{StaticResource NumericFont}" />
+    </Style>
+    <Style Selector="TextBox">
+      <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+      <Setter Property="CornerRadius" Value="5" />
+    </Style>
+    <Style Selector="CheckBox, RadioButton">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="MinHeight" Value="26" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="5" />
+      <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <!-- Regular (non-accent) buttons look like ComboBox/TextBox: dark background with light border -->
+    <Style Selector="Button:not(.accent):not(.HelpButton), ToggleButton:not(.accent)">
+      <Setter Property="Background" Value="{DynamicResource ComboBoxBackground}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button:not(.accent):not(.HelpButton):pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:not(.accent):not(:checked):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundPointerOver}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushPointerOver}" />
+    </Style>
+    <Style Selector="Button:not(.accent):not(.HelpButton):pressed /template/ ContentPresenter#PART_ContentPresenter, ToggleButton:not(.accent):not(:checked):pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource ComboBoxBackgroundPressed}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushPressed}" />
+    </Style>
+
+    <Style Selector="Button.Dialog">
+      <Setter Property="MinWidth" Value="92" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Help button: dimmed until hovered -->
+    <Style Selector="Button.HelpButton">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Margin" Value="0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Opacity" Value="0.55" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{StaticResource ToolPanelForegroundBrush}" />
+      <Setter Property="ToolTip.Tip" Value="{Binding $self.Tag}" />
+      <Setter Property="Content">
+        <Template>
+          <TextBlock Text="?"
+                     FontSize="10"
+                     FontWeight="SemiBold"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Margin="0,-1,0,0" />
+        </Template>
+      </Setter>
+    </Style>
+    <Style Selector="Button.HelpButton:pointerover">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="Button.HelpButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="White" />
+    </Style>
+    <Style Selector="Button.HelpButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="White" />
+    </Style>
+
+    <!-- Dialog option cards -->
+    <Style Selector="Border.Card">
+      <Setter Property="Background" Value="{StaticResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+    <Style Selector="Border.Card.selected">
+      <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiBlueBrush}" />
+      <Setter Property="Background" Value="{StaticResource SelectedCardBrush}" />
+    </Style>
+    <Style Selector="Border.Card:not(.selected):pointerover">
+      <Setter Property="Background" Value="#303030" />
+    </Style>
+    <Style Selector="Border.SubCard">
+      <Setter Property="Background" Value="#252525" />
+      <Setter Property="BorderBrush" Value="{StaticResource ToolPanelBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style Selector="Border.SubCard.selected">
+      <Setter Property="BorderBrush" Value="{StaticResource DryWetMidiBlueBrush}" />
+    </Style>
+    <Style Selector="Border.SubCard:not(.selected):pointerover">
+      <Setter Property="Background" Value="#353535" />
+    </Style>
+    <Style Selector="Border.DialogFooter">
+      <Setter Property="Background" Value="#202020" />
+      <Setter Property="BorderBrush" Value="#333333" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="20,12" />
+    </Style>
+    <Style Selector="Grid.Form">
+      <Setter Property="ColumnSpacing" Value="12" />
+      <Setter Property="RowSpacing" Value="8" />
+    </Style>
+  </Application.Styles>
+</Application>
