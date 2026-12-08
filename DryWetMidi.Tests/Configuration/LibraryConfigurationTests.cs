@@ -4,6 +4,7 @@ using Melanchall.DryWetMidi.Tests.Attributes;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using System;
+using System.Runtime.InteropServices;
 
 namespace Melanchall.DryWetMidi.Tests.Configuration
 {
@@ -19,6 +20,16 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
         }
 
 #if !NATIVELESS
+        [Test]
+        public void IsEndpointsMultiClientAccessAvailable_UnsupportedOperatingSystem()
+        {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ||
+                RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+                Assert.Ignore("The operating system supports the native MIDI API.");
+
+            ClassicAssert.IsFalse(LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Multi-client access is available on an unsupported operating system.");
+        }
+
         [NativeApiRequired]
         [AdvancedApiRequired]
         [Test]

@@ -1,5 +1,6 @@
 #pragma comment(lib, "winmm.lib")
 #pragma comment(lib, "setupapi.lib")
+#pragma comment(lib, "advapi32.lib")
 
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -438,6 +439,57 @@ API_EXPORT bool API_CALL IsVirtualDeviceApiAvailable(Configuration* configuratio
 API_EXPORT bool API_CALL IsDevicesWatcherApiAvailable(Configuration* configuration)
 {
     return configuration->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE;
+}
+
+API_EXPORT bool API_CALL IsEndpointsMultiClientAccessAvailable_Win()
+{
+    constexpr auto driversKey = L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Drivers32";
+    constexpr DWORD fullWindowsMidiServicesMode = 0;
+    constexpr DWORD transferComplete = 1;
+    constexpr DWORD registryFlags = RRF_RT_REG_DWORD | RRF_SUBKEY_WOW6464KEY;
+
+    DWORD apiMode = fullWindowsMidiServicesMode;
+    DWORD valueSize = sizeof(apiMode);
+    const auto apiModeResult = RegGetValueW(
+        HKEY_LOCAL_MACHINE,
+        driversKey,
+        L"UseLegacyMidi",
+        registryFlags,
+        nullptr,
+        &apiMode,
+        &valueSize);
+
+    // A missing mode value selects full Windows MIDI Services mode.
+    if (apiModeResult != ERROR_SUCCESS && apiModeResult != ERROR_FILE_NOT_FOUND)
+        return false;
+
+    if (apiMode != fullWindowsMidiServicesMode)
+        return false;
+
+    DWORD transferState = 0;
+    valueSize = sizeof(transferState);
+    if (RegGetValueW(
+        HKEY_LOCAL_MACHINE,
+        driversKey,
+        L"MidisrvTransferComplete",
+        registryFlags,
+        nullptr,
+        &transferState,
+        &valueSize) != ERROR_SUCCESS ||
+        transferState != transferComplete)
+        return false;
+
+    wchar_t midiDriver[MAX_PATH]{};
+    valueSize = sizeof(midiDriver);
+    return RegGetValueW(
+        HKEY_LOCAL_MACHINE,
+        driversKey,
+        L"midi1",
+        RRF_RT_REG_SZ | RRF_SUBKEY_WOW6464KEY,
+        nullptr,
+        midiDriver,
+        &valueSize) == ERROR_SUCCESS &&
+        _wcsicmp(midiDriver, L"wdmaud2.drv") == 0;
 }
 
 API_EXPORT CONFIGURATION_WMS_STATUS API_CALL GetWmsStatus_Win(Configuration* configuration)

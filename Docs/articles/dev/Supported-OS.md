@@ -53,8 +53,6 @@ DryWetMIDI uses one of two native MIDI APIs on Windows:
 
 You can find out why Windows MIDI Services is not used via the [`WindowsMidiServicesStatus`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.WindowsMidiServicesStatus) property.
 
-Microsoft's minimum requirements do not specify a separate KB update required for the Windows MIDI Services API beyond Windows 11 25H2 or later. Keep Windows up to date, since fixes and features can be delivered through Windows Update. For example, [KB5095093](https://microsoft.github.io/MIDI/kb/how-to-change-api-mode/) introduced the ability to switch API modes through a controlled rollout; it is not stated as a prerequisite for using the API.
-
 If you encounter problems with the newer Windows MIDI Services API, you can have DryWetMIDI use the established WinMM API instead. Set the property before the first use of any library API that requires the native MIDI API:
 
 ```csharp
@@ -69,16 +67,16 @@ The following table shows what API can be used depending on the Windows version:
 
 | API | Windows 8.1, Windows 10, Windows 11 before 25H2 | Windows 11 25H2 and later (WinMM) | Windows 11 25H2 and later (Windows MIDI Services) |
 | --- | :---: | :---: | :---: |
-| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✅ | ✅ | ✅ |
-| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✅ | ✅ | ✅ |
-| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ❌ | ❌ | ✅ <sup>1</sup> |
-| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ❌ | ❌ | ✅ |
-| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✅ | ✅ | ✅ |
-| Access to an endpoint by multiple clients | Conditional <sup>2</sup> | Conditional <sup>2</sup> | ✅ |
+| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> |
+| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> |
+| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ❌ | ❌ | <span style="color: green;">&#10004;</span> <sup>1</sup> |
+| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ❌ | ❌ | <span style="color: green;">&#10004;</span> |
+| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> | <span style="color: green;">&#10004;</span> |
+| Access to an endpoint by multiple clients | Conditional <sup>2</sup> | Conditional <sup>2</sup> | <span style="color: green;">&#10004;</span> |
 
 <sup>1</sup> The Basic MIDI 1.0 Loopback transport of Windows MIDI Services must be available. If it is missing, expand the **Assets** of a suitable release on the [Microsoft MIDI releases page](https://github.com/microsoft/MIDI/releases), download the **Transports** installer for your Windows architecture (x64 or ARM64), and follow the release notes to install it. The package may contain preview transports.
 
-<sup>2</sup> Multi-client access can work when Windows MIDI Services handles WinMM requests; it depends on the system MIDI mode and endpoint. DryWetMIDI's [`IsEndpointsMultiClientAccessAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsMultiClientAccessAvailable*) currently returns `false` when DryWetMIDI uses WinMM, even if the underlying system provides multi-client access.
+<sup>2</sup> Multi-client access is available when Windows MIDI Services handles WinMM requests, including on WMS-enabled Windows 11 24H2 systems. It is unavailable in the system-wide legacy and hybrid API modes. [`IsEndpointsMultiClientAccessAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsMultiClientAccessAvailable*) checks this system capability independently of the [`UseWindowsMidiServices`](xref:Melanchall.DryWetMidi.Configuration.WindowsConfiguration.UseWindowsMidiServices) setting.
 
 Windows Server follows the same rules as the Windows client version with the same build number. For example, Windows Server 2025 (build 26100) is below build 26200, so only WinMM is used there.
 
@@ -88,9 +86,9 @@ DryWetMIDI uses Core MIDI on macOS. All the Multimedia API is available on all s
 
 | API | macOS 10.15 and later (x64), macOS 11 and later (ARM64) |
 | --- | :---: |
-| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | ✅ |
-| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | ✅ |
-| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | ✅ |
-| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | ✅ |
-| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | ✅ |
-| Access to an endpoint by multiple clients | ✅ |
+| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | <span style="color: green;">&#10004;</span> |
+| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | <span style="color: green;">&#10004;</span> |
+| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | <span style="color: green;">&#10004;</span> |
+| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | <span style="color: green;">&#10004;</span> |
+| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | <span style="color: green;">&#10004;</span> |
+| Access to an endpoint by multiple clients | <span style="color: green;">&#10004;</span> |

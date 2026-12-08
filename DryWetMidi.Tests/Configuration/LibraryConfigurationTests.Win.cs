@@ -22,9 +22,46 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
             {
                 LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
 
-                ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Invalid endpoints multi-client access availability.");
+                ClassicAssert.IsTrue(LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Endpoints multi-client access is unavailable on a WMS-enabled system.");
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsWatcherApiAvailable(), "Invalid endpoints watcher API availability.");
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsVirtualDeviceApiAvailable(), "Invalid virtual device API availability.");
+                ClassicAssert.AreEqual(
+                    useWms ? ApiType.WindowsMidiServices : ApiType.WinMM,
+                    LibraryConfiguration.GetApiType(),
+                    "Checking multi-client access changed the selected MIDI backend.");
+            }
+            finally
+            {
+                MidiConfiguration.ResetHandle();
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
+            }
+        }
+
+        [NativeApiRequired]
+        [WinOnly]
+        [Test]
+        public void IsEndpointsMultiClientAccessAvailable_Win_LegacySystem([Values] bool useWms)
+        {
+            const int windows11Version24H2BuildNumber = 26100;
+            var oldUseWms = ResetEnvironment();
+
+            try
+            {
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = true;
+
+                var wmsStatus = LibraryConfiguration.WindowsConfiguration.WindowsMidiServicesStatus;
+                var isOlderWindows = Environment.OSVersion.Version.Build < windows11Version24H2BuildNumber;
+                if (!isOlderWindows &&
+                    wmsStatus != WindowsMidiServicesStatus.LegacyApiMode &&
+                    wmsStatus != WindowsMidiServicesStatus.HybridLegacyApiMode)
+                    Assert.Ignore("The system is not using the legacy MIDI stack.");
+
+                ResetEnvironment();
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
+
+                var isMultiClientAccessAvailable = LibraryConfiguration.IsEndpointsMultiClientAccessAvailable();
+
+                ClassicAssert.IsFalse(isMultiClientAccessAvailable, "Multi-client access is available on a legacy MIDI system.");
             }
             finally
             {

@@ -12,6 +12,24 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
 #if !NATIVELESS
         [MacOnly]
         [Test]
+        public void IsEndpointsMultiClientAccessAvailable_Mac([Values] bool useWms)
+        {
+            var oldUseWms = LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices;
+
+            try
+            {
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
+
+                ClassicAssert.IsTrue(LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Multi-client access is unavailable on macOS.");
+            }
+            finally
+            {
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
+            }
+        }
+
+        [MacOnly]
+        [Test]
         public void GetWindowsMidiServicesStatus_Mac()
         {
             ClassicAssert.AreEqual(
