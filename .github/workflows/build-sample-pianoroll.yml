@@ -1,0 +1,279 @@
+name: Build PianoRoll Sample
+
+run-name: BuildSamplePianoRoll_${{ github.ref_name }}_${{ github.run_number }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - develop
+    paths:
+      - 'Samples/Melanchall.DryWetMidi.PianoRoll/**'
+      - '.github/workflows/build-sample-pianoroll.yml'
+      - '.github/actions/setup-framework/**'
+
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - 'Samples/Melanchall.DryWetMidi.PianoRoll/**'
+      - '.github/workflows/build-sample-pianoroll.yml'
+      - '.github/actions/setup-framework/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  SAMPLE_DIRECTORY: Samples/Melanchall.DryWetMidi.PianoRoll
+  APP_PROJECT_PATH: Samples/Melanchall.DryWetMidi.PianoRoll/Melanchall.DryWetMidi.PianoRoll/Melanchall.DryWetMidi.PianoRoll.csproj
+  TESTS_PROJECT_PATH: Samples/Melanchall.DryWetMidi.PianoRoll/Melanchall.DryWetMidi.PianoRoll.Tests/Melanchall.DryWetMidi.PianoRoll.Tests.csproj
+  APP_NAME: Melanchall.DryWetMidi.PianoRoll
+  # Time to wait for the app to start (first launch of a single-file app extracts native libraries)
+  APP_STARTUP_SECONDS: 30
+
+jobs:
+  build-sample:
+    name: Build PianoRoll (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows-latest
+          - rid: win-arm64
+            os: windows-11-arm
+          - rid: osx-x64
+            os: macos-26-intel
+          - rid: osx-arm64
+            os: macos-latest
+          - rid: linux-x64
+            os: ubuntu-latest
+          - rid: linux-arm64
+            os: ubuntu-24.04-arm
+    env:
+      EXECUTABLE_NAME: ${{ startsWith(matrix.rid, 'win-') && 'Melanchall.DryWetMidi.PianoRoll.exe' || 'Melanchall.DryWetMidi.PianoRoll' }}
+      PUBLISH_DIRECTORY: ${{ github.workspace }}/../Publish
+      OUTPUT_DIRECTORY: ${{ github.workspace }}/../Output
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup framework
+        uses: ./.github/actions/setup-framework
+        with:
+          framework: Net
+          net-tfm: ${{ vars.BUILD_FRAMEWORK_NET_TFM }}
+          net-sdk-version: ${{ vars.BUILD_FRAMEWORK_NET_SDK_VERSION }}
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb imagemagick libice6 libsm6 libfontconfig1
+
+      - name: Run tests
+        shell: pwsh
+        run: |
+          dotnet test "$env:TESTS_PROJECT_PATH" `
+            --configuration ${{ vars.BUILD_CONFIGURATION }} `
+            --logger "trx;LogFileName=TestResults.trx" `
+            --results-directory "$env:OUTPUT_DIRECTORY/TestResults" `
+            --blame-hang-timeout 5m
+
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults_${{ matrix.rid }}_Attempt${{ github.run_attempt }}
+          path: ${{ env.OUTPUT_DIRECTORY }}/TestResults
+          if-no-files-found: warn
+
+      - name: Publish single-file app
+        shell: pwsh
+        run: |
+          # Self-contained single-file publishing is enabled in the project for RID-specific builds
+          dotnet publish "$env:APP_PROJECT_PATH" `
+            --configuration ${{ vars.BUILD_CONFIGURATION }} `
+            --runtime ${{ matrix.rid }} `
+            --output "$env:PUBLISH_DIRECTORY" `
+            -p:ContinuousIntegrationBuild=true
+
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+          Get-ChildItem "$env:PUBLISH_DIRECTORY" -Include *.pdb,*.xml -Recurse | Remove-Item -Force
+
+          if (-not (Test-Path (Join-Path "$env:PUBLISH_DIRECTORY" "$env:EXECUTABLE_NAME")))
+          {
+              Write-Error "Executable '$env:EXECUTABLE_NAME' not found in '$env:PUBLISH_DIRECTORY'."
+              exit 1
+          }
+
+          Get-ChildItem "$env:PUBLISH_DIRECTORY" | Format-Table Name, Length
+
+      - name: Start virtual display
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 > /dev/null 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+          sleep 3
+
+      - name: Run app and take screenshot
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:OUTPUT_DIRECTORY" | Out-Null
+          $screenshotPath = Join-Path "$env:OUTPUT_DIRECTORY" "Screenshot_${{ matrix.rid }}.png"
+          $stdoutPath = Join-Path "$env:OUTPUT_DIRECTORY" "AppStdout.log"
+          $stderrPath = Join-Path "$env:OUTPUT_DIRECTORY" "AppStderr.log"
+          $executablePath = Join-Path "$env:PUBLISH_DIRECTORY" "$env:EXECUTABLE_NAME"
+
+          Write-Host "Starting '$executablePath'..."
+          $process = Start-Process -FilePath $executablePath `
+            -WorkingDirectory "$env:PUBLISH_DIRECTORY" `
+            -RedirectStandardOutput $stdoutPath `
+            -RedirectStandardError $stderrPath `
+            -PassThru
+
+          $deadline = (Get-Date).AddSeconds([int]$env:APP_STARTUP_SECONDS)
+          while ((Get-Date) -lt $deadline -and -not $process.HasExited)
+          {
+              if ($IsWindows)
+              {
+                  $process.Refresh()
+                  if ($process.MainWindowHandle -ne [IntPtr]::Zero)
+                  {
+                      Write-Host "Main window '$($process.MainWindowTitle)' is shown."
+                      # Give the window some time to be rendered completely
+                      Start-Sleep -Seconds 5
+                      break
+                  }
+              }
+
+              Start-Sleep -Seconds 1
+          }
+
+          if ($process.HasExited)
+          {
+              Write-Host "Stdout:"
+              Get-Content $stdoutPath -ErrorAction SilentlyContinue
+              Write-Host "Stderr:"
+              Get-Content $stderrPath -ErrorAction SilentlyContinue
+              Write-Error "App exited unexpectedly with code $($process.ExitCode)."
+              exit 1
+          }
+
+          Write-Host "App is running, taking screenshot..."
+          if ($IsWindows)
+          {
+              Add-Type -AssemblyName System.Windows.Forms
+              Add-Type -AssemblyName System.Drawing
+              $bounds = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+              $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+              $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+              $bitmap.Save($screenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
+              $graphics.Dispose()
+              $bitmap.Dispose()
+          }
+          elseif ($IsMacOS)
+          {
+              screencapture -x "$screenshotPath"
+          }
+          else
+          {
+              import -display "$env:DISPLAY" -window root "$screenshotPath"
+          }
+
+          $screenshotCreated = Test-Path $screenshotPath
+          $appCrashed = $process.HasExited
+
+          if (-not $appCrashed)
+          {
+              Stop-Process -Id $process.Id -Force
+          }
+
+          if ($appCrashed)
+          {
+              Write-Error "App exited while taking screenshot (exit code $($process.ExitCode))."
+              exit 1
+          }
+
+          if (-not $screenshotCreated)
+          {
+              Write-Error "Failed to take screenshot."
+              exit 1
+          }
+
+          Get-Item $screenshotPath | Format-Table Name, Length
+
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Screenshot_${{ matrix.rid }}
+          path: |
+            ${{ env.OUTPUT_DIRECTORY }}/*.png
+            ${{ env.OUTPUT_DIRECTORY }}/*.log
+          if-no-files-found: warn
+
+      - name: Create app archive
+        shell: pwsh
+        run: |
+          # Python's zipfile is used to store Unix permissions so the executable
+          # can be run on macOS and Linux right after extracting without chmod
+          $archiveScript = @'
+          import os, sys, zipfile
+          source_directory, archive_path, executable_name = sys.argv[1:4]
+          with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as archive:
+              for root, _, files in os.walk(source_directory):
+                  for file_name in files:
+                      file_path = os.path.join(root, file_name)
+                      entry_name = os.path.relpath(file_path, source_directory).replace(os.sep, '/')
+                      entry = zipfile.ZipInfo.from_file(file_path, entry_name)
+                      entry.create_system = 3
+                      entry.external_attr = (0o100000 | (0o755 if entry_name == executable_name else 0o644)) << 16
+                      entry.compress_type = zipfile.ZIP_DEFLATED
+                      with open(file_path, 'rb') as file:
+                          archive.writestr(entry, file.read())
+          '@
+          $archiveScriptPath = Join-Path "${{ runner.temp }}" "archive.py"
+          Set-Content -Path $archiveScriptPath -Value $archiveScript
+
+          $archiveDirectory = Join-Path "${{ runner.temp }}" "Archive"
+          New-Item -ItemType Directory -Force -Path $archiveDirectory | Out-Null
+          $archivePath = Join-Path $archiveDirectory "DryWetMIDI.PianoRoll-${{ matrix.rid }}.zip"
+
+          python "$archiveScriptPath" "$env:PUBLISH_DIRECTORY" "$archivePath" "$env:EXECUTABLE_NAME"
+          if ($LASTEXITCODE -ne 0)
+          {
+              exit $LASTEXITCODE
+          }
+
+          Get-Item $archivePath | Format-Table Name, Length
+
+      - name: Upload app
+        # The app is uploaded as a regular (zipped) artifact on purpose. Uploading it
+        # unzipped makes browsers (Chrome Safe Browsing) inspect unsigned executables
+        # inside the downloaded ZIP and block the download as dangerous
+        uses: actions/upload-artifact@v4
+        with:
+          name: PianoRoll_${{ matrix.rid }}
+          path: ${{ runner.temp }}/Archive/*.zip
+          compression-level: 0
+          if-no-files-found: error
