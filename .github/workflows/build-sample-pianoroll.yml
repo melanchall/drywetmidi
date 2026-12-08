@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb imagemagick libice6 libsm6 libfontconfig1
+          sudo apt-get install -y --no-install-recommends xvfb openbox imagemagick libice6 libsm6 libfontconfig1
 
       - name: Run tests
         shell: pwsh
@@ -133,6 +133,82 @@ jobs:
           Xvfb :99 -screen 0 1920x1080x24 > /dev/null 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
           sleep 3
+          DISPLAY=:99 openbox > /dev/null 2>&1 &
+
+      - name: Set screenshot display resolution
+        if: runner.os != 'Linux'
+        shell: pwsh
+        run: |
+          if ($IsWindows)
+          {
+              Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+
+          public static class DisplayResolution
+          {
+              [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+              public struct DevMode
+              {
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+                  public short SpecVersion, DriverVersion, Size, DriverExtra;
+                  public int Fields, PositionX, PositionY, DisplayOrientation, DisplayFixedOutput;
+                  public short Color, Duplex, YResolution, TTOption, Collate;
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string FormName;
+                  public short LogPixels;
+                  public int BitsPerPel, PelsWidth, PelsHeight, DisplayFlags, DisplayFrequency;
+                  public int ICMMethod, ICMIntent, MediaType, DitherType, Reserved1, Reserved2;
+                  public int PanningWidth, PanningHeight;
+              }
+
+              [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+              public static extern bool EnumDisplaySettings(string device, int mode, ref DevMode devMode);
+
+              [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+              public static extern int ChangeDisplaySettings(ref DevMode devMode, int flags);
+          }
+          '@
+              $mode = [DisplayResolution+DevMode]::new()
+              $mode.Size = [System.Runtime.InteropServices.Marshal]::SizeOf($mode)
+              if ([DisplayResolution]::EnumDisplaySettings($null, -1, [ref]$mode))
+              {
+                  $mode.PelsWidth = 1920
+                  $mode.PelsHeight = 1080
+                  $mode.Fields = 0x180000
+                  $result = [DisplayResolution]::ChangeDisplaySettings([ref]$mode, 0)
+                  if ($result -ne 0)
+                  {
+                      Write-Warning "Could not set 1920x1080 display resolution (result $result); using the runner's resolution."
+                  }
+              }
+              else
+              {
+                  Write-Warning "Could not query the display resolution."
+              }
+          }
+          else
+          {
+              $resolutionScript = @'
+          import CoreGraphics
+
+          let display = CGMainDisplayID()
+          let modes = CGDisplayCopyAllDisplayModes(display, nil) as? [CGDisplayMode] ?? []
+          if let mode = modes.first(where: { $0.width == 1920 && $0.height == 1080 }) {
+              let result = CGDisplaySetDisplayMode(display, mode, nil)
+              print("Setting 1920x1080 display mode: \(result.rawValue)")
+          } else {
+              print("1920x1080 display mode is unavailable; using the runner's resolution.")
+          }
+          '@
+              $resolutionScriptPath = Join-Path "${{ runner.temp }}" "display-resolution.swift"
+              Set-Content -Path $resolutionScriptPath -Value $resolutionScript
+              swift "$resolutionScriptPath"
+              if ($LASTEXITCODE -ne 0)
+              {
+                  Write-Warning "Could not configure display resolution; using the runner's resolution."
+                  $global:LASTEXITCODE = 0
+              }
+          }
 
       - name: Run app and take screenshot
         shell: pwsh
@@ -143,6 +219,7 @@ jobs:
           $stderrPath = Join-Path "$env:OUTPUT_DIRECTORY" "AppStderr.log"
           $executablePath = Join-Path "$env:PUBLISH_DIRECTORY" "$env:EXECUTABLE_NAME"
 
+          $env:PIANOROLL_MAXIMIZE_WINDOW = "1"
           Write-Host "Starting '$executablePath'..."
           $process = Start-Process -FilePath $executablePath `
             -WorkingDirectory "$env:PUBLISH_DIRECTORY" `
@@ -193,7 +270,33 @@ jobs:
           }
           elseif ($IsMacOS)
           {
-              screencapture -x "$screenshotPath"
+              $windowScript = @'
+          import CoreGraphics
+          import Foundation
+
+          let pid = Int(CommandLine.arguments[1])!
+          let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
+          if let window = windows.first(where: {
+              ($0[kCGWindowOwnerPID as String] as? Int) == pid &&
+              ($0[kCGWindowLayer as String] as? Int) == 0 &&
+              (($0[kCGWindowBounds as String] as? [String: CGFloat])?["Width"] ?? 0) > 100 &&
+              (($0[kCGWindowBounds as String] as? [String: CGFloat])?["Height"] ?? 0) > 100
+          }), let windowId = window[kCGWindowNumber as String] as? Int {
+              print(windowId)
+          } else {
+              exit(1)
+          }
+          '@
+              $windowScriptPath = Join-Path "${{ runner.temp }}" "find-window.swift"
+              Set-Content -Path $windowScriptPath -Value $windowScript
+              $windowId = swift "$windowScriptPath" "$($process.Id)"
+              if ($LASTEXITCODE -ne 0 -or -not $windowId)
+              {
+                  Write-Error "Could not find the app window for the screenshot."
+                  exit 1
+              }
+
+              screencapture -x -l "$windowId" "$screenshotPath"
           }
           else
           {
@@ -227,9 +330,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Screenshot_${{ matrix.rid }}
-          path: |
-            ${{ env.OUTPUT_DIRECTORY }}/*.png
-            ${{ env.OUTPUT_DIRECTORY }}/*.log
+          path: ${{ env.OUTPUT_DIRECTORY }}/*.png
           if-no-files-found: warn
 
       - name: Create app archive
