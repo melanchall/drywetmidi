@@ -22,9 +22,41 @@ namespace Melanchall.DryWetMidi.Tests.Configuration
             {
                 LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
 
-                ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Invalid endpoints multi-client access availability.");
+                ClassicAssert.IsTrue(LibraryConfiguration.IsEndpointsMultiClientAccessAvailable(), "Endpoints multi-client access is unavailable on a WMS-enabled system.");
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsEndpointsWatcherApiAvailable(), "Invalid endpoints watcher API availability.");
                 ClassicAssert.AreEqual(useWms, LibraryConfiguration.IsVirtualDeviceApiAvailable(), "Invalid virtual device API availability.");
+                ClassicAssert.AreEqual(
+                    useWms ? ApiType.WindowsMidiServices : ApiType.WinMM,
+                    LibraryConfiguration.GetApiType(),
+                    "Checking multi-client access changed the selected MIDI backend.");
+            }
+            finally
+            {
+                MidiConfiguration.ResetHandle();
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = oldUseWms;
+            }
+        }
+
+        [NativeApiRequired]
+        [WinOnly]
+        [Test]
+        public void IsEndpointsMultiClientAccessAvailable_Win_MatchesTestEnvironment([Values] bool useWms)
+        {
+            if (!TestEnvironment.IsTestEndpointsMultiClientAccessSpecified)
+                Assert.Ignore($"Expected endpoints multi-client access availability is not specified via the {TestEnvironment.TestEndpointsMultiClientAccessEnvironmentVariableName} environment variable.");
+
+            var oldUseWms = ResetEnvironment();
+
+            try
+            {
+                LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = useWms;
+
+                var isMultiClientAccessAvailable = LibraryConfiguration.IsEndpointsMultiClientAccessAvailable();
+
+                ClassicAssert.AreEqual(
+                    TestEnvironment.IsTestEndpointsMultiClientAccessEnabled,
+                    isMultiClientAccessAvailable,
+                    $"Endpoints multi-client access availability doesn't match the {TestEnvironment.TestEndpointsMultiClientAccessEnvironmentVariableName} environment variable.");
             }
             finally
             {

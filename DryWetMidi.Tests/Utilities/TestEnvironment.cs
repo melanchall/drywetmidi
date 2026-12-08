@@ -21,6 +21,8 @@ namespace Melanchall.DryWetMidi.Tests
 
         public static bool IsTestEndpointsMultiClientAccessEnabled { get; } = IsEnvironmentVariableEnabled(TestEndpointsMultiClientAccessEnvironmentVariableName);
 
+        public static bool IsTestEndpointsMultiClientAccessSpecified { get; } = Environment.GetEnvironmentVariable(TestEndpointsMultiClientAccessEnvironmentVariableName) != null;
+
         #endregion
 
         #region Methods

@@ -90,13 +90,19 @@ namespace Melanchall.DryWetMidi.Configuration
         /// <remarks>
         /// A <c>true</c> result indicates that multiple instances of an <see cref="InputEndpoint"/> or
         /// <see cref="OutputEndpoint"/> can access the same endpoint at the same time.
+        /// On Windows, the result is <c>true</c> if DryWetMIDI uses Windows MIDI Services or if
+        /// Windows MIDI Services handles the legacy MIDI API. The latter is checked independently of
+        /// <see cref="WindowsConfiguration.UseWindowsMidiServices"/>.
         /// </remarks>
         public static bool IsEndpointsMultiClientAccessAvailable()
         {
             if (!NativeApiUtilities.IsOsSupported())
                 return false;
 
-            return IsAdvancedApiAvailable();
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                return IsAdvancedApiAvailable() || MidiConfigurationApi.Api_IsEndpointsMultiClientAccessAvailable_Win();
+
+            return true;
         }
 
         /// <summary>

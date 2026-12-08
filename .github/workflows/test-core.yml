@@ -106,6 +106,8 @@ jobs:
       - name: Run unit tests
         continue-on-error: false
         shell: pwsh
+        env:
+          DRYWETMIDI_TEST_ENDPOINTS_MULTI_CLIENT_ACCESS: ${{ matrix.os == 'windows-11-arm' && 'true' || 'false' }}
         run: |
           dotnet test DryWetMidi.Tests/Melanchall.DryWetMidi.Tests.csproj `
             --blame `

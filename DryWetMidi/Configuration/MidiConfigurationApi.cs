@@ -75,6 +75,11 @@ namespace Melanchall.DryWetMidi.Configuration
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        [return: MarshalAs(UnmanagedType.U1)]
+        private static partial bool IsEndpointsMultiClientAccessAvailable_Win();
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial void CheckNativeApiActivityCallback(MidiConfigurationHandle configuration);
 
         [LibraryImport(NativeApi.LibraryName)]
@@ -107,6 +112,10 @@ namespace Melanchall.DryWetMidi.Configuration
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern WindowsMidiServicesStatus GetWmsStatus_Win(MidiConfigurationHandle configuration);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        [return: MarshalAs(UnmanagedType.U1)]
+        private static extern bool IsEndpointsMultiClientAccessAvailable_Win();
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern void CheckNativeApiActivityCallback(MidiConfigurationHandle configuration);
@@ -179,6 +188,11 @@ namespace Melanchall.DryWetMidi.Configuration
         public static WindowsMidiServicesStatus Api_GetWmsStatus_Win(MidiConfigurationHandle configuration)
         {
             return GetWmsStatus_Win(configuration);
+        }
+
+        public static bool Api_IsEndpointsMultiClientAccessAvailable_Win()
+        {
+            return IsEndpointsMultiClientAccessAvailable_Win();
         }
 
         public static void Api_CheckNativeApiActivityCallback(MidiConfigurationHandle configuration)
