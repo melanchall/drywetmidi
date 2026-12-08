@@ -147,6 +147,8 @@ jobs:
 
           public static class DisplayResolution
           {
+              public const int UpdateRegistry = 1;
+
               [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
               public struct DevMode
               {
@@ -175,11 +177,15 @@ jobs:
                   $mode.PelsWidth = 1920
                   $mode.PelsHeight = 1080
                   $mode.Fields = 0x180000
-                  $result = [DisplayResolution]::ChangeDisplaySettings([ref]$mode, 0)
+                  $result = [DisplayResolution]::ChangeDisplaySettings([ref]$mode, [DisplayResolution]::UpdateRegistry)
                   if ($result -ne 0)
                   {
                       Write-Warning "Could not set 1920x1080 display resolution (result $result); using the runner's resolution."
                   }
+                      elseif ([DisplayResolution]::EnumDisplaySettings($null, -1, [ref]$mode))
+                      {
+                          Write-Host "Display resolution after request: $($mode.PelsWidth)x$($mode.PelsHeight)."
+                      }
               }
               else
               {
@@ -190,12 +196,28 @@ jobs:
           {
               $resolutionScript = @'
           import CoreGraphics
+          import Foundation
 
           let display = CGMainDisplayID()
           let modes = CGDisplayCopyAllDisplayModes(display, nil) as? [CGDisplayMode] ?? []
           if let mode = modes.first(where: { $0.width == 1920 && $0.height == 1080 }) {
-              let result = CGDisplaySetDisplayMode(display, mode, nil)
+              var configuration: CGDisplayConfigRef?
+              let beginResult = CGBeginDisplayConfiguration(&configuration)
+              guard beginResult == .success, let configuration = configuration else {
+                  print("Could not begin display configuration: \(beginResult.rawValue)")
+                  exit(1)
+              }
+              let configureResult = CGConfigureDisplayWithDisplayMode(configuration, display, mode, nil)
+              guard configureResult == .success else {
+                  CGCancelDisplayConfiguration(configuration)
+                  print("Could not configure display mode: \(configureResult.rawValue)")
+                  exit(1)
+              }
+              let result = CGCompleteDisplayConfiguration(configuration, .forSession)
               print("Setting 1920x1080 display mode: \(result.rawValue)")
+              if result != .success {
+                  exit(1)
+              }
           } else {
               print("1920x1080 display mode is unavailable; using the runner's resolution.")
           }
@@ -255,12 +277,84 @@ jobs:
               exit 1
           }
 
+          if ($IsWindows)
+          {
+              $process.Refresh()
+              if ($process.MainWindowHandle -eq [IntPtr]::Zero)
+              {
+                  Stop-Process -Id $process.Id -Force
+                  Write-Error "App did not show a main window within $env:APP_STARTUP_SECONDS seconds."
+                  exit 1
+              }
+          }
+
           Write-Host "App is running, taking screenshot..."
           if ($IsWindows)
           {
               Add-Type -AssemblyName System.Windows.Forms
               Add-Type -AssemblyName System.Drawing
+              Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+
+          public static class ScreenshotWindow
+          {
+              public const uint ShowWithoutMovingOrResizing = 0x43;
+
+              [DllImport("user32.dll")]
+              public static extern bool SetForegroundWindow(IntPtr window);
+
+              [DllImport("user32.dll")]
+              public static extern IntPtr GetForegroundWindow();
+
+              [DllImport("user32.dll")]
+              public static extern uint GetWindowThreadProcessId(IntPtr window, IntPtr processId);
+
+              [DllImport("user32.dll")]
+              public static extern bool AttachThreadInput(uint attach, uint attachTo, bool attachInput);
+
+              [DllImport("kernel32.dll")]
+              public static extern uint GetCurrentThreadId();
+
+              [DllImport("user32.dll")]
+              public static extern bool SetWindowPos(IntPtr window, IntPtr insertAfter,
+                  int x, int y, int width, int height, uint flags);
+          }
+          '@
+              $windowHandle = $process.MainWindowHandle
+              if (-not [ScreenshotWindow]::SetWindowPos($windowHandle, [IntPtr]::new(-1), 0, 0, 0, 0, [ScreenshotWindow]::ShowWithoutMovingOrResizing))
+              {
+                  Stop-Process -Id $process.Id -Force
+                  Write-Error "Could not bring the app window above other windows."
+                  exit 1
+              }
+
+              $foregroundThread = [ScreenshotWindow]::GetWindowThreadProcessId([ScreenshotWindow]::GetForegroundWindow(), [IntPtr]::Zero)
+              $currentThread = [ScreenshotWindow]::GetCurrentThreadId()
+              $attached = $foregroundThread -ne 0 -and $foregroundThread -ne $currentThread -and
+                  [ScreenshotWindow]::AttachThreadInput($currentThread, $foregroundThread, $true)
+              try
+              {
+                  [void][ScreenshotWindow]::SetForegroundWindow($windowHandle)
+              }
+              finally
+              {
+                  if ($attached)
+                  {
+                      [void][ScreenshotWindow]::AttachThreadInput($currentThread, $foregroundThread, $false)
+                  }
+              }
+
+              Start-Sleep -Seconds 2
+              if ([ScreenshotWindow]::GetForegroundWindow() -ne $windowHandle)
+              {
+                  Stop-Process -Id $process.Id -Force
+                  Write-Error "The app window could not be brought to the foreground."
+                  exit 1
+              }
+
               $bounds = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              Write-Host "Capture display: $($bounds.Width)x$($bounds.Height)."
               $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
               $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
               $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
@@ -296,7 +390,7 @@ jobs:
                   exit 1
               }
 
-              screencapture -x -l "$windowId" "$screenshotPath"
+              screencapture -x -o -l "$windowId" "$screenshotPath"
           }
           else
           {
@@ -321,6 +415,53 @@ jobs:
           {
               Write-Error "Failed to take screenshot."
               exit 1
+          }
+
+          if ($IsWindows)
+          {
+              $source = [System.Drawing.Image]::FromFile($screenshotPath)
+              $scale = [Math]::Min(1920 / $source.Width, 1080 / $source.Height)
+              $width = [int][Math]::Round($source.Width * $scale)
+              $height = [int][Math]::Round($source.Height * $scale)
+              Write-Host "Screenshot source: $($source.Width)x$($source.Height); fitting to 1920x1080."
+              $bitmap = [System.Drawing.Bitmap]::new(1920, 1080)
+              $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+              $graphics.Clear([System.Drawing.Color]::Black)
+              $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+              $graphics.DrawImage($source, [int]((1920 - $width) / 2), [int]((1080 - $height) / 2), $width, $height)
+              $graphics.Dispose()
+              $source.Dispose()
+              $bitmap.Save($screenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
+              $bitmap.Dispose()
+          }
+          elseif ($IsMacOS)
+          {
+              $properties = sips -g pixelWidth -g pixelHeight "$screenshotPath"
+              $width = [int](($properties | Select-String 'pixelWidth: (\d+)').Matches.Groups[1].Value)
+              $height = [int](($properties | Select-String 'pixelHeight: (\d+)').Matches.Groups[1].Value)
+              if ($width -le 0 -or $height -le 0)
+              {
+                  Write-Error "Could not determine screenshot dimensions."
+                  exit 1
+              }
+
+              $scale = [Math]::Min(1920 / $width, 1080 / $height)
+              $scaledWidth = [int][Math]::Round($width * $scale)
+              $scaledHeight = [int][Math]::Round($height * $scale)
+              Write-Host "Screenshot source: ${width}x${height}; fitting to 1920x1080."
+              sips --resampleHeightWidth $scaledHeight $scaledWidth "$screenshotPath"
+              if ($LASTEXITCODE -ne 0)
+              {
+                  Write-Error "Failed to resize screenshot."
+                  exit 1
+              }
+
+              sips --padToHeightWidth 1080 1920 --padColor 000000 "$screenshotPath"
+              if ($LASTEXITCODE -ne 0)
+              {
+                  Write-Error "Failed to pad screenshot."
+                  exit 1
+              }
           }
 
           Get-Item $screenshotPath | Format-Table Name, Length
