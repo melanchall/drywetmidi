@@ -35,6 +35,28 @@ public class RenderingTests
         HeadlessUnitTestSession.GetOrStartForAssembly(typeof(RenderingTests).Assembly);
 
     [Theory]
+    [InlineData("Generate", typeof(GenerateDataWindow))]
+    [InlineData("Process", typeof(ProcessDataWindow))]
+    public Task ScreenshotDialogOpensAndSignalsReadiness(string screenshot, Type dialogType) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow();
+        var isReady = false;
+
+        try
+        {
+            window.Show();
+            window.ShowScreenshotDialog(screenshot, () => isReady = true);
+
+            Assert.True(isReady, $"{screenshot} dialog did not signal readiness.");
+            Assert.IsType(dialogType, Assert.Single(window.OwnedWindows));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Theory]
     [InlineData(-5)]
     [InlineData(0)]
     [InlineData(5)]

@@ -149,6 +149,9 @@ jobs:
           {
               public const int UpdateRegistry = 1;
 
+              [DllImport("user32.dll")]
+              public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+
               [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
               public struct DevMode
               {
@@ -170,9 +173,14 @@ jobs:
               public static extern int ChangeDisplaySettings(ref DevMode devMode, int flags);
           }
           '@
+             if ([DisplayResolution]::SetThreadDpiAwarenessContext([IntPtr]::new(-4)) -eq [IntPtr]::Zero)
+             {
+                 throw "Could not enable per-monitor DPI awareness."
+             }
+
               $mode = [DisplayResolution+DevMode]::new()
               $mode.Size = [System.Runtime.InteropServices.Marshal]::SizeOf($mode)
-              if ([DisplayResolution]::EnumDisplaySettings($null, -1, [ref]$mode))
+              if ([DisplayResolution]::EnumDisplaySettings([NullString]::Value, -1, [ref]$mode))
               {
                   $mode.PelsWidth = 1920
                   $mode.PelsHeight = 1080
@@ -182,10 +190,18 @@ jobs:
                   {
                       Write-Warning "Could not set 1920x1080 display resolution (result $result); using the runner's resolution."
                   }
-                      elseif ([DisplayResolution]::EnumDisplaySettings($null, -1, [ref]$mode))
+                  elseif ([DisplayResolution]::EnumDisplaySettings([NullString]::Value, -1, [ref]$mode))
+                  {
+                      Write-Host "Display resolution after request: $($mode.PelsWidth)x$($mode.PelsHeight)."
+                      if ($mode.PelsWidth -ne 1920 -or $mode.PelsHeight -ne 1080)
                       {
-                          Write-Host "Display resolution after request: $($mode.PelsWidth)x$($mode.PelsHeight)."
+                          Write-Warning "The display is not 1920x1080; screenshots will use the actual resolution."
                       }
+                  }
+                  else
+                  {
+                      Write-Warning "Could not verify the display resolution."
+                  }
               }
               else
               {
@@ -232,16 +248,40 @@ jobs:
               }
           }
 
+      - name: Dismiss Windows ARM first-sign-in windows
+        if: matrix.rid == 'win-arm64'
+        shell: pwsh
+        run: |
+          $policy = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE'
+          New-Item -Path $policy -Force | Out-Null
+          Set-ItemProperty -Path $policy -Name DisablePrivacyExperience -Type DWord -Value 1
+          $engagement = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement'
+          New-Item -Path $engagement -Force | Out-Null
+          Set-ItemProperty -Path $engagement -Name ScoobeSystemSettingEnabled -Type DWord -Value 0
+
+          foreach ($name in 'UserOOBEBroker', 'WWAHost')
+          {
+              Get-Process -Name $name -ErrorAction SilentlyContinue | ForEach-Object {
+                  Write-Host "Stopping $($_.ProcessName) ($($_.Id)): $($_.MainWindowTitle)"
+                  Stop-Process -Id $_.Id -Force
+              }
+          }
+
       - name: Run app and take screenshot
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "$env:OUTPUT_DIRECTORY" | Out-Null
-          $screenshotPath = Join-Path "$env:OUTPUT_DIRECTORY" "Screenshot_${{ matrix.rid }}.png"
           $stdoutPath = Join-Path "$env:OUTPUT_DIRECTORY" "AppStdout.log"
           $stderrPath = Join-Path "$env:OUTPUT_DIRECTORY" "AppStderr.log"
           $executablePath = Join-Path "$env:PUBLISH_DIRECTORY" "$env:EXECUTABLE_NAME"
 
           $env:PIANOROLL_MAXIMIZE_WINDOW = "1"
+          foreach ($screenshot in 'Main', 'Generate', 'Process')
+          {
+          $env:PIANOROLL_SCREENSHOT = $screenshot
+          $env:PIANOROLL_SCREENSHOT_READY_FILE = Join-Path "$env:OUTPUT_DIRECTORY" "ScreenshotReady.txt"
+          Remove-Item $env:PIANOROLL_SCREENSHOT_READY_FILE -ErrorAction SilentlyContinue
+          $screenshotPath = Join-Path "$env:OUTPUT_DIRECTORY" "Screenshot_${{ matrix.rid }}_${screenshot}.png"
           Write-Host "Starting '$executablePath'..."
           $process = Start-Process -FilePath $executablePath `
             -WorkingDirectory "$env:PUBLISH_DIRECTORY" `
@@ -250,20 +290,17 @@ jobs:
             -PassThru
 
           $deadline = (Get-Date).AddSeconds([int]$env:APP_STARTUP_SECONDS)
+          $windowReady = $false
           while ((Get-Date) -lt $deadline -and -not $process.HasExited)
           {
-              if ($IsWindows)
+              if ((Get-Content $env:PIANOROLL_SCREENSHOT_READY_FILE -Raw -ErrorAction SilentlyContinue) -eq $screenshot)
               {
-                  $process.Refresh()
-                  if ($process.MainWindowHandle -ne [IntPtr]::Zero)
-                  {
-                      Write-Host "Main window '$($process.MainWindowTitle)' is shown."
-                      # Give the window some time to be rendered completely
-                      Start-Sleep -Seconds 5
-                      break
-                  }
+                  $windowReady = $true
+                  Start-Sleep -Seconds 5
+                  break
               }
 
+              $process.Refresh()
               Start-Sleep -Seconds 1
           }
 
@@ -274,6 +311,14 @@ jobs:
               Write-Host "Stderr:"
               Get-Content $stderrPath -ErrorAction SilentlyContinue
               Write-Error "App exited unexpectedly with code $($process.ExitCode)."
+              exit 1
+          }
+
+          if (-not $windowReady)
+          {
+              Get-Content $stdoutPath, $stderrPath -ErrorAction SilentlyContinue
+              Stop-Process -Id $process.Id -Force
+              Write-Error "$screenshot window did not appear within $env:APP_STARTUP_SECONDS seconds."
               exit 1
           }
 
@@ -302,6 +347,12 @@ jobs:
               public const uint ShowWithoutMovingOrResizing = 0x43;
 
               [DllImport("user32.dll")]
+              public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+
+              [DllImport("user32.dll")]
+              public static extern IntPtr GetLastActivePopup(IntPtr window);
+
+              [DllImport("user32.dll")]
               public static extern bool SetForegroundWindow(IntPtr window);
 
               [DllImport("user32.dll")]
@@ -321,7 +372,12 @@ jobs:
                   int x, int y, int width, int height, uint flags);
           }
           '@
-              $windowHandle = $process.MainWindowHandle
+             if ([ScreenshotWindow]::SetThreadDpiAwarenessContext([IntPtr]::new(-4)) -eq [IntPtr]::Zero)
+             {
+                 throw "Could not enable per-monitor DPI awareness."
+             }
+
+             $windowHandle = [ScreenshotWindow]::GetLastActivePopup($process.MainWindowHandle)
               if (-not [ScreenshotWindow]::SetWindowPos($windowHandle, [IntPtr]::new(-1), 0, 0, 0, 0, [ScreenshotWindow]::ShowWithoutMovingOrResizing))
               {
                   Stop-Process -Id $process.Id -Force
@@ -353,7 +409,7 @@ jobs:
                   exit 1
               }
 
-              $bounds = [System.Windows.Forms.SystemInformation]::VirtualScreen
+              $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
               Write-Host "Capture display: $($bounds.Width)x$($bounds.Height)."
               $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
               $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
@@ -365,10 +421,12 @@ jobs:
           elseif ($IsMacOS)
           {
               $windowScript = @'
+          import AppKit
           import CoreGraphics
           import Foundation
 
           let pid = Int(CommandLine.arguments[1])!
+          NSRunningApplication(processIdentifier: pid_t(pid))?.activate(options: [.activateIgnoringOtherApps])
           let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
           if let window = windows.first(where: {
               ($0[kCGWindowOwnerPID as String] as? Int) == pid &&
@@ -390,7 +448,8 @@ jobs:
                   exit 1
               }
 
-              screencapture -x -o -l "$windowId" "$screenshotPath"
+              Start-Sleep -Seconds 2
+              screencapture -x "$screenshotPath"
           }
           else
           {
@@ -403,6 +462,7 @@ jobs:
           if (-not $appCrashed)
           {
               Stop-Process -Id $process.Id -Force
+              Wait-Process -Id $process.Id -ErrorAction SilentlyContinue
           }
 
           if ($appCrashed)
@@ -417,60 +477,14 @@ jobs:
               exit 1
           }
 
-          if ($IsWindows)
-          {
-              $source = [System.Drawing.Image]::FromFile($screenshotPath)
-              $scale = [Math]::Min(1920 / $source.Width, 1080 / $source.Height)
-              $width = [int][Math]::Round($source.Width * $scale)
-              $height = [int][Math]::Round($source.Height * $scale)
-              Write-Host "Screenshot source: $($source.Width)x$($source.Height); fitting to 1920x1080."
-              $bitmap = [System.Drawing.Bitmap]::new(1920, 1080)
-              $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-              $graphics.Clear([System.Drawing.Color]::Black)
-              $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-              $graphics.DrawImage($source, [int]((1920 - $width) / 2), [int]((1080 - $height) / 2), $width, $height)
-              $graphics.Dispose()
-              $source.Dispose()
-              $bitmap.Save($screenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
-              $bitmap.Dispose()
-          }
-          elseif ($IsMacOS)
-          {
-              $properties = sips -g pixelWidth -g pixelHeight "$screenshotPath"
-              $width = [int](($properties | Select-String 'pixelWidth: (\d+)').Matches.Groups[1].Value)
-              $height = [int](($properties | Select-String 'pixelHeight: (\d+)').Matches.Groups[1].Value)
-              if ($width -le 0 -or $height -le 0)
-              {
-                  Write-Error "Could not determine screenshot dimensions."
-                  exit 1
-              }
-
-              $scale = [Math]::Min(1920 / $width, 1080 / $height)
-              $scaledWidth = [int][Math]::Round($width * $scale)
-              $scaledHeight = [int][Math]::Round($height * $scale)
-              Write-Host "Screenshot source: ${width}x${height}; fitting to 1920x1080."
-              sips --resampleHeightWidth $scaledHeight $scaledWidth "$screenshotPath"
-              if ($LASTEXITCODE -ne 0)
-              {
-                  Write-Error "Failed to resize screenshot."
-                  exit 1
-              }
-
-              sips --padToHeightWidth 1080 1920 --padColor 000000 "$screenshotPath"
-              if ($LASTEXITCODE -ne 0)
-              {
-                  Write-Error "Failed to pad screenshot."
-                  exit 1
-              }
-          }
-
           Get-Item $screenshotPath | Format-Table Name, Length
+          }
 
       - name: Upload screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Screenshot_${{ matrix.rid }}
+          name: Screenshots_${{ matrix.rid }}
           path: ${{ env.OUTPUT_DIRECTORY }}/*.png
           if-no-files-found: warn
 
@@ -519,3 +533,16 @@ jobs:
           path: ${{ runner.temp }}/Archive/*.zip
           compression-level: 0
           if-no-files-found: error
+
+  merge-screenshots:
+    name: Merge screenshots
+    needs: build-sample
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge screenshot artifacts
+        uses: actions/upload-artifact/merge@v4
+        with:
+          name: Screenshots
+          pattern: Screenshots_*
+          delete-merged: true
