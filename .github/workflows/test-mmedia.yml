@@ -150,21 +150,3 @@ jobs:
         with: 
           suffix: ${{ env.RUN_SUFFIX }}
           job-status: ${{ job.status }}
-      
-      - name: Upload PlaybackTraces
-        if:  failure()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with: 
-          name: PlaybackTraces${{ env.RUN_SUFFIX }}_Attempt${{ github.run_attempt }}
-          path: ${{ github.workspace }}/PlaybackTraces
-          if-no-files-found: ignore
-          
-      - name: Upload SysExTraces
-        if:  failure()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with: 
-          name: SysExTraces${{ env.RUN_SUFFIX }}_Attempt${{ github.run_attempt }}
-          path: ${{ github.workspace }}/SysExTraces
-          if-no-files-found: ignore
