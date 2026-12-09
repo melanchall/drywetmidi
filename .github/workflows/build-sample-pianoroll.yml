@@ -267,6 +267,36 @@ jobs:
               }
           }
 
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+
+          public static class StartMenu
+          {
+              [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+              public static extern IntPtr FindWindow(string className, string windowName);
+
+              [DllImport("user32.dll")]
+              public static extern bool IsWindowVisible(IntPtr window);
+
+              [DllImport("dwmapi.dll")]
+              public static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+
+              [DllImport("user32.dll")]
+              public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extraInfo);
+          }
+          '@
+          $startMenu = [StartMenu]::FindWindow("Windows.UI.Core.CoreWindow", "Start")
+          $cloaked = 0
+          if ($startMenu -ne [IntPtr]::Zero -and [StartMenu]::IsWindowVisible($startMenu) -and
+              [StartMenu]::DwmGetWindowAttribute($startMenu, 14, [ref]$cloaked, 4) -eq 0 -and $cloaked -eq 0)
+          {
+              Write-Host "Dismissing the open Start menu."
+              [StartMenu]::keybd_event(0x1B, 0, 0, [UIntPtr]::Zero)
+              [StartMenu]::keybd_event(0x1B, 0, 2, [UIntPtr]::Zero)
+              Start-Sleep -Seconds 2
+          }
+
       - name: Run app and take screenshot
         shell: pwsh
         run: |
@@ -380,6 +410,9 @@ jobs:
               public static extern IntPtr WindowFromPoint(Point point);
 
               [DllImport("user32.dll")]
+              public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extraInfo);
+
+              [DllImport("user32.dll")]
               public static extern bool AttachThreadInput(uint attach, uint attachTo, bool attachInput);
 
               [DllImport("kernel32.dll")]
@@ -447,6 +480,7 @@ jobs:
               for ($attempt = 1; $attempt -le 3 -and $isMostlyOnScreen; $attempt++)
               {
                   $visible = $true
+                  $startMenuObstructs = $false
                   Write-Host "Checking window visibility (attempt $attempt)."
 
                   foreach ($xFraction in 0.25, 0.5, 0.75)
@@ -464,6 +498,11 @@ jobs:
                           {
                               $obscuringProcess = Get-Process -Id $hitProcessId -ErrorAction SilentlyContinue
                               Write-Host "Obscuring process: $($obscuringProcess.ProcessName), title: $($obscuringProcess.MainWindowTitle)."
+                              if ($obscuringProcess.ProcessName -eq 'StartMenuExperienceHost')
+                              {
+                                  $startMenuObstructs = $true
+                              }
+
                               $visible = $false
                           }
                       }
@@ -472,6 +511,17 @@ jobs:
                   if ($visible)
                   {
                       break
+                  }
+
+                  if ($startMenuObstructs)
+                  {
+                      [void][ScreenshotWindow]::GetWindowThreadProcessId([ScreenshotWindow]::GetForegroundWindow(), [ref]$foregroundProcessId)
+                      if ($foregroundProcessId -ne 0 -and $foregroundProcessId -ne $process.Id)
+                      {
+                          Write-Host "Dismissing the obstructing Start menu."
+                          [ScreenshotWindow]::keybd_event(0x1B, 0, 0, [UIntPtr]::Zero)
+                          [ScreenshotWindow]::keybd_event(0x1B, 0, 2, [UIntPtr]::Zero)
+                      }
                   }
 
                   [void][ScreenshotWindow]::SetWindowPos($windowHandle, [IntPtr]::new(-1), 0, 0, 0, 0, [ScreenshotWindow]::ShowWithoutMovingOrResizing)
