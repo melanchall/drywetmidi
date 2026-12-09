@@ -359,7 +359,25 @@ jobs:
               public static extern IntPtr GetForegroundWindow();
 
               [DllImport("user32.dll")]
-              public static extern uint GetWindowThreadProcessId(IntPtr window, IntPtr processId);
+              public static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+              [StructLayout(LayoutKind.Sequential)]
+              public struct Point
+              {
+                  public int X, Y;
+              }
+
+              [StructLayout(LayoutKind.Sequential)]
+              public struct Rect
+              {
+                  public int Left, Top, Right, Bottom;
+              }
+
+              [DllImport("user32.dll")]
+              public static extern bool GetWindowRect(IntPtr window, out Rect rect);
+
+              [DllImport("user32.dll")]
+              public static extern IntPtr WindowFromPoint(Point point);
 
               [DllImport("user32.dll")]
               public static extern bool AttachThreadInput(uint attach, uint attachTo, bool attachInput);
@@ -385,7 +403,8 @@ jobs:
                   exit 1
               }
 
-              $foregroundThread = [ScreenshotWindow]::GetWindowThreadProcessId([ScreenshotWindow]::GetForegroundWindow(), [IntPtr]::Zero)
+              $foregroundProcessId = [uint32]0
+              $foregroundThread = [ScreenshotWindow]::GetWindowThreadProcessId([ScreenshotWindow]::GetForegroundWindow(), [ref]$foregroundProcessId)
               $currentThread = [ScreenshotWindow]::GetCurrentThreadId()
               $attached = $foregroundThread -ne 0 -and $foregroundThread -ne $currentThread -and
                   [ScreenshotWindow]::AttachThreadInput($currentThread, $foregroundThread, $true)
@@ -402,21 +421,85 @@ jobs:
               }
 
               Start-Sleep -Seconds 2
-              if ([ScreenshotWindow]::GetForegroundWindow() -ne $windowHandle)
-              {
-                  Stop-Process -Id $process.Id -Force
-                  Write-Error "The app window could not be brought to the foreground."
-                  exit 1
-              }
-
               $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
               Write-Host "Capture display: $($bounds.Width)x$($bounds.Height)."
+              $foregroundHandle = [ScreenshotWindow]::GetForegroundWindow()
+              [void][ScreenshotWindow]::GetWindowThreadProcessId($foregroundHandle, [ref]$foregroundProcessId)
+              Write-Host "App window: $windowHandle; foreground window: $foregroundHandle (process $foregroundProcessId)."
+
+              $windowRect = [ScreenshotWindow+Rect]::new()
+              if (-not [ScreenshotWindow]::GetWindowRect($windowHandle, [ref]$windowRect))
+              {
+                  throw "Could not determine the app window bounds."
+              }
+
+              $left = [Math]::Max($bounds.Left, $windowRect.Left)
+              $top = [Math]::Max($bounds.Top, $windowRect.Top)
+              $right = [Math]::Min($bounds.Right, $windowRect.Right)
+              $bottom = [Math]::Min($bounds.Bottom, $windowRect.Bottom)
+              $windowWidth = $windowRect.Right - $windowRect.Left
+              $windowHeight = $windowRect.Bottom - $windowRect.Top
+              $isMostlyOnScreen = $windowWidth -gt 0 -and $windowHeight -gt 0 -and
+                  ($right - $left) -ge 0.9 * $windowWidth -and
+                  ($bottom - $top) -ge 0.9 * $windowHeight
+              $visible = $false
+
+              for ($attempt = 1; $attempt -le 3 -and $isMostlyOnScreen; $attempt++)
+              {
+                  $visible = $true
+                  Write-Host "Checking window visibility (attempt $attempt)."
+
+                  foreach ($xFraction in 0.25, 0.5, 0.75)
+                  {
+                      foreach ($yFraction in 0.25, 0.5, 0.75)
+                      {
+                          $point = [ScreenshotWindow+Point]::new()
+                          $point.X = [int]($left + ($right - $left) * $xFraction)
+                          $point.Y = [int]($top + ($bottom - $top) * $yFraction)
+                          $hitWindow = [ScreenshotWindow]::WindowFromPoint($point)
+                          $hitProcessId = [uint32]0
+                          [void][ScreenshotWindow]::GetWindowThreadProcessId($hitWindow, [ref]$hitProcessId)
+                          Write-Host "Hit test ($($point.X), $($point.Y)): window $hitWindow, process $hitProcessId."
+                          if ($hitProcessId -ne $process.Id)
+                          {
+                              $obscuringProcess = Get-Process -Id $hitProcessId -ErrorAction SilentlyContinue
+                              Write-Host "Obscuring process: $($obscuringProcess.ProcessName), title: $($obscuringProcess.MainWindowTitle)."
+                              $visible = $false
+                          }
+                      }
+                  }
+
+                  if ($visible)
+                  {
+                      break
+                  }
+
+                  [void][ScreenshotWindow]::SetWindowPos($windowHandle, [IntPtr]::new(-1), 0, 0, 0, 0, [ScreenshotWindow]::ShowWithoutMovingOrResizing)
+                  Start-Sleep -Seconds 2
+              }
+
               $bitmap = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
               $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
               $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
-              $bitmap.Save($screenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
+              if ($visible)
+              {
+                  $bitmap.Save($screenshotPath, [System.Drawing.Imaging.ImageFormat]::Png)
+              }
+              else
+              {
+                  $diagnosticDirectory = Join-Path "$env:OUTPUT_DIRECTORY" "CaptureDiagnostics"
+                  New-Item -ItemType Directory -Force -Path $diagnosticDirectory | Out-Null
+                  $bitmap.Save((Join-Path $diagnosticDirectory "${screenshot}.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+              }
+
               $graphics.Dispose()
               $bitmap.Dispose()
+
+              if (-not $visible)
+              {
+                  Stop-Process -Id $process.Id -Force
+                  throw "The app window is not visible at all sampled points; saved a diagnostic screenshot."
+              }
           }
           elseif ($IsMacOS)
           {
@@ -487,6 +570,14 @@ jobs:
           name: Screenshots_${{ matrix.rid }}
           path: ${{ env.OUTPUT_DIRECTORY }}/*.png
           if-no-files-found: warn
+
+      - name: Upload capture diagnostics
+        if: failure() && runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CaptureDiagnostics_${{ matrix.rid }}
+          path: ${{ env.OUTPUT_DIRECTORY }}/CaptureDiagnostics
+          if-no-files-found: ignore
 
       - name: Create app archive
         shell: pwsh
