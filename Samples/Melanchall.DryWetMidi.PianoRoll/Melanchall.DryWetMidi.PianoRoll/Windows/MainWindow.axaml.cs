@@ -90,6 +90,19 @@ namespace Melanchall.DryWetMidi.PianoRoll
             base.OnClosed(e);
         }
 
+        internal void ShowScreenshotDialog(string screenshot, Action onOpened)
+        {
+            Window dialog = screenshot switch
+            {
+                "Generate" => new GenerateDataWindow(),
+                "Process" => new ProcessDataWindow(PianoRollCoordinates.ToTimeSpanType(ViewModel.TimeType), ViewModel.GridStepSize),
+                _ => throw new ArgumentException("Unknown screenshot window.", nameof(screenshot)),
+            };
+
+            dialog.Opened += (_, _) => onOpened();
+            _ = dialog.ShowDialog(this);
+        }
+
         private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(MainWindowViewModel.IsPlaying))

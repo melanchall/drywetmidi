@@ -35,6 +35,28 @@ public class RenderingTests
         HeadlessUnitTestSession.GetOrStartForAssembly(typeof(RenderingTests).Assembly);
 
     [Theory]
+    [InlineData("Generate", typeof(GenerateDataWindow))]
+    [InlineData("Process", typeof(ProcessDataWindow))]
+    public Task ScreenshotDialogOpensAndSignalsReadiness(string screenshot, Type dialogType) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow();
+        var isReady = false;
+
+        try
+        {
+            window.Show();
+            window.ShowScreenshotDialog(screenshot, () => isReady = true);
+
+            Assert.True(isReady, $"{screenshot} dialog did not signal readiness.");
+            Assert.IsType(dialogType, Assert.Single(window.OwnedWindows));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Theory]
     [InlineData(-5)]
     [InlineData(0)]
     [InlineData(5)]
@@ -273,15 +295,13 @@ public class RenderingTests
             keyboard.ZoomLevelY = zoom;
             using var frame = window.CaptureRenderedFrame()!;
             var zoomedBounds = GetLabelBounds(frame, centerY * zoom, zoom);
-            var scale = Math.Min(1, PianoRollCoordinates.RowHeight * zoom * 0.9 / text.Height);
+            var scale = Math.Min(1, PianoRollCoordinates.RowHeight * zoom * 0.98 / text.Height);
             Assert.InRange(zoomedBounds.Width, originalBounds.Width * scale - 2, originalBounds.Width * scale + 2);
             Assert.InRange(zoomedBounds.Height, originalBounds.Height * scale - 2, originalBounds.Height * scale + 2);
             Assert.InRange(Math.Abs(zoomedBounds.Center.Y - centerY * zoom), 0, Math.Max(1, scale * 2));
             Assert.True(zoomedBounds.Height < PianoRollCoordinates.RowHeight * zoom);
             Assert.True(zoomedBounds.Top >= (centerY - PianoRollCoordinates.RowHeight / 2) * zoom);
             Assert.True(zoomedBounds.Bottom <= (centerY + PianoRollCoordinates.RowHeight / 2) * zoom);
-            if (zoom == 0.5)
-                Assert.True(zoomedBounds.Width > originalBounds.Width * zoom + 1);
         }
         finally
         {

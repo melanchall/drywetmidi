@@ -29,7 +29,7 @@ The API is backed by native libraries shipped with the NuGet package for the fol
 | Windows | x64 | Windows 8.1 / Windows Server 2012 R2 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
 | Windows | ARM64 | Windows 11 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
 | macOS | x64 (Intel) | macOS 10.15 | Core MIDI |
-| macOS | ARM64 (Apple silicon) | macOS 11 | Core MIDI |
+| macOS | ARM64 (Apple Silicon) | macOS 11 | Core MIDI |
 
 Please note that the versions above are requirements of the native libraries only. The .NET runtime your application runs on can require a newer version of the OS (see the [Core API](#core-api) section).
 

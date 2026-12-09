@@ -289,5 +289,7 @@ public class QuantizeNotesTests
             dialog.Close();
             owner.Close();
         }
+
+        return true;
     }, CancellationToken.None);
 }
