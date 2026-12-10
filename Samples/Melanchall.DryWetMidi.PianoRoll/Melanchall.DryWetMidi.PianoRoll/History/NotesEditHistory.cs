@@ -31,7 +31,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
             var lastEdit = _undoEdits.Last?.Value;
             if (edit.RecordingTake != null && _redoEdits.Count == 0 && ReferenceEquals(lastEdit?.RecordingTake, edit.RecordingTake))
-                _undoEdits.Last!.Value = lastEdit!.MergeWith(edit);
+                lastEdit!.AppendRecordingNotes(edit);
             else
             {
                 _undoEdits.AddLast(edit);

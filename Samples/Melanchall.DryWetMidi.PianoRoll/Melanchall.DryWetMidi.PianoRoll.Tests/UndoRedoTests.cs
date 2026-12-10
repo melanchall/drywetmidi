@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ using Avalonia.Input;
 using Avalonia.VisualTree;
 using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Interaction;
+using Melanchall.DryWetMidi.PianoRoll.Models;
 using Xunit;
 
 namespace Melanchall.DryWetMidi.PianoRoll.Tests;
@@ -30,11 +32,12 @@ public class UndoRedoTests
             var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
             var undoButton = window.FindControl<Button>("UndoButton")!;
             var redoButton = window.FindControl<Button>("RedoButton")!;
+            var isMacOS = OperatingSystem.IsMacOS();
 
             Assert.False(undoButton.IsEffectivelyEnabled, "Undo button must be disabled when there is nothing to undo.");
             Assert.False(redoButton.IsEffectivelyEnabled, "Redo button must be disabled when there is nothing to redo.");
-            Assert.Equal("Undo the last notes edit (Ctrl+Z).", ToolTip.GetTip(undoButton));
-            Assert.Equal("Redo the last undone notes edit (Ctrl+Y).", ToolTip.GetTip(redoButton));
+            Assert.Equal($"Undo the last notes edit ({PianoRollHelpContent.GetUndoShortcut(isMacOS)}).", ToolTip.GetTip(undoButton));
+            Assert.Equal($"Redo the last undone notes edit ({PianoRollHelpContent.GetRedoShortcut(isMacOS)}).", ToolTip.GetTip(redoButton));
 
             var start = ToWindow(window, canvas, new Point(100, 2 * PianoRollCoordinates.RowHeight + 10));
             var end = ToWindow(window, canvas, new Point(300, 2 * PianoRollCoordinates.RowHeight + 10));
@@ -240,8 +243,13 @@ public class UndoRedoTests
             var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
             var start = ToWindow(window, canvas, new Point(150, note.Y + 10));
             var end = ToWindow(window, canvas, new Point(250, note.Y + 10));
+            var undoButton = window.FindControl<Button>("UndoButton")!;
             window.MouseDown(start, MouseButton.Left);
             window.MouseMove(end, RawInputModifiers.LeftMouseButton);
+
+            Assert.True(undoButton.Focus(), "Undo button must be able to receive focus during the drag.");
+            Assert.Same(undoButton, window.FocusManager?.GetFocusedElement());
+
             window.KeyPress(Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z");
             window.MouseUp(end, MouseButton.Left);
 

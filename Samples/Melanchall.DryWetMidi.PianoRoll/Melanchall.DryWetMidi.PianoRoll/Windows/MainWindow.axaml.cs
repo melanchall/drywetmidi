@@ -364,7 +364,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
             // Text inputs handle their own undo, and notes must not change under an ongoing drag.
             var focusedElement = FocusManager?.GetFocusedElement();
-            if (focusedElement is TextBox || focusedElement is NoteControl { IsDragging: true } || _drawState != DrawState.None)
+            var isNoteDragging = this.GetVisualDescendants().OfType<NoteControl>().Any(noteControl => noteControl.IsDragging);
+            if (focusedElement is TextBox || isNoteDragging || _drawState != DrawState.None)
                 return false;
 
             if (isUndo)

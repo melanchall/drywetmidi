@@ -11,6 +11,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
     /// </summary>
     public sealed class NotesEdit
     {
+        private List<NoteViewModel>? _recordingNotes;
+
         public NotesEdit(
             IEnumerable<NoteViewModel> removedNotes,
             IEnumerable<NoteViewModel> addedNotes,
@@ -29,7 +31,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
         public IReadOnlyList<NoteViewModel> RemovedNotes { get; }
 
-        public IReadOnlyList<NoteViewModel> AddedNotes { get; }
+        public IReadOnlyList<NoteViewModel> AddedNotes { get; private set; }
 
         public IReadOnlyList<NoteChange> ChangedNotes { get; }
 
@@ -52,10 +54,15 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public static NotesEdit Change(IEnumerable<NoteChange> changedNotes) =>
             new(Array.Empty<NoteViewModel>(), Array.Empty<NoteViewModel>(), changedNotes);
 
-        internal NotesEdit MergeWith(NotesEdit nextEdit) => new(
-            RemovedNotes.Concat(nextEdit.RemovedNotes),
-            AddedNotes.Concat(nextEdit.AddedNotes),
-            ChangedNotes.Concat(nextEdit.ChangedNotes),
-            RecordingTake);
+        internal void AppendRecordingNotes(NotesEdit nextEdit)
+        {
+            if (_recordingNotes == null)
+            {
+                _recordingNotes = new List<NoteViewModel>(AddedNotes);
+                AddedNotes = _recordingNotes;
+            }
+
+            _recordingNotes.AddRange(nextEdit.AddedNotes);
+        }
     }
 }
