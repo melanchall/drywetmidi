@@ -27,6 +27,13 @@ namespace Melanchall.DryWetMidi.Core
         private ZeroLengthDataPolicy _zeroLengthDataPolicy = ZeroLengthDataPolicy.ReadAsEmptyObject;
         private EndOfTrackStoringPolicy _endOfTrackStoringPolicy = EndOfTrackStoringPolicy.Omit;
 
+        private int? _maxEventsCountPerTrackChunk;
+        private int? _maxEventsCount;
+        private int? _maxChunksCount;
+        private long? _maxBytesToRead;
+        private int? _maxEventDataSize;
+        private long? _maxDeltaTime;
+
         #endregion
 
         #region Properties
@@ -359,6 +366,159 @@ namespace Melanchall.DryWetMidi.Core
         /// the property <c>null</c> if the limit is not needed.</para>
         /// </remarks>
         public long? MaxMemorySize { get; set; }
+
+        /// <summary>
+        /// Gets or sets the maximum count of events a single track chunk being read is allowed to contain.
+        /// If the count is exceeded, <see cref="TooManyEventsInTrackChunkException"/> is thrown.
+        /// The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>Only events stored in the <see cref="TrackChunk.Events"/> are counted, so events
+        /// skipped according to the policies of the settings are not taken into account.
+        /// Applies to <see cref="MidiFile.Read(System.IO.Stream, ReadingSettings)"/>,
+        /// <see cref="MidiFile.ReadAsync(System.IO.Stream, ReadingSettings, System.Threading.CancellationToken)"/>
+        /// and their overloads.</para>
+        /// <para>Since a file can contain many track chunks, use <see cref="MaxEventsCount"/> to limit
+        /// the total count of events in a file.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public int? MaxEventsCountPerTrackChunk
+        {
+            get { return _maxEventsCountPerTrackChunk; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxEventsCountPerTrackChunk = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum total count of events all track chunks of a file being read are allowed
+        /// to contain. If the count is exceeded, <see cref="TooManyEventsException"/> is thrown.
+        /// The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>Only events stored in the <see cref="TrackChunk.Events"/> are counted, so events
+        /// skipped according to the policies of the settings are not taken into account.
+        /// Applies to <see cref="MidiFile.Read(System.IO.Stream, ReadingSettings)"/>,
+        /// <see cref="MidiFile.ReadAsync(System.IO.Stream, ReadingSettings, System.Threading.CancellationToken)"/>
+        /// and their overloads.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public int? MaxEventsCount
+        {
+            get { return _maxEventsCount; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxEventsCount = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum count of chunks a file being read is allowed to contain.
+        /// If the count is exceeded, <see cref="TooManyChunksException"/> is thrown.
+        /// The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>Only chunks stored in the <see cref="MidiFile.Chunks"/> are counted, so the header chunk
+        /// and chunks skipped according to <see cref="UnknownChunkIdPolicy"/> or <see cref="ExtraTrackChunkPolicy"/>
+        /// are not taken into account. The exception is thrown before the content of an extra chunk is read.
+        /// Applies to <see cref="MidiFile.Read(System.IO.Stream, ReadingSettings)"/>,
+        /// <see cref="MidiFile.ReadAsync(System.IO.Stream, ReadingSettings, System.Threading.CancellationToken)"/>
+        /// and their overloads.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public int? MaxChunksCount
+        {
+            get { return _maxChunksCount; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxChunksCount = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum count of bytes of the input stream that are allowed to be processed
+        /// (read or skipped) while reading MIDI data. If the count is exceeded, <see cref="TooManyBytesToReadException"/>
+        /// is thrown. The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>Bytes are counted from the position of the stream at the moment reading starts. Data skipped
+        /// according to the policies of the settings (for example, unknown chunks or extra track chunks)
+        /// is counted too. If a chunk or an event declares data going beyond the limit, the exception is thrown
+        /// before the data is processed. For a seekable stream, data beyond the end of the stream is not counted.</para>
+        /// <para>Unlike <see cref="MaxMemorySize"/>, the limit bounds the time of reading, including
+        /// reading from non-seekable streams which can provide an endless sequence of bytes.</para>
+        /// <para>Applies to <see cref="MidiFile.Read(System.IO.Stream, ReadingSettings)"/>,
+        /// <see cref="MidiFile.ReadAsync(System.IO.Stream, ReadingSettings, System.Threading.CancellationToken)"/>,
+        /// <see cref="MidiFile.ReadLazy(System.IO.Stream, ReadingSettings)"/> and their overloads.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public long? MaxBytesToRead
+        {
+            get { return _maxBytesToRead; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxBytesToRead = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum size in bytes of the data of a system exclusive or meta event being read.
+        /// If the size declared by an event exceeds the value, <see cref="EventDataTooLargeException"/> is thrown.
+        /// The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>The size is the length of the event's data declared in the MIDI data, so the exception is thrown
+        /// before the data is read. The limit applies to all meta events, including custom and unknown ones.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public int? MaxEventDataSize
+        {
+            get { return _maxEventDataSize; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxEventDataSize = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the maximum delta-time of an event being read from a track chunk.
+        /// If the delta-time of an event exceeds the value, <see cref="DeltaTimeTooLargeException"/> is thrown.
+        /// The default is <c>null</c> which means no limit.
+        /// </summary>
+        /// <remarks>
+        /// <para>Delta-times are read as 64-bit numbers, so a file can contain values much greater than
+        /// the maximum allowed by the Standard MIDI Files specification (<c>0x0FFFFFFF</c>). Sum of such
+        /// delta-times can overflow absolute times of events calculated after reading. Delta-times of
+        /// all events in track chunks are checked, including events skipped according to the policies of the settings.</para>
+        /// </remarks>
+        /// <exception cref="System.ArgumentOutOfRangeException">Value is negative.</exception>
+        public long? MaxDeltaTime
+        {
+            get { return _maxDeltaTime; }
+            set
+            {
+                if (value != null)
+                    ThrowIfArgument.IsNegative(nameof(value), value.Value, "Value is negative.");
+
+                _maxDeltaTime = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets an <see cref="Encoding"/> that will be used to read the text of a

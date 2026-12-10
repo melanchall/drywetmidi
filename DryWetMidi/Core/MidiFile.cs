@@ -242,6 +242,12 @@ namespace Melanchall.DryWetMidi.Core
         /// <see cref="BufferingPolicy.UseCustomBuffer"/>.</exception>
         /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         /// <exception cref="MidiFileTooLargeException">Estimated size of the file in memory exceeds <see cref="ReadingSettings.MaxMemorySize"/>.</exception>
+        /// <exception cref="TooManyEventsInTrackChunkException">Count of events in a track chunk exceeds <see cref="ReadingSettings.MaxEventsCountPerTrackChunk"/>.</exception>
+        /// <exception cref="TooManyEventsException">Count of events in the file exceeds <see cref="ReadingSettings.MaxEventsCount"/>.</exception>
+        /// <exception cref="TooManyChunksException">Count of chunks in the file exceeds <see cref="ReadingSettings.MaxChunksCount"/>.</exception>
+        /// <exception cref="TooManyBytesToReadException">Count of bytes to read exceeds <see cref="ReadingSettings.MaxBytesToRead"/>.</exception>
+        /// <exception cref="EventDataTooLargeException">Size of the data of a system exclusive or meta event exceeds <see cref="ReadingSettings.MaxEventDataSize"/>.</exception>
+        /// <exception cref="DeltaTimeTooLargeException">Delta-time of an event exceeds <see cref="ReadingSettings.MaxDeltaTime"/>.</exception>
         public static MidiFile Read(string filePath, ReadingSettings? settings = null)
         {
             ThrowIfArgument.IsNullOrWhiteSpaceString(nameof(filePath), filePath, "File path");
@@ -471,6 +477,12 @@ namespace Melanchall.DryWetMidi.Core
         /// <see cref="BufferingPolicy.UseCustomBuffer"/>.</exception>
         /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
         /// <exception cref="MidiFileTooLargeException">Estimated size of the file in memory exceeds <see cref="ReadingSettings.MaxMemorySize"/>.</exception>
+        /// <exception cref="TooManyEventsInTrackChunkException">Count of events in a track chunk exceeds <see cref="ReadingSettings.MaxEventsCountPerTrackChunk"/>.</exception>
+        /// <exception cref="TooManyEventsException">Count of events in the file exceeds <see cref="ReadingSettings.MaxEventsCount"/>.</exception>
+        /// <exception cref="TooManyChunksException">Count of chunks in the file exceeds <see cref="ReadingSettings.MaxChunksCount"/>.</exception>
+        /// <exception cref="TooManyBytesToReadException">Count of bytes to read exceeds <see cref="ReadingSettings.MaxBytesToRead"/>.</exception>
+        /// <exception cref="EventDataTooLargeException">Size of the data of a system exclusive or meta event exceeds <see cref="ReadingSettings.MaxEventDataSize"/>.</exception>
+        /// <exception cref="DeltaTimeTooLargeException">Delta-time of an event exceeds <see cref="ReadingSettings.MaxDeltaTime"/>.</exception>
         public static MidiFile Read(Stream stream, ReadingSettings? settings = null)
         {
             ThrowIfArgument.IsNull(nameof(stream), stream);
@@ -498,6 +510,8 @@ namespace Melanchall.DryWetMidi.Core
             {
                 using (var reader = new MidiReader(stream, settings.ReaderSettings))
                 {
+                    reader.LimitBytesToRead(settings.MaxBytesToRead);
+
                     if (reader.EndReached)
                         throw new ArgumentException("Stream is already read.", nameof(stream));
 
@@ -528,7 +542,7 @@ namespace Melanchall.DryWetMidi.Core
 
                         // Read chunk
 
-                        var chunk = ReadChunk(reader, settings, actualTrackChunksCount, expectedTrackChunksCount);
+                        var chunk = ReadChunk(reader, settings, actualTrackChunksCount, expectedTrackChunksCount, file.Chunks.Count);
                         if (chunk == null)
                             continue;
 
@@ -840,7 +854,12 @@ namespace Melanchall.DryWetMidi.Core
             return writer;
         }
 
-        private static MidiChunk? ReadChunk(MidiReader reader, ReadingSettings settings, int actualTrackChunksCount, int? expectedTrackChunksCount)
+        private static MidiChunk? ReadChunk(
+            MidiReader reader,
+            ReadingSettings settings,
+            int actualTrackChunksCount,
+            int? expectedTrackChunksCount,
+            int chunksCount)
         {
             MidiChunk? chunk = null;
 
@@ -887,6 +906,7 @@ namespace Melanchall.DryWetMidi.Core
 
                         case UnknownChunkIdPolicy.Skip:
                             var size = reader.ReadDword();
+                            reader.ThrowIfBytesLimitExceeded(size);
                             reader.Position = Math.Min(reader.Position + size, reader.Length);
                             return null;
 
@@ -904,12 +924,17 @@ namespace Melanchall.DryWetMidi.Core
 
                         case ExtraTrackChunkPolicy.Skip:
                             var size = reader.ReadDword();
+                            reader.ThrowIfBytesLimitExceeded(size);
                             reader.Position = Math.Min(reader.Position + size, reader.Length);
                             return null;
                     }
                 }
 
-                chunk?.Read(reader, settings);
+                if (chunk != null)
+                {
+                    MidiFileReadingUtilities.ThrowIfChunkCannotBeAdded(chunk, settings, chunksCount);
+                    chunk.Read(reader, settings);
+                }
             }
             catch (NotEnoughBytesException ex)
             {

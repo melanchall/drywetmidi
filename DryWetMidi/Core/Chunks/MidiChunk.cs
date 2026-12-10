@@ -160,6 +160,10 @@ namespace Melanchall.DryWetMidi.Core
         {
             var size = ReadSize(reader, out var readerPosition);
 
+            // Content of a track chunk is checked event by event since its declared size can be invalid
+            if (!(this is TrackChunk))
+                reader.ThrowIfBytesLimitExceeded(size);
+
             var estimateMemory = settings.MaxMemorySize != null;
             var isCustomChunk = !(this is HeaderChunk || this is TrackChunk || this is UnknownChunk);
 
@@ -176,6 +180,7 @@ namespace Melanchall.DryWetMidi.Core
             }
 
             ReadContent(reader, settings, size);
+            reader.ThrowIfBytesLimitExceeded();
 
             // Everything a custom chunk has allocated while reading
             if (estimateMemory && isCustomChunk)
@@ -189,7 +194,10 @@ namespace Melanchall.DryWetMidi.Core
 
             var bytesUnread = size - bytesReadCount;
             if (bytesUnread > 0)
+            {
+                reader.ThrowIfBytesLimitExceeded(bytesUnread);
                 reader.Position = Math.Min(readerPosition + size, reader.KnownLength ?? reader.Length);
+            }
         }
 
         /// <summary>
@@ -228,6 +236,10 @@ namespace Melanchall.DryWetMidi.Core
         {
             cancellationToken.ThrowIfCancellationRequested();
             var readerPosition = reader.Position;
+
+            if (!(this is TrackChunk))
+                reader.ThrowIfBytesLimitExceeded(size);
+
             var estimateMemory = settings.MaxMemorySize != null;
             var isCustomChunk = !(this is HeaderChunk || this is TrackChunk || this is UnknownChunk);
 
@@ -242,6 +254,7 @@ namespace Melanchall.DryWetMidi.Core
             }
 
             await ReadContentAsync(reader, settings, size, cancellationToken).ConfigureAwait(false);
+            reader.ThrowIfBytesLimitExceeded();
 
             if (estimateMemory && isCustomChunk)
                 reader.AddEstimatedMemory(Math.Max(0, MemorySizeEstimator.EstimateDeep(this) - initialSize), settings);
@@ -251,7 +264,10 @@ namespace Melanchall.DryWetMidi.Core
                 throw new InvalidChunkSizeException(ChunkId, size, readBytesCount);
 
             if (readBytesCount < size)
+            {
+                reader.ThrowIfBytesLimitExceeded(size - readBytesCount);
                 await reader.SetPositionAsync(Math.Min(readerPosition + size, reader.KnownLength ?? reader.Length), cancellationToken).ConfigureAwait(false);
+            }
         }
 
         internal static uint ReadSize(MidiReader reader, out long readerPosition)

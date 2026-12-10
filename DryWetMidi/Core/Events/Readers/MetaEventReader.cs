@@ -14,6 +14,7 @@ namespace Melanchall.DryWetMidi.Core
         {
             var statusByte = reader.ReadByte();
             var size = reader.ReadVlqNumber();
+            MidiFileReadingUtilities.ThrowIfEventDataCannotBeRead(reader, settings, size);
 
             var metaEvent = CreateEvent(statusByte, settings);
             var readerPosition = reader.Position;
@@ -35,6 +36,7 @@ namespace Melanchall.DryWetMidi.Core
         {
             var statusByte = await reader.ReadByteAsync(cancellationToken).ConfigureAwait(false);
             var size = await reader.ReadVlqNumberAsync(cancellationToken).ConfigureAwait(false);
+            MidiFileReadingUtilities.ThrowIfEventDataCannotBeRead(reader, settings, size);
 
             var metaEvent = CreateEvent(statusByte, settings);
             var readerPosition = reader.Position;

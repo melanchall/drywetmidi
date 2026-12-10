@@ -47,6 +47,9 @@ namespace Melanchall.DryWetMidi.Core
         private long _position;
         private readonly long _positionBase;
 
+        private long? _maxBytesToRead;
+        private long _bytesToReadStartPosition;
+
         private bool _disposed;
 
         #endregion
@@ -172,6 +175,44 @@ namespace Melanchall.DryWetMidi.Core
             var estimatedSize = EstimatedMemorySize + additionalBytes;
             if (settings.MaxMemorySize != null && estimatedSize > settings.MaxMemorySize.Value)
                 throw new MidiFileTooLargeException(estimatedSize, settings.MaxMemorySize.Value);
+        }
+
+        internal int ReadEventsCount { get; private set; }
+
+        internal void AddReadEvent(ReadingSettings settings)
+        {
+            if (settings.MaxEventsCount != null && ReadEventsCount >= settings.MaxEventsCount.Value)
+                throw new TooManyEventsException(settings.MaxEventsCount.Value);
+
+            ReadEventsCount++;
+        }
+
+        internal void LimitBytesToRead(long? maxBytesToRead)
+        {
+            if (maxBytesToRead == null)
+                return;
+
+            _maxBytesToRead = maxBytesToRead.Value;
+            _bytesToReadStartPosition = Position;
+        }
+
+        /// <summary>
+        /// Throws <see cref="TooManyBytesToReadException"/> if the current position, moved forward
+        /// by <paramref name="additionalBytes"/> (limited by the known end of the stream), goes beyond
+        /// the limit set by <see cref="LimitBytesToRead(long?)"/>.
+        /// </summary>
+        internal void ThrowIfBytesLimitExceeded(long additionalBytes = 0)
+        {
+            if (_maxBytesToRead == null)
+                return;
+
+            var remainingBytes = RemainingBytes;
+            if (remainingBytes != null && additionalBytes > remainingBytes.Value)
+                additionalBytes = remainingBytes.Value;
+
+            var bytesCount = Position - _bytesToReadStartPosition + Math.Max(additionalBytes, 0);
+            if (bytesCount > _maxBytesToRead.Value)
+                throw new TooManyBytesToReadException(bytesCount, _maxBytesToRead.Value);
         }
 
         /// <summary>

@@ -75,6 +75,7 @@ namespace Melanchall.DryWetMidi.Core
                                 else
                                 {
                                     var size = (int)Math.Min(_endReaderPosition - _reader.Position, _settings.ReaderSettings.BytesPacketMaxLength);
+                                    _reader.ThrowIfBytesLimitExceeded(size);
                                     token = new BytesPacketToken(await _reader.ReadBytesAsync(size, cancellationToken).ConfigureAwait(false));
                                 }
                             }
@@ -100,6 +101,8 @@ namespace Melanchall.DryWetMidi.Core
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, exception);
                     return null;
                 }
+
+                _reader.ThrowIfBytesLimitExceeded();
 
                 token.Position = readerPosition;
                 token.Length = _reader.Position - readerPosition;

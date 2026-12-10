@@ -103,6 +103,7 @@ namespace Melanchall.DryWetMidi.Core
                 _settings.ReaderSettings = new ReaderSettings();
 
             _reader = new MidiReader(_stream, _settings.ReaderSettings);
+            _reader.LimitBytesToRead(_settings.MaxBytesToRead);
 
             _disposeStream = disposeStream;
         }
@@ -150,6 +151,9 @@ namespace Melanchall.DryWetMidi.Core
         /// is <c>null</c> in case of <see cref="ReaderSettings.BufferingPolicy"/> set to
         /// <see cref="BufferingPolicy.UseCustomBuffer"/>.</exception>
         /// <exception cref="VlqNumberOverflowException">A variable-length quantity (VLQ) number in the file is too large.</exception>
+        /// <exception cref="TooManyBytesToReadException">Count of bytes to read exceeds <see cref="ReadingSettings.MaxBytesToRead"/>.</exception>
+        /// <exception cref="EventDataTooLargeException">Size of the data of a system exclusive or meta event exceeds <see cref="ReadingSettings.MaxEventDataSize"/>.</exception>
+        /// <exception cref="DeltaTimeTooLargeException">Delta-time of an event exceeds <see cref="ReadingSettings.MaxDeltaTime"/>.</exception>
         public MidiToken? ReadToken()
         {
             EnterOperation();
@@ -192,6 +196,9 @@ namespace Melanchall.DryWetMidi.Core
         /// unknown-channel-event callback is missing.</exception>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
         /// <exception cref="MidiFileTooLargeException">An event exceeds the configured memory limit.</exception>
+        /// <exception cref="TooManyBytesToReadException">Count of bytes to read exceeds <see cref="ReadingSettings.MaxBytesToRead"/>.</exception>
+        /// <exception cref="EventDataTooLargeException">Size of the data of a system exclusive or meta event exceeds <see cref="ReadingSettings.MaxEventDataSize"/>.</exception>
+        /// <exception cref="DeltaTimeTooLargeException">Delta-time of an event exceeds <see cref="ReadingSettings.MaxDeltaTime"/>.</exception>
         public async Task<MidiToken?> ReadTokenAsync(CancellationToken cancellationToken = default)
         {
             EnterOperation();
@@ -322,6 +329,8 @@ namespace Melanchall.DryWetMidi.Core
             }
             while (instruction?.InstructionType == InstructionType.Read);
 
+            _reader.ThrowIfBytesLimitExceeded();
+
             var token = instruction?.Token;
             if (token != null)
             {
@@ -400,7 +409,10 @@ namespace Melanchall.DryWetMidi.Core
                         {
                             var packetSize = _settings.ReaderSettings.BytesPacketMaxLength;
                             var remainingBytesCount = _endReaderPosition - _reader.Position;
-                            var data = _reader.ReadBytes((int)Math.Min(remainingBytesCount, packetSize));
+                            var dataSize = (int)Math.Min(remainingBytesCount, packetSize);
+                            _reader.ThrowIfBytesLimitExceeded(dataSize);
+
+                            var data = _reader.ReadBytes(dataSize);
                             return Instruction.ReturnToken(new BytesPacketToken(data));
                         }
                     }

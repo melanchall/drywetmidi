@@ -11,6 +11,7 @@ namespace Melanchall.DryWetMidi.Core
         public MidiEvent? Read(MidiReader reader, ReadingSettings settings, byte currentStatusByte)
         {
             var size = reader.ReadVlqNumber();
+            MidiFileReadingUtilities.ThrowIfEventDataCannotBeRead(reader, settings, size);
 
             var sysExEvent = CreateEvent(currentStatusByte);
             sysExEvent.Read(reader, settings, size);
@@ -24,6 +25,7 @@ namespace Melanchall.DryWetMidi.Core
             CancellationToken cancellationToken)
         {
             var size = await reader.ReadVlqNumberAsync(cancellationToken).ConfigureAwait(false);
+            MidiFileReadingUtilities.ThrowIfEventDataCannotBeRead(reader, settings, size);
 
             var sysExEvent = CreateEvent(currentStatusByte);
             await sysExEvent.ReadAsync(reader, settings, size, cancellationToken).ConfigureAwait(false);
