@@ -199,7 +199,7 @@ namespace Melanchall.DryWetMidi.Core
 
         /// <summary>
         /// Throws <see cref="TooManyBytesToReadException"/> if the current position, moved forward
-        /// by <paramref name="additionalBytes"/> (limited by the known end of the stream), goes beyond
+        /// by <paramref name="additionalBytes"/> (both limited by the known end of the stream), goes beyond
         /// the limit set by <see cref="LimitBytesToRead(long?)"/>.
         /// </summary>
         internal void ThrowIfBytesLimitExceeded(long additionalBytes = 0)
@@ -207,11 +207,16 @@ namespace Melanchall.DryWetMidi.Core
             if (_maxBytesToRead == null)
                 return;
 
+            var position = Position;
+            var knownLength = KnownLength;
+            if (knownLength != null && position > knownLength.Value)
+                position = knownLength.Value;
+
             var remainingBytes = RemainingBytes;
             if (remainingBytes != null && additionalBytes > remainingBytes.Value)
                 additionalBytes = remainingBytes.Value;
 
-            var bytesCount = Position - _bytesToReadStartPosition + Math.Max(additionalBytes, 0);
+            var bytesCount = position - _bytesToReadStartPosition + Math.Max(additionalBytes, 0);
             if (bytesCount > _maxBytesToRead.Value)
                 throw new TooManyBytesToReadException(bytesCount, _maxBytesToRead.Value);
         }

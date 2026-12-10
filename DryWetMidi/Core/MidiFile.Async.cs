@@ -392,6 +392,8 @@ namespace Melanchall.DryWetMidi.Core
                         expectedTrackChunksCount,
                         file.Chunks.Count,
                         cancellationToken).ConfigureAwait(false);
+                    reader.ThrowIfBytesLimitExceeded();
+
                     if (chunk == null)
                         continue;
 
@@ -448,10 +450,12 @@ namespace Melanchall.DryWetMidi.Core
             catch (NotEnoughBytesException exception)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, exception);
+                reader.ThrowIfBytesLimitExceeded();
             }
             catch (EndOfStreamException exception)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, exception);
+                reader.ThrowIfBytesLimitExceeded();
             }
 
             return file;

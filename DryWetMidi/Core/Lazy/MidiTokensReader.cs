@@ -319,11 +319,13 @@ namespace Melanchall.DryWetMidi.Core
                 catch (NotEnoughBytesException ex)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, ex);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
                 catch (EndOfStreamException ex)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, ex);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
             }

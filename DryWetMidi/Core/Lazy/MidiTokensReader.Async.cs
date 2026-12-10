@@ -40,6 +40,7 @@ namespace Melanchall.DryWetMidi.Core
                                 if (_settings.NotEnoughBytesPolicy == NotEnoughBytesPolicy.Abort)
                                     throw new NotEnoughBytesException("Not enough bytes to read a chunk ID.", 4, id.Length);
 
+                                _reader.ThrowIfBytesLimitExceeded();
                                 return null;
                             }
 
@@ -94,11 +95,13 @@ namespace Melanchall.DryWetMidi.Core
                 catch (NotEnoughBytesException exception)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, exception);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
                 catch (EndOfStreamException exception)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, exception);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
 

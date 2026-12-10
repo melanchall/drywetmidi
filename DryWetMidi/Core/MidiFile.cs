@@ -503,12 +503,13 @@ namespace Melanchall.DryWetMidi.Core
             int? expectedTrackChunksCount = null;
             int actualTrackChunksCount = 0;
             bool headerChunkIsRead = false;
+            MidiReader? reader = null;
 
             //
 
             try
             {
-                using (var reader = new MidiReader(stream, settings.ReaderSettings))
+                using (reader = new MidiReader(stream, settings.ReaderSettings))
                 {
                     reader.LimitBytesToRead(settings.MaxBytesToRead);
 
@@ -543,6 +544,8 @@ namespace Melanchall.DryWetMidi.Core
                         // Read chunk
 
                         var chunk = ReadChunk(reader, settings, actualTrackChunksCount, expectedTrackChunksCount, file.Chunks.Count);
+                        reader.ThrowIfBytesLimitExceeded();
+
                         if (chunk == null)
                             continue;
 
@@ -603,10 +606,12 @@ namespace Melanchall.DryWetMidi.Core
             catch (NotEnoughBytesException ex)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, ex);
+                reader?.ThrowIfBytesLimitExceeded();
             }
             catch (EndOfStreamException ex)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, ex);
+                reader?.ThrowIfBytesLimitExceeded();
             }
 
             return file;

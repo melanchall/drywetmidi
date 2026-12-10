@@ -15,6 +15,13 @@ namespace Melanchall.DryWetMidi.Tests.Core
     {
         #region Nested classes
 
+        public enum TruncatedDataType
+        {
+            ChunkId,
+            ChunkSize,
+            Event
+        }
+
         private sealed class EndlessStream : Stream
         {
             private readonly byte[] _prefix;
@@ -504,6 +511,68 @@ namespace Melanchall.DryWetMidi.Tests.Core
         }
 
         [Test]
+        public void Read_MaxBytesToRead_TruncatedData_Ignored([Values] bool nonSeekable, [Values] TruncatedDataType truncatedDataType)
+        {
+            var bytes = GetTruncatedDataFileBytes(truncatedDataType);
+            var maxBytesToRead = GetHeaderChunkBytes(1).Length;
+
+            AssertReadingLimitExceeded<TooManyBytesToReadException>(
+                () => CreateStream(bytes, nonSeekable),
+                () => CreateTruncatedDataIgnoringSettings(maxBytesToRead));
+        }
+
+        [Test]
+        public void ReadLazy_MaxBytesToRead_TruncatedData_Ignored([Values] bool nonSeekable, [Values] TruncatedDataType truncatedDataType)
+        {
+            var bytes = GetTruncatedDataFileBytes(truncatedDataType);
+            var maxBytesToRead = GetHeaderChunkBytes(1).Length;
+
+            AssertLazyReadingLimitExceeded<TooManyBytesToReadException>(
+                () => CreateStream(bytes, nonSeekable),
+                CreateTruncatedDataIgnoringSettings(maxBytesToRead));
+        }
+
+        [Test]
+        public void Read_MaxBytesToRead_TruncatedData_Ignored_NotExceeded([Values] bool nonSeekable, [Values] TruncatedDataType truncatedDataType)
+        {
+            var bytes = GetTruncatedDataFileBytes(truncatedDataType);
+
+            ReadWithReadingLimits(
+                bytes,
+                () => CreateTruncatedDataIgnoringSettings(bytes.Length),
+                nonSeekable);
+
+            var tokensCount = ReadAllTokens(
+                () => CreateStream(bytes, nonSeekable),
+                CreateTruncatedDataIgnoringSettings(bytes.Length));
+            ClassicAssert.Greater(tokensCount, 0, "Tokens count is invalid.");
+        }
+
+        [Test]
+        public void Read_MaxBytesToRead_UnknownChannelEventDataSkippedBeyondStreamEnd()
+        {
+            var bytes = GetHeaderChunkBytes(1)
+                .Concat(TrackChunkIdBytes)
+                .Concat(new byte[] { 0, 0, 0, 2 })
+                .Concat(new byte[] { 0x00, 0xF3 })
+                .ToArray();
+
+            Func<ReadingSettings> createSettings = () => new ReadingSettings
+            {
+                MaxBytesToRead = bytes.Length,
+                UnknownChannelEventPolicy = UnknownChannelEventPolicy.SkipStatusByteAndTwoDataBytes,
+                InvalidChunkSizePolicy = InvalidChunkSizePolicy.Ignore,
+                MissedEndOfTrackPolicy = MissedEndOfTrackPolicy.Ignore
+            };
+
+            var file = ReadWithReadingLimits(bytes, createSettings);
+            ClassicAssert.AreEqual(1, file.GetTrackChunks().Count(), "Track chunks count is invalid.");
+
+            var tokensCount = ReadAllTokens(() => new MemoryStream(bytes), createSettings());
+            ClassicAssert.AreEqual(3, tokensCount, "Tokens count is invalid.");
+        }
+
+        [Test]
         public void Read_MaxBytesToRead_CountedFromInitialStreamPosition()
         {
             const int offset = 10;
@@ -780,6 +849,44 @@ namespace Melanchall.DryWetMidi.Tests.Core
                 MaxBytesToRead = 10000,
                 UnknownChannelEventPolicy = UnknownChannelEventPolicy.UseCallback,
                 UnknownChannelEventCallback = (statusByte, channel) => UnknownChannelEventAction.SkipData(EndlessStreamMaxBytesRead * 2)
+            };
+        }
+
+        private static byte[] GetTruncatedDataFileBytes(TruncatedDataType truncatedDataType)
+        {
+            var headerChunkBytes = GetHeaderChunkBytes(1);
+
+            switch (truncatedDataType)
+            {
+                case TruncatedDataType.ChunkId:
+                    return headerChunkBytes
+                        .Concat(TrackChunkIdBytes.Take(2))
+                        .ToArray();
+                case TruncatedDataType.ChunkSize:
+                    return headerChunkBytes
+                        .Concat(TrackChunkIdBytes)
+                        .Concat(new byte[] { 0, 0 })
+                        .ToArray();
+                case TruncatedDataType.Event:
+                    return headerChunkBytes
+                        .Concat(TrackChunkIdBytes)
+                        .Concat(new byte[] { 0, 0, 0, 4 })
+                        .Concat(FirstNoteOnEventBytes.Take(3))
+                        .ToArray();
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(truncatedDataType), truncatedDataType, "Unknown truncated data type.");
+            }
+        }
+
+        private static ReadingSettings CreateTruncatedDataIgnoringSettings(long maxBytesToRead)
+        {
+            return new ReadingSettings
+            {
+                MaxBytesToRead = maxBytesToRead,
+                NotEnoughBytesPolicy = NotEnoughBytesPolicy.Ignore,
+                InvalidChunkSizePolicy = InvalidChunkSizePolicy.Ignore,
+                MissedEndOfTrackPolicy = MissedEndOfTrackPolicy.Ignore,
+                UnexpectedTrackChunksCountPolicy = UnexpectedTrackChunksCountPolicy.Ignore
             };
         }
 
