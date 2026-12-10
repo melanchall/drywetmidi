@@ -1,4 +1,4 @@
-﻿using Avalonia.Data.Converters;
+using Avalonia.Data.Converters;
 using Avalonia.Media;
 using Melanchall.DryWetMidi.Common;
 using System;
@@ -7,72 +7,61 @@ using System.Globalization;
 
 namespace Melanchall.DryWetMidi.PianoRoll
 {
+    /// <summary>
+    /// Converts a note velocity to a brush of a single hue whose saturation grows with the velocity.
+    /// </summary>
+    /// <remarks>
+    /// The converter parameter is the base color (for example, <c>#5295D0</c>). Its hue and lightness
+    /// are preserved; the minimum velocity gets a slightly desaturated (but not gray) color and the
+    /// maximum velocity gets the fully saturated one.
+    /// </remarks>
     public sealed class VelocityToBrushConverter : IValueConverter
     {
-        // Caches 128 solid brushes for each unique pair of [LowColor + HighColor]
-        private readonly Dictionary<(Color, Color), SolidColorBrush[]> _brushCache = new();
+        public const double MinSaturation = 0.35;
+        public const double MaxSaturation = 1.0;
+
+        private static readonly Color DefaultBaseColor = Color.Parse("#5295D0");
+
+        private readonly Dictionary<Color, SolidColorBrush[]> _brushesCache = new();
 
         public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            // 1. Safely extract Velocity
             if (value is not SevenBitNumber velocity)
                 return Brushes.Transparent;
 
-            // 2. Define default cold and hot colors
-            Color lowColor = Color.Parse("#1A5F7A");  // Cold Deep Blue
-            Color highColor = Color.Parse("#FF6000"); // Flame Orange
+            var baseColor = parameter is string colorString && Color.TryParse(colorString, out var parsedColor)
+                ? parsedColor
+                : parameter as Color? ?? DefaultBaseColor;
 
-            // 3. Parse custom color pairs from XAML parameter if provided
-            if (parameter != null)
-            {
-                string paramStr = parameter.ToString() ?? "";
-                string[] parts = paramStr.Split(',');
-
-                if (parts.Length == 2)
-                {
-                    try
-                    {
-                        lowColor = Color.Parse(parts[0].Trim());
-                        highColor = Color.Parse(parts[1].Trim());
-                    }
-                    catch
-                    {
-                        // Fallback to defaults if string parsing fails
-                    }
-                }
-            }
-
-            var key = (lowColor, highColor);
-
-            // 4. Generate the 128-step gradient array if not cached
-            if (!_brushCache.TryGetValue(key, out var brushes))
-            {
-                brushes = new SolidColorBrush[128];
-
-                for (int i = 0; i < 128; i++)
-                {
-                    double t = i / 127.0; // Normalized factor [0.0 ... 1.0]
-
-                    // Linear RGB Interpolation (Lerp) formula: A + t * (B - A)
-                    byte r = (byte)(lowColor.R + t * (highColor.R - lowColor.R));
-                    byte g = (byte)(lowColor.G + t * (highColor.G - lowColor.G));
-                    byte b = (byte)(lowColor.B + t * (highColor.B - lowColor.B));
-                    byte a = (byte)(lowColor.A + t * (highColor.A - lowColor.A));
-
-                    var interpolatedColor = Color.FromArgb(a, r, g, b);
-                    brushes[i] = new SolidColorBrush(interpolatedColor);
-                }
-
-                _brushCache[key] = brushes;
-            }
-
-            // 5. Zero allocations return
-            return brushes[velocity];
+            return GetBrushes(baseColor)[velocity];
         }
 
         public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         {
-            throw new NotImplementedException();
+            throw new NotSupportedException();
+        }
+
+        public static Color GetColor(Color baseColor, SevenBitNumber velocity)
+        {
+            var hslColor = baseColor.ToHsl();
+            var saturation = MinSaturation + (MaxSaturation - MinSaturation) * velocity / SevenBitNumber.MaxValue;
+            return HslColor.ToRgb(hslColor.H, saturation, hslColor.L, hslColor.A);
+        }
+
+        private SolidColorBrush[] GetBrushes(Color baseColor)
+        {
+            if (_brushesCache.TryGetValue(baseColor, out var brushes))
+                return brushes;
+
+            brushes = new SolidColorBrush[SevenBitNumber.MaxValue + 1];
+
+            for (var velocity = 0; velocity < brushes.Length; velocity++)
+            {
+                brushes[velocity] = new SolidColorBrush(GetColor(baseColor, (SevenBitNumber)velocity));
+            }
+
+            _brushesCache[baseColor] = brushes;
+            return brushes;
         }
     }
 }

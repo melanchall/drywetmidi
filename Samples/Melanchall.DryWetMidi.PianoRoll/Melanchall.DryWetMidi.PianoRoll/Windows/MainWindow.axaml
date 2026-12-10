@@ -631,7 +631,8 @@
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:NoteViewModel">
                       <local:NoteControl Width="{Binding Width}" Height="{x:Static local:PianoRollCoordinates.RowHeight}"
-                                         Fill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#00B0FF,#FF8208'}"
+                                         Fill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#5295D0'}"
+                                         SelectedFill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#FF8208'}"
                                          ZoomLevelX="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelX, Mode=OneWay}"
                                          ZoomLevelY="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelY, Mode=OneWay}"
                                          NoteY="{Binding Y}"
@@ -676,11 +677,67 @@
             Padding="10,6">
 
       <Grid ColumnDefinitions="*,2,*,2,*">
+        <StackPanel x:Name="MidiStatusPanel"
+                    Grid.Column="0"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center">
+          <Viewbox x:Name="MidiFunctionsOkIcon"
+                   Width="14"
+                   Height="14"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding MediaCenter.MidiFunctionsStatus.AreAllFunctionsAvailable}">
+            <Canvas Width="24" Height="24">
+              <Ellipse Width="24" Height="24" Fill="{StaticResource SuccessBrush}"/>
+              <Path Stroke="{StaticResource ToolPanelBrush}"
+                    StrokeThickness="3"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                    Data="M 6.5,12.5 L 10.5,16.5 L 17.5,8"/>
+            </Canvas>
+          </Viewbox>
+          <Viewbox x:Name="MidiFunctionsWarningIcon"
+                   Width="14"
+                   Height="14"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding MediaCenter.MidiFunctionsStatus.HasUnavailableFunctions}"
+                   ToolTip.Tip="{Binding MediaCenter.MidiFunctionsStatus.UnavailableFunctionsDescription}">
+            <Canvas Width="24" Height="24">
+              <Path Fill="{StaticResource OrangeBrush}"
+                    Data="M 12,1.5 L 23.5,22 L 0.5,22 Z"/>
+              <Path Fill="{StaticResource ToolPanelBrush}"
+                    Data="M 10.75,8 H 13.25 V 15.5 H 10.75 Z M 10.75,17.5 H 13.25 V 20 H 10.75 Z"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock x:Name="MidiFunctionsStatusText"
+                     FontSize="12"
+                     VerticalAlignment="Center"
+                     Text="{Binding MediaCenter.MidiFunctionsStatus.Text}"/>
+          <TextBlock FontSize="12"
+                     VerticalAlignment="Center"
+                     Text="{Binding MediaCenter.MidiOperationError}"
+                     Foreground="{StaticResource DryWetMidiRedBrush}"/>
+          <TextBlock x:Name="OperationStatus"
+                     FontSize="12"
+                     VerticalAlignment="Center"
+                     Foreground="{StaticResource DryWetMidiRedBrush}"/>
+          <TextBlock FontSize="12"
+                     VerticalAlignment="Center"
+                     Text="{Binding ActiveEvent, Mode=OneWay}"/>
+        </StackPanel>
+
+        <Border Grid.Column="1"
+                Background="{StaticResource ToolPanelBorderBrush}"
+                Width="2"
+                VerticalAlignment="Stretch"/>
+
         <StackPanel Orientation="Horizontal"
                     IsVisible="{Binding !NotesSelectionManager.HasSelectedNotes}"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Left"
-                    Grid.Column="0">
+                    Margin="10,0"
+                    Grid.Column="2">
           <TextBlock FontSize="12"
                      Text="No notes selected"/>
         </StackPanel>
@@ -690,7 +747,8 @@
                     VerticalAlignment="Center"
                     Spacing="10"
                     HorizontalAlignment="Left"
-                    Grid.Column="0">
+                    Margin="10,0"
+                    Grid.Column="2">
           <TextBlock FontSize="12"
                      Text="Note"
                      FontWeight="Bold"/>
@@ -728,37 +786,11 @@
           </TextBlock>
         </StackPanel>
 
-        <TextBlock Grid.Column="0"
+        <TextBlock Grid.Column="2"
+                   Margin="10,0"
                    VerticalAlignment="Center"
                    IsVisible="{Binding NotesSelectionManager.IsMultipleNotesSelected}"
                    Text="{Binding NotesSelectionManager.SelectionCount, StringFormat='{}{0} notes selected'}"/>
-
-        <Border Grid.Column="1"
-                Background="{StaticResource ToolPanelBorderBrush}"
-                Width="2"
-                VerticalAlignment="Stretch"/>
-
-        <StackPanel Grid.Column="2"
-                    Orientation="Horizontal"
-                    Spacing="8"
-                    Margin="10,0"
-                    VerticalAlignment="Center">
-          <Path Width="12"
-                Height="12"
-                Stretch="Uniform"
-                Fill="#E0A030"
-                VerticalAlignment="Center"
-                IsVisible="{Binding MediaCenter.MidiStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                Data="M12,2 L23,21 L1,21 Z M11,9 V15 H13 V9 Z M11,17 V19 H13 V17 Z"/>
-          <TextBlock FontSize="12"
-                     Text="{Binding MediaCenter.MidiStatus}"
-                     Foreground="#C8A060"/>
-          <TextBlock x:Name="OperationStatus"
-                     FontSize="12"
-                     Foreground="{StaticResource DryWetMidiRedBrush}"/>
-          <TextBlock FontSize="12"
-                     Text="{Binding ActiveEvent, Mode=OneWay}"/>
-        </StackPanel>
 
         <Border Grid.Column="3"
                 Background="{StaticResource ToolPanelBorderBrush}"

@@ -14,7 +14,9 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public static event EventHandler<EndpointAddedRemovedEventArgs>? EndpointRemoved;
 
         public static bool IsAvailable { get; private set; }
-        public static string Status { get; private set; } = "MIDI has not been initialized.";
+
+        public static MidiFunctionsStatus Status { get; private set; } =
+            MidiFunctionsStatus.Create("MIDI has not been initialized", null);
 
         public static void Initialize()
         {
@@ -24,11 +26,9 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     return;
 
                 _initialized = true;
-                if (!OperatingSystem.IsWindows() && !OperatingSystem.IsMacOS())
-                {
-                    Status = "MIDI is unavailable on this platform. The editor works offline.";
-                    return;
-                }
+
+                string? endpointsUnavailableReason = null;
+                string? endpointsWatcherUnavailableReason = null;
 
                 try
                 {
@@ -39,24 +39,18 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
                     LibraryConfiguration.GetApiType();
                     IsAvailable = true;
-                    Status = "MIDI ready.";
-                    if (LibraryConfiguration.IsEndpointsWatcherApiAvailable())
-                    {
-                        _watcher = EndpointsWatcher.Instance;
-                        _watcher.EndpointAdded += OnEndpointAdded;
-                        _watcher.EndpointRemoved += OnEndpointRemoved;
-                    }
-                    else
-                    {
-                        Status = "MIDI ready. Device hot-plug monitoring is unavailable.";
-                    }
                 }
                 catch (Exception ex)
                 {
-                    Status = IsAvailable
-                        ? $"MIDI device monitoring is unavailable: {ex.Message}"
-                        : $"MIDI is unavailable. The editor works offline. {ex.Message}";
+                    endpointsUnavailableReason = OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()
+                        ? ex.Message
+                        : "DryWetMIDI supports MIDI endpoints only on Windows and macOS";
                 }
+
+                if (IsAvailable)
+                    endpointsWatcherUnavailableReason = StartWatcher();
+
+                Status = MidiFunctionsStatus.Create(endpointsUnavailableReason, endpointsWatcherUnavailableReason);
             }
         }
 
@@ -70,6 +64,24 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 _watcher.EndpointAdded -= OnEndpointAdded;
                 _watcher.EndpointRemoved -= OnEndpointRemoved;
                 _watcher = null;
+            }
+        }
+
+        private static string? StartWatcher()
+        {
+            try
+            {
+                if (!LibraryConfiguration.IsEndpointsWatcherApiAvailable())
+                    return "the endpoints watcher API is not supported by the current MIDI API";
+
+                _watcher = EndpointsWatcher.Instance;
+                _watcher.EndpointAdded += OnEndpointAdded;
+                _watcher.EndpointRemoved += OnEndpointRemoved;
+                return null;
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
             }
         }
 

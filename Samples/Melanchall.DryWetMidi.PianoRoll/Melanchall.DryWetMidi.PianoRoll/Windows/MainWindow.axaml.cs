@@ -72,6 +72,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             DrawingCanvas.PointerCaptureLost += OnCanvasPointerCaptureLost;
 
             PianoKeysItemsControl.PointerWheelChanged += OnPointerWheelChanged;
+            PianoKeysItemsControl.KeyPressed += OnPianoKeyPressed;
+            PianoKeysItemsControl.KeyReleased += OnPianoKeyReleased;
 
             UpdateCurrentTime();
 
@@ -85,6 +87,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             ViewModel.PropertyChanged -= OnViewModelChanged;
             ViewModel.MediaCenter.PropertyChanged -= OnMediaCenterChanged;
             ViewModel.MediaCenter.ReceivedEvent -= OnEventReceived;
+            PianoKeysItemsControl.KeyPressed -= OnPianoKeyPressed;
+            PianoKeysItemsControl.KeyReleased -= OnPianoKeyReleased;
             _visibleNotes.Dispose();
             ViewModel.Dispose();
             base.OnClosed(e);
@@ -574,6 +578,16 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 () => ViewModel.ZoomX,
                 ViewModel.MinZoomX,
                 ViewModel.MaxZoomX);
+        }
+
+        private void OnPianoKeyPressed(object? sender, PianoKeyEventArgs e)
+        {
+            ViewModel.MediaCenter.StartKeyboardNote(e.NoteNumber);
+        }
+
+        private void OnPianoKeyReleased(object? sender, PianoKeyEventArgs e)
+        {
+            ViewModel.MediaCenter.StopKeyboardNote();
         }
 
         private void OnPointerWheelChanged(object? sender, PointerWheelEventArgs e)

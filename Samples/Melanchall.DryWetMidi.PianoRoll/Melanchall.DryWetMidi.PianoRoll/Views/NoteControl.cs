@@ -1,8 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.VisualTree;
+using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Interaction;
 using System;
 using System.Collections.Generic;
@@ -14,6 +16,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
     {
         public static readonly StyledProperty<IBrush?> FillProperty =
             AvaloniaProperty.Register<NoteControl, IBrush?>(nameof(Fill));
+        public static readonly StyledProperty<IBrush?> SelectedFillProperty =
+            AvaloniaProperty.Register<NoteControl, IBrush?>(nameof(SelectedFill));
         public static readonly StyledProperty<IBrush> BorderBrushProperty =
             AvaloniaProperty.Register<NoteControl, IBrush>(nameof(BorderBrush), Brushes.Black);
         public static readonly StyledProperty<double> ZoomLevelYProperty =
@@ -26,13 +30,14 @@ namespace Melanchall.DryWetMidi.PianoRoll
             AvaloniaProperty.Register<NoteControl, double>(nameof(NoteY), -1);
 
         public IBrush? Fill { get => GetValue(FillProperty); set => SetValue(FillProperty, value); }
+        public IBrush? SelectedFill { get => GetValue(SelectedFillProperty); set => SetValue(SelectedFillProperty, value); }
         public IBrush BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
         public double ZoomLevelY { get => GetValue(ZoomLevelYProperty); set => SetValue(ZoomLevelYProperty, value); }
         public double ZoomLevelX { get => GetValue(ZoomLevelXProperty); set => SetValue(ZoomLevelXProperty, value); }
         public bool IsSelected { get => GetValue(IsSelectedProperty); set => SetValue(IsSelectedProperty, value); }
         public double NoteY { get => GetValue(NoteYProperty); set => SetValue(NoteYProperty, value); }
 
-        private enum DragMode { None, ResizingLeft, ResizingRight, Moving }
+        private enum DragMode { None, ResizingLeft, ResizingRight, Moving, ChangingVelocity }
         private DragMode _dragMode;
         private Point _dragStartCanvas;
         private double _startLeft, _startTop, _startWidth;
@@ -43,11 +48,16 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private ITransform? _originalTransform;
         private (NoteViewModel Note, double Left, int Row, double Width, NoteControl? Control, ITransform? Transform)[]? _moveNotes;
         private bool _pointerMoved;
+        private SevenBitNumber _startVelocity;
+        private SevenBitNumber _previewVelocity;
+        private double _velocityDragStartY;
+        private Visual? _velocityDragRoot;
+        private VelocityEditor? _velocityEditor;
 
         static NoteControl()
         {
             FocusableProperty.OverrideDefaultValue<NoteControl>(true);
-            AffectsRender<NoteControl>(ZoomLevelYProperty, ZoomLevelXProperty, FillProperty, BorderBrushProperty, IsSelectedProperty, NoteYProperty);
+            AffectsRender<NoteControl>(ZoomLevelYProperty, ZoomLevelXProperty, FillProperty, SelectedFillProperty, BorderBrushProperty, IsSelectedProperty, NoteYProperty);
         }
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -62,6 +72,12 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 return;
             Focus();
             e.Handled = true;
+            if (e.KeyModifiers.HasFlag(KeyModifiers.Alt))
+            {
+                StartVelocityChanging(note, e);
+                return;
+            }
+
             if (e.KeyModifiers.HasFlag(KeyModifiers.Control))
             {
                 owner.NotesSelectionManager.ToggleNote(note);
@@ -103,11 +119,20 @@ namespace Melanchall.DryWetMidi.PianoRoll
             base.OnPointerMoved(e);
             if (_dragMode == DragMode.None)
             {
-                Cursor = new Cursor(IsLeftZone(e.GetPosition(this).X) || IsRightZone(e.GetPosition(this).X)
-                    ? StandardCursorType.SizeWestEast : StandardCursorType.SizeAll);
+                Cursor = new Cursor(GetHoverCursorType(e.GetPosition(this).X, e.KeyModifiers));
                 return;
             }
-            if (!ReferenceEquals(e.Pointer, _pointer) || _canvas == null)
+            if (!ReferenceEquals(e.Pointer, _pointer))
+                return;
+
+            if (_dragMode == DragMode.ChangingVelocity)
+            {
+                UpdateVelocity(e);
+                e.Handled = true;
+                return;
+            }
+
+            if (_canvas == null)
                 return;
             ApplyDrag(e.GetPosition(_canvas), e.KeyModifiers);
             e.Handled = true;
@@ -197,6 +222,15 @@ namespace Melanchall.DryWetMidi.PianoRoll
             base.OnPointerReleased(e);
             if (_dragMode == DragMode.None || !ReferenceEquals(e.Pointer, _pointer))
                 return;
+
+            if (_dragMode == DragMode.ChangingVelocity)
+            {
+                UpdateVelocity(e);
+                CommitVelocity();
+                e.Handled = true;
+                return;
+            }
+
             try
             {
                 if (_canvas != null && (_pointerMoved || e.GetPosition(_canvas) != _dragStartCanvas))
@@ -244,6 +278,9 @@ namespace Melanchall.DryWetMidi.PianoRoll
         {
             if (_dragMode == DragMode.None)
                 return;
+            if (_dragMode == DragMode.ChangingVelocity)
+                EndVelocityChanging();
+
             _dragMode = DragMode.None;
             InvalidateVisual();
             RenderTransform = _originalTransform;
@@ -303,6 +340,93 @@ namespace Melanchall.DryWetMidi.PianoRoll
             base.OnPointerExited(e);
         }
 
+        private void StartVelocityChanging(NoteViewModel note, PointerPressedEventArgs e)
+        {
+            _velocityDragRoot = (Visual?)OverlayLayer.GetOverlayLayer(this) ?? TopLevel.GetTopLevel(this);
+            if (_velocityDragRoot == null)
+                return;
+
+            var position = e.GetPosition(_velocityDragRoot);
+            _dragNote = note;
+            _dragMode = DragMode.ChangingVelocity;
+            _startVelocity = _previewVelocity = note.Velocity;
+            _velocityDragStartY = position.Y;
+            _originalTransform = RenderTransform;
+            _pointer = e.Pointer;
+
+            if (_velocityDragRoot is OverlayLayer overlayLayer)
+            {
+                _velocityEditor = new VelocityEditor { Velocity = _startVelocity };
+                Canvas.SetLeft(_velocityEditor, position.X - VelocityEditor.ThumbCenterX);
+                Canvas.SetTop(_velocityEditor, position.Y - VelocityEditor.GetThumbCenterY(_startVelocity));
+                overlayLayer.Children.Add(_velocityEditor);
+            }
+
+            e.Pointer.Capture(this);
+            Cursor = new Cursor(StandardCursorType.SizeNorthSouth);
+        }
+
+        private void UpdateVelocity(PointerEventArgs e)
+        {
+            if (_dragNote == null || _velocityDragRoot == null)
+                return;
+
+            var velocitySteps = (_velocityDragStartY - e.GetPosition(_velocityDragRoot).Y) / VelocityEditor.PixelsPerVelocityStep;
+            var velocity = (SevenBitNumber)Math.Clamp(
+                (int)Math.Round(_startVelocity + velocitySteps),
+                SevenBitNumber.MinValue,
+                SevenBitNumber.MaxValue);
+
+            _previewVelocity = velocity;
+            _dragNote.Velocity = velocity;
+
+            if (_velocityEditor != null)
+                _velocityEditor.Velocity = velocity;
+        }
+
+        private void CommitVelocity()
+        {
+            var note = _dragNote;
+            var velocity = _previewVelocity;
+            var velocityChanged = velocity != _startVelocity;
+
+            EndDrag();
+
+            if (!velocityChanged ||
+                note?.PianoRollOperations is not MainWindowViewModel owner ||
+                !owner.Notes.NotesForUi.Contains(note))
+                return;
+
+            owner.ChangeNote(note, n =>
+            {
+                n.Velocity = velocity;
+                return true;
+            });
+        }
+
+        private void EndVelocityChanging()
+        {
+            // The preview velocity is either discarded or committed by the caller after the drag ends.
+            if (_dragNote != null)
+                _dragNote.Velocity = _startVelocity;
+
+            if (_velocityEditor?.Parent is OverlayLayer overlayLayer)
+                overlayLayer.Children.Remove(_velocityEditor);
+
+            _velocityEditor = null;
+            _velocityDragRoot = null;
+        }
+
+        private StandardCursorType GetHoverCursorType(double x, KeyModifiers keyModifiers)
+        {
+            if (keyModifiers.HasFlag(KeyModifiers.Alt))
+                return StandardCursorType.SizeNorthSouth;
+
+            return IsLeftZone(x) || IsRightZone(x)
+                ? StandardCursorType.SizeWestEast
+                : StandardCursorType.SizeAll;
+        }
+
         private double SafeZoomX => double.IsFinite(ZoomLevelX) && ZoomLevelX > 0 ? ZoomLevelX : 1;
         private bool IsLeftZone(double x) => x <= 5 / SafeZoomX;
         private bool IsRightZone(double x) => x >= Bounds.Width - 5 / SafeZoomX;
@@ -315,15 +439,16 @@ namespace Melanchall.DryWetMidi.PianoRoll
             var borderX = Math.Min(width, 2 / SafeZoomX);
             var zoomY = double.IsFinite(ZoomLevelY) && ZoomLevelY > 0 ? ZoomLevelY : 1;
             var borderY = Math.Min(height, 2 / zoomY);
-            context.FillRectangle(Fill, new Rect(Bounds.Size));
+            var fill = IsSelected ? SelectedFill ?? Fill : Fill;
+            if (fill != null)
+                context.FillRectangle(fill, new Rect(Bounds.Size));
+
             // The ruler divider already forms the top edge of the first row.
             if ((_dragMode == DragMode.None ? NoteY : _previewTop) != 0)
                 context.FillRectangle(BorderBrush, new Rect(0, 0, width, borderY));
             context.FillRectangle(BorderBrush, new Rect(0, height - borderY, width, borderY));
             context.FillRectangle(BorderBrush, new Rect(0, 0, borderX, height));
             context.FillRectangle(BorderBrush, new Rect(width - borderX, 0, borderX, height));
-            if (IsSelected)
-                context.FillRectangle(Brushes.Black, new Rect(0, Math.Max(0, height - 5), width, Math.Min(5, height)));
         }
     }
 }

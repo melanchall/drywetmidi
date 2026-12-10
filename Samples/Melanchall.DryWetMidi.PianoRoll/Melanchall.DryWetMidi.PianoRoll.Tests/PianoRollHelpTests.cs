@@ -66,7 +66,7 @@ public class PianoRollHelpTests
         {
             var sections = PianoRollHelpContent.GetSections(isMacOS);
             Assert.Equal(
-                new[] { "Notes drawing", "Notes selection", "Notes editing", "Snapping", "Playhead", "Playback region", "Zooming" },
+                new[] { "Notes drawing", "Notes selection", "Notes editing", "Notes velocity", "Snapping", "Playhead", "Playback region", "Zooming", "Piano keys", "MIDI status" },
                 sections.Select(section => section.Title));
             Assert.Contains("Drag across empty space to draw a note", sections[0].Text);
         }
@@ -81,6 +81,7 @@ public class PianoRollHelpTests
         Assert.Contains("Hold Shift while", windows);
         Assert.Contains("Press Delete to remove", windows);
         Assert.Contains("Press Esc", windows);
+        Assert.Contains("Hold Alt and drag a note up or down", windows);
         Assert.DoesNotContain("⌃", windows);
 
         var mac = string.Join(" ", PianoRollHelpContent.GetSections(true).Select(section => section.Text));
@@ -89,6 +90,7 @@ public class PianoRollHelpTests
         Assert.Contains("Hold ⇧ Shift while", mac);
         Assert.Contains("Press fn+Delete (⌦) to remove", mac);
         Assert.Contains("Press esc", mac);
+        Assert.Contains("Hold ⌥ Option and drag a note up or down", mac);
         Assert.DoesNotContain("Ctrl", mac);
     }
 }

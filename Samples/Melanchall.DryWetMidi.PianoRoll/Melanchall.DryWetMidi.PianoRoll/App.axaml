@@ -14,6 +14,9 @@
     <SolidColorBrush x:Key="DryWetMidiBlueBrush" Color="{StaticResource DryWetMidiBlueColor}"/>
     <SolidColorBrush x:Key="DryWetMidiRedBrush" Color="{StaticResource DryWetMidiRedColor}"/>
     <SolidColorBrush x:Key="TransportPlayBrush" Color="#4CAF50"/>
+    <Color x:Key="OrangeColor">#FF8208</Color>
+    <SolidColorBrush x:Key="OrangeBrush" Color="{StaticResource OrangeColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="#4CAF50"/>
 
     <!-- Fluent accent shades derived from the DryWetMIDI blue (avoids Fluent's auto-generated hue shift) -->
     <Color x:Key="SystemAccentColor">#5295D0</Color>
