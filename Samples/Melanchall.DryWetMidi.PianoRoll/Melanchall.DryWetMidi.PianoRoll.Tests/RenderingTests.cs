@@ -229,7 +229,7 @@ public class RenderingTests
             var x = (int)top.X;
             var y = (int)top.Y;
             var blueColor = VelocityToBrushConverter.GetColor(Color.Parse("#5295D0"), model.Velocity);
-            var orangeColor = Color.Parse("#FF8208");
+            var orangeColor = VelocityToBrushConverter.GetColor(Color.Parse("#FF8208"), model.Velocity);
 
             Assert.Equal(blueColor, GetPixel(unselectedFrame, x, y + 10));
 
