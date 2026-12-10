@@ -99,6 +99,7 @@ file into memory. To process a file without keeping the whole file in memory, us
 
 A malicious MIDI file (so-called MIDI bomb) can be crafted to consume huge amounts of memory or CPU time while being read, for example, by declaring a track chunk with millions of tiny events or by an endless stream of data. To protect your application, especially when you read files from untrusted sources, use the following properties of [`ReadingSettings`](xref:Melanchall.DryWetMidi.Core.ReadingSettings) (all of them are `null` by default which means no limit):
 
+* [`MaxMemorySize`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize) – max estimated size in bytes the file being read is allowed to occupy in memory; [`MidiFileTooLargeException`](xref:Melanchall.DryWetMidi.Core.MidiFileTooLargeException) is thrown if the limit is exceeded;
 * [`MaxEventsCountPerTrackChunk`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCountPerTrackChunk) – max count of events in a single track chunk; [`TooManyEventsInTrackChunkException`](xref:Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException) is thrown if the limit is exceeded;
 * [`MaxEventsCount`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCount) – max count of events in the entire file; [`TooManyEventsException`](xref:Melanchall.DryWetMidi.Core.TooManyEventsException) is thrown if the limit is exceeded;
 * [`MaxChunksCount`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxChunksCount) – max count of chunks (header chunk and skipped chunks are not counted); [`TooManyChunksException`](xref:Melanchall.DryWetMidi.Core.TooManyChunksException) is thrown if the limit is exceeded;
@@ -115,7 +116,7 @@ var midiFile = MidiFile.Read("Song.mid", new ReadingSettings
 });
 ```
 
-`MaxBytesToRead`, `MaxEventDataSize` and `MaxDeltaTime` are also applied to [lazy reading](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadLazy*). Please also see [`MaxMemorySize`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize) property.
+`MaxBytesToRead`, `MaxEventDataSize` and `MaxDeltaTime` are also applied to [lazy reading](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadLazy*).
 
 ## Reading corrupted files
 
