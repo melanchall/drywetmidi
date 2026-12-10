@@ -313,8 +313,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             _keyboardNoteEndpoint = null;
             _keyboardNoteNumber = null;
 
-            if (_ownedEndpoints.Contains(endpoint))
-                TryMidiOperation(() => endpoint.SendEvent(new NoteOffEvent(noteNumber, SevenBitNumber.MinValue)));
+            TryMidiOperation(() => endpoint.SendEvent(new NoteOffEvent(noteNumber, SevenBitNumber.MinValue)));
         }
 
         public void SetPlaying(bool playing)
