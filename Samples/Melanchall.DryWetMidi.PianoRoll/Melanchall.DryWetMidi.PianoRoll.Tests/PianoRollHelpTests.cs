@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.VisualTree;
@@ -45,7 +46,7 @@ public class PianoRollHelpTests
             Assert.Equal(sections.SelectMany(section => new[] { section.Title, section.Text }), help.Take(sections.Count * 2));
             Assert.Contains(dialog.GetVisualDescendants().OfType<TextBlock>(), text =>
                 text.Text == "Notes selection" && text.FontWeight == Avalonia.Media.FontWeight.SemiBold);
-            var close = dialog.GetVisualDescendants().OfType<Button>().Single(b => (string?)b.Content == "Close");
+            var close = dialog.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Close");
             Assert.Equal("Close piano roll help.", ToolTip.GetTip(close));
             var closePoint = close.TranslatePoint(new Point(close.Bounds.Width / 2, close.Bounds.Height / 2), dialog)!.Value;
             dialog.MouseMove(closePoint);
@@ -60,13 +61,40 @@ public class PianoRollHelpTests
     }, CancellationToken.None);
 
     [Fact]
+    public Task HelpDialogHeightIsLimitedAndSectionsAreScrollable() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            window.Show();
+            var dialog = new PianoRollHelpWindow();
+            dialog.Show(window);
+            dialog.UpdateLayout();
+
+            var scrollViewer = dialog.FindControl<ScrollViewer>("SectionsScrollViewer")!;
+            var close = dialog.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Close");
+            var closeBottom = close.TranslatePoint(new Point(0, close.Bounds.Height), dialog)!.Value.Y;
+
+            Assert.True(double.IsFinite(dialog.MaxHeight), "Help dialog height is not limited.");
+            Assert.True(dialog.Bounds.Height <= dialog.MaxHeight, "Help dialog is higher than its maximum height.");
+            Assert.True(closeBottom <= dialog.Bounds.Height, "Close button is outside of the help dialog.");
+            Assert.True(scrollViewer.Extent.Height > scrollViewer.Viewport.Height, "Help sections are not scrollable.");
+            Assert.Equal(ScrollBarVisibility.Auto, scrollViewer.VerticalScrollBarVisibility);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
     public void HelpSectionsStartWithDrawingAndHaveTitles()
     {
         foreach (var isMacOS in new[] { false, true })
         {
             var sections = PianoRollHelpContent.GetSections(isMacOS);
             Assert.Equal(
-                new[] { "Notes drawing", "Notes selection", "Notes editing", "Snapping", "Playhead", "Playback region", "Zooming" },
+                new[] { "Notes drawing", "Notes selection", "Notes editing", "Notes velocity", "Snapping", "Playhead", "Playback region", "Zooming", "Piano keys", "MIDI status" },
                 sections.Select(section => section.Title));
             Assert.Contains("Drag across empty space to draw a note", sections[0].Text);
         }
@@ -81,6 +109,7 @@ public class PianoRollHelpTests
         Assert.Contains("Hold Shift while", windows);
         Assert.Contains("Press Delete to remove", windows);
         Assert.Contains("Press Esc", windows);
+        Assert.Contains("Hold Alt and drag a note up or down", windows);
         Assert.DoesNotContain("⌃", windows);
 
         var mac = string.Join(" ", PianoRollHelpContent.GetSections(true).Select(section => section.Text));
@@ -89,6 +118,7 @@ public class PianoRollHelpTests
         Assert.Contains("Hold ⇧ Shift while", mac);
         Assert.Contains("Press fn+Delete (⌦) to remove", mac);
         Assert.Contains("Press esc", mac);
+        Assert.Contains("Hold ⌥ Option and drag a note up or down", mac);
         Assert.DoesNotContain("Ctrl", mac);
     }
 }

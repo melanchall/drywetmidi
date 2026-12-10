@@ -212,6 +212,87 @@ public class RenderingTests
         }
     }, CancellationToken.None);
 
+    [Fact]
+    public Task SelectedNoteIsOrangeWithoutBottomBar() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            var model = new NoteViewModel(owner) { Row = 2, X = 100, Width = 100 };
+            owner.Notes.Add(model);
+            window.Show();
+            using var unselectedFrame = window.CaptureRenderedFrame()!;
+
+            var note = window.GetVisualDescendants().OfType<NoteControl>().Single();
+            var top = note.TranslatePoint(new Point(50, 0), window)!.Value;
+            var x = (int)top.X;
+            var y = (int)top.Y;
+            var blueColor = VelocityToBrushConverter.GetColor(Color.Parse("#5295D0"), model.Velocity);
+            var orangeColor = VelocityToBrushConverter.GetColor(Color.Parse("#FF8208"), model.Velocity);
+
+            Assert.Equal(blueColor, GetPixel(unselectedFrame, x, y + 10));
+
+            owner.NotesSelectionManager.SelectSingleNote(model);
+            using var selectedFrame = window.CaptureRenderedFrame()!;
+
+            for (var offsetY = 3; offsetY < PianoRollCoordinates.RowHeight - 2; offsetY++)
+            {
+                Assert.Equal(orangeColor, GetPixel(selectedFrame, x, y + offsetY));
+            }
+
+            Assert.Equal(Color.Parse("#181818"), GetPixel(selectedFrame, x, y + (int)PianoRollCoordinates.RowHeight - 1));
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task ChangingVelocityKeepsNoteTopBorder(bool isNoteSelected) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            var model = new NoteViewModel(owner) { Row = 2, X = 100, Width = 100 };
+            owner.Notes.Add(model);
+            if (isNoteSelected)
+                owner.NotesSelectionManager.SelectSingleNote(model);
+
+            window.Show();
+            using var initialFrame = window.CaptureRenderedFrame()!;
+
+            var note = window.GetVisualDescendants().OfType<NoteControl>().Single();
+            var noteTop = note.TranslatePoint(new Point(20, 0), window)!.Value;
+            var start = note.TranslatePoint(new Point(70, 10), window)!.Value;
+            var end = start - new Vector(0, 20);
+            var borderColor = Color.Parse("#181818");
+            var initialVelocity = model.Velocity;
+
+            Assert.True(borderColor == GetPixel(initialFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing before changing velocity.");
+
+            window.MouseDown(start, MouseButton.Left, RawInputModifiers.Alt);
+            window.MouseMove(end, RawInputModifiers.Alt | RawInputModifiers.LeftMouseButton);
+            using var changingFrame = window.CaptureRenderedFrame()!;
+
+            Assert.True(model.Velocity > initialVelocity, "Velocity is not changed by dragging.");
+            Assert.True(borderColor == GetPixel(changingFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing while changing velocity.");
+
+            window.MouseUp(end, MouseButton.Left, RawInputModifiers.Alt);
+            using var finalFrame = window.CaptureRenderedFrame()!;
+
+            Assert.True(borderColor == GetPixel(finalFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing after changing velocity.");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
     [Theory]
     [InlineData(-5)]
     [InlineData(0)]
@@ -317,7 +398,7 @@ public class RenderingTests
         Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y - 2));
         Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y - 1));
         Assert.NotEqual(Color.Parse("#181818"), GetPixel(bitmap, x, y));
-        Assert.Equal(Colors.Black, GetPixel(bitmap, x, y + (int)(PianoRollCoordinates.RowHeight * zoom) - 1));
+        Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y + (int)(PianoRollCoordinates.RowHeight * zoom) - 1));
     }
 
     private static Rect GetLabelBounds(WriteableBitmap bitmap, double centerY, double zoom = 1)

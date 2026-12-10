@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Interaction;
 using Melanchall.DryWetMidi.Multimedia;
@@ -12,6 +13,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
 {
     public sealed partial class MediaCenter : ObservableObject, IDisposable
     {
+        public static readonly SevenBitNumber KeyboardNoteVelocity = (SevenBitNumber)100;
+
         public event EventHandler<MidiEventPlayedEventArgs>? PlayedEvent;
         public event EventHandler<MidiEventReceivedEventArgs>? ReceivedEvent;
 
@@ -22,12 +25,14 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private readonly TimedEvent _setTempoEvent = new(new SetTempoEvent(), 0);
         private readonly TimedEvent _timeSignatureEvent = new(new TimeSignatureEvent(), 0);
         private readonly TimedEvent _endEvent = new(new MarkerEvent("END"));
+        private OutputEndpoint? _keyboardNoteEndpoint;
+        private SevenBitNumber? _keyboardNoteNumber;
 
         public MediaCenter()
         {
             MidiWatcherBootstrap.Initialize();
             _isMidiAvailable = MidiWatcherBootstrap.IsAvailable;
-            _midiStatus = MidiWatcherBootstrap.Status;
+            MidiFunctionsStatus = MidiWatcherBootstrap.Status;
             NotesForPlayback.Add(_setTempoEvent);
             NotesForPlayback.Add(_timeSignatureEvent);
             NotesForPlayback.Add(_endEvent);
@@ -79,12 +84,10 @@ namespace Melanchall.DryWetMidi.PianoRoll
             private set => SetProperty(ref _isMidiAvailable, value);
         }
 
-        private string _midiStatus;
-        public string MidiStatus
-        {
-            get => _midiStatus;
-            private set => SetProperty(ref _midiStatus, value);
-        }
+        public MidiFunctionsStatus MidiFunctionsStatus { get; }
+
+        [ObservableProperty]
+        public partial string? MidiOperationError { get; private set; }
 
         public bool IsRecordingEnabled
         {
@@ -239,6 +242,12 @@ namespace Melanchall.DryWetMidi.PianoRoll
                         var existing = OutputEndpoints.FirstOrDefault(x => x.Id == output.Id);
                         if (existing != null)
                         {
+                            if (ReferenceEquals(_keyboardNoteEndpoint, existing))
+                            {
+                                _keyboardNoteEndpoint = null;
+                                _keyboardNoteNumber = null;
+                            }
+
                             if (ReferenceEquals(SelectedOutputEndpoint, existing))
                             {
                                 SetPlaying(false);
@@ -270,6 +279,42 @@ namespace Melanchall.DryWetMidi.PianoRoll
         }
 
         public void PlayPause() => SetPlaying(!IsPlaying);
+
+        /// <summary>
+        /// Sends Note On event for the specified note to the selected output endpoint, turning off
+        /// the previous note started by this method.
+        /// </summary>
+        public void StartKeyboardNote(SevenBitNumber noteNumber)
+        {
+            if (_disposed)
+                return;
+
+            StopKeyboardNote();
+
+            if (SelectedOutputEndpoint is not { } endpoint)
+                return;
+
+            if (TryMidiOperation(() => endpoint.SendEvent(new NoteOnEvent(noteNumber, KeyboardNoteVelocity))))
+            {
+                _keyboardNoteEndpoint = endpoint;
+                _keyboardNoteNumber = noteNumber;
+            }
+        }
+
+        /// <summary>
+        /// Sends Note Off event for the note started by <see cref="StartKeyboardNote"/> to the endpoint
+        /// the note was sent to.
+        /// </summary>
+        public void StopKeyboardNote()
+        {
+            if (_keyboardNoteEndpoint is not { } endpoint || _keyboardNoteNumber is not { } noteNumber)
+                return;
+
+            _keyboardNoteEndpoint = null;
+            _keyboardNoteNumber = null;
+
+            TryMidiOperation(() => endpoint.SendEvent(new NoteOffEvent(noteNumber, SevenBitNumber.MinValue)));
+        }
 
         public void SetPlaying(bool playing)
         {
@@ -316,7 +361,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             }
             catch (Exception ex)
             {
-                MidiStatus = $"MIDI operation failed. The editor remains available. {ex.Message}";
+                MidiOperationError = $"MIDI operation failed: {ex.Message}";
                 return false;
             }
         }
@@ -336,6 +381,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             if (_disposed)
                 return;
 
+            StopKeyboardNote();
             _disposed = true;
             MidiWatcherBootstrap.EndpointAdded -= OnEndpointAdded;
             MidiWatcherBootstrap.EndpointRemoved -= OnEndpointRemoved;
