@@ -70,6 +70,57 @@ namespace Melanchall.DryWetMidi.Tests.Core
             }
         }
 
+        private sealed class ReadBytesCountingStream : Stream
+        {
+            private readonly MemoryStream _memoryStream;
+
+            public ReadBytesCountingStream(byte[] bytes)
+            {
+                _memoryStream = new MemoryStream(bytes, false);
+            }
+
+            public long BytesRead { get; private set; }
+
+            public override bool CanRead => true;
+
+            public override bool CanSeek => true;
+
+            public override bool CanWrite => false;
+
+            public override long Length => _memoryStream.Length;
+
+            public override long Position
+            {
+                get { return _memoryStream.Position; }
+                set { _memoryStream.Position = value; }
+            }
+
+            public override void Flush()
+            {
+            }
+
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                var readBytesCount = _memoryStream.Read(buffer, offset, count);
+                BytesRead += readBytesCount;
+                return readBytesCount;
+            }
+
+            public override long Seek(long offset, SeekOrigin origin) => _memoryStream.Seek(offset, origin);
+
+            public override void SetLength(long value) => throw new NotSupportedException();
+
+            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing)
+                    _memoryStream.Dispose();
+
+                base.Dispose(disposing);
+            }
+        }
+
         #endregion
 
         #region Constants
@@ -275,6 +326,40 @@ namespace Melanchall.DryWetMidi.Tests.Core
         }
 
         [Test]
+        public void Read_MaxChunksCount_ChunkSizeIsNotRead()
+        {
+            var bytes = GetHeaderChunkBytes(1)
+                .Concat(TrackChunkIdBytes)
+                .ToArray();
+
+            AssertReadingLimitExceeded<TooManyChunksException>(
+                () => new MemoryStream(bytes),
+                () => new ReadingSettings
+                {
+                    MaxChunksCount = 0,
+                    NotEnoughBytesPolicy = NotEnoughBytesPolicy.Ignore
+                });
+        }
+
+        [Test]
+        public void Read_MaxChunksCount_ExtraTrackChunkSizeIsNotRead()
+        {
+            var bytes = GetHeaderChunkBytes(0)
+                .Concat(TrackChunkIdBytes)
+                .ToArray();
+
+            AssertReadingLimitExceeded<TooManyChunksException>(
+                () => new MemoryStream(bytes),
+                () => new ReadingSettings
+                {
+                    MaxChunksCount = 0,
+                    NotEnoughBytesPolicy = NotEnoughBytesPolicy.Ignore,
+                    ExtraTrackChunkPolicy = ExtraTrackChunkPolicy.Skip,
+                    UnexpectedTrackChunksCountPolicy = UnexpectedTrackChunksCountPolicy.Ignore
+                });
+        }
+
+        [Test]
         public void Read_MaxChunksCount_ChunkContentIsNotRead()
         {
             var bytes = GetHeaderChunkBytes(0)
@@ -324,6 +409,98 @@ namespace Melanchall.DryWetMidi.Tests.Core
                 nonSeekable);
 
             ClassicAssert.AreEqual(20, file.GetEvents().Count(), "Events count is invalid.");
+        }
+
+        [Test]
+        public void Read_MaxBytesToRead_BufferAllData_Exceeded()
+        {
+            var bytes = GetLargeNotesFileBytes();
+            var stream = new ReadBytesCountingStream(bytes);
+
+            var exception = AssertReadingLimitExceeded<TooManyBytesToReadException>(
+                () => stream = new ReadBytesCountingStream(bytes),
+                () => CreateBufferAllDataSettings(10000));
+
+            ClassicAssert.AreEqual(10000, exception.MaxBytesCount, "Max bytes count is invalid.");
+            ClassicAssert.Less(stream.BytesRead, EndlessStreamMaxBytesRead, "Too many bytes are read.");
+        }
+
+        [Test]
+        public void Read_MaxBytesToRead_BufferAllData_NotExceeded([Values(0, 1)] int extraBytesCount)
+        {
+            var bytes = GetFileBytes(new TrackChunk(CreateNotes(10)));
+
+            MidiFile file;
+            using (var stream = new ReadBytesCountingStream(bytes))
+            {
+                file = MidiFile.Read(stream, CreateBufferAllDataSettings(bytes.Length + extraBytesCount));
+            }
+
+            using (var stream = new ReadBytesCountingStream(bytes))
+            {
+                var asynchronousFile = MidiFile.ReadAsync(
+                    stream,
+                    CreateBufferAllDataSettings(bytes.Length + extraBytesCount),
+                    CancellationToken.None).Result;
+
+                MidiAsserts.AreEqual(file, asynchronousFile, true, "Async reading result differs.");
+            }
+
+            ClassicAssert.AreEqual(20, file.GetEvents().Count(), "Events count is invalid.");
+
+            AssertReadingLimitExceeded<TooManyBytesToReadException>(
+                () => new ReadBytesCountingStream(bytes),
+                () => CreateBufferAllDataSettings(bytes.Length - 1));
+        }
+
+        [Test]
+        public void ReadLazy_MaxBytesToRead_BufferAllData()
+        {
+            var bytes = GetFileBytes(new TrackChunk(CreateNotes(10)), new UnknownChunk("Abcd"));
+
+            var tokensCount = ReadAllTokens(() => new ReadBytesCountingStream(bytes), CreateBufferAllDataSettings(bytes.Length));
+            ClassicAssert.Greater(tokensCount, 20, "Tokens count is invalid.");
+
+            AssertLazyReadingLimitExceeded<TooManyBytesToReadException>(
+                () => new ReadBytesCountingStream(bytes),
+                CreateBufferAllDataSettings(bytes.Length - 1));
+        }
+
+        [Test]
+        public void ReadLazy_MaxBytesToRead_BufferAllData_Exceeded()
+        {
+            var bytes = GetLargeNotesFileBytes();
+            var stream = new ReadBytesCountingStream(bytes);
+
+            AssertLazyReadingLimitExceeded<TooManyBytesToReadException>(
+                () => stream = new ReadBytesCountingStream(bytes),
+                CreateBufferAllDataSettings(10000));
+
+            ClassicAssert.Less(stream.BytesRead, EndlessStreamMaxBytesRead, "Too many bytes are read.");
+        }
+
+        [Test]
+        public void Read_MaxBytesToRead_UnknownChannelEventDataSkipped_EndlessStream()
+        {
+            var stream = CreateEndlessUnknownChannelEventStream();
+
+            AssertReadingLimitExceeded<TooManyBytesToReadException>(
+                () => stream = CreateEndlessUnknownChannelEventStream(),
+                CreateUnknownChannelEventDataSkippingSettings);
+
+            ClassicAssert.Less(stream.BytesRead, EndlessStreamMaxBytesRead, "Too many bytes are read.");
+        }
+
+        [Test]
+        public void ReadLazy_MaxBytesToRead_UnknownChannelEventDataSkipped_EndlessStream()
+        {
+            var stream = CreateEndlessUnknownChannelEventStream();
+
+            AssertLazyReadingLimitExceeded<TooManyBytesToReadException>(
+                () => stream = CreateEndlessUnknownChannelEventStream(),
+                CreateUnknownChannelEventDataSkippingSettings());
+
+            ClassicAssert.Less(stream.BytesRead, EndlessStreamMaxBytesRead, "Too many bytes are read.");
         }
 
         [Test]
@@ -582,6 +759,50 @@ namespace Melanchall.DryWetMidi.Tests.Core
                 .ToArray();
 
             return CreateEndlessStream(prefix, RunningStatusNoteOnEventBytes);
+        }
+
+        private static EndlessStream CreateEndlessUnknownChannelEventStream()
+        {
+            // Delta-time 0 and unknown channel event status byte
+            var prefix = GetHeaderChunkBytes(1)
+                .Concat(TrackChunkIdBytes)
+                .Concat(HugeChunkSizeBytes)
+                .Concat(new byte[] { 0x00, 0xF3 })
+                .ToArray();
+
+            return CreateEndlessStream(prefix, new byte[] { 0 });
+        }
+
+        private static ReadingSettings CreateUnknownChannelEventDataSkippingSettings()
+        {
+            return new ReadingSettings
+            {
+                MaxBytesToRead = 10000,
+                UnknownChannelEventPolicy = UnknownChannelEventPolicy.UseCallback,
+                UnknownChannelEventCallback = (statusByte, channel) => UnknownChannelEventAction.SkipData(EndlessStreamMaxBytesRead * 2)
+            };
+        }
+
+        private static ReadingSettings CreateBufferAllDataSettings(long maxBytesToRead)
+        {
+            return new ReadingSettings
+            {
+                MaxBytesToRead = maxBytesToRead,
+                ReaderSettings = new ReaderSettings { BufferingPolicy = BufferingPolicy.BufferAllData }
+            };
+        }
+
+        private static byte[] GetLargeNotesFileBytes()
+        {
+            var prefix = GetHeaderChunkBytes(1)
+                .Concat(TrackChunkIdBytes)
+                .Concat(HugeChunkSizeBytes)
+                .Concat(FirstNoteOnEventBytes);
+            var notesBytes = Enumerable
+                .Repeat(RunningStatusNoteOnEventBytes, EndlessStreamMaxBytesRead)
+                .SelectMany(eventBytes => eventBytes);
+
+            return prefix.Concat(notesBytes).ToArray();
         }
 
         private static byte[] GetHeaderChunkBytes(ushort tracksNumber)

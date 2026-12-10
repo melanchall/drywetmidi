@@ -241,12 +241,39 @@ namespace Melanchall.DryWetMidi.Core
         {
             if (_useBuffering && _buffer == null)
             {
-                using var memoryStream = new MemoryStream();
-                await _stream.CopyToAsync(memoryStream, 81920, cancellationToken).ConfigureAwait(false);
+                var limitedBufferSize = GetBufferSizeLimitedByMaxBytesToRead();
+                if (limitedBufferSize != null)
+                {
+                    var buffer = new byte[limitedBufferSize.Value];
+                    var readBytesCount = 0;
 
-                _buffer = memoryStream.ToArray();
+                    while (readBytesCount < buffer.Length)
+                    {
+                        var currentReadBytesCount = await _stream.ReadAsync(
+                            buffer,
+                            readBytesCount,
+                            buffer.Length - readBytesCount,
+                            cancellationToken).ConfigureAwait(false);
+                        if (currentReadBytesCount == 0)
+                            break;
+
+                        readBytesCount += currentReadBytesCount;
+                    }
+
+                    _buffer = buffer;
+                    _bufferSize = readBytesCount;
+                    _isBufferLimitedByMaxBytesToRead = true;
+                }
+                else
+                {
+                    using var memoryStream = new MemoryStream();
+                    await _stream.CopyToAsync(memoryStream, 81920, cancellationToken).ConfigureAwait(false);
+
+                    _buffer = memoryStream.ToArray();
+                    _bufferSize = _buffer.Length;
+                }
+
                 _bufferStart = 0;
-                _bufferSize = _buffer.Length;
             }
         }
 
@@ -360,6 +387,8 @@ namespace Melanchall.DryWetMidi.Core
 
             if (_position < _bufferStart || _position >= _bufferStart + _bufferSize)
             {
+                ThrowIfBytesLimitExceededByBuffer();
+
                 _stream.Position = (_position / _buffer!.Length) * _buffer.Length;
                 _bufferStart = _stream.Position;
                 var readBytesCount = 0;

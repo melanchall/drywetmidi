@@ -414,6 +414,8 @@ namespace Melanchall.DryWetMidi.Core
                     if (chunk is TrackChunk)
                         actualTrackChunksCount++;
 
+                    MidiFileReadingUtilities.ThrowIfChunkCannotBeAdded(chunk, settings, file.Chunks.Count);
+
                     var chunksCapacity = file.Chunks.Capacity;
                     file.Chunks.Add(chunk);
 

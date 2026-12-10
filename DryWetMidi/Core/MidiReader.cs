@@ -49,6 +49,7 @@ namespace Melanchall.DryWetMidi.Core
 
         private long? _maxBytesToRead;
         private long _bytesToReadStartPosition;
+        private bool _isBufferLimitedByMaxBytesToRead;
 
         private bool _disposed;
 
@@ -564,6 +565,8 @@ namespace Melanchall.DryWetMidi.Core
 
             if (_position < _bufferStart || _position >= _bufferStart + _bufferSize)
             {
+                ThrowIfBytesLimitExceededByBuffer();
+
                 _stream.Position = (_position / _buffer!.Length) * _buffer.Length;
                 _bufferStart = _stream.Position;
 
@@ -601,14 +604,25 @@ namespace Melanchall.DryWetMidi.Core
             {
                 case BufferingPolicy.BufferAllData:
                     {
-                        using (var dataStream = new MemoryStream())
+                        var limitedBufferSize = GetBufferSizeLimitedByMaxBytesToRead();
+                        if (limitedBufferSize != null)
                         {
-                            _stream.CopyTo(dataStream);
-                            _buffer = dataStream.ToArray();
+                            _buffer = new byte[limitedBufferSize.Value];
+                            _bufferSize = ReadBytesWithoutBuffering(_buffer);
+                            _isBufferLimitedByMaxBytesToRead = true;
+                        }
+                        else
+                        {
+                            using (var dataStream = new MemoryStream())
+                            {
+                                _stream.CopyTo(dataStream);
+                                _buffer = dataStream.ToArray();
+                            }
+
+                            _bufferSize = _buffer.Length;
                         }
 
                         _bufferStart = 0;
-                        _bufferSize = _buffer.Length;
                     }
                     break;
 
@@ -627,6 +641,26 @@ namespace Melanchall.DryWetMidi.Core
                     }
                     break;
             }
+        }
+
+        private int? GetBufferSizeLimitedByMaxBytesToRead()
+        {
+            if (_maxBytesToRead == null)
+                return null;
+
+            // Data beyond the limit can't be read without exceeding it, so there is no need to buffer it
+            var maxBufferSize = _bytesToReadStartPosition + _maxBytesToRead.Value;
+            var remainingBytesCount = Length - _stream.Position;
+            if (maxBufferSize >= remainingBytesCount || maxBufferSize > int.MaxValue)
+                return null;
+
+            return (int)Math.Max(maxBufferSize, 0);
+        }
+
+        private void ThrowIfBytesLimitExceededByBuffer()
+        {
+            if (_isBufferLimitedByMaxBytesToRead)
+                throw new TooManyBytesToReadException(Position - _bytesToReadStartPosition + 1, _maxBytesToRead!.Value);
         }
 
         #endregion
