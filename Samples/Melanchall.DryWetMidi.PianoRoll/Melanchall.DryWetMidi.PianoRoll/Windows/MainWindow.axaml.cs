@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Interaction;
@@ -57,6 +58,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             DataContext = ViewModel = vm;
 
             InitializeComponent();
+            ToolTip.SetTip(UndoButton, $"Undo the last notes edit ({PianoRollHelpContent.GetUndoShortcut(OperatingSystem.IsMacOS())}).");
+            ToolTip.SetTip(RedoButton, $"Redo the last undone notes edit ({PianoRollHelpContent.GetRedoShortcut(OperatingSystem.IsMacOS())}).");
             LayoutUpdated += OnLayoutUpdated;
             _visibleNotes = new VisibleNotesCollection(vm.Notes.NotesForUi);
             NotesItemsControl.ItemsSource = _visibleNotes.Items;
@@ -151,6 +154,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             foreach (var border in _recBorders.Values)
                 DrawingCanvas.Children.Remove(border);
             _recBorders.Clear();
+            ViewModel.EndRecordingTake();
         }
 
         private void QueueAnimation()
@@ -270,7 +274,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
                             var tag = (RecordingNoteInfo)border.Tag;
 
                             AddButtonToCanvas(Canvas.GetLeft(border), (127 - noteOffEvent.NoteNumber),
-                                border.Width, tag.Velocity, noteOffEvent.Channel);
+                                border.Width, tag.Velocity, noteOffEvent.Channel, isRecorded: true);
                         }
                     }
                 }
@@ -330,16 +334,45 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 e.Handled = true;
                 return;
             }
+
+            if (HandleHistoryHotkey(e))
+            {
+                e.Handled = true;
+                return;
+            }
             if (e.Key == Key.Delete)
             {
                 var focusedElement = this.FocusManager?.GetFocusedElement() as Control;
                 if (focusedElement == DrawingCanvas || focusedElement is NoteControl)
                 {
-                    foreach (var note in ViewModel.NotesSelectionManager.SelectedNotes.ToArray())
-                        ViewModel.Notes.Remove(note);
+                    ViewModel.RemoveNotes(ViewModel.NotesSelectionManager.SelectedNotes.ToArray());
                     e.Handled = true;
                 }
             }
+        }
+
+        private bool HandleHistoryHotkey(KeyEventArgs e)
+        {
+            var hotkeyConfiguration = this.GetPlatformSettings()?.HotkeyConfiguration;
+            var isUndo = hotkeyConfiguration?.Undo.Any(gesture => gesture.Matches(e)) ??
+                (e.Key == Key.Z && e.KeyModifiers == KeyModifiers.Control);
+            var isRedo = hotkeyConfiguration?.Redo.Any(gesture => gesture.Matches(e)) ??
+                ((e.Key == Key.Y && e.KeyModifiers == KeyModifiers.Control) ||
+                 (e.Key == Key.Z && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift)));
+            if (!isUndo && !isRedo)
+                return false;
+
+            // Text inputs handle their own undo, and notes must not change under an ongoing drag.
+            var focusedElement = FocusManager?.GetFocusedElement();
+            if (focusedElement is TextBox || focusedElement is NoteControl { IsDragging: true } || _drawState != DrawState.None)
+                return false;
+
+            if (isUndo)
+                ViewModel.UndoCommand.Execute(null);
+            else
+                ViewModel.RedoCommand.Execute(null);
+
+            return true;
         }
 
         private void MoveToStartButton_Click(object? sender, RoutedEventArgs e)
@@ -543,7 +576,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         // ── Drawn button creation ────────────────────────────────────────────────
 
         private void AddButtonToCanvas(double x, int row, double width, SevenBitNumber velocity,
-            FourBitNumber channel = default)
+            FourBitNumber channel = default, bool isRecorded = false)
         {
             if (!double.IsFinite(x) || !double.IsFinite(width) ||
                 x < 0 || Math.Round(width) <= 0 || row < 0 || row >= TotalRows)
@@ -555,7 +588,12 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 Velocity = velocity,
                 Channel = channel
             };
-            ViewModel.Notes.Add(ViewModel.CreateNoteViewModel(note));
+
+            var noteViewModel = ViewModel.CreateNoteViewModel(note);
+            if (isRecorded)
+                ViewModel.AddRecordedNote(noteViewModel);
+            else
+                ViewModel.AddNote(noteViewModel);
         }
 
         private void OnGridStepSizeSelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -233,6 +233,9 @@
           <Setter Property="Width" Value="16"/>
           <Setter Property="Height" Value="16"/>
         </Style>
+        <Style Selector="Button.ToolButton:disabled Image">
+          <Setter Property="Opacity" Value="0.4"/>
+        </Style>
         <Style Selector=":is(Button).Transport">
           <Setter Property="Width" Value="32"/>
           <Setter Property="Height" Value="32"/>
@@ -256,6 +259,29 @@
       </Border.Styles>
 
       <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+
+        <!-- Edit history -->
+        <Border Classes="ToolGroup">
+          <StackPanel>
+            <Grid Classes="GroupHeader"><TextBlock Text="EDIT" Classes="SectionHeader"/></Grid>
+            <StackPanel Spacing="6">
+              <Button x:Name="UndoButton" Classes="ToolButton" Command="{Binding UndoCommand}"
+                      AutomationProperties.Name="Undo">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Image Source="{StaticResource UndoIcon}"/>
+                  <TextBlock Text="Undo" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+              <Button x:Name="RedoButton" Classes="ToolButton" Command="{Binding RedoCommand}"
+                      AutomationProperties.Name="Redo">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Image Source="{StaticResource RedoIcon}"/>
+                  <TextBlock Text="Redo" VerticalAlignment="Center"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </StackPanel>
+        </Border>
 
         <!-- Notes -->
         <Border Classes="ToolGroup">
