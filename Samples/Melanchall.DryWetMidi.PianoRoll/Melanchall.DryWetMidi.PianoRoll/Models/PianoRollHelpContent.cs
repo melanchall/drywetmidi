@@ -27,10 +27,11 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     $"{ctrl}+drag across empty space to add the notes inside or touching the rectangle to the selection. " +
                     "Click empty space to clear the selection. Selected notes are orange."),
                 new PianoRollHelpSection("Notes editing",
-                    "Drag a selected note to move all selected notes together. Drag a note's left or right edge to resize it. " +
+                    "Drag a selected note to move all selected notes together. Drag a note's left or right edge to resize it; " +
+                    "if the note is selected, all selected notes are resized together. " +
                     $"Press {delete} to remove the selected notes. Press {esc} to cancel a move or resize."),
                 new PianoRollHelpSection("Notes velocity",
-                    "A note's color shows its velocity: the higher the velocity, the more saturated the color. " +
+                    "The color of an unselected note shows its velocity: the higher the velocity, the more saturated the color. " +
                     $"Hold {alt} and drag a note up or down to change its velocity; a slider shows the new value. Press {esc} to cancel the change."),
                 new PianoRollHelpSection("Snapping",
                     "When Snap to grid is enabled, notes and playback region boundaries snap to the selected grid step. " +

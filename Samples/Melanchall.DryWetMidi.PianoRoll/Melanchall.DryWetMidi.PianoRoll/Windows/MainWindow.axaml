@@ -632,7 +632,7 @@
                     <DataTemplate x:DataType="local:NoteViewModel">
                       <local:NoteControl Width="{Binding Width}" Height="{x:Static local:PianoRollCoordinates.RowHeight}"
                                          Fill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#5295D0'}"
-                                         SelectedFill="{Binding Velocity, Converter={StaticResource VelocityToBrushConverter}, ConverterParameter='#FF8208'}"
+                                         SelectedFill="{StaticResource OrangeBrush}"
                                          ZoomLevelX="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelX, Mode=OneWay}"
                                          ZoomLevelY="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelY, Mode=OneWay}"
                                          NoteY="{Binding Y}"

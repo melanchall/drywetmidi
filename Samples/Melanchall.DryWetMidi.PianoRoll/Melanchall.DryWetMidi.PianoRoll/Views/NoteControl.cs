@@ -46,7 +46,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private NoteViewModel? _dragNote;
         private IPointer? _pointer;
         private ITransform? _originalTransform;
-        private (NoteViewModel Note, double Left, int Row, double Width, NoteControl? Control, ITransform? Transform)[]? _moveNotes;
+        private (NoteViewModel Note, double Left, int Row, double Width, NoteControl? Control, ITransform? Transform)[]? _editedNotes;
         private bool _pointerMoved;
         private SevenBitNumber _startVelocity;
         private SevenBitNumber _previewVelocity;
@@ -86,20 +86,19 @@ namespace Melanchall.DryWetMidi.PianoRoll
             var x = e.GetPosition(this).X;
             var mode = IsLeftZone(x) ? DragMode.ResizingLeft :
                 IsRightZone(x) ? DragMode.ResizingRight : DragMode.Moving;
-            if (!note.IsSelected || mode != DragMode.Moving)
+            if (!note.IsSelected)
                 owner.NotesSelectionManager.SelectSingleNote(note);
-            if (mode == DragMode.Moving)
+
+            var items = this.GetVisualAncestors().OfType<ItemsControl>().FirstOrDefault();
+            var controls = items?.GetVisualDescendants().OfType<NoteControl>()
+                .Where(c => c.DataContext is NoteViewModel)
+                .ToDictionary(c => (NoteViewModel)c.DataContext!) ?? new Dictionary<NoteViewModel, NoteControl>();
+            _editedNotes = owner.NotesSelectionManager.SelectedNotes.Select(n =>
             {
-                var items = this.GetVisualAncestors().OfType<ItemsControl>().FirstOrDefault();
-                var controls = items?.GetVisualDescendants().OfType<NoteControl>()
-                    .Where(c => c.DataContext is NoteViewModel)
-                    .ToDictionary(c => (NoteViewModel)c.DataContext!) ?? new Dictionary<NoteViewModel, NoteControl>();
-                _moveNotes = owner.NotesSelectionManager.SelectedNotes.Select(n =>
-                {
-                    controls.TryGetValue(n, out var control);
-                    return (n, n.X, n.Row, n.Width, control, control?.RenderTransform);
-                }).ToArray();
-            }
+                controls.TryGetValue(n, out var control);
+                return (n, n.X, n.Row, n.Width, control, control?.RenderTransform);
+            }).ToArray();
+
             _canvas = canvas;
             _dragNote = note;
             _dragMode = mode;
@@ -162,11 +161,11 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     left = Snap(_startLeft + dx);
                     var row = Math.Clamp((int)Math.Round((_startTop + point.Y - _dragStartCanvas.Y) /
                         PianoRollCoordinates.RowHeight), 0, PianoRollCoordinates.TotalRows - 1);
-                    if (_moveNotes is { Length: > 1 })
+                    if (_editedNotes is { Length: > 1 })
                     {
-                        var minimumLeft = _startLeft - _moveNotes.Min(n => n.Left);
+                        var minimumLeft = _startLeft - _editedNotes.Min(n => n.Left);
                         var maximumLeft = _startLeft + Math.Max(0,
-                            owner.ProjectWidth - _moveNotes.Max(n => n.Left + n.Width));
+                            owner.ProjectWidth - _editedNotes.Max(n => n.Left + n.Width));
                         if (left < minimumLeft)
                         {
                             left = minimumLeft;
@@ -188,8 +187,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                             }
                         }
                         var startRow = (int)(_startTop / PianoRollCoordinates.RowHeight);
-                        var rowDelta = Math.Clamp(row - startRow, -_moveNotes.Min(n => n.Row),
-                            PianoRollCoordinates.TotalRows - 1 - _moveNotes.Max(n => n.Row));
+                        var rowDelta = Math.Clamp(row - startRow, -_editedNotes.Min(n => n.Row),
+                            PianoRollCoordinates.TotalRows - 1 - _editedNotes.Max(n => n.Row));
                         row = startRow + rowDelta;
                     }
                     top = row * PianoRollCoordinates.RowHeight;
@@ -200,6 +199,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 Math.Min(_startWidth, PianoRollCoordinates.MinNoteWidth);
             if (!double.IsFinite(left) || !double.IsFinite(width) || width < minimumWidth)
                 return;
+            if (_dragMode != DragMode.Moving && !CanResizeEditedNotes(left - _startLeft, width - _startWidth))
+                return;
             if ((_previewTop == 0) != (top == 0))
                 InvalidateVisual();
             _previewLeft = left;
@@ -207,14 +208,35 @@ namespace Melanchall.DryWetMidi.PianoRoll
             _previewWidth = width;
             SetCurrentValue(WidthProperty, width);
             RenderTransform = new TranslateTransform(left - _startLeft, top - _startTop);
-            if (_dragMode == DragMode.Moving && _moveNotes != null)
+            if (_editedNotes != null)
             {
-                foreach (var item in _moveNotes)
+                foreach (var item in _editedNotes)
                 {
-                    if (item.Control != null && item.Control != this)
-                        item.Control.RenderTransform = new TranslateTransform(left - _startLeft, top - _startTop);
+                    if (item.Control == null || item.Control == this)
+                        continue;
+
+                    if (_dragMode != DragMode.Moving)
+                        item.Control.SetCurrentValue(WidthProperty, item.Width + width - _startWidth);
+
+                    item.Control.RenderTransform = new TranslateTransform(left - _startLeft, top - _startTop);
                 }
             }
+        }
+
+        private bool CanResizeEditedNotes(double leftDelta, double widthDelta)
+        {
+            if (_editedNotes == null)
+                return true;
+
+            foreach (var item in _editedNotes)
+            {
+                var left = item.Left + leftDelta;
+                var width = item.Width + widthDelta;
+                if (!double.IsFinite(left) || left < 0 || width < Math.Min(item.Width, PianoRollCoordinates.MinNoteWidth))
+                    return false;
+            }
+
+            return true;
         }
 
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
@@ -239,15 +261,15 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 if (note.PianoRollOperations is MainWindowViewModel owner &&
                     owner.Notes.NotesForUi.Contains(note))
                 {
-                    if (!_pointerMoved && _dragMode == DragMode.Moving)
+                    if (!_pointerMoved)
                         owner.NotesSelectionManager.SelectSingleNote(note);
-                    else if (_dragMode == DragMode.Moving && _moveNotes != null)
+                    else if (_dragMode == DragMode.Moving && _editedNotes != null)
                     {
                         var dx = _previewLeft - _startLeft;
                         var rowDelta = (int)((_previewTop - _startTop) / PianoRollCoordinates.RowHeight);
                         if (dx != 0 || rowDelta != 0)
                         {
-                            foreach (var item in _moveNotes.Where(item => owner.Notes.NotesForUi.Contains(item.Note)))
+                            foreach (var item in _editedNotes.Where(item => owner.Notes.NotesForUi.Contains(item.Note)))
                                 owner.ChangeNote(item.Note, n =>
                                 {
                                     n.Time = owner.XToTime(item.Left + dx, TimeType.Metric);
@@ -257,14 +279,23 @@ namespace Melanchall.DryWetMidi.PianoRoll
                                 });
                         }
                     }
-                    else if (_previewLeft != _startLeft || _previewTop != _startTop || _previewWidth != _startWidth)
-                        owner.ChangeNote(note, n =>
+                    else if (_editedNotes != null)
+                    {
+                        var leftDelta = _previewLeft - _startLeft;
+                        var widthDelta = _previewWidth - _startWidth;
+                        if (leftDelta != 0 || widthDelta != 0)
                         {
-                            n.Time = owner.XToTime(_previewLeft, TimeType.Metric);
-                            n.Length = owner.WidthToLength(_previewLeft, _previewWidth, TimeType.Metric);
-                            n.Note = owner.GetNote(_previewTop);
-                            return true;
-                        });
+                            foreach (var item in _editedNotes.Where(item => owner.Notes.NotesForUi.Contains(item.Note)))
+                            {
+                                owner.ChangeNote(item.Note, n =>
+                                {
+                                    n.Time = owner.XToTime(item.Left + leftDelta, TimeType.Metric);
+                                    n.Length = owner.WidthToLength(item.Left + leftDelta, item.Width + widthDelta, TimeType.Metric);
+                                    return true;
+                                });
+                            }
+                        }
+                    }
                 }
             }
             finally
@@ -284,15 +315,18 @@ namespace Melanchall.DryWetMidi.PianoRoll
             _dragMode = DragMode.None;
             InvalidateVisual();
             RenderTransform = _originalTransform;
-            if (_moveNotes != null)
+            if (_editedNotes != null)
             {
-                foreach (var item in _moveNotes)
+                foreach (var item in _editedNotes)
                 {
                     if (item.Control != null && item.Control != this &&
                         ReferenceEquals(item.Control.DataContext, item.Note))
+                    {
                         item.Control.RenderTransform = item.Transform;
+                        item.Control.SetCurrentValue(WidthProperty, item.Note.Width);
+                    }
                 }
-                _moveNotes = null;
+                _editedNotes = null;
             }
             SetCurrentValue(WidthProperty, (DataContext as NoteViewModel)?.Width ?? _startWidth);
             _dragNote = null;
@@ -444,7 +478,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 context.FillRectangle(fill, new Rect(Bounds.Size));
 
             // The ruler divider already forms the top edge of the first row.
-            if ((_dragMode == DragMode.None ? NoteY : _previewTop) != 0)
+            var noteY = _dragMode is DragMode.None or DragMode.ChangingVelocity ? NoteY : _previewTop;
+            if (noteY != 0)
                 context.FillRectangle(BorderBrush, new Rect(0, 0, width, borderY));
             context.FillRectangle(BorderBrush, new Rect(0, height - borderY, width, borderY));
             context.FillRectangle(BorderBrush, new Rect(0, 0, borderX, height));

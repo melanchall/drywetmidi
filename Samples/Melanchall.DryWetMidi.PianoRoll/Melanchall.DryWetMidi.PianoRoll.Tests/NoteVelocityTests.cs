@@ -132,7 +132,7 @@ public class NoteVelocityTests
     }, CancellationToken.None);
 
     [Fact]
-    public Task NoteColorFollowsVelocityAndSelection() => Session.Dispatch(() =>
+    public Task NoteColorFollowsVelocityAndSelectionColorIsConstant() => Session.Dispatch(() =>
     {
         var window = new MainWindow { Width = 1400, Height = 900 };
         try
@@ -144,7 +144,7 @@ public class NoteVelocityTests
 
             var noteControl = window.GetVisualDescendants().OfType<NoteControl>().Single();
             Assert.Equal(VelocityToBrushConverter.GetColor(BlueColor, (SevenBitNumber)100), ((ISolidColorBrush)noteControl.Fill!).Color);
-            Assert.Equal(VelocityToBrushConverter.GetColor(OrangeColor, (SevenBitNumber)100), ((ISolidColorBrush)noteControl.SelectedFill!).Color);
+            Assert.Equal(OrangeColor, ((ISolidColorBrush)noteControl.SelectedFill!).Color);
 
             owner.ChangeNote(note, n =>
             {
@@ -153,7 +153,7 @@ public class NoteVelocityTests
             });
 
             Assert.Equal(VelocityToBrushConverter.GetColor(BlueColor, (SevenBitNumber)30), ((ISolidColorBrush)noteControl.Fill!).Color);
-            Assert.Equal(VelocityToBrushConverter.GetColor(OrangeColor, (SevenBitNumber)30), ((ISolidColorBrush)noteControl.SelectedFill!).Color);
+            Assert.Equal(OrangeColor, ((ISolidColorBrush)noteControl.SelectedFill!).Color);
         }
         finally
         {

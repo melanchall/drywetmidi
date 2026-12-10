@@ -304,6 +304,128 @@ public class SelectionTests
     }, CancellationToken.None);
 
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task ResizingSelectedNoteEdgeResizesAllSelectedNotes(bool isLeftEdge) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            owner.IsSnappingEnabled = false;
+            var first = AddNote(owner, 100, 2);
+            var second = AddNote(owner, 300, 4);
+            var unselected = AddNote(owner, 500, 3);
+            owner.NotesSelectionManager.SelectNotes(new[] { first, second });
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+            var secondControl = window.GetVisualDescendants().OfType<NoteControl>()
+                .Single(c => ReferenceEquals(c.DataContext, second));
+            var edgeX = isLeftEdge ? first.X + 2 : first.X + first.Width - 2;
+            var delta = isLeftEdge ? -30 : 40;
+            var start = ToWindow(window, canvas, new Point(edgeX, first.Y + 10));
+            var end = ToWindow(window, canvas, new Point(edgeX + delta, first.Y + 10));
+            var expectedLeftDelta = isLeftEdge ? delta : 0;
+            var expectedWidth = isLeftEdge ? 100 - delta : 100 + delta;
+
+            window.MouseDown(start, MouseButton.Left);
+
+            Assert.True(first.IsSelected, "Resized note is not selected.");
+            Assert.True(second.IsSelected, "Other selected note is deselected when resizing starts.");
+
+            window.MouseMove(end, RawInputModifiers.LeftMouseButton);
+
+            var transform = Assert.IsType<TranslateTransform>(secondControl.RenderTransform);
+            Assert.Equal(expectedLeftDelta, transform.X, 6);
+            Assert.Equal(0, transform.Y, 6);
+            Assert.Equal(expectedWidth, secondControl.Width, 6);
+            Assert.Equal(300, second.X);
+
+            window.MouseUp(end, MouseButton.Left);
+
+            Assert.Equal(100 + expectedLeftDelta, first.X);
+            Assert.Equal(300 + expectedLeftDelta, second.X);
+            Assert.Equal(expectedWidth, first.Width);
+            Assert.Equal(expectedWidth, second.Width);
+            Assert.Equal(expectedWidth, secondControl.Width, 6);
+            Assert.Equal(2, first.Row);
+            Assert.Equal(4, second.Row);
+            Assert.Equal((long)(300 + expectedLeftDelta), second.InteractionNote.Time);
+            Assert.Equal((long)expectedWidth, second.InteractionNote.Length);
+            Assert.Equal(500, unselected.X);
+            Assert.Equal(100, unselected.Width);
+            Assert.Equal(2, owner.NotesSelectionManager.SelectionCount);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task GroupResizingDoesNotMoveNotesBeforeTimelineStart() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            owner.IsSnappingEnabled = false;
+            var first = AddNote(owner, 20, 2);
+            var anchor = AddNote(owner, 300, 4);
+            owner.NotesSelectionManager.SelectNotes(new[] { first, anchor });
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+            var start = ToWindow(window, canvas, new Point(anchor.X + 2, anchor.Y + 10));
+            var end = ToWindow(window, canvas, new Point(anchor.X - 48, anchor.Y + 10));
+
+            window.MouseDown(start, MouseButton.Left);
+            window.MouseMove(end, RawInputModifiers.LeftMouseButton);
+            window.MouseUp(end, MouseButton.Left);
+
+            Assert.Equal(20, first.X);
+            Assert.Equal(100, first.Width);
+            Assert.Equal(300, anchor.X);
+            Assert.Equal(100, anchor.Width);
+            Assert.Equal(2, owner.NotesSelectionManager.SelectionCount);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task ClickingSelectedNoteEdgeWithoutDraggingSelectsOnlyThatNote() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            var first = AddNote(owner, 100, 2);
+            var second = AddNote(owner, 300, 4);
+            owner.NotesSelectionManager.SelectNotes(new[] { first, second });
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+
+            Click(window, canvas, new Point(first.X + first.Width - 2, first.Y + 10));
+
+            Assert.Same(first, Assert.Single(owner.NotesSelectionManager.SelectedNotes));
+            Assert.Equal(100, first.Width);
+            Assert.Equal(100, second.Width);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Theory]
     [InlineData(false, false, false)]
     [InlineData(false, false, true)]
     [InlineData(false, true, false)]
