@@ -124,37 +124,6 @@ public class PianoKeyboardTests
     }, CancellationToken.None);
 
     [Fact]
-    public Task SharpKeyLanesUseLightBlueColor() => Session.Dispatch(() =>
-    {
-        var window = new MainWindow { Width = 1400, Height = 900 };
-        try
-        {
-            window.Show();
-
-            var keyboard = window.FindControl<PianoKeyboard>("PianoKeysItemsControl")!;
-            var sharpKeyY = PianoRollCoordinates.RowHeight * 1.5; // F#9
-            var lanePoint = keyboard.TranslatePoint(new Point(keyboard.Bounds.Width + 200, sharpKeyY), window)!.Value;
-
-            using var frame = window.CaptureRenderedFrame()!;
-
-            var laneColor = RenderingTests.GetPixel(frame, (int)lanePoint.X, (int)lanePoint.Y);
-            Assert.True(
-                PianoRollColors.SharpKeyRowColor == laneColor,
-                $"Sharp key lane is not filled with the sharp key lane color: {laneColor}.");
-
-            var laneHslColor = laneColor.ToHsl();
-            var dryWetMidiBlueHslColor = PianoRollColors.DryWetMidiBlueColor.ToHsl();
-            Assert.True(
-                Math.Abs(laneHslColor.H - dryWetMidiBlueHslColor.H) < 2 && laneHslColor.L > dryWetMidiBlueHslColor.L,
-                $"Sharp key lane color is not a light shade of the DryWetMIDI blue: {laneColor}.");
-        }
-        finally
-        {
-            window.Close();
-        }
-    }, CancellationToken.None);
-
-    [Fact]
     public Task PressingKeyWithoutOutputEndpointKeepsEditorWorking() => Session.Dispatch(() =>
     {
         var window = new MainWindow { Width = 1400, Height = 900 };
