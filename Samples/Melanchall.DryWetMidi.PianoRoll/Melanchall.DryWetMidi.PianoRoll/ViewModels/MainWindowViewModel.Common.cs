@@ -245,9 +245,6 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public partial bool IsSnappingEnabled { get; set; }
 
         [ObservableProperty]
-        public partial bool IsAutoQuantizeEnabled { get; set; }
-
-        [ObservableProperty]
         public partial bool FollowPlayhead { get; set; } = true;
 
         [ObservableProperty]

@@ -245,8 +245,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     DrawingCanvas.Children.Add(border);
 
                     var left = ViewModel.TimeToX(ViewModel.GetCurrentPlaybackTime());
-                    if (ViewModel.IsAutoQuantizeEnabled)
-                        left = ViewModel.SnapX(left, out _, force: true);
+                    if (ViewModel.IsSnappingEnabled)
+                        left = ViewModel.SnapX(left, out _);
 
                     border.Tag = new RecordingNoteInfo
                     {
@@ -263,8 +263,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                         DrawingCanvas.Children.Remove(border);
 
                         var right = ViewModel.TimeToX(ViewModel.GetCurrentPlaybackTime());
-                        if (ViewModel.IsAutoQuantizeEnabled)
-                            right = ViewModel.SnapX(right, out _, force: true);
+                        if (ViewModel.IsSnappingEnabled)
+                            right = ViewModel.SnapX(right, out _);
 
                         var width = right - Canvas.GetLeft(border);
                         if (width > 0)

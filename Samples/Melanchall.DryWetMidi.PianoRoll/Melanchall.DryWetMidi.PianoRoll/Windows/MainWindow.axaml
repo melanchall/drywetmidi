@@ -9,7 +9,7 @@
         d:DesignHeight="450"
         x:Class="Melanchall.DryWetMidi.PianoRoll.MainWindow"
         x:DataType="local:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/app-icon.ico"
         Title="Melanchall.DryWetMidi.PianoRoll"
         x:Name="RootWindow"
         KeyDown="Window_KeyDown">
@@ -398,7 +398,7 @@
                           ToolTip.Tip="Choose the note value that counts as one beat."/>
               </StackPanel>
               <CheckBox Grid.Row="2" Grid.Column="1" Content="Snap to grid" IsChecked="{Binding IsSnappingEnabled}"
-                        ToolTip.Tip="Snap note edits and playback-region boundaries to the grid. Hold Shift to bypass snapping when moving or resizing notes."/>
+                        ToolTip.Tip="Snap note edits, recorded notes and playback-region boundaries to the grid. Hold Shift to bypass snapping when moving or resizing notes."/>
             </Grid>
           </StackPanel>
         </Border>
@@ -451,7 +451,7 @@
                       ToolTip.Tip="Open DryWetMIDI recording documentation."
                       Tag="https://melanchall.github.io/drywetmidi/articles/recording/Overview.html"/>
             </Grid>
-            <Grid Classes="Form" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto">
+            <Grid Classes="Form" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto">
               <TextBlock Text="Input" Classes="Label"/>
               <ComboBox Grid.Column="1" Width="200" PlaceholderText="Select input endpoint…"
                         ToolTip.Tip="Choose the MIDI input used for recording."
@@ -463,8 +463,6 @@
                         SelectionBoxItemTemplate="{StaticResource SelectedEndpointTemplate}"
                         ItemContainerTheme="{StaticResource EndpointItemTheme}"
                         TextSearch.TextBinding="{Binding SearchText, DataType={x:Type local:EndpointSelectionItem}}"/>
-              <CheckBox Grid.Row="1" Grid.Column="1" Content="Auto-quantize" IsChecked="{Binding IsAutoQuantizeEnabled}"
-                        ToolTip.Tip="Snap recorded note starts and ends to the current grid."/>
             </Grid>
           </StackPanel>
         </Border>
@@ -662,7 +660,6 @@
                                          ZoomLevelX="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelX, Mode=OneWay}"
                                          ZoomLevelY="{Binding $parent[ItemsControl].((local:MainWindowViewModel)DataContext).ZoomLevelY, Mode=OneWay}"
                                          NoteY="{Binding Y}"
-                                         BorderBrush="{StaticResource ToolPanelBorderBrush}"
                                          IsSelected="{Binding IsSelected, Mode=OneWay}"/>
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>

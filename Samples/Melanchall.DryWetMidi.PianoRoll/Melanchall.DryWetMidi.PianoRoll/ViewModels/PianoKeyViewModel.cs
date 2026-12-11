@@ -22,8 +22,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
         private static readonly IBrush[] RowBrushes =
         [
-            new SolidColorBrush(Color.Parse("#FFFFFF")),
-            new SolidColorBrush(Color.Parse("#E0E0E0"))
+            new SolidColorBrush(PianoRollColors.NaturalKeyColor),
+            new SolidColorBrush(PianoRollColors.SharpKeyRowColor)
         ];
 
         public SevenBitNumber NoteNumber { get; }

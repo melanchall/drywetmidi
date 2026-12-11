@@ -18,8 +18,6 @@ namespace Melanchall.DryWetMidi.PianoRoll
             AvaloniaProperty.Register<NoteControl, IBrush?>(nameof(Fill));
         public static readonly StyledProperty<IBrush?> SelectedFillProperty =
             AvaloniaProperty.Register<NoteControl, IBrush?>(nameof(SelectedFill));
-        public static readonly StyledProperty<IBrush> BorderBrushProperty =
-            AvaloniaProperty.Register<NoteControl, IBrush>(nameof(BorderBrush), Brushes.Black);
         public static readonly StyledProperty<double> ZoomLevelYProperty =
             AvaloniaProperty.Register<NoteControl, double>(nameof(ZoomLevelY), 1);
         public static readonly StyledProperty<double> ZoomLevelXProperty =
@@ -31,7 +29,6 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
         public IBrush? Fill { get => GetValue(FillProperty); set => SetValue(FillProperty, value); }
         public IBrush? SelectedFill { get => GetValue(SelectedFillProperty); set => SetValue(SelectedFillProperty, value); }
-        public IBrush BorderBrush { get => GetValue(BorderBrushProperty); set => SetValue(BorderBrushProperty, value); }
         public double ZoomLevelY { get => GetValue(ZoomLevelYProperty); set => SetValue(ZoomLevelYProperty, value); }
         public double ZoomLevelX { get => GetValue(ZoomLevelXProperty); set => SetValue(ZoomLevelXProperty, value); }
         public bool IsSelected { get => GetValue(IsSelectedProperty); set => SetValue(IsSelectedProperty, value); }
@@ -60,7 +57,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         static NoteControl()
         {
             FocusableProperty.OverrideDefaultValue<NoteControl>(true);
-            AffectsRender<NoteControl>(ZoomLevelYProperty, ZoomLevelXProperty, FillProperty, SelectedFillProperty, BorderBrushProperty, IsSelectedProperty, NoteYProperty);
+            AffectsRender<NoteControl>(ZoomLevelYProperty, ZoomLevelXProperty, FillProperty, SelectedFillProperty, IsSelectedProperty, NoteYProperty);
         }
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
@@ -493,13 +490,19 @@ namespace Melanchall.DryWetMidi.PianoRoll
             if (fill != null)
                 context.FillRectangle(fill, new Rect(Bounds.Size));
 
+            if (fill is not ISolidColorBrush solidFill)
+                return;
+
+            var borderBrush = PianoRollColors.GetBorderBrush(solidFill.Color);
+
             // The ruler divider already forms the top edge of the first row.
             var noteY = _dragMode is DragMode.None or DragMode.ChangingVelocity ? NoteY : _previewTop;
             if (noteY != 0)
-                context.FillRectangle(BorderBrush, new Rect(0, 0, width, borderY));
-            context.FillRectangle(BorderBrush, new Rect(0, height - borderY, width, borderY));
-            context.FillRectangle(BorderBrush, new Rect(0, 0, borderX, height));
-            context.FillRectangle(BorderBrush, new Rect(width - borderX, 0, borderX, height));
+                context.FillRectangle(borderBrush, new Rect(0, 0, width, borderY));
+
+            context.FillRectangle(borderBrush, new Rect(0, height - borderY, width, borderY));
+            context.FillRectangle(borderBrush, new Rect(0, 0, borderX, height));
+            context.FillRectangle(borderBrush, new Rect(width - borderX, 0, borderX, height));
         }
     }
 }
