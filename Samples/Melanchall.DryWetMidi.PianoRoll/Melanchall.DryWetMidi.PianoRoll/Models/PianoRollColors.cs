@@ -13,7 +13,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
         public static readonly Color DryWetMidiBlueColor = Color.Parse("#5295D0");
         public static readonly Color NaturalKeyColor = Color.Parse("#F3EEE2");
-        public static readonly Color SharpKeyRowColor = Color.Parse("#E0E0E0");
+        public static readonly Color SharpKeyRowColor = Color.Parse("#D4E4F3");
 
         private static readonly Dictionary<Color, IImmutableSolidColorBrush> BorderBrushesCache = new();
 
