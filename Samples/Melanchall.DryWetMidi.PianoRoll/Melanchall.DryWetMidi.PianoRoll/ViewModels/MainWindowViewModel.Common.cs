@@ -26,6 +26,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             MediaCenter.PlayedEvent += OnPlayedEvent;
             MediaCenter.ReceivedEvent += OnReceivedEvent;
             MediaCenter.PropertyChanged += OnMediaCenterPropertyChanged;
+            NotesEditHistory.PropertyChanged += OnNotesEditHistoryChanged;
 
             _projectWidth = actualScreenWidth / (1.0 / Math.Abs(MinZoomX));
             MediaCenter.SetMaxTime(XToTime(_projectWidth - 1), TempoMap);
@@ -146,6 +147,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             MediaCenter.PlayedEvent -= OnPlayedEvent;
             MediaCenter.ReceivedEvent -= OnReceivedEvent;
             MediaCenter.PropertyChanged -= OnMediaCenterPropertyChanged;
+            NotesEditHistory.PropertyChanged -= OnNotesEditHistoryChanged;
             MediaCenter.Dispose();
         }
 
@@ -339,6 +341,12 @@ namespace Melanchall.DryWetMidi.PianoRoll
         {
             ArgumentNullException.ThrowIfNull(note);
             ArgumentNullException.ThrowIfNull(changeAction);
+
+            ChangeNotes(new[] { note }, changeAction);
+        }
+
+        private void ChangeNoteWithoutHistory(NoteViewModel note, Func<NoteViewModel, bool> changeAction)
+        {
             var oldTime = note.Time;
             var oldLength = note.Length;
             var oldPitch = note.Note;
@@ -438,7 +446,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 return;
             var notes = GenerateNotes(result.ScaleIntervals.ToArray(), result.ScaleRootNote,
                 GridStepSize.Clone(), TempoMap.Clone(), _projectWidth);
-            Notes.ReplaceAll(notes.Select(CreateNoteViewModel).ToArray());
+            ReplaceNotesWithHistory(Notes.NotesForUi.ToArray(), notes.Select(CreateNoteViewModel).ToArray(), true);
         }
 
         public async Task GenerateDataAsync(GenerateDataWindowResult result)
@@ -543,7 +551,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
 
         private void ApplyProcessedNotes(NoteViewModel[] targets, NoteViewModel[] processed, bool selectResults)
         {
-            Notes.ReplaceNotes(targets, processed);
+            ReplaceNotesWithHistory(targets, processed, false);
             if (selectResults)
                 NotesSelectionManager.SelectNotes(processed);
         }
@@ -620,7 +628,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         {
             if (!CanApplyCalculatedNotes(version, editVersion, coordinateVersion))
                 return;
-            Notes.ReplaceAll(notes.Select(CreateCalculatedNoteViewModel).ToArray());
+            ReplaceNotesWithHistory(Notes.NotesForUi.ToArray(), notes.Select(CreateCalculatedNoteViewModel).ToArray(), true);
         }
 
         private bool CanApplyCalculatedNotes(long version, long editVersion, long coordinateVersion)

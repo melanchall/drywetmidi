@@ -154,7 +154,7 @@ public class RenderingTests
                 Assert.Equal(height, button.Width);
             }
             var toolTops = buttons.Where(button => button.Classes.Contains("ToolButton"))
-                .Select(button => button.TranslatePoint(new Point(), window)!.Value.Y).OrderBy(y => y).ToArray();
+                .Select(button => button.TranslatePoint(new Point(), window)!.Value.Y).Distinct().OrderBy(y => y).ToArray();
             var transportTops = transportButtons
                 .Select(button => button.TranslatePoint(new Point(), window)!.Value.Y).Distinct().OrderBy(y => y).ToArray();
             Assert.Equal(toolTops, transportTops);

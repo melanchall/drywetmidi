@@ -79,6 +79,24 @@
       </DrawingGroup>
     </DrawingImage>
 
+    <!-- Undo: curved arrow pointing back -->
+    <DrawingImage x:Key="UndoIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiBlueBrush}"
+                         Geometry="M9,3 L2,9.5 L9,16 L9,12 C14,12 18,13.5 21,19 C20.5,12 16.5,7.5 9,7.5 Z"/>
+      </DrawingGroup>
+    </DrawingImage>
+
+    <!-- Redo: curved arrow pointing forward -->
+    <DrawingImage x:Key="RedoIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiBlueBrush}"
+                         Geometry="M15,3 L22,9.5 L15,16 L15,12 C10,12 6,13.5 3,19 C3.5,12 7.5,7.5 15,7.5 Z"/>
+      </DrawingGroup>
+    </DrawingImage>
+
     <!-- Process data: hammer, wrench and saw standing vertically in a row -->
     <DrawingImage x:Key="ProcessDataIcon">
       <DrawingGroup>
