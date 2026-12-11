@@ -10,12 +10,19 @@ namespace Melanchall.DryWetMidi.PianoRoll
     public partial class MainWindowViewModel
     {
         private object? _recordingTake;
+        private int _notesDragsCount;
 
         public NotesEditHistory NotesEditHistory { get; } = new();
 
-        public bool CanUndo => !IsBusy && NotesEditHistory.CanUndo;
+        public bool CanUndo => !IsBusy && !IsNotesDragging && NotesEditHistory.CanUndo;
 
-        public bool CanRedo => !IsBusy && NotesEditHistory.CanRedo;
+        public bool CanRedo => !IsBusy && !IsNotesDragging && NotesEditHistory.CanRedo;
+
+        /// <summary>
+        /// Gets a value indicating whether notes are being dragged; undo and redo are unavailable
+        /// until the drag ends, so that they can't change notes edited by the drag.
+        /// </summary>
+        public bool IsNotesDragging => _notesDragsCount > 0;
 
         [RelayCommand(CanExecute = nameof(CanUndo))]
         public void Undo()
@@ -66,6 +73,26 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public void EndRecordingTake()
         {
             _recordingTake = null;
+        }
+
+        /// <summary>
+        /// Marks the start of a notes drag; each call must be paired with <see cref="EndNotesDrag"/>.
+        /// </summary>
+        public void BeginNotesDrag()
+        {
+            _notesDragsCount++;
+            if (_notesDragsCount == 1)
+                OnNotesDraggingChanged();
+        }
+
+        public void EndNotesDrag()
+        {
+            if (_notesDragsCount == 0)
+                return;
+
+            _notesDragsCount--;
+            if (_notesDragsCount == 0)
+                OnNotesDraggingChanged();
         }
 
         /// <summary>
@@ -179,6 +206,17 @@ namespace Melanchall.DryWetMidi.PianoRoll
         }
 
         partial void OnIsBusyChanged(bool value)
+        {
+            OnUndoRedoAvailabilityChanged();
+        }
+
+        private void OnNotesDraggingChanged()
+        {
+            OnPropertyChanged(nameof(IsNotesDragging));
+            OnUndoRedoAvailabilityChanged();
+        }
+
+        private void OnUndoRedoAvailabilityChanged()
         {
             OnPropertyChanged(nameof(CanUndo));
             OnPropertyChanged(nameof(CanRedo));

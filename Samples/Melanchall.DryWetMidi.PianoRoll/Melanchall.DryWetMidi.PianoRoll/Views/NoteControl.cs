@@ -46,6 +46,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private double _previewLeft, _previewTop, _previewWidth;
         private Canvas? _canvas;
         private NoteViewModel? _dragNote;
+        private MainWindowViewModel? _dragOwner;
         private IPointer? _pointer;
         private ITransform? _originalTransform;
         private (NoteViewModel Note, double Left, int Row, double Width, NoteControl? Control, ITransform? Transform)[]? _editedNotes;
@@ -76,7 +77,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             e.Handled = true;
             if (e.KeyModifiers.HasFlag(KeyModifiers.Alt))
             {
-                StartVelocityChanging(note, e);
+                StartVelocityChanging(note, owner, e);
                 return;
             }
 
@@ -104,6 +105,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             _canvas = canvas;
             _dragNote = note;
             _dragMode = mode;
+            _dragOwner = owner;
+            owner.BeginNotesDrag();
             _dragStartCanvas = e.GetPosition(canvas);
             _startLeft = _previewLeft = note.X;
             _startTop = _previewTop = note.Y;
@@ -339,6 +342,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             }
             SetCurrentValue(WidthProperty, (DataContext as NoteViewModel)?.Width ?? _startWidth);
             _dragNote = null;
+            _dragOwner?.EndNotesDrag();
+            _dragOwner = null;
             _canvas = null;
             var pointer = _pointer;
             _pointer = null;
@@ -383,7 +388,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
             base.OnPointerExited(e);
         }
 
-        private void StartVelocityChanging(NoteViewModel note, PointerPressedEventArgs e)
+        private void StartVelocityChanging(NoteViewModel note, MainWindowViewModel owner, PointerPressedEventArgs e)
         {
             _velocityDragRoot = (Visual?)OverlayLayer.GetOverlayLayer(this) ?? TopLevel.GetTopLevel(this);
             if (_velocityDragRoot == null)
@@ -392,6 +397,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             var position = e.GetPosition(_velocityDragRoot);
             _dragNote = note;
             _dragMode = DragMode.ChangingVelocity;
+            _dragOwner = owner;
+            owner.BeginNotesDrag();
             _startVelocity = _previewVelocity = note.Velocity;
             _velocityDragStartY = position.Y;
             _originalTransform = RenderTransform;

@@ -29,9 +29,11 @@ namespace Melanchall.DryWetMidi.PianoRoll
             if (edit.IsEmpty)
                 return;
 
-            var lastEdit = _undoEdits.Last?.Value;
-            if (edit.RecordingTake != null && _redoEdits.Count == 0 && ReferenceEquals(lastEdit?.RecordingTake, edit.RecordingTake))
-                lastEdit!.AppendRecordingNotes(edit);
+            // Notes of a recording take are merged into the take's edit even if other edits were made after it:
+            // those edits can't reference notes added later, so the take is undone and redone as a whole.
+            var recordingTakeEdit = FindRecordingTakeEdit(edit.RecordingTake);
+            if (recordingTakeEdit != null)
+                recordingTakeEdit.AppendRecordingNotes(edit);
             else
             {
                 _undoEdits.AddLast(edit);
@@ -80,6 +82,20 @@ namespace Melanchall.DryWetMidi.PianoRoll
             _undoEdits.AddLast(edit);
             NotifyStateChanged();
             return true;
+        }
+
+        private NotesEdit? FindRecordingTakeEdit(object? recordingTake)
+        {
+            if (recordingTake == null)
+                return null;
+
+            for (var node = _undoEdits.Last; node != null; node = node.Previous)
+            {
+                if (ReferenceEquals(node.Value.RecordingTake, recordingTake))
+                    return node.Value;
+            }
+
+            return null;
         }
 
         private void NotifyStateChanged()

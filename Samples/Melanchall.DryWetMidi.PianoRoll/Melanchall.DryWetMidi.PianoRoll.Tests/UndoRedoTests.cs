@@ -243,18 +243,75 @@ public class UndoRedoTests
             var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
             var start = ToWindow(window, canvas, new Point(150, note.Y + 10));
             var end = ToWindow(window, canvas, new Point(250, note.Y + 10));
-            var undoButton = window.FindControl<Button>("UndoButton")!;
             window.MouseDown(start, MouseButton.Left);
             window.MouseMove(end, RawInputModifiers.LeftMouseButton);
 
-            Assert.True(undoButton.Focus(), "Undo button must be able to receive focus during the drag.");
-            Assert.Same(undoButton, window.FocusManager?.GetFocusedElement());
+            Assert.True(canvas.Focus(), "Canvas must be able to receive focus during the drag.");
+            Assert.Same(canvas, window.FocusManager?.GetFocusedElement());
 
             window.KeyPress(Key.Z, RawInputModifiers.Control, PhysicalKey.Z, "z");
             window.MouseUp(end, MouseButton.Left);
 
             Assert.Equal((SevenBitNumber)50, note.InteractionNote.Velocity);
             Assert.Equal(200, note.X);
+            Assert.Equal(2, owner.NotesEditHistory.UndoEditsCount);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Theory]
+    [InlineData(Key.Space, PhysicalKey.Space, " ")]
+    [InlineData(Key.Enter, PhysicalKey.Enter, null)]
+    public Task ToolbarButtonsDoNothingWhileNoteVelocityIsDragged(Key key, PhysicalKey physicalKey, string? keySymbol) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            var note = AddNote(owner, 100, 2);
+            var otherNote = CreateNote(owner, 400, 4);
+            owner.AddNote(otherNote);
+            owner.AddNote(CreateNote(owner, 600, 5));
+            owner.Undo();
+            window.Show();
+            using var frame = window.CaptureRenderedFrame();
+
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+            var undoButton = window.FindControl<Button>("UndoButton")!;
+            var redoButton = window.FindControl<Button>("RedoButton")!;
+            var start = ToWindow(window, canvas, new Point(150, note.Y + 10));
+            var end = ToWindow(window, canvas, new Point(150, note.Y - 20));
+            window.MouseDown(start, MouseButton.Left, RawInputModifiers.Alt);
+            window.MouseMove(end, RawInputModifiers.Alt | RawInputModifiers.LeftMouseButton);
+
+            Assert.False(undoButton.IsEffectivelyEnabled, "Undo button must be disabled during the drag.");
+            Assert.False(redoButton.IsEffectivelyEnabled, "Redo button must be disabled during the drag.");
+            Assert.False(owner.UndoCommand.CanExecute(null), "Undo command must not be executable during the drag.");
+            Assert.False(owner.RedoCommand.CanExecute(null), "Redo command must not be executable during the drag.");
+
+            foreach (var button in new[] { undoButton, redoButton })
+            {
+                button.Focus();
+                window.KeyPress(key, RawInputModifiers.None, physicalKey, keySymbol);
+                window.KeyRelease(key, RawInputModifiers.None, physicalKey, keySymbol);
+            }
+
+            owner.Undo();
+            owner.Redo();
+
+            Assert.Equal(new[] { note, otherNote }.ToHashSet(), owner.Notes.NotesForUi.ToHashSet());
+            Assert.Equal((SevenBitNumber)100, note.InteractionNote.Velocity);
+            Assert.Equal(1, owner.NotesEditHistory.UndoEditsCount);
+            Assert.Equal(1, owner.NotesEditHistory.RedoEditsCount);
+
+            window.MouseUp(end, MouseButton.Left, RawInputModifiers.Alt);
+
+            Assert.True(undoButton.IsEffectivelyEnabled, "Undo button must be enabled after the drag ends.");
+            Assert.Equal((SevenBitNumber)120, note.Velocity);
+            Assert.Equal((SevenBitNumber)120, note.InteractionNote.Velocity);
             Assert.Equal(2, owner.NotesEditHistory.UndoEditsCount);
         }
         finally
@@ -367,6 +424,41 @@ public class UndoRedoTests
         owner.Redo();
 
         Assert.Equal(firstTakeNotes.ToHashSet(), owner.Notes.NotesForUi.ToHashSet());
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task RecordingTakeIsUndoneTogetherAfterInterleavedManualEdit() => Session.Dispatch(() =>
+    {
+        using var owner = new MainWindowViewModel(1400);
+        var firstRecordedNote = CreateNote(owner, 100, 2);
+        var drawnNote = CreateNote(owner, 200, 3);
+        var secondRecordedNote = CreateNote(owner, 300, 4);
+
+        owner.AddRecordedNote(firstRecordedNote);
+        owner.AddNote(drawnNote);
+        owner.AddRecordedNote(secondRecordedNote);
+
+        Assert.Equal(2, owner.NotesEditHistory.UndoEditsCount);
+
+        owner.Undo();
+
+        Assert.Equal(new[] { firstRecordedNote, secondRecordedNote }.ToHashSet(), owner.Notes.NotesForUi.ToHashSet());
+
+        owner.Undo();
+
+        Assert.Empty(owner.Notes.NotesForUi);
+        Assert.Empty(owner.MediaCenter.NotesForPlayback.OfType<Note>());
+
+        owner.Redo();
+
+        Assert.Equal(new[] { firstRecordedNote, secondRecordedNote }.ToHashSet(), owner.Notes.NotesForUi.ToHashSet());
+
+        owner.Redo();
+
+        Assert.Equal(new[] { firstRecordedNote, drawnNote, secondRecordedNote }.ToHashSet(), owner.Notes.NotesForUi.ToHashSet());
+        Assert.Equal(
+            new[] { firstRecordedNote, drawnNote, secondRecordedNote }.Select(n => n.InteractionNote).ToHashSet(),
+            owner.MediaCenter.NotesForPlayback.OfType<Note>().ToHashSet());
     }, CancellationToken.None);
 
     [Fact]

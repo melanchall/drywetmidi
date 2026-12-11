@@ -36,7 +36,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public IReadOnlyList<NoteChange> ChangedNotes { get; }
 
         /// <summary>
-        /// Identifies the recording take the edit belongs to; consecutive edits of the same take are merged.
+        /// Identifies the recording take the edit belongs to; all edits of the same take are merged into one.
         /// </summary>
         public object? RecordingTake { get; }
 
