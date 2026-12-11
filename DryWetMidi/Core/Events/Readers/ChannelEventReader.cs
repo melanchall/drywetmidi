@@ -41,7 +41,10 @@ namespace Melanchall.DryWetMidi.Core
             {
                 var bytesToSkip = GetUnknownEventBytesToSkip(statusByte, channel, settings);
                 if (bytesToSkip != 0)
+                {
+                    reader.ThrowIfBytesLimitExceeded(bytesToSkip);
                     await reader.SetPositionAsync(reader.Position + bytesToSkip, cancellationToken).ConfigureAwait(false);
+                }
 
                 return null;
             }
@@ -100,7 +103,10 @@ namespace Melanchall.DryWetMidi.Core
         {
             var bytesToSkip = GetUnknownEventBytesToSkip(statusByte, channel, settings);
             if (bytesToSkip != 0)
+            {
+                reader.ThrowIfBytesLimitExceeded(bytesToSkip);
                 reader.Position += bytesToSkip;
+            }
         }
 
         private static int GetUnknownEventBytesToSkip(

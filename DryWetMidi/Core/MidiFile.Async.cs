@@ -359,6 +359,7 @@ namespace Melanchall.DryWetMidi.Core
             var actualTrackChunksCount = 0;
             var hasHeaderChunk = false;
             using var reader = new MidiReader(stream, settings.ReaderSettings);
+            reader.LimitBytesToRead(settings.MaxBytesToRead);
 
             try
             {
@@ -389,7 +390,10 @@ namespace Melanchall.DryWetMidi.Core
                         settings,
                         actualTrackChunksCount,
                         expectedTrackChunksCount,
+                        file.Chunks.Count,
                         cancellationToken).ConfigureAwait(false);
+                    reader.ThrowIfBytesLimitExceeded();
+
                     if (chunk == null)
                         continue;
 
@@ -411,6 +415,8 @@ namespace Melanchall.DryWetMidi.Core
 
                     if (chunk is TrackChunk)
                         actualTrackChunksCount++;
+
+                    MidiFileReadingUtilities.ThrowIfChunkCannotBeAdded(chunk, settings, file.Chunks.Count);
 
                     var chunksCapacity = file.Chunks.Capacity;
                     file.Chunks.Add(chunk);
@@ -444,10 +450,12 @@ namespace Melanchall.DryWetMidi.Core
             catch (NotEnoughBytesException exception)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, exception);
+                reader.ThrowIfBytesLimitExceeded();
             }
             catch (EndOfStreamException exception)
             {
                 ReactOnNotEnoughBytes(settings.NotEnoughBytesPolicy, exception);
+                reader.ThrowIfBytesLimitExceeded();
             }
 
             return file;
@@ -458,6 +466,7 @@ namespace Melanchall.DryWetMidi.Core
             ReadingSettings settings,
             int actualTrackChunksCount,
             int? expectedTrackChunksCount,
+            int chunksCount,
             CancellationToken cancellationToken)
         {
             var chunkIdBytes = await reader.ReadBytesAsync(4, cancellationToken).ConfigureAwait(false);
@@ -502,12 +511,14 @@ namespace Melanchall.DryWetMidi.Core
                  actualTrackChunksCount >= expectedTrackChunksCount &&
                  settings.ExtraTrackChunkPolicy == ExtraTrackChunkPolicy.Skip))
             {
+                reader.ThrowIfBytesLimitExceeded(chunkSize);
                 await reader.SetPositionAsync(Math.Min(readerPosition + chunkSize, reader.Length), cancellationToken).ConfigureAwait(false);
 
                 return null;
             }
 
             chunk ??= new UnknownChunk(chunkId);
+            MidiFileReadingUtilities.ThrowIfChunkCannotBeAdded(chunk, settings, chunksCount);
 
             try
             {

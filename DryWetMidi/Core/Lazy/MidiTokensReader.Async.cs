@@ -40,6 +40,7 @@ namespace Melanchall.DryWetMidi.Core
                                 if (_settings.NotEnoughBytesPolicy == NotEnoughBytesPolicy.Abort)
                                     throw new NotEnoughBytesException("Not enough bytes to read a chunk ID.", 4, id.Length);
 
+                                _reader.ThrowIfBytesLimitExceeded();
                                 return null;
                             }
 
@@ -75,6 +76,7 @@ namespace Melanchall.DryWetMidi.Core
                                 else
                                 {
                                     var size = (int)Math.Min(_endReaderPosition - _reader.Position, _settings.ReaderSettings.BytesPacketMaxLength);
+                                    _reader.ThrowIfBytesLimitExceeded(size);
                                     token = new BytesPacketToken(await _reader.ReadBytesAsync(size, cancellationToken).ConfigureAwait(false));
                                 }
                             }
@@ -93,13 +95,17 @@ namespace Melanchall.DryWetMidi.Core
                 catch (NotEnoughBytesException exception)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, exception);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
                 catch (EndOfStreamException exception)
                 {
                     ReactOnNotEnoughBytes(_settings.NotEnoughBytesPolicy, exception);
+                    _reader.ThrowIfBytesLimitExceeded();
                     return null;
                 }
+
+                _reader.ThrowIfBytesLimitExceeded();
 
                 token.Position = readerPosition;
                 token.Length = _reader.Position - readerPosition;

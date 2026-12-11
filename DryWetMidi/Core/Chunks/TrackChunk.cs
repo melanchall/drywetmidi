@@ -122,6 +122,7 @@ namespace Melanchall.DryWetMidi.Core
 
                     if (settings.EndOfTrackStoringPolicy == EndOfTrackStoringPolicy.Store)
                     {
+                        ThrowIfEventCannotBeAdded(reader, settings);
                         Events.Add(midiEvent);
 
                         if (estimateMemory)
@@ -133,6 +134,8 @@ namespace Melanchall.DryWetMidi.Core
 
                     break;
                 }
+
+                ThrowIfEventCannotBeAdded(reader, settings);
 
                 if (estimateMemory)
                     reader.AddEstimatedMemory(MemorySizeEstimator.EstimateEvent(midiEvent), settings);
@@ -200,6 +203,8 @@ namespace Melanchall.DryWetMidi.Core
             if (deltaTime < 0)
                 deltaTime = 0;
 
+            MidiFileReadingUtilities.ThrowIfDeltaTimeExceeded(settings, deltaTime);
+
             var statusByte = reader.ReadByte();
             if (statusByte <= SevenBitNumber.MaxValue)
             {
@@ -224,6 +229,8 @@ namespace Melanchall.DryWetMidi.Core
 
             if (midiEvent != null)
                 midiEvent._deltaTime = deltaTime;
+
+            reader.ThrowIfBytesLimitExceeded();
 
             return midiEvent;
         }
@@ -258,6 +265,7 @@ namespace Melanchall.DryWetMidi.Core
                     endOfTrackPresented = true;
                     if (settings.EndOfTrackStoringPolicy == EndOfTrackStoringPolicy.Store)
                     {
+                        ThrowIfEventCannotBeAdded(reader, settings);
                         Events.Add(midiEvent);
 
                         if (estimateMemory)
@@ -269,6 +277,8 @@ namespace Melanchall.DryWetMidi.Core
 
                     break;
                 }
+
+                ThrowIfEventCannotBeAdded(reader, settings);
 
                 if (estimateMemory)
                     reader.AddEstimatedMemory(MemorySizeEstimator.EstimateEvent(midiEvent), settings);
@@ -416,6 +426,15 @@ namespace Melanchall.DryWetMidi.Core
             }
 
             eventHandler(eventWriter, eventToWrite, writeStatusByte);
+        }
+
+        private void ThrowIfEventCannotBeAdded(MidiReader reader, ReadingSettings settings)
+        {
+            var maxEventsCountPerTrackChunk = settings.MaxEventsCountPerTrackChunk;
+            if (maxEventsCountPerTrackChunk != null && Events.Count >= maxEventsCountPerTrackChunk.Value)
+                throw new TooManyEventsInTrackChunkException(maxEventsCountPerTrackChunk.Value);
+
+            reader.AddReadEvent(settings);
         }
 
         private void ProcessEvents(
