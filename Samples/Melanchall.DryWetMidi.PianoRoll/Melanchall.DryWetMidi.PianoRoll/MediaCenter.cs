@@ -22,8 +22,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private readonly HashSet<MidiEndpoint> _ownedEndpoints = new();
         private bool _isRecordingEnabled = true;
         private volatile bool _disposed;
-        private readonly TimedEvent _setTempoEvent = new(new SetTempoEvent(), 0);
-        private readonly TimedEvent _timeSignatureEvent = new(new TimeSignatureEvent(), 0);
+        private TimedEvent _setTempoEvent = new(new SetTempoEvent(), 0);
+        private TimedEvent _timeSignatureEvent = new(new TimeSignatureEvent(), 0);
         private readonly TimedEvent _endEvent = new(new MarkerEvent("END"));
         private OutputEndpoint? _keyboardNoteEndpoint;
         private SevenBitNumber? _keyboardNoteNumber;
@@ -193,12 +193,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public void SetTimeSignature(int numerator, int denominator)
         {
             var midiEvent = new TimeSignatureEvent(checked((byte)numerator), checked((byte)denominator));
-            NotesForPlayback.ChangeObject(_timeSignatureEvent, obj =>
-            {
-                var current = (TimeSignatureEvent)((TimedEvent)obj).Event;
-                current.Numerator = midiEvent.Numerator;
-                current.Denominator = midiEvent.Denominator;
-            });
+            _timeSignatureEvent = ReplaceTempoMapEvent(_timeSignatureEvent, midiEvent);
         }
 
         private void OnEndpointAdded(object? sender, EndpointAddedRemovedEventArgs e)
@@ -334,8 +329,19 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public void SetTempoBpm(int bpm)
         {
             var midiEvent = new SetTempoEvent(Tempo.FromBeatsPerMinute(bpm).MicrosecondsPerQuarterNote);
-            NotesForPlayback.ChangeObject(_setTempoEvent, obj =>
-                ((SetTempoEvent)((TimedEvent)obj).Event).MicrosecondsPerQuarterNote = midiEvent.MicrosecondsPerQuarterNote);
+            _setTempoEvent = ReplaceTempoMapEvent(_setTempoEvent, midiEvent);
+        }
+
+        // Playback ignores tempo map events equal to the current tempo map values, so changing
+        // such an event in place has no effect. Replacing the event lets Playback update its tempo map.
+        private TimedEvent ReplaceTempoMapEvent(TimedEvent oldEvent, MidiEvent newMidiEvent)
+        {
+            var newEvent = new TimedEvent(newMidiEvent, oldEvent.Time);
+
+            NotesForPlayback.Remove(oldEvent);
+            NotesForPlayback.Add(newEvent);
+
+            return newEvent;
         }
 
         public void SetMaxTime(ITimeSpan time, TempoMap tempoMap)

@@ -12,7 +12,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public const double BorderLightnessFactor = 0.75;
 
         public static readonly Color DryWetMidiBlueColor = Color.Parse("#5295D0");
-        public static readonly Color NaturalKeyColor = Color.Parse("#F3EEE2");
+        public static readonly Color NaturalKeyColor = Color.Parse("#FAF7F0");
         public static readonly Color SharpKeyRowColor = Color.Parse("#E0E0E0");
 
         private static readonly Dictionary<Color, IImmutableSolidColorBrush> BorderBrushesCache = new();
