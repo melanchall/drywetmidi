@@ -160,8 +160,11 @@ public class RenderingTests
             Assert.Equal(toolTops, transportTops);
             var transportLefts = transportButtons
                 .Select(button => button.TranslatePoint(new Point(), window)!.Value.X).Distinct().OrderBy(x => x).ToArray();
-            Assert.Equal(2, transportLefts.Length);
-            Assert.Equal(height + 6, transportLefts[1] - transportLefts[0]);
+            Assert.Equal(4, transportLefts.Length);
+            var transportGaps = transportLefts.Skip(1).Zip(transportLefts, (right, left) => right - left).ToArray();
+            Assert.True(
+                transportGaps.All(gap => gap > height && Math.Abs(gap - transportGaps[0]) <= 1),
+                $"Transport buttons must be placed in a single row with equal gaps: {string.Join(", ", transportGaps)}.");
         }
         finally
         {

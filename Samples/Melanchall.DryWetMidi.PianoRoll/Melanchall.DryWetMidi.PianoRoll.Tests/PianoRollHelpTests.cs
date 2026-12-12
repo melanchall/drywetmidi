@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -25,12 +26,19 @@ public class PianoRollHelpTests
             window.Show();
             var button = window.FindControl<Button>("PianoRollHelpButton")!;
             var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
-            var ruler = window.FindControl<ScrollViewer>("ScrollRuler")!;
+            var toolbarGrid = window.FindControl<Grid>("ToolbarGrid")!;
             Assert.Null(ToolTip.GetTip(canvas));
             Assert.IsType<Image>(button.Content);
             Assert.Equal("Open piano roll help.", ToolTip.GetTip(button));
-            Assert.True(button.TranslatePoint(new Point(), window)!.Value.X <
-                        ruler.TranslatePoint(new Point(), window)!.Value.X);
+            var undoButton = window.FindControl<Button>("UndoButton")!;
+            var buttonRightCenter = button.TranslatePoint(new Point(button.Bounds.Width, button.Bounds.Height / 2), toolbarGrid)!.Value;
+            var undoButtonCenter = undoButton.TranslatePoint(new Point(0, undoButton.Bounds.Height / 2), toolbarGrid)!.Value;
+            Assert.True(
+                Math.Abs(buttonRightCenter.X - toolbarGrid.Bounds.Width) < 0.5,
+                "Help button must be at the right edge of the toolbar.");
+            Assert.True(
+                Math.Abs(buttonRightCenter.Y - undoButtonCenter.Y) < 0.5,
+                "Help button must be in the bottom row of the toolbar.");
 
             var point = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value;
             window.MouseMove(point);

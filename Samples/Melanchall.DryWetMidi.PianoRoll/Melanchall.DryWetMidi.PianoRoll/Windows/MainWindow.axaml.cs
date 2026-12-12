@@ -683,15 +683,5 @@ namespace Melanchall.DryWetMidi.PianoRoll
         {
             await new PianoRollHelpWindow().ShowDialog(this);
         }
-
-        private async void HelpButton_Click(object? sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && button.Tag is string url)
-            {
-                var topLevel = TopLevel.GetTopLevel(this);
-                if (topLevel != null && !string.IsNullOrEmpty(url))
-                    await topLevel.Launcher.LaunchUriAsync(new Uri(url));
-            }
-        }
     }
 }
