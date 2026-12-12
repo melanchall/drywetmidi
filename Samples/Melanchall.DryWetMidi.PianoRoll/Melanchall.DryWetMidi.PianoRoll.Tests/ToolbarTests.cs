@@ -204,11 +204,8 @@ public class ToolbarTests
             var owner = (MainWindowViewModel)window.DataContext!;
             window.Show();
 
-            // Playback may be unable to start in some environments, so the shortcut is expected to
-            // have the same effect as toggling playback directly.
-            owner.IsPlaying = true;
-            var canStartPlayback = owner.IsPlaying;
-            owner.IsPlaying = false;
+            // The default output endpoint may be unusable on CI machines without audio devices.
+            owner.MediaCenter.SelectedOutputEndpoint = null;
 
             var isSpaceHandled = false;
             window.AddHandler(
@@ -225,7 +222,7 @@ public class ToolbarTests
             window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
 
             Assert.True(isSpaceHandled, "Space must be handled as the playback shortcut.");
-            Assert.True(owner.IsPlaying == canStartPlayback, "Space must start playback when it can be started.");
+            Assert.True(owner.IsPlaying, $"Space must start playback. MIDI error: {owner.MediaCenter.MidiOperationError}");
 
             window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
             window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");

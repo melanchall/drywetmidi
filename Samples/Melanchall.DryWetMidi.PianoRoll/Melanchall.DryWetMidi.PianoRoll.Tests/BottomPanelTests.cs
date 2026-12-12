@@ -92,12 +92,14 @@ public class BottomPanelTests
             var noActiveNotesText = window.FindControl<TextBlock>("NoActiveNotesText")!;
             var activeNotesPanel = window.FindControl<StackPanel>("ActiveNotesPanel")!;
 
+            // The default output endpoint may be unusable on CI machines without audio devices.
+            owner.MediaCenter.SelectedOutputEndpoint = null;
             owner.MediaCenter.SetPlaying(true);
             try
             {
                 var isNotePlaying = WaitFor(() => owner.HasActiveNotes && owner.ActiveEvent is NoteOnEvent);
 
-                Assert.True(isNotePlaying, "Played note must be shown in the bottom panel during playback.");
+                Assert.True(isNotePlaying, $"Played note must be shown in the bottom panel during playback. MIDI error: {owner.MediaCenter.MidiOperationError}");
                 Assert.True(owner.ActiveNotesString == "C4", $"Active notes must contain the played note, but were '{owner.ActiveNotesString}'.");
                 Assert.True(lastPlayedEventText.Text != "No events played", "Last played event area must show the played event.");
                 Assert.True(activeNotesPanel.IsVisible, "Active notes panel must be visible while a note is playing.");
