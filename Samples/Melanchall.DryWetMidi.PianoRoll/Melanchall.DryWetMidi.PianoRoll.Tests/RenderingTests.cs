@@ -379,8 +379,9 @@ public class RenderingTests
             using var frame = window.CaptureRenderedFrame()!;
             var zoomedBounds = GetLabelBounds(frame, centerY * zoom, zoom);
             var scale = Math.Min(1, PianoRollCoordinates.RowHeight * zoom * 0.98 / text.Height);
-            Assert.InRange(zoomedBounds.Width, originalBounds.Width * scale - 2, originalBounds.Width * scale + 2);
-            Assert.InRange(zoomedBounds.Height, originalBounds.Height * scale - 2, originalBounds.Height * scale + 2);
+            // Bounds are measured in whole pixels, so the expected range is widened to whole pixels too.
+            Assert.InRange(zoomedBounds.Width, Math.Floor(originalBounds.Width * scale - 2), Math.Ceiling(originalBounds.Width * scale + 2));
+            Assert.InRange(zoomedBounds.Height, Math.Floor(originalBounds.Height * scale - 2), Math.Ceiling(originalBounds.Height * scale + 2));
             Assert.InRange(Math.Abs(zoomedBounds.Center.Y - centerY * zoom), 0, Math.Max(1, scale * 2));
             Assert.True(zoomedBounds.Height < PianoRollCoordinates.RowHeight * zoom);
             Assert.True(zoomedBounds.Top >= (centerY - PianoRollCoordinates.RowHeight / 2) * zoom);

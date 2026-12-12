@@ -8,6 +8,8 @@ To merge nearby objects into one DryWetMIDI provides the [Merger](xref:Melanchal
 
 ![Objects merging](images/Merger/MergeObjects/MergeObjects.png)
 
+You can try out objects merging in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#merging-notes) sample app.
+
 Process of merging can be adjusted via [ObjectsMergingSettings](xref:Melanchall.DryWetMidi.Tools.ObjectsMergingSettings). By default two objects should have no gap between them to be merged. But you can specify any desired tolerance via settings:
 
 ```csharp

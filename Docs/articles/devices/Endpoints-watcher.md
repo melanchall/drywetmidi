@@ -157,3 +157,5 @@ Name is MyDevice
 ```
 
 Endpoint instances comparison can be useful in programs with GUI where you need to update the list of available endpoints. So when an endpoint is added, you just add it to the list. When some endpoint is removed, you find the corresponding item in the current list via `Equals` on endpoint instances and remove that item.
+
+The [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#midi-endpoints) sample app uses `EndpointsWatcher` to update its lists of input and output endpoints.

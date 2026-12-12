@@ -6,6 +6,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Melanchall.DryWetMidi.Interaction;
 using Xunit;
@@ -186,6 +188,57 @@ public class ToolbarTests
             window.UpdateLayout();
 
             Assert.True(regionTimes.Opacity == 0, "Region times must be hidden when there is no region.");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task SpaceStartsAndStopsPlayback() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            var owner = (MainWindowViewModel)window.DataContext!;
+            window.Show();
+
+            // The default output endpoint may be unusable on CI machines without audio devices.
+            owner.MediaCenter.SelectedOutputEndpoint = null;
+
+            var isSpaceHandled = false;
+            window.AddHandler(
+                InputElement.KeyDownEvent,
+                (_, e) => isSpaceHandled = e.Key == Key.Space && e.Handled,
+                RoutingStrategies.Bubble,
+                handledEventsToo: true);
+
+            var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
+
+            Assert.True(canvas.Focus(), "Canvas must be able to receive focus.");
+
+            window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+            window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+
+            Assert.True(isSpaceHandled, "Space must be handled as the playback shortcut.");
+            Assert.True(owner.IsPlaying, $"Space must start playback. MIDI error: {owner.MediaCenter.MidiOperationError}");
+
+            window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+            window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+
+            Assert.True(isSpaceHandled, "Space must be handled as the playback shortcut.");
+            Assert.False(owner.IsPlaying, "Space must stop playback.");
+
+            var textBox = window.GetVisualDescendants().OfType<NumericUpDown>().First().GetVisualDescendants().OfType<TextBox>().First();
+
+            Assert.True(textBox.Focus(), "Text box must be able to receive focus.");
+
+            window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+            window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+
+            Assert.False(isSpaceHandled, "Space must not be handled as the playback shortcut while a text box is focused.");
+            Assert.False(owner.IsPlaying, "Space must not start playback while a text box is focused.");
         }
         finally
         {

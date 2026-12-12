@@ -6,6 +6,8 @@ uid: a_quantizer
 
 DryWetMIDI provides a tool to perform quantization of objects of different types by the specified grid. The class aimed to solve this task is [Quantizer](xref:Melanchall.DryWetMidi.Tools.Quantizer). Sections below describe usage of the tool in detail.
 
+You can try out quantizing in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#quantizing-notes) sample app.
+
 Note that quantizing routine modifies passed objects instead of returning new ones with quantized times. So be sure you've cloned input objects if you want to save them. All classes implementing [ITimedObject](xref:Melanchall.DryWetMidi.Interaction.ITimedObject) as well as [MidiFile](xref:Melanchall.DryWetMidi.Core.MidiFile) and [TrackChunk](xref:Melanchall.DryWetMidi.Core.TrackChunk) have `Clone` method you can use for that purpose.
 
 Also, the [QuantizerUtilities](xref:Melanchall.DryWetMidi.Tools.QuantizerUtilities) class contains useful methods to quantize objects inside [TrackChunk](xref:Melanchall.DryWetMidi.Core.TrackChunk) and [MidiFile](xref:Melanchall.DryWetMidi.Core.MidiFile) without the need to work directly with object collections.
