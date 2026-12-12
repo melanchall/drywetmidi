@@ -41,6 +41,7 @@
         "files": [
           "images/**",
           "articles/**/images/**",
+          "samples/**/images/**",
 		      "articles/**/*.mid",
           "robots.txt"
         ]

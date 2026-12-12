@@ -8,6 +8,8 @@ uid: a_playback_overview
 
 Also please note that Playback API provides a way to add, remove or change objects within a playback on the fly, without needing to recreate the Playback instance. More info in the [Dynamic changes](xref:a_playback_dynamic) article.
 
+You can see the `Playback` in action in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#playback) sample app.
+
 The following example shows a simple console app where the specified MIDI file is played until the end of the file is reached or the `B` note is about to be played. So, in our example, the `B` note means that playback should stop.
 
 ```csharp

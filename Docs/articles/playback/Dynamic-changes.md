@@ -6,6 +6,8 @@ uid: a_playback_dynamic
 
 Playback API allows you to modify objects during playback. So you can, for example, add or remove a note or chord or any other MIDI event, or change tempo at some point in time. With this feature it’s possible to even build a MIDI sequencer or piano roll like in your favorite DAW.
 
+The [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#playback) sample app is an example of such a piano roll: you can edit notes there while they are playing.
+
 Following code is a small demonstration of what you can do:
 
 ```csharp

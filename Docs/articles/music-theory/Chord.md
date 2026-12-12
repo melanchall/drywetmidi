@@ -27,6 +27,8 @@ Last chord will contain C, E, G# and A# notes as expected.
 
 Chords parsing uses the [Chord Names Table (CNT)](#chords-names-table) so not all possible chords can be parsed since CNT contains a limited set of chords naming rules. If you notice that some known chord name is not parsed by DryWetMIDI, please [create an issue on GitHub](https://github.com/melanchall/drywetmidi/issues/new) and CNT will be extended. See the following section for details.
 
+You can see chord names recognition in action in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#bottom-panel) sample app which shows the name of the chord formed by currently sounding notes.
+
 ## Parsing
 
 Following strings can be parsed to `Chord`:

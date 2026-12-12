@@ -37,6 +37,8 @@ var customScaleParsed = Scale.TryParse("C# +1 +7 +2", out var customScale2);
 
 Last example shows parsing of custom scale defined by tonic (C#) and intervals between adjacent degrees (+1, +7 and +2). So notes of the scale are C#, D, A and B.
 
+You can see scales in action in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#generating-notes) sample app which can generate notes by a scale.
+
 ## Parsing
 
 Following strings can be parsed to `Scale`:
