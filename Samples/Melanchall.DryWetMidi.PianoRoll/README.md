@@ -11,11 +11,11 @@ A cross-platform desktop piano roll editor built with [Avalonia](https://avaloni
 * splitting, merging and quantizing notes with DryWetMIDI tools;
 * recognizing chords formed by currently sounding notes.
 
-Please read the [Piano roll](https://melanchall.github.io/drywetmidi/samples/Piano-roll.html) article of the DryWetMIDI documentation for the detailed description of the app.
+Please read the [Piano roll](https://melanchall.github.io/drywetmidi/articles/samples/Piano-roll.html) article of the DryWetMIDI documentation for the detailed description of the app.
 
 ## Getting the app
 
-Compiled self-contained builds for Windows, macOS and Linux (x64 and Arm64) are available as artifacts of the [Build PianoRoll Sample](https://github.com/melanchall/drywetmidi/actions/workflows/build-sample-pianoroll.yml) workflow runs. See the [Getting the app](https://melanchall.github.io/drywetmidi/samples/Piano-roll.html#getting-the-app) section of the article for details.
+Compiled self-contained builds for Windows, macOS and Linux (x64 and Arm64) are available as artifacts of the [Build PianoRoll Sample](https://github.com/melanchall/drywetmidi/actions/workflows/build-sample-pianoroll.yml) workflow runs. See the [Getting the app](https://melanchall.github.io/drywetmidi/articles/samples/Piano-roll.html#getting-the-app) section of the article for details.
 
 To build the app from source, run the following command in this folder, replacing `<rid>` with the runtime identifier of your platform (for example, `win-x64` or `osx-arm64`):
 
