@@ -19,7 +19,7 @@ Also please note that every class that implements [ILengthedObject](xref:Melanch
 
 [SplitObjectsByStep](xref:Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep*) methods split each object by the specified step starting at the start of an object. For example, if step is `1` second, an object will be split at `1` second from its start, at `1` second from previous point of splitting (`2` seconds from the object's start), at `1` second from previous point of splitting (`3` seconds from the object's start) and so on. If an object's length is less than the specified step, the object will not be split and a copy of it will be returned.
 
-You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#by-step) sample app.
+You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#by-step) sample app.
 
 The image below illustrates splitting notes and chord by the same step:
 
@@ -29,7 +29,7 @@ The image below illustrates splitting notes and chord by the same step:
 
 [SplitObjectsByPartsNumber](xref:Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber*) methods split each object into the specified number of parts of equal length. It is necessary to specify the `lengthType` argument to meet your expectations. For example, with metric type each part of an input object will last the same number of microseconds, while with musical type each part's length will represent the same fraction of the whole note's length. But the length of parts can be different in terms of MIDI ticks using different length types depending on the tempo map passed to the method.
 
-You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#by-number-of-parts) sample app.
+You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#by-number-of-parts) sample app.
 
 The image below illustrates splitting notes and chord into `4` parts:
 
@@ -41,7 +41,7 @@ The image below illustrates splitting notes and chord into `4` parts:
 
 Grid times must be nonnegative and in ascending order without duplication. If splitting encounters a repeated or decreasing grid time, it throws `InvalidOperationException`. This includes steps that become zero after conversion to MIDI ticks.
 
-You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#by-grid) sample app.
+You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#by-grid) sample app.
 
 The image below illustrates splitting notes and chord by the same grid:
 
@@ -51,7 +51,7 @@ The image below illustrates splitting notes and chord by the same grid:
 
 [SplitObjectsAtDistance](xref:Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*) methods split each object at the specified distance or by the specified ratio from start or end of an object (which is defined by `from` parameter). It is necessary to specify the `lengthType` argument for splitting by ratio to meet your expectations.
 
-You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#at-a-distance) sample app.
+You can try out the method in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#at-a-distance) sample app.
 
 The image below illustrates splitting notes and chord at the same distance from the start of an object:
 

@@ -144,7 +144,7 @@ var shrunkTimeSpan = new BarBeatTicksTimeSpan(0, 2).Divide(2);
 
 There are some useful methods in the [`TimeSpanUtilities`](xref:Melanchall.DryWetMidi.Interaction.TimeSpanUtilities) class. These methods include `Parse` and `TryParse` ones (and many others) that allow parsing a string into the appropriate time span. Please read the article corresponding to the desired time span type to learn the formats of strings that can be parsed to this type (use links at the start of this article or read further).
 
-You can see different time span representations in action in the [`Melanchall.DryWetMidi.PianoRoll`](../../samples/Piano-roll.md#time-and-grid) sample app.
+You can see different time span representations in action in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#time-and-grid) sample app.
 
 ## Representations
 
