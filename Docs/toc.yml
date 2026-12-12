@@ -7,8 +7,5 @@
 - name: Articles
   href: articles/
   topicHref: articles/dev/Support.md
-- name: Samples
-  href: articles/samples/
-  topicHref: articles/samples/Piano-roll.md
 - name: GitHub
   href: https://github.com/melanchall/drywetmidi
