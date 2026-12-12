@@ -340,6 +340,13 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 e.Handled = true;
                 return;
             }
+
+            if (HandlePlaybackHotkey(e))
+            {
+                e.Handled = true;
+                return;
+            }
+
             if (e.Key == Key.Delete)
             {
                 var focusedElement = this.FocusManager?.GetFocusedElement() as Control;
@@ -372,6 +379,20 @@ namespace Melanchall.DryWetMidi.PianoRoll
             else
                 ViewModel.RedoCommand.Execute(null);
 
+            return true;
+        }
+
+        private bool HandlePlaybackHotkey(KeyEventArgs e)
+        {
+            if (e.Key != Key.Space || e.KeyModifiers != KeyModifiers.None)
+                return false;
+
+            // Text inputs need Space for typing.
+            var focusedElement = FocusManager?.GetFocusedElement();
+            if (focusedElement is TextBox || ViewModel.IsBusy)
+                return false;
+
+            ViewModel.IsPlaying = !ViewModel.IsPlaying;
             return true;
         }
 
