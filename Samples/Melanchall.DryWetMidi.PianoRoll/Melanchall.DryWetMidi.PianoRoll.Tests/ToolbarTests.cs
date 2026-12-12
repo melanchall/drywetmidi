@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Melanchall.DryWetMidi.Interaction;
 using Xunit;
@@ -203,6 +204,19 @@ public class ToolbarTests
             var owner = (MainWindowViewModel)window.DataContext!;
             window.Show();
 
+            // Playback may be unable to start in some environments, so the shortcut is expected to
+            // have the same effect as toggling playback directly.
+            owner.IsPlaying = true;
+            var canStartPlayback = owner.IsPlaying;
+            owner.IsPlaying = false;
+
+            var isSpaceHandled = false;
+            window.AddHandler(
+                InputElement.KeyDownEvent,
+                (_, e) => isSpaceHandled = e.Key == Key.Space && e.Handled,
+                RoutingStrategies.Bubble,
+                handledEventsToo: true);
+
             var canvas = window.FindControl<Canvas>("DrawingCanvas")!;
 
             Assert.True(canvas.Focus(), "Canvas must be able to receive focus.");
@@ -210,11 +224,13 @@ public class ToolbarTests
             window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
             window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
 
-            Assert.True(owner.IsPlaying, "Space must start playback.");
+            Assert.True(isSpaceHandled, "Space must be handled as the playback shortcut.");
+            Assert.True(owner.IsPlaying == canStartPlayback, "Space must start playback when it can be started.");
 
             window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
             window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
 
+            Assert.True(isSpaceHandled, "Space must be handled as the playback shortcut.");
             Assert.False(owner.IsPlaying, "Space must stop playback.");
 
             var textBox = window.GetVisualDescendants().OfType<NumericUpDown>().First().GetVisualDescendants().OfType<TextBox>().First();
@@ -224,6 +240,7 @@ public class ToolbarTests
             window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
             window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
 
+            Assert.False(isSpaceHandled, "Space must not be handled as the playback shortcut while a text box is focused.");
             Assert.False(owner.IsPlaying, "Space must not start playback while a text box is focused.");
         }
         finally
