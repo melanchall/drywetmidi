@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -5,6 +6,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Melanchall.DryWetMidi.Common;
 using Xunit;
 
@@ -53,6 +56,73 @@ public class PianoKeyboardTests
         }
     }, CancellationToken.None);
 
+    [Theory]
+    [InlineData(125, 0.9)] // F9, white key
+    [InlineData(126, 0.3)] // F#9, black key
+    public Task PressedKeyIsBlueWithDarkerBlueBorder(int noteNumber, double keyWidthRatio) => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            window.Show();
+
+            var keyboard = window.FindControl<PianoKeyboard>("PianoKeysItemsControl")!;
+            var keyY = (PianoRollCoordinates.TotalRows - 1 - noteNumber) * PianoRollCoordinates.RowHeight;
+            var keyCenter = keyboard.TranslatePoint(
+                new Point(keyboard.Bounds.Width * keyWidthRatio, keyY + PianoRollCoordinates.RowHeight / 2),
+                window)!.Value;
+
+            window.MouseDown(keyCenter, MouseButton.Left);
+            using var frame = window.CaptureRenderedFrame()!;
+            window.MouseUp(keyCenter, MouseButton.Left);
+
+            var x = (int)keyCenter.X;
+            var centerY = (int)keyCenter.Y;
+
+            Assert.True(
+                PianoRollColors.DryWetMidiBlueColor == RenderingTests.GetPixel(frame, x, centerY),
+                "Pressed key is not filled with the DryWetMIDI blue color.");
+
+            foreach (var direction in new[] { -1, 1 })
+            {
+                var edgeColor = GetFirstPixelOfOtherColor(frame, x, centerY, direction, PianoRollColors.DryWetMidiBlueColor);
+                AssertDarkerShade(edgeColor, PianoRollColors.DryWetMidiBlueColor, $"Border of the pressed key (direction {direction}) is not a darker blue: {edgeColor}.");
+            }
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
+    [Fact]
+    public Task NaturalKeysAndLanesUseNaturalKeyColor() => Session.Dispatch(() =>
+    {
+        var window = new MainWindow { Width = 1400, Height = 900 };
+        try
+        {
+            window.Show();
+
+            var keyboard = window.FindControl<PianoKeyboard>("PianoKeysItemsControl")!;
+            var naturalKeyY = PianoRollCoordinates.RowHeight / 2; // G9
+            var keyPoint = keyboard.TranslatePoint(new Point(keyboard.Bounds.Width * 0.9, naturalKeyY), window)!.Value;
+            var lanePoint = keyboard.TranslatePoint(new Point(keyboard.Bounds.Width + 200, naturalKeyY), window)!.Value;
+
+            using var frame = window.CaptureRenderedFrame()!;
+
+            Assert.True(
+                PianoRollColors.NaturalKeyColor == RenderingTests.GetPixel(frame, (int)keyPoint.X, (int)keyPoint.Y),
+                "Natural key is not filled with the natural key color.");
+            Assert.True(
+                PianoRollColors.NaturalKeyColor == RenderingTests.GetPixel(frame, (int)lanePoint.X, (int)lanePoint.Y),
+                "Natural key lane is not filled with the natural key color.");
+        }
+        finally
+        {
+            window.Close();
+        }
+    }, CancellationToken.None);
+
     [Fact]
     public Task PressingKeyWithoutOutputEndpointKeepsEditorWorking() => Session.Dispatch(() =>
     {
@@ -76,4 +146,26 @@ public class PianoKeyboardTests
             window.Close();
         }
     }, CancellationToken.None);
+
+    private static Color GetFirstPixelOfOtherColor(WriteableBitmap bitmap, int x, int y, int direction, Color color)
+    {
+        var currentY = y;
+
+        while (RenderingTests.GetPixel(bitmap, x, currentY) == color)
+        {
+            currentY += direction;
+        }
+
+        return RenderingTests.GetPixel(bitmap, x, currentY);
+    }
+
+    private static void AssertDarkerShade(Color actualColor, Color baseColor, string message)
+    {
+        var actualHslColor = actualColor.ToHsl();
+        var baseHslColor = baseColor.ToHsl();
+
+        Assert.True(Math.Abs(actualHslColor.H - baseHslColor.H) <= 5, message);
+        Assert.True(Math.Abs(actualHslColor.S - baseHslColor.S) <= 0.1, message);
+        Assert.True(actualHslColor.L < baseHslColor.L - 0.03, message);
+    }
 }

@@ -245,8 +245,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     DrawingCanvas.Children.Add(border);
 
                     var left = ViewModel.TimeToX(ViewModel.GetCurrentPlaybackTime());
-                    if (ViewModel.IsAutoQuantizeEnabled)
-                        left = ViewModel.SnapX(left, out _, force: true);
+                    if (ViewModel.IsSnappingEnabled)
+                        left = ViewModel.SnapX(left, out _);
 
                     border.Tag = new RecordingNoteInfo
                     {
@@ -263,8 +263,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
                         DrawingCanvas.Children.Remove(border);
 
                         var right = ViewModel.TimeToX(ViewModel.GetCurrentPlaybackTime());
-                        if (ViewModel.IsAutoQuantizeEnabled)
-                            right = ViewModel.SnapX(right, out _, force: true);
+                        if (ViewModel.IsSnappingEnabled)
+                            right = ViewModel.SnapX(right, out _);
 
                         var width = right - Canvas.GetLeft(border);
                         if (width > 0)
@@ -682,16 +682,6 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private async void PianoRollHelpButton_Click(object? sender, RoutedEventArgs e)
         {
             await new PianoRollHelpWindow().ShowDialog(this);
-        }
-
-        private async void HelpButton_Click(object? sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && button.Tag is string url)
-            {
-                var topLevel = TopLevel.GetTopLevel(this);
-                if (topLevel != null && !string.IsNullOrEmpty(url))
-                    await topLevel.Launcher.LaunchUriAsync(new Uri(url));
-            }
         }
     }
 }

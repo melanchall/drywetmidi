@@ -97,6 +97,17 @@
       </DrawingGroup>
     </DrawingImage>
 
+    <!-- Snap to grid: horseshoe magnet -->
+    <DrawingImage x:Key="SnapToGridIcon">
+      <DrawingGroup>
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+        <GeometryDrawing Brush="{StaticResource DryWetMidiRedBrush}"
+                         Geometry="M3,2 H9 V13 A3,3 0 0 0 15,13 V2 H21 V13 A9,9 0 0 1 3,13 Z"/>
+        <GeometryDrawing Brush="#E0E0E0"
+                         Geometry="M3,2 H9 V6 H3 Z M15,2 H21 V6 H15 Z"/>
+      </DrawingGroup>
+    </DrawingImage>
+
     <!-- Process data: hammer, wrench and saw standing vertically in a row -->
     <DrawingImage x:Key="ProcessDataIcon">
       <DrawingGroup>

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using Melanchall.DryWetMidi.Common;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,10 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private const double SharpKeyWidthRatio = 0.64;
         private const double SharpKeyVerticalMarginRatio = 0.05;
 
-        private static readonly IBrush PressedKeyBrush = new SolidColorBrush(Color.Parse("#5295D0"));
+        private static readonly IBrush NaturalKeyBrush = new ImmutableSolidColorBrush(PianoRollColors.NaturalKeyColor);
+        private static readonly IBrush PressedKeyBrush = new ImmutableSolidColorBrush(PianoRollColors.DryWetMidiBlueColor);
+        private static readonly IPen KeyBorderPen = new ImmutablePen(Brushes.Gray, 1);
+        private static readonly IPen PressedKeyBorderPen = new ImmutablePen(PianoRollColors.GetBorderBrush(PianoRollColors.DryWetMidiBlueColor), 1);
 
         private IPointer? _pressingPointer;
 
@@ -85,19 +89,29 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 return;
 
             var rowHeight = PianoRollCoordinates.RowHeight;
-            var border = new Pen(Brushes.Gray, 1);
             var whiteKeysBounds = GetWhiteKeysBounds();
 
             foreach (var (key, top, bottom) in whiteKeysBounds)
             {
-                var brush = key.NoteNumber == PressedNoteNumber ? PressedKeyBrush : Brushes.White;
-                context.DrawRectangle(brush, border, new Rect(0, top, Bounds.Width, bottom - top));
+                context.DrawRectangle(NaturalKeyBrush, KeyBorderPen, new Rect(0, top, Bounds.Width, bottom - top));
+            }
+
+            // The pressed white key is drawn after the other white keys so their borders don't cover its border.
+            var pressedWhiteKeyBounds = whiteKeysBounds.FirstOrDefault(keyBounds => keyBounds.Key.NoteNumber == PressedNoteNumber);
+            if (pressedWhiteKeyBounds != null)
+            {
+                context.DrawRectangle(
+                    PressedKeyBrush,
+                    PressedKeyBorderPen,
+                    new Rect(0, pressedWhiteKeyBounds.Top, Bounds.Width, pressedWhiteKeyBounds.Bottom - pressedWhiteKeyBounds.Top));
             }
 
             foreach (var key in Keys.Where(k => k.IsSharp))
             {
-                var brush = key.NoteNumber == PressedNoteNumber ? PressedKeyBrush : Brushes.Black;
-                context.DrawRectangle(brush, border,
+                var isPressed = key.NoteNumber == PressedNoteNumber;
+                context.DrawRectangle(
+                    isPressed ? PressedKeyBrush : Brushes.Black,
+                    isPressed ? PressedKeyBorderPen : KeyBorderPen,
                     new Rect(0, key.Y + rowHeight * SharpKeyVerticalMarginRatio, Bounds.Width * SharpKeyWidthRatio, rowHeight * (1 - 2 * SharpKeyVerticalMarginRatio)));
             }
 

@@ -17,7 +17,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
 {
     public partial class MainWindowViewModel : ViewModelBase, INotesModifier, IPianoRollOperations, IDisposable
     {
-        private readonly HashSet<(FourBitNumber Channel, SevenBitNumber NoteNumber)> _activeNotes = new();
+        private readonly HashSet<(FourBitNumber Channel, SevenBitNumber NoteNumber)> _activeInputNotes = new();
+        private readonly HashSet<(FourBitNumber Channel, SevenBitNumber NoteNumber)> _activePlaybackNotes = new();
 
         public MainWindowViewModel(double actualScreenWidth)
         {
@@ -37,9 +38,11 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private long _coordinateVersion;
         private readonly object _midiLock = new();
         private readonly List<MidiEvent> _pendingInput = new();
+        private readonly List<MidiEvent> _pendingPlaybackNotes = new();
         private MidiEvent? _pendingPlayedEvent;
         private bool _midiUpdatePending;
         private bool _pendingInputReset;
+        private bool _pendingPlaybackReset;
 
         private void OnPlayedEvent(object? sender, MidiEventPlayedEventArgs e) => QueueMidiUpdate(e.Event, false);
         private void OnMediaCenterPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -51,6 +54,8 @@ namespace Melanchall.DryWetMidi.PianoRoll
             }
             if (e.PropertyName != nameof(MediaCenter.IsPlaying))
                 return;
+            if (!MediaCenter.IsPlaying)
+                QueuePlaybackReset();
             Dispatcher.UIThread.Post(() =>
             {
                 if (!_disposed)
@@ -73,6 +78,22 @@ namespace Melanchall.DryWetMidi.PianoRoll
             Dispatcher.UIThread.Post(ApplyMidiUpdates, DispatcherPriority.Background);
         }
 
+        private void QueuePlaybackReset()
+        {
+            lock (_midiLock)
+            {
+                if (_disposed)
+                    return;
+                _pendingPlaybackNotes.Clear();
+                _pendingPlayedEvent = null;
+                _pendingPlaybackReset = true;
+                if (_midiUpdatePending)
+                    return;
+                _midiUpdatePending = true;
+            }
+            Dispatcher.UIThread.Post(ApplyMidiUpdates, DispatcherPriority.Background);
+        }
+
         private void OnReceivedEvent(object? sender, MidiEventReceivedEventArgs e)
         {
             if (e.Event is NoteOnEvent or NoteOffEvent)
@@ -86,9 +107,15 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 if (_disposed)
                     return;
                 if (input)
+                {
                     _pendingInput.Add(midiEvent);
+                }
                 else
+                {
                     _pendingPlayedEvent = midiEvent;
+                    if (midiEvent is NoteOnEvent or NoteOffEvent)
+                        _pendingPlaybackNotes.Add(midiEvent);
+                }
                 if (_midiUpdatePending)
                     return;
                 _midiUpdatePending = true;
@@ -99,8 +126,10 @@ namespace Melanchall.DryWetMidi.PianoRoll
         private void ApplyMidiUpdates()
         {
             MidiEvent[] input;
+            MidiEvent[] playbackNotes;
             MidiEvent? played;
             bool resetInput;
+            bool resetPlayback;
             lock (_midiLock)
             {
                 _midiUpdatePending = false;
@@ -108,30 +137,61 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     return;
                 input = _pendingInput.ToArray();
                 _pendingInput.Clear();
+                playbackNotes = _pendingPlaybackNotes.ToArray();
+                _pendingPlaybackNotes.Clear();
                 played = _pendingPlayedEvent;
                 _pendingPlayedEvent = null;
                 resetInput = _pendingInputReset;
                 _pendingInputReset = false;
+                resetPlayback = _pendingPlaybackReset;
+                _pendingPlaybackReset = false;
             }
+
+            if (resetPlayback)
+                ActiveEvent = null;
             if (played != null)
                 ActiveEvent = played;
-            var changed = resetInput && _activeNotes.Count > 0;
-            if (resetInput)
-                _activeNotes.Clear();
-            foreach (var midiEvent in input)
-            {
-                var noteEvent = (NoteEvent)midiEvent;
-                var note = (noteEvent.Channel, noteEvent.NoteNumber);
-                changed |= midiEvent is NoteOnEvent on && on.Velocity > 0
-                    ? _activeNotes.Add(note)
-                    : _activeNotes.Remove(note);
-            }
+
+            var changed = ResetActiveNotes(_activeInputNotes, resetInput);
+            changed |= ResetActiveNotes(_activePlaybackNotes, resetPlayback);
+            changed |= UpdateActiveNotes(_activeInputNotes, input);
+            changed |= UpdateActiveNotes(_activePlaybackNotes, playbackNotes);
+
             if (changed)
             {
                 OnPropertyChanged(nameof(HasActiveNotes));
                 OnPropertyChanged(nameof(ActiveNotesString));
                 OnPropertyChanged(nameof(Chord));
             }
+        }
+
+        private static bool ResetActiveNotes(
+            HashSet<(FourBitNumber Channel, SevenBitNumber NoteNumber)> activeNotes,
+            bool reset)
+        {
+            if (!reset || activeNotes.Count == 0)
+                return false;
+
+            activeNotes.Clear();
+            return true;
+        }
+
+        private static bool UpdateActiveNotes(
+            HashSet<(FourBitNumber Channel, SevenBitNumber NoteNumber)> activeNotes,
+            IEnumerable<MidiEvent> noteEvents)
+        {
+            var changed = false;
+
+            foreach (var midiEvent in noteEvents)
+            {
+                var noteEvent = (NoteEvent)midiEvent;
+                var note = (noteEvent.Channel, noteEvent.NoteNumber);
+                changed |= midiEvent is NoteOnEvent noteOnEvent && noteOnEvent.Velocity > 0
+                    ? activeNotes.Add(note)
+                    : activeNotes.Remove(note);
+            }
+
+            return changed;
         }
 
         public void Dispose()
@@ -142,6 +202,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     return;
                 _disposed = true;
                 _pendingInput.Clear();
+                _pendingPlaybackNotes.Clear();
                 _pendingPlayedEvent = null;
             }
             MediaCenter.PlayedEvent -= OnPlayedEvent;
@@ -245,16 +306,13 @@ namespace Melanchall.DryWetMidi.PianoRoll
         public partial bool IsSnappingEnabled { get; set; }
 
         [ObservableProperty]
-        public partial bool IsAutoQuantizeEnabled { get; set; }
-
-        [ObservableProperty]
         public partial bool FollowPlayhead { get; set; } = true;
 
         [ObservableProperty]
         public partial bool IsBusy { get; private set; }
 
         [ObservableProperty]
-        public partial MidiEvent ActiveEvent { get; set; }
+        public partial MidiEvent? ActiveEvent { get; set; }
 
         private double _speed = 0.0;
 
@@ -284,14 +342,17 @@ namespace Melanchall.DryWetMidi.PianoRoll
                 : speed;
         }
 
-        public string ActiveNotesString => string.Join(" ", _activeNotes
+        private IEnumerable<(FourBitNumber Channel, SevenBitNumber NoteNumber)> ActiveNotes =>
+            _activeInputNotes.Concat(_activePlaybackNotes).OrderBy(n => n.NoteNumber);
+
+        public string ActiveNotesString => string.Join(" ", ActiveNotes
             .Select(n => MusicTheory.Note.Get(n.NoteNumber)).Distinct());
 
-        public bool HasActiveNotes => _activeNotes != null && _activeNotes.Any();
+        public bool HasActiveNotes => ActiveNotes.Any();
 
-        public string Chord => !_activeNotes.Any()
+        public string Chord => !ActiveNotes.Any()
             ? "No chord"
-            : new MusicTheory.Chord(_activeNotes.Select(n => MusicTheory.Note.Get(n.NoteNumber).NoteName).Distinct().ToArray())
+            : new MusicTheory.Chord(ActiveNotes.Select(n => MusicTheory.Note.Get(n.NoteNumber).NoteName).Distinct().ToArray())
                 .GetNames()
                 .OrderBy(n => n.Length)
                 .FirstOrDefault() ?? "Chord not recognized";

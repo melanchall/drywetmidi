@@ -160,8 +160,11 @@ public class RenderingTests
             Assert.Equal(toolTops, transportTops);
             var transportLefts = transportButtons
                 .Select(button => button.TranslatePoint(new Point(), window)!.Value.X).Distinct().OrderBy(x => x).ToArray();
-            Assert.Equal(2, transportLefts.Length);
-            Assert.Equal(height + 6, transportLefts[1] - transportLefts[0]);
+            Assert.Equal(4, transportLefts.Length);
+            var transportGaps = transportLefts.Skip(1).Zip(transportLefts, (right, left) => right - left).ToArray();
+            Assert.True(
+                transportGaps.All(gap => gap > height && Math.Abs(gap - transportGaps[0]) <= 1),
+                $"Transport buttons must be placed in a single row with equal gaps: {string.Join(", ", transportGaps)}.");
         }
         finally
         {
@@ -204,7 +207,7 @@ public class RenderingTests
             Assert.False(model.IsSelected);
             Assert.Equal(Color.Parse("#181818"), GetPixel(frame, x, y - 1));
             Assert.NotEqual(Color.Parse("#181818"), GetPixel(frame, x, y));
-            Assert.Equal(Color.Parse("#181818"), GetPixel(frame, x, y + (int)PianoRollCoordinates.RowHeight - 1));
+            Assert.Equal(GetNoteBorderColor(model), GetPixel(frame, x, y + (int)PianoRollCoordinates.RowHeight - 1));
         }
         finally
         {
@@ -241,7 +244,7 @@ public class RenderingTests
                 Assert.Equal(orangeColor, GetPixel(selectedFrame, x, y + offsetY));
             }
 
-            Assert.Equal(Color.Parse("#181818"), GetPixel(selectedFrame, x, y + (int)PianoRollCoordinates.RowHeight - 1));
+            Assert.Equal(GetNoteBorderColor(model), GetPixel(selectedFrame, x, y + (int)PianoRollCoordinates.RowHeight - 1));
         }
         finally
         {
@@ -270,22 +273,21 @@ public class RenderingTests
             var noteTop = note.TranslatePoint(new Point(20, 0), window)!.Value;
             var start = note.TranslatePoint(new Point(70, 10), window)!.Value;
             var end = start - new Vector(0, 20);
-            var borderColor = Color.Parse("#181818");
             var initialVelocity = model.Velocity;
 
-            Assert.True(borderColor == GetPixel(initialFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing before changing velocity.");
+            Assert.True(GetNoteBorderColor(model) == GetPixel(initialFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing before changing velocity.");
 
             window.MouseDown(start, MouseButton.Left, RawInputModifiers.Alt);
             window.MouseMove(end, RawInputModifiers.Alt | RawInputModifiers.LeftMouseButton);
             using var changingFrame = window.CaptureRenderedFrame()!;
 
             Assert.True(model.Velocity > initialVelocity, "Velocity is not changed by dragging.");
-            Assert.True(borderColor == GetPixel(changingFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing while changing velocity.");
+            Assert.True(GetNoteBorderColor(model) == GetPixel(changingFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing while changing velocity.");
 
             window.MouseUp(end, MouseButton.Left, RawInputModifiers.Alt);
             using var finalFrame = window.CaptureRenderedFrame()!;
 
-            Assert.True(borderColor == GetPixel(finalFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing after changing velocity.");
+            Assert.True(GetNoteBorderColor(model) == GetPixel(finalFrame, (int)noteTop.X, (int)noteTop.Y), "Note top border is missing after changing velocity.");
         }
         finally
         {
@@ -313,24 +315,24 @@ public class RenderingTests
             var start = note.TranslatePoint(new Point(50, 10), window)!.Value;
             var end = start - new Vector(0, model.Y * zoom);
             var top = end - new Vector(0, 10 * zoom);
-            Assert.Equal(Color.Parse("#181818"), GetPixel(initial!, (int)start.X, (int)(start.Y - 10 * zoom)));
+            Assert.Equal(GetNoteBorderColor(model), GetPixel(initial!, (int)start.X, (int)(start.Y - 10 * zoom)));
             window.MouseDown(start, MouseButton.Left);
             window.MouseMove(end, RawInputModifiers.LeftMouseButton);
             using var during = window.CaptureRenderedFrame()!;
-            AssertTopRowBorders(during, top, zoom);
+            AssertTopRowBorders(during, top, zoom, GetNoteBorderColor(model));
             window.MouseUp(end, MouseButton.Left);
             using var frame = window.CaptureRenderedFrame()!;
             Assert.Equal(0, model.Row);
             Assert.True(model.IsSelected);
-            AssertTopRowBorders(frame, top, zoom);
+            AssertTopRowBorders(frame, top, zoom, GetNoteBorderColor(model));
             window.MouseDown(end, MouseButton.Left);
             window.MouseMove(start, RawInputModifiers.LeftMouseButton);
             using var movedBack = window.CaptureRenderedFrame()!;
-            Assert.Equal(Color.Parse("#181818"), GetPixel(movedBack, (int)start.X, (int)(start.Y - 10 * zoom)));
+            Assert.Equal(GetNoteBorderColor(model), GetPixel(movedBack, (int)start.X, (int)(start.Y - 10 * zoom)));
             window.MouseUp(start, MouseButton.Left);
             Assert.Equal(2, model.Row);
             using var final = window.CaptureRenderedFrame()!;
-            Assert.Equal(Color.Parse("#181818"), GetPixel(final, (int)start.X, (int)(start.Y - 10 * zoom)));
+            Assert.Equal(GetNoteBorderColor(model), GetPixel(final, (int)start.X, (int)(start.Y - 10 * zoom)));
         }
         finally
         {
@@ -390,7 +392,7 @@ public class RenderingTests
         }
     }, CancellationToken.None);
 
-    private static void AssertTopRowBorders(WriteableBitmap bitmap, Point top, double zoom)
+    private static void AssertTopRowBorders(WriteableBitmap bitmap, Point top, double zoom, Color noteBorderColor)
     {
         var x = (int)top.X;
         var y = (int)top.Y;
@@ -398,7 +400,13 @@ public class RenderingTests
         Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y - 2));
         Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y - 1));
         Assert.NotEqual(Color.Parse("#181818"), GetPixel(bitmap, x, y));
-        Assert.Equal(Color.Parse("#181818"), GetPixel(bitmap, x, y + (int)(PianoRollCoordinates.RowHeight * zoom) - 1));
+        Assert.Equal(noteBorderColor, GetPixel(bitmap, x, y + (int)(PianoRollCoordinates.RowHeight * zoom) - 1));
+    }
+
+    private static Color GetNoteBorderColor(NoteViewModel note)
+    {
+        var baseColor = Color.Parse(note.IsSelected ? "#FF8208" : "#5295D0");
+        return PianoRollColors.GetBorderColor(VelocityToBrushConverter.GetColor(baseColor, note.Velocity));
     }
 
     private static Rect GetLabelBounds(WriteableBitmap bitmap, double centerY, double zoom = 1)
@@ -418,7 +426,7 @@ public class RenderingTests
             pixels.Max(p => p.Y) - pixels.Min(p => p.Y) + 1);
     }
 
-    private static Color GetPixel(WriteableBitmap bitmap, int x, int y)
+    internal static Color GetPixel(WriteableBitmap bitmap, int x, int y)
     {
         using var buffer = bitmap.Lock();
         var pixel = Marshal.ReadInt32(buffer.Address, y * buffer.RowBytes + x * 4);

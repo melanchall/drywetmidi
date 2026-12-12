@@ -42,7 +42,7 @@ namespace Melanchall.DryWetMidi.PianoRoll
                     "Drawing, deleting, moving, resizing and changing velocity of notes, generating and processing notes, " +
                     $"and all notes recorded during a single recording are undone as one step each. Up to {NotesEditHistory.MaxEditsCount} edits are kept."),
                 new PianoRollHelpSection("Snapping",
-                    "When Snap to grid is enabled, notes and playback region boundaries snap to the selected grid step. " +
+                    "When Snap to grid (the magnet button in the toolbar) is enabled, notes, recorded notes and playback region boundaries snap to the selected grid step. " +
                     $"Hold {shift} while moving or resizing notes to bypass snapping."),
                 new PianoRollHelpSection("Playhead",
                     "Click empty space in the piano roll to move the playhead there."),
