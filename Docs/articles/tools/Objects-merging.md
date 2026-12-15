@@ -4,13 +4,13 @@ uid: a_obj_merging
 
 # Objects merging
 
-To merge nearby objects into one, DryWetMIDI provides the [Merger](xref:Melanchall.DryWetMidi.Tools.Merger) class. Quick example of merging in action:
+To merge nearby objects into one, DryWetMIDI provides the [`Merger`](xref:Melanchall.DryWetMidi.Tools.Merger) class. Quick example of merging in action:
 
 ![Objects merging](images/Merger/MergeObjects/MergeObjects.png)
 
 You can try out objects merging in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_samples_piano_roll#merging-notes) sample app.
 
-Process of merging can be adjusted via [ObjectsMergingSettings](xref:Melanchall.DryWetMidi.Tools.ObjectsMergingSettings). By default two objects should have no gap between them to be merged. But you can specify any desired tolerance via settings:
+Process of merging can be adjusted via [`ObjectsMergingSettings`](xref:Melanchall.DryWetMidi.Tools.ObjectsMergingSettings). By default two objects should have no gap between them to be merged. But you can specify any desired tolerance via settings:
 
 ```csharp
 var newObjects = objects.MergeObjects(
@@ -25,7 +25,7 @@ Now objects will be merged if the distance between them is from `0` to `1` secon
 
 ![Objects merging tolerance](images/Merger/MergeObjects/MergeObjects-Tolerance.png)
 
-Of course merging is available not for objects collections only. You can also use [MergeObjects](xref:Melanchall.DryWetMidi.Tools.Merger.MergeObjects*) methods on [MidiFile](xref:Melanchall.DryWetMidi.Core.MidiFile) and [TrackChunk](xref:Melanchall.DryWetMidi.Core.TrackChunk):
+Of course merging is available not for objects collections only. You can also use [`MergeObjects`](xref:Melanchall.DryWetMidi.Tools.Merger.MergeObjects*) methods on [`MidiFile`](xref:Melanchall.DryWetMidi.Core.MidiFile) and [`TrackChunk`](xref:Melanchall.DryWetMidi.Core.TrackChunk):
 
 ```csharp
 midiFile.MergeObjects(
@@ -53,7 +53,7 @@ Now let's change the logic: chords can be merged only if there are notes in them
 
 ![Chords merging using custom logic](images/Merger/MergeObjects/MergeObjects-Chords-Custom.png)
 
-We need to derive from the [ObjectsMerger](xref:Melanchall.DryWetMidi.Tools.ObjectsMerger) class to implement these rules:
+We need to derive from the [`ObjectsMerger`](xref:Melanchall.DryWetMidi.Tools.ObjectsMerger) class to implement these rules:
 
 ```csharp
 private sealed class ChordsMerger : ObjectsMerger

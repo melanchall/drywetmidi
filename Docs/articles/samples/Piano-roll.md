@@ -62,7 +62,7 @@ Numbered elements are:
 11. **Piano keyboard**. Press a key to play its note on the selected output endpoint.
 12. **Piano roll** with notes. The selected note is orange.
 13. **Playhead**.
-14. **Zoom sliders**. You can also hold `Ctrl` and scroll the mouse wheel over the piano roll to zoom horizontally or over the keyboard to zoom vertically.
+14. **Zoom sliders**. You can also hold `Ctrl` (Windows/Linux) or `⌃ Control` (macOS) and scroll the mouse wheel over the piano roll to zoom horizontally or over the keyboard to zoom vertically.
 15. **MIDI functions status**. See [MIDI functions status](#midi-functions-status).
 16. **Last played MIDI event**.
 17. **Selected note info**: note name, time and length of the selected note.
@@ -84,27 +84,27 @@ Drag across empty space of the piano roll to draw a note in that row. Press `Esc
 
 ### Selecting notes
 
-Click a note to select it. `Ctrl`+click a note to add it to or remove it from the selection. `Ctrl`+drag across empty space to add the notes inside or touching the rectangle to the selection. Click empty space to clear the selection. Selected notes are orange:
+Click a note to select it. `Ctrl`+click (Windows/Linux) or `⌃ Control`+click (macOS) a note to add it to or remove it from the selection. `Ctrl`+drag (Windows/Linux) or `⌃ Control`+drag (macOS) across empty space to add the notes inside or touching the rectangle to the selection. Click empty space to clear the selection. Selected notes are orange:
 
 ![Rectangle selection](images/PianoRoll/RectangleSelection.png)
 
 ### Moving, resizing and deleting notes
 
-Drag a selected note to move all selected notes together. Drag a note's left or right edge to resize it; if the note is selected, all selected notes are resized together. Press `Delete` to remove the selected notes. Press `Esc` to cancel a move or resize.
+Drag a selected note to move all selected notes together. Drag a note's left or right edge to resize it; if the note is selected, all selected notes are resized together. Press `Delete` (Windows/Linux) or `fn+Delete (⌦)` (macOS) to remove the selected notes. Press `Esc` to cancel a move or resize.
 
 ### Changing velocity
 
-The color of an unselected note shows its velocity: the higher the velocity, the more saturated the color. Hold `Alt` and drag a note up or down to change its [velocity](xref:Melanchall.DryWetMidi.Interaction.Note.Velocity); a slider shows the new value. Press `Esc` to cancel the change:
+The color of an unselected note shows its velocity: the higher the velocity, the more saturated the color. Hold `Alt` (Windows/Linux) or `⌥ Option` (macOS) and drag a note up or down to change its [velocity](xref:Melanchall.DryWetMidi.Interaction.Note.Velocity); a slider shows the new value. Press `Esc` to cancel the change:
 
 ![Changing velocity](images/PianoRoll/VelocityEditing.png)
 
 ### Undo and redo
 
-Press `Ctrl+Z` (`⌘ Cmd+Z` on macOS) or click **Undo** to revert the last notes edit, and press `Ctrl+Y` (`⌘ Cmd+Shift+Z` on macOS) or click **Redo** to reapply it. Drawing, deleting, moving, resizing and changing velocity of notes, generating and processing notes, and all notes recorded during a single recording are undone as one step each.
+Press `Ctrl+Z` (Windows/Linux) or `⌘ Command+Z` (macOS) or click **Undo** to revert the last notes edit, and press `Ctrl+Y` (Windows/Linux) or `⌘ Command+⇧ Shift+Z` (macOS) or click **Redo** to reapply it. Drawing, deleting, moving, resizing and changing velocity of notes, generating and processing notes, and all notes recorded during a single recording are undone as one step each.
 
 ### Snapping
 
-When **Snap to grid** (the magnet button) is enabled, notes, recorded notes and playback region boundaries snap to the selected grid step. Hold `Shift` while moving or resizing notes to bypass snapping.
+When **Snap to grid** (the magnet button) is enabled, notes, recorded notes and playback region boundaries snap to the selected grid step. Hold `Shift` (Windows/Linux) or `⇧ Shift` (macOS) while moving or resizing notes to bypass snapping.
 
 ## Time and grid
 

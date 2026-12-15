@@ -118,7 +118,7 @@ To understand how this policy works let's take a look at the following events se
 
 where empty circle and filled one mean _Note On_ and _Note Off_ events correspondingly; cross means any other event. So we have two overlapped notes here (we assume all note events have the same note number and channel).
 
-If we set `NoteStartDetectionPolicy` to [NoteStartDetectionPolicy.FirstNoteOn](xref:Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.FirstNoteOn), notes will be constructed in the following way:
+If we set `NoteStartDetectionPolicy` to [`NoteStartDetectionPolicy.FirstNoteOn`](xref:Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.FirstNoteOn), notes will be constructed in the following way:
 
 ![NoteStartDetectionPolicy-FirstNoteOn](images/Getting-objects-NoteStartDetectionPolicy-FirstNoteOn.png)
 
