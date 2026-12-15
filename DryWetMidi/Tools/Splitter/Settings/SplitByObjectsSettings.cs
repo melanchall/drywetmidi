@@ -23,7 +23,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// <summary>
         /// Gets or sets a predicate to determine whether an object should be copied
         /// to each new file or not. The default value is <c>null</c> which means no
-        /// one object will be copied to each file.
+        /// object will be copied to each file.
         /// </summary>
         public Predicate<ITimedObject>? WriteToAllFilesPredicate { get; set; }
 

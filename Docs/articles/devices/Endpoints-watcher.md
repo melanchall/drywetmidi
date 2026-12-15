@@ -30,7 +30,7 @@ namespace DwmExamples
             Console.WriteLine("Adding device...");
             var virtualDevice = VirtualDevice.Create("MyDevice");
 
-            Thread.Sleep(500); // to get system time to see new device
+            Thread.Sleep(500); // to give the system time to see the new device
 
             Console.WriteLine("Removing device...");
             virtualDevice.Dispose();
@@ -78,7 +78,7 @@ namespace DwmExamples
             EndpointsWatcher.Instance.EndpointRemoved += OnEndpointRemoved;
 
             var virtualDevice = VirtualDevice.Create("MyDevice");
-            Thread.Sleep(500); // to get system time to see new device
+            Thread.Sleep(500); // to give the system time to see the new device
 
             Console.WriteLine("Removing endpoint...");
             virtualDevice.Dispose();
@@ -123,7 +123,7 @@ namespace DwmExamples
             EndpointsWatcher.Instance.EndpointRemoved += OnEndpointRemoved;
 
             var virtualDevice = VirtualDevice.Create("MyDevice");
-            Thread.Sleep(500); // to get system time to see new device
+            Thread.Sleep(500); // to give the system time to see the new device
 
             _endpointsNames = InputEndpoint.GetAll()
                 .OfType<MidiEndpoint>()

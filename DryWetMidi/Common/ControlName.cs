@@ -301,27 +301,27 @@
         SoundController5 = 0x4A,
 
         /// <summary>
-        /// Sound Controller 6 (default: Decay Time - see MMA RP-021).
+        /// Sound Controller 6 (default: Decay Time – see MMA RP-021).
         /// </summary>
         SoundController6 = 0x4B,
 
         /// <summary>
-        /// Sound Controller 7 (default: Vibrato Rate - see MMA RP-021).
+        /// Sound Controller 7 (default: Vibrato Rate – see MMA RP-021).
         /// </summary>
         SoundController7 = 0x4C,
 
         /// <summary>
-        /// Sound Controller 8 (default: Vibrato Depth - see MMA RP-021).
+        /// Sound Controller 8 (default: Vibrato Depth – see MMA RP-021).
         /// </summary>
         SoundController8 = 0x4D,
 
         /// <summary>
-        /// Sound Controller 9 (default: Vibrato Delay - see MMA RP-021).
+        /// Sound Controller 9 (default: Vibrato Delay – see MMA RP-021).
         /// </summary>
         SoundController9 = 0x4E,
 
         /// <summary>
-        /// Sound Controller 10 (default undefined - see MMA RP-021).
+        /// Sound Controller 10 (default undefined – see MMA RP-021).
         /// </summary>
         SoundController10 = 0x4F,
 
@@ -356,7 +356,7 @@
         HighResolutionVelocityPrefix = 0x58,
 
         /// <summary>
-        /// Effects 1 Depth (default: Reverb Send Level - see MMA RP-023; formerly External Effects Depth).
+        /// Effects 1 Depth (default: Reverb Send Level – see MMA RP-023; formerly External Effects Depth).
         /// </summary>
         Effects1Depth = 0x5B,
 
@@ -366,7 +366,7 @@
         Effects2Depth = 0x5C,
 
         /// <summary>
-        /// Effects 3 Depth (default: Chorus Send Level - see MMA RP-023; formerly Chorus Depth).
+        /// Effects 3 Depth (default: Chorus Send Level – see MMA RP-023; formerly Chorus Depth).
         /// </summary>
         Effects3Depth = 0x5D,
 
@@ -391,22 +391,22 @@
         DataDecrement = 0x61,
 
         /// <summary>
-        /// Non-Registered Parameter Number (NRPN) - LSB.
+        /// Non-Registered Parameter Number (NRPN) – LSB.
         /// </summary>
         NonRegisteredParameterNumberLsb = 0x62,
 
         /// <summary>
-        /// Non-Registered Parameter Number (NRPN) - MSB.
+        /// Non-Registered Parameter Number (NRPN) – MSB.
         /// </summary>
         NonRegisteredParameterNumberMsb = 0x63,
 
         /// <summary>
-        /// Registered Parameter Number (RPN) - LSB.
+        /// Registered Parameter Number (RPN) – LSB.
         /// </summary>
         RegisteredParameterNumberLsb = 0x64,
 
         /// <summary>
-        /// Registered Parameter Number (RPN) - MSB.
+        /// Registered Parameter Number (RPN) – MSB.
         /// </summary>
         RegisteredParameterNumberMsb = 0x65,
 

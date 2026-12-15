@@ -80,7 +80,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// the <paramref name="rootNote"/> by the <paramref name="intervals"/>.
         /// </remarks>
         /// <exception cref="ArgumentNullException"><paramref name="intervals"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">The number of result chord's note is out of valid range.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">The number of a result chord's note is out of valid range.</exception>
         public PatternBuilder Chord(
             IEnumerable<Interval> intervals,
             MusicTheory.Note? rootNote = null,

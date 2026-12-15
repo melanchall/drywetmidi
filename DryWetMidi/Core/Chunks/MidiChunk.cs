@@ -50,12 +50,9 @@ namespace Melanchall.DryWetMidi.Core
         /// <summary>
         /// Initializes a new instance of the <see cref="MidiChunk"/> with the specified ID.
         /// </summary>
-        /// <param name="id">The type of the chunk.</param>
-        /// <exception cref="ArgumentNullException">
-        /// <paramref name="id"/> is <c>null</c>.
-        /// </exception>
+        /// <param name="id">The ID of the chunk which specifies its type.</param>
         /// <exception cref="ArgumentException">
-        /// <paramref name="id"/> is empty, or consists only of white-space characters; or
+        /// <paramref name="id"/> is <c>null</c>, empty, or consists only of white-space characters; or
         /// length of <paramref name="id"/> doesn't equal 4.
         /// </exception>
         protected MidiChunk(string id)

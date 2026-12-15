@@ -268,9 +268,9 @@ namespace Melanchall.DryWetMidi.Multimedia
         }
 
         /// <summary>
-        /// Retrieves all input MIDI endpoints presented in the system.
+        /// Retrieves all input MIDI endpoints present in the system.
         /// </summary>
-        /// <returns>All input MIDI endpoints presented in the system.</returns>
+        /// <returns>All input MIDI endpoints present in the system.</returns>
         /// <exception cref="FeatureNotAvailableException">The current operating system is not supported.</exception>
         /// <exception cref="NativeApiException">An error occurred.</exception>
         public static ICollection<InputEndpoint> GetAll()
@@ -295,7 +295,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         }
 
         /// <summary>
-        /// Retrieves a first input MIDI endpoint with the specified name.
+        /// Retrieves the first input MIDI endpoint with the specified name.
         /// </summary>
         /// <param name="name">The name of an input MIDI endpoint to retrieve.</param>
         /// <returns>Input MIDI endpoint with the specified name.</returns>
@@ -306,7 +306,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// <description><paramref name="name"/> is <c>null</c> or contains white-spaces only.</description>
         /// </item>
         /// <item>
-        /// <description><paramref name="name"/> specifies an input MIDI endpoint which is not presented in the system.</description>
+        /// <description><paramref name="name"/> specifies an input MIDI endpoint which is not present in the system.</description>
         /// </item>
         /// </list>
         /// </exception>

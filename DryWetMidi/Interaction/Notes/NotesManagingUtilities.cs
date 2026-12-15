@@ -878,7 +878,7 @@ namespace Melanchall.DryWetMidi.Interaction
         }
 
         /// <summary>
-        /// Removes all notes from the collection of <see cref="EventsCollection"/>.
+        /// Removes all notes from the collection of <see cref="TrackChunk"/>.
         /// More info in the <see href="xref:a_removing_objects#removenotes">Removing objects: RemoveNotes</see> article.
         /// </summary>
         /// <param name="trackChunks">Collection of <see cref="TrackChunk"/> to search for notes to remove.</param>

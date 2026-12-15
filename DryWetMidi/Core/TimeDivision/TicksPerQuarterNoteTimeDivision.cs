@@ -47,7 +47,7 @@ namespace Melanchall.DryWetMidi.Core
         #region Properties
 
         /// <summary>
-        /// Gets or sets number of ticks which make up a quarter-note.
+        /// Gets number of ticks which make up a quarter-note.
         /// </summary>
         public short TicksPerQuarterNote { get; } = DefaultTicksPerQuarterNote;
 

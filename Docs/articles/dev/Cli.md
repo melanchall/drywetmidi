@@ -6,13 +6,13 @@ uid: a_develop_cli
 
 **DryWetMIDI CLI** is a command-line tool (the command is `drywetmidi`) built on top of the DryWetMIDI library. It's used to check MIDI-related things on your system. You may be kindly asked to run it to help investigate issues with the library.
 
-Following commands are available:
+The following commands are available:
 
 * **[check-api](Cli-check-api.md)** – executes basic checks of DryWetMIDI library functions taking special care about platform-specific features (see [Multimedia API](xref:a_develop_supported_os#multimedia-api));
 * **[send](#send)** – sends note and other events to an output MIDI endpoint;
 * **[receive](#receive)** – listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data.
 
-The tool is available for following operating systems and CPU architectures:
+The tool is available for the following operating systems and CPU architectures:
 
 * Windows: `x64`, `arm64`;
 * macOS: `x64` (Intel), `arm64` (Apple Silicon);

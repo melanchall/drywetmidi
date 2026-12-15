@@ -47,6 +47,8 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="componentValue">Value of <paramref name="component"/>.</param>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="component"/> specified an
         /// invalid value.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="componentValue"/> is greater than
+        /// the maximum valid value for the <paramref name="component"/>.</exception>
         public MidiTimeCodeEvent(MidiTimeCodeComponent component, FourBitNumber componentValue)
             : this()
         {

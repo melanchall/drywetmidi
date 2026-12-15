@@ -28,7 +28,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within track chunks should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="stream"/>
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within track chunks
         /// of the <paramref name="midiFile"/> will be written to the stream. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
@@ -92,9 +92,9 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within track chunks should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the file
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within track chunks
-        /// of the <paramref name="midiFile"/> will be written to the stream. If you specify <see cref="ObjectType.Note"/>,
+        /// of the <paramref name="midiFile"/> will be written to the file. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
         /// events and notes will be written. Please see <see href="xref:a_getting_objects#getobjects">Getting objects: GetObjects</see>
         /// article to learn more.
@@ -134,7 +134,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within track chunks should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="stream"/>
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within track chunks
         /// of the <paramref name="midiChunks"/> will be written to the stream. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
@@ -199,9 +199,9 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within track chunks should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the file
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within track chunks
-        /// of the <paramref name="midiChunks"/> will be written to the stream. If you specify <see cref="ObjectType.Note"/>,
+        /// of the <paramref name="midiChunks"/> will be written to the file. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
         /// events and notes will be written. Please see <see href="xref:a_getting_objects#getobjects">Getting objects: GetObjects</see>
         /// article to learn more.
@@ -251,7 +251,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within a track chunk should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="stream"/>
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within <paramref name="midiChunk"/>
         /// will be written to the stream if it's a track chunk. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
@@ -311,9 +311,9 @@ namespace Melanchall.DryWetMidi.Tools
         /// <param name="objectDetectionSettings">Settings according to which objects within a track chunk should be
         /// detected and built.</param>
         /// <remarks>
-        /// <paramref name="objectType"/> defines what kind of objects to put to the <paramref name="objectType"/>
+        /// <paramref name="objectType"/> defines what kind of objects to put to the file
         /// as CSV. For example, if you specify <see cref="ObjectType.TimedEvent"/>, all events within <paramref name="midiChunk"/>
-        /// will be written to the stream if it's a track chunk. If you specify <see cref="ObjectType.Note"/>,
+        /// will be written to the file if it's a track chunk. If you specify <see cref="ObjectType.Note"/>,
         /// only notes will be written. If you specify <see cref="ObjectType.Note"/> | <see cref="ObjectType.TimedEvent"/>,
         /// events and notes will be written. Please see <see href="xref:a_getting_objects#getobjects">Getting objects: GetObjects</see>
         /// article to learn more.

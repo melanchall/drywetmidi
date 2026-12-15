@@ -25,6 +25,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Initializes a new instance of the <see cref="MidiTimeSpan"/> with the specified
         /// time span.
         /// </summary>
+        /// <param name="timeSpan">Number of ticks representing the time span.</param>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="timeSpan"/> is negative.</exception>
         public MidiTimeSpan(long timeSpan)
         {

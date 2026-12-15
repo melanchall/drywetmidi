@@ -44,7 +44,7 @@ The tool will guide you through the testing process. You just need to follow the
 
 At the end of the testing process, the tool will generate a report file named **DryWetMidiCheckApiReport.txt** in the current folder (the folder where you've run the command). The file will be opened automatically after the testing process is finished (or you can open it manually). You can send the content of this file to the DryWetMIDI developer to help investigate issues with the library.
 
-The command has following options:
+The command has the following options:
 
 * `--non-interactive` – run without any user interaction: don't ask for input, don't open the report file and don't wait for a key press at the end;
 * `--fail-on-task-failure` – exit with a non-zero code if any of the checks failed.

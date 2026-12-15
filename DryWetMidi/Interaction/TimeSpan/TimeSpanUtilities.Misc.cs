@@ -86,7 +86,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// the specified type of time span. A return value indicates whether the conversion succeeded.
         /// </summary>
         /// <param name="input">A string containing a time span to convert.</param>
-        /// <param name="timeSpanType">the type of time span to convert <paramref name="input"/> to.</param>
+        /// <param name="timeSpanType">The type of time span to convert <paramref name="input"/> to.</param>
         /// <param name="timeSpan">When this method returns, contains the <see cref="ITimeSpan"/>
         /// equivalent of the time span contained in <paramref name="input"/>, if the conversion succeeded, or
         /// <c>null</c> if the conversion failed. The conversion fails if the <paramref name="input"/> is <c>null</c> or

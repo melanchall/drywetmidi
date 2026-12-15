@@ -4,7 +4,7 @@ uid: a_obj_merging
 
 # Objects merging
 
-To merge nearby objects into one DryWetMIDI provides the [Merger](xref:Melanchall.DryWetMidi.Tools.Merger) class. Quick example of merging in action:
+To merge nearby objects into one, DryWetMIDI provides the [Merger](xref:Melanchall.DryWetMidi.Tools.Merger) class. Quick example of merging in action:
 
 ![Objects merging](images/Merger/MergeObjects/MergeObjects.png)
 
@@ -25,7 +25,7 @@ Now objects will be merged if the distance between them is from `0` to `1` secon
 
 ![Objects merging tolerance](images/Merger/MergeObjects/MergeObjects-Tolerance.png)
 
-Of course merging is available not for objects collections only. You can use also [MergeObjects](xref:Melanchall.DryWetMidi.Tools.Merger.MergeObjects*) methods on [MidiFile](xref:Melanchall.DryWetMidi.Core.MidiFile) and [TrackChunk](xref:Melanchall.DryWetMidi.Core.TrackChunk):
+Of course merging is available not for objects collections only. You can also use [MergeObjects](xref:Melanchall.DryWetMidi.Tools.Merger.MergeObjects*) methods on [MidiFile](xref:Melanchall.DryWetMidi.Core.MidiFile) and [TrackChunk](xref:Melanchall.DryWetMidi.Core.TrackChunk):
 
 ```csharp
 midiFile.MergeObjects(

@@ -243,7 +243,7 @@ namespace Melanchall.DryWetMidi.Composing
         #region Methods
 
         /// <summary>
-        /// Build an instance of the <see cref="Composing.Pattern"/> holding all actions
+        /// Builds an instance of the <see cref="Composing.Pattern"/> holding all actions
         /// defined via builder.
         /// </summary>
         /// <returns>An instance of the <see cref="Composing.Pattern"/> that holds all actions

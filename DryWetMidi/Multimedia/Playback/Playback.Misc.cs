@@ -270,7 +270,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// </code>
         /// <para>
         /// We want to have BPM of <c>240</c> here so we just divide it by original BPM value. If
-        /// original BPM was <c>120</c>, we'll get <c>2</c> which is exactly what we want - double the speed.
+        /// original BPM was <c>120</c>, we'll get <c>2</c> which is exactly what we want – double the speed.
         /// If original value is <c>480</c>, we'll get <c>0.5</c> which means speed will be slowed down
         /// by two times.
         /// </para>
@@ -552,6 +552,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// <summary>
         /// Sets playback position to the time of first snap point holding the specified data.
         /// </summary>
+        /// <typeparam name="TData">The type of snap point data.</typeparam>
         /// <param name="data">Data of a snap point to move to.</param>
         /// <returns><c>true</c> if playback position successfully changed to the time of first snap point
         /// with the specified data; otherwise, <c>false</c>.</returns>
@@ -612,6 +613,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// Sets playback position to the time of previous snap point (relative to the current
         /// time of playback) holding the specified data.
         /// </summary>
+        /// <typeparam name="TData">The type of snap point data.</typeparam>
         /// <param name="data">Data of a snap point to move to.</param>
         /// <returns><c>true</c> if playback position successfully changed to the time of a previous snap point
         /// with the specified data; otherwise, <c>false</c>.</returns>
@@ -672,6 +674,8 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// Sets playback position to the time of next snap point (relative to the current
         /// time of playback) holding the specified data.
         /// </summary>
+        /// <typeparam name="TData">The type of snap point data.</typeparam>
+        /// <param name="data">Data of a snap point to move to.</param>
         /// <returns><c>true</c> if playback position successfully changed to the time of a next snap point
         /// with the specified data; otherwise, <c>false</c>.</returns>
         /// <exception cref="ObjectDisposedException">The current <see cref="Playback"/> is disposed.</exception>

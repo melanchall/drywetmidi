@@ -72,7 +72,7 @@ public sealed class ImageEvent : MetaEvent
 }
 ```
 
-Now we implement methods mentioned above. Start from the `ReadContent`:
+Now we implement methods mentioned above. Start with the `ReadContent`:
 
 ```csharp
 protected override void ReadContent(MidiReader reader, ReadingSettings settings, int size)
@@ -132,9 +132,7 @@ protected override MidiEvent CloneEvent()
 
 ## Asynchronous content methods
 
-The asynchronous content overrides are mandatory, just like the synchronous ones.
-Add `using System.Threading;` and `using System.Threading.Tasks;` for the
-following examples. Implement awaited stream I/O for `ImageEvent` as follows:
+The asynchronous content overrides are mandatory, just like the synchronous ones. Add `using System.Threading;` and `using System.Threading.Tasks;` for the following examples. Implement awaited stream I/O for `ImageEvent` as follows:
 
 ```csharp
 protected override async Task ReadContentAsync(
@@ -177,27 +175,13 @@ protected override async Task WriteContentAsync(
 }
 ```
 
-[`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and
-[`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*),
-and asynchronous event operations on
-[`MidiTokensReader`](xref:Melanchall.DryWetMidi.Core.MidiTokensReader) and
-[`MidiTokensWriter`](xref:Melanchall.DryWetMidi.Core.MidiTokensWriter), use these
-overrides. The byte array above is needed by `ImageConverter`; other
-custom events can read and write individual fields directly.
+[`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and [`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*), and asynchronous event operations on [`MidiTokensReader`](xref:Melanchall.DryWetMidi.Core.MidiTokensReader) and [`MidiTokensWriter`](xref:Melanchall.DryWetMidi.Core.MidiTokensWriter), use these overrides. The byte array above is needed by `ImageConverter`; other custom events can read and write individual fields directly.
 
-Read and write only the content, not the status bytes or length prefix. `size`
-is the declared content length; unread trailing bytes are skipped by the event
-reader. Do not read beyond it, and ensure `GetContentSize` matches the number of
-bytes written. Do not dispose the supplied reader or writer. Pass the token to
-each asynchronous I/O operation and await operations sequentially.
-`GetContentSize`, cloning and image conversion remain synchronous CPU work.
-Cancellation is cooperative and cannot interrupt image conversion; cancellation
-or failure can leave input consumed or output partially written.
+Read and write only the content, not the status bytes or length prefix. `size` is the declared content length; unread trailing bytes are skipped by the event reader. Do not read beyond it, and ensure `GetContentSize` matches the number of bytes written. Do not dispose the supplied reader or writer. Pass the token to each asynchronous I/O operation and await operations sequentially. `GetContentSize`, cloning and image conversion remain synchronous CPU work. Cancellation is cooperative and cannot interrupt image conversion; cancellation or failure can leave input consumed or output partially written.
 
 ### Synchronous-only implementations
 
-There is no automatic fallback to `ReadContent` or `WriteContent`. An event
-that deliberately supports only synchronous I/O must explicitly reject async use:
+There is no automatic fallback to `ReadContent` or `WriteContent`. An event that deliberately supports only synchronous I/O must explicitly reject async use:
 
 ```csharp
 protected override Task ReadContentAsync(
@@ -218,13 +202,11 @@ protected override Task WriteContentAsync(
 }
 ```
 
-Synchronous operations still call the synchronous overrides. Async operations
-fail with `NotSupportedException` when they reach this event.
+Synchronous operations still call the synchronous overrides. Async operations fail with `NotSupportedException` when they reach this event.
 
 ### Fast synchronous implementations
 
-For genuinely memory-only work, an override can perform synchronous work and
-return `Task.CompletedTask`:
+For genuinely memory-only work, an override can perform synchronous work and return `Task.CompletedTask`:
 
 ```csharp
 protected override Task ReadContentAsync(
@@ -251,12 +233,7 @@ protected override Task WriteContentAsync(
 }
 ```
 
-This is not asynchronous stream I/O. Use it only when the synchronous methods
-cannot block on the supplied reader or writer. Ordinary reader/writer buffering
-does not guarantee this: it can refill or flush synchronously. Delegating to
-synchronous methods can also fail on async-only streams. For an empty event,
-check cancellation and return `Task.CompletedTask` without I/O; validate that
-the expected content is empty and return zero from `GetContentSize`.
+This is not asynchronous stream I/O. Use it only when the synchronous methods cannot block on the supplied reader or writer. Ordinary reader/writer buffering does not guarantee this: it can refill or flush synchronously. Delegating to synchronous methods can also fail on async-only streams. For an empty event, check cancellation and return `Task.CompletedTask` without I/O; validate that the expected content is empty and return zero from `GetContentSize`.
 
 ## Registering and using the event
 

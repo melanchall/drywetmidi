@@ -5,7 +5,7 @@ namespace Melanchall.DryWetMidi.Tools
 {
     /// <summary>
     /// Holds the new time that will be set to an object being processed and the action
-    /// indicating whether quantization should be cancelled or not.
+    /// indicating whether the object should be skipped or not.
     /// </summary>
     public sealed class TimeProcessingInstruction
     {
@@ -46,7 +46,7 @@ namespace Melanchall.DryWetMidi.Tools
         #region Properties
 
         /// <summary>
-        /// Gets an action indicating whether processing should be cancelled or not.
+        /// Gets an action indicating whether an object being processed should be skipped or not.
         /// </summary>
         public TimeProcessingAction Action { get; }
 

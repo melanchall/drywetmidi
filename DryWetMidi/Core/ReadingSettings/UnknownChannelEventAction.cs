@@ -49,7 +49,7 @@ namespace Melanchall.DryWetMidi.Core
         /// </summary>
         /// <param name="dataBytesToSkipCount">The number of data bytes the reading engine should skip.
         /// Data bytes are event bytes without the status byte.</param>
-        /// <returns>an instance of the <see cref="UnknownChannelEventAction"/> to skip data bytes of
+        /// <returns>An instance of the <see cref="UnknownChannelEventAction"/> to skip data bytes of
         /// unknown channel event.</returns>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="dataBytesToSkipCount"/> is negative.</exception>
         public static UnknownChannelEventAction SkipData(int dataBytesToSkipCount)

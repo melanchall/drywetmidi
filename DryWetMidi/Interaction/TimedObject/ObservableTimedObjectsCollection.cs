@@ -172,6 +172,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// the <see cref="CollectionChanged"/> event will be fired when you're done with
         /// the <see cref="ChangeCollection(Action)"/> method.</remarks>
         /// <param name="objects">Objects to remove from the collection.</param>
+        /// <returns><c>true</c> if one or more objects were removed; otherwise, <c>false</c>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="objects"/> is <c>null</c>.</exception>
         public bool Remove(IEnumerable<ITimedObject> objects)
         {
@@ -197,6 +198,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// the <see cref="CollectionChanged"/> event will be fired when you're done with
         /// the <see cref="ChangeCollection(Action)"/> method.</remarks>
         /// <param name="objects">Objects to remove from the collection.</param>
+        /// <returns><c>true</c> if one or more objects were removed; otherwise, <c>false</c>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="objects"/> is <c>null</c>.</exception>
         public bool Remove(params ITimedObject[] objects)
         {

@@ -16,6 +16,8 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// </summary>
         /// <param name="inputEndpoint">Input MIDI endpoint to connect to <paramref name="outputEndpoints"/>.</param>
         /// <param name="outputEndpoints">Output MIDI endpoints to connect <paramref name="inputEndpoint"/> to.</param>
+        /// <returns>An instance of the <see cref="EndpointsConnector"/> that connects <paramref name="inputEndpoint"/>
+        /// to <paramref name="outputEndpoints"/>.</returns>
         /// <exception cref="ArgumentNullException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">

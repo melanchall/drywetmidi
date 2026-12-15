@@ -134,8 +134,8 @@ namespace Melanchall.DryWetMidi.Core
         /// Header chunk with appropriate information will be written to a file automatically on
         /// <see cref="MidiFile.Write(string, bool, MidiFileFormat, WritingSettings)"/>.
         /// </remarks>
-        /// <param name="index">The zero-based index at which the chunk should be inserted.</param>
-        /// <param name="chunks">The chunk to insert.</param>
+        /// <param name="index">The zero-based index at which the chunks should be inserted.</param>
+        /// <param name="chunks">The chunks to insert.</param>
         /// <exception cref="ArgumentNullException"><paramref name="chunks"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">
         /// <para>One of the following errors occurred:</para>

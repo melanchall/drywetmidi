@@ -199,7 +199,7 @@ namespace Melanchall.DryWetMidi.MusicTheory
         /// Converts the string representation of a musical octave to its <see cref="Octave"/> equivalent.
         /// </summary>
         /// <param name="input">A string containing an octave to convert.</param>
-        /// <returns>A <see cref="Octave"/> equivalent to the musical note contained in <paramref name="input"/>.</returns>
+        /// <returns>An <see cref="Octave"/> equivalent to the musical octave contained in <paramref name="input"/>.</returns>
         /// <exception cref="ArgumentException"><paramref name="input"/> is empty or contains white-spaces only.</exception>
         /// <exception cref="FormatException"><paramref name="input"/> has invalid format.</exception>
         public static Octave Parse(ReadOnlySpan<char> input)

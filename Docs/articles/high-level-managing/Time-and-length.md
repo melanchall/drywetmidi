@@ -20,7 +20,7 @@ var metricTime = note.TimeAs<MetricTimeSpan>(tempoMap);
 var metricLength = note.LengthAs<MetricTimeSpan>(tempoMap);
 ```
 
-Or you can find all notes of a MIDI file that start at [10 bars and 4 beats](#bars-beats-and-ticks):
+Or you can find all notes of a MIDI file that sound at [10 bars and 4 beats](#bars-beats-and-ticks):
 
 ```csharp
 var tempoMap = midiFile.GetTempoMap();
@@ -35,7 +35,7 @@ Or you can get all notes of a MIDI file that end exactly at [30 seconds](#metric
 var tempoMap = midiFile.GetTempoMap();
 var notesAt30sec = midiFile
     .GetNotes()
-    .EndAtTime(new MetricTimeSpan(0, 0, 30), tempoMap);
+    .Where(n => n.EndTimeAs<MetricTimeSpan>(tempoMap) == new MetricTimeSpan(0, 0, 30));
 ```
 
 `TimeAs` (and `EndTimeAs`) and `LengthAs` methods have non-generic versions where the desired type of result should be passed as an argument of type [`TimeSpanType`](xref:Melanchall.DryWetMidi.Interaction.TimeSpanType).
@@ -105,7 +105,7 @@ MusicalTimeSpan musicalLengthFromMetric = LengthConverter.ConvertTo<MusicalTimeS
     metricTime,
     tempoMap);
 
-// Convert musical length back to ticks
+// Convert metric length back to ticks
 
 long ticksFromMetricLength = LengthConverter.ConvertFrom(
     metricLength,
@@ -157,7 +157,7 @@ DryWetMIDI provides several representations of time spans.
 The following strings can be parsed to `MetricTimeSpan`:
 
 * `Hours : Minutes : Seconds : Milliseconds`  
-* `HoursGroup : Minutes : Seconds`  
+* `Hours : Minutes : Seconds`  
 * `Minutes : Seconds`  
 * `Hours h Minutes m Seconds s Milliseconds ms`  
 * `Hours h Minutes m Seconds s`  
@@ -168,7 +168,7 @@ The following strings can be parsed to `MetricTimeSpan`:
 * `Hours h Seconds s`  
 * `Hours h Milliseconds ms`  
 * `Minutes m Seconds s`  
-* `Hours h Milliseconds ms`  
+* `Minutes m Milliseconds ms`  
 * `Seconds s Milliseconds ms`  
 * `Hours h`  
 * `Minutes m`  

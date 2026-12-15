@@ -20,7 +20,7 @@ var middleC = Octave.Middle.C;
 
 ## Parsing
 
-Following strings can be parsed to `Octave`:
+The following strings can be parsed to `Octave`:
 
 `OctaveNumber`
 

@@ -27,7 +27,7 @@ Also see the [Interval](Interval.md) article for additional examples.
 
 ## Parsing
 
-Following strings can be parsed to `Note`:
+The following strings can be parsed to `Note`:
 
 `NoteName Accidental Accidental ... Accidental OctaveNumber`
 

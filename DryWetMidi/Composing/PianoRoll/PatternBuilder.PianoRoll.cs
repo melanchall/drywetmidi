@@ -33,9 +33,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// <param name="pianoRoll">String that represents notes data as a piano roll.</param>
         /// <param name="settings">Settings according to which a piano roll should be handled.</param>
         /// <returns>The current <see cref="PatternBuilder"/>.</returns>
-        /// <exception cref="ArgumentException"><paramref name="pianoRoll"/> is <c>null</c>, a zero-length string,
-        /// contains only white space, or contains one or more invalid characters as defined by
-        /// <see cref="Path.InvalidPathChars"/>.</exception>
+        /// <exception cref="ArgumentException"><paramref name="pianoRoll"/> is <c>null</c> or a zero-length string.</exception>
         /// <exception cref="InvalidOperationException">
         /// One of the following errors occurred:
         /// <list type="bullet">

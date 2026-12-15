@@ -6,12 +6,12 @@
     /// </summary>
     /// <remarks>
     /// <para>
-    /// If <see cref="File"/> format specified, a system exclusive  bytes layout is
+    /// If <see cref="File"/> format specified, a system exclusive bytes layout is
     /// <c>F0 &lt;length&gt; &lt;bytes to be transmitted after F0&gt;</c>, and <c>0xFF</c>
     /// status byte means a meta event.
     /// </para>
     /// <para>
-    /// If <see cref="Device"/> format specified, a system exclusive  bytes layout is
+    /// If <see cref="Device"/> format specified, a system exclusive bytes layout is
     /// <c>F0 &lt;bytes to be transmitted after F0&gt;</c>, and <c>0xFF</c>
     /// status byte means Reset system real-time event.
     /// </para>

@@ -4,7 +4,7 @@ uid: a_support
 
 # Support
 
-Here you'll find information about how to create good issues on the DryWetMIDI so I (author of the library) can help you with your problem. The main rule – provide as many details as possible. I'm developing the library in my spare time and don't ask money for it. Please respect my time.
+Here you'll find information about how to create good issues on the DryWetMIDI so I (author of the library) can help you with your problem. The main rule – provide as many details as possible. I'm developing the library in my spare time and don't ask for money for it. Please respect my time.
 
 > [!WARNING]
 > If you make no effort to get your issue clear, I will make no effort to help you.

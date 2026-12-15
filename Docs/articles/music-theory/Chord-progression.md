@@ -16,13 +16,13 @@ var chords = chordProgression.Chords;
 
 ## Parsing
 
-Following strings can be parsed to `ChordProgression`:
+The following strings can be parsed to `ChordProgression`:
 
 `DegreeNumber ChordCharacteristic - DegreeNumber ChordCharacteristic - ... - DegreeNumber ChordCharacteristic`
 
 where
 
-* **DegreeNumber** is a scale degree as a roman number, for example, `I` or `IV`.
+* **DegreeNumber** is a scale degree as a Roman numeral, for example, `I` or `IV`.
 * **ChordCharacteristic** is a combination of chord quality, altered and added tones and so on. See the [Parsing](Chord.md#parsing) section of the [Chord](Chord.md) article to learn more.
 
 Examples of valid chord progression strings:

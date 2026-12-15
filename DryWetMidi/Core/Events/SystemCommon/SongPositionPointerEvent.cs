@@ -32,7 +32,7 @@ namespace Melanchall.DryWetMidi.Core
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SongPositionPointerEvent"/> with the specified
-        /// MSB and LSB parts of the pointer value.
+        /// pointer value.
         /// </summary>
         /// <param name="pointerValue">The value of a song position pointer.</param>
         public SongPositionPointerEvent(ushort pointerValue)

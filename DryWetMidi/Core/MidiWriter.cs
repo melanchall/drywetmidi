@@ -48,8 +48,6 @@ namespace Melanchall.DryWetMidi.Core
         /// </item>
         /// </list>
         /// </exception>
-        /// <exception cref="ArgumentException"><paramref name="stream"/> does not support writing,
-        /// or is already closed.</exception>
         public MidiWriter(Stream stream, WriterSettings settings)
         {
             ThrowIfArgument.IsNull(nameof(stream), stream);

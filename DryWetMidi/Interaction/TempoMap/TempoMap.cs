@@ -144,7 +144,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <summary>
         /// Returns time signature at the specified time.
         /// </summary>
-        /// <param name="time">Time signature to get tempo at.</param>
+        /// <param name="time">Time to get time signature at.</param>
         /// <returns>Time signature at the time of <paramref name="time"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="time"/> is <c>null</c>.</exception>
         public TimeSignature GetTimeSignatureAtTime(ITimeSpan time)

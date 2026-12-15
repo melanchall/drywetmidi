@@ -113,7 +113,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// </summary>
         /// <remarks>
         /// The current time of a playback will be converted to this time type only if the playback
-        /// was added in the watcher via <see cref="AddPlayback(Playback)"/> method. If
+        /// was added to the watcher via <see cref="AddPlayback(Playback)"/> method. If
         /// <see cref="AddPlayback(Playback, TimeSpanType)"/> method was used, its second parameter
         /// overrides the global type defined by the <see cref="TimeType"/> property.
         /// </remarks>

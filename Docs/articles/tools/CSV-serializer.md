@@ -35,19 +35,9 @@ See detailed description of the format in the next section.
 
 ## Asynchronous CSV I/O
 
-[`CsvSerializer.SerializeToCsvAsync`](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.SerializeToCsvAsync*)
-and
-[`CsvSerializer.DeserializeFileFromCsvAsync`](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.DeserializeFileFromCsvAsync*)
-await stream writes and reads. Formatting, parsing, and object reconstruction
-run on the calling thread until an incomplete I/O operation is awaited.
-Subsequent processing runs on the continuation thread; these methods do not
-schedule CPU-bound processing on a background worker.
+[`CsvSerializer.SerializeToCsvAsync`](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.SerializeToCsvAsync*) and [`CsvSerializer.DeserializeFileFromCsvAsync`](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.DeserializeFileFromCsvAsync*) await stream writes and reads. Formatting, parsing, and object reconstruction run on the calling thread until an incomplete I/O operation is awaited. Subsequent processing runs on the continuation thread; these methods do not schedule CPU-bound processing on a background worker.
 
-CSV import is a bulk operation: the returned task completes with a fully
-materialized result, not a lazy asynchronous sequence. Export writes CSV data
-as the input is processed. Caller-supplied streams remain caller-owned;
-path overloads manage their own file streams. Cancellation or failure can leave
-partial output, and no rollback or atomic replacement is implied.
+CSV import is a bulk operation: the returned task completes with a fully materialized result, not a lazy asynchronous sequence. Export writes CSV data as the input is processed. Caller-supplied streams remain caller-owned; path overloads manage their own file streams. Cancellation or failure can leave partial output, and no rollback or atomic replacement is implied.
 
 For example, export a MIDI file to CSV and import it again:
 
@@ -83,8 +73,7 @@ using (var cancellation = new CancellationTokenSource())
 }
 ```
 
-Do not mutate the input, its settings, or its collections while an operation
-uses them. Asynchronous I/O does not add thread safety.
+Do not mutate the input, its settings, or its collections while an operation uses them. Asynchronous I/O does not add thread safety.
 
 ## Format
 
@@ -106,7 +95,7 @@ ChunkIndex,ChunkId,ObjectIndex,ObjectName,ObjectData
 
 Here we have a single note _E7_ (the object #0) and a chord (the object #1) with two notes: _D3_ and _E2_.
 
-Note that when you're deserializing a MIDI file, you can put any number to `ObjectIndex`. This property is irrelevant for MIDI file deserialization, but required to correctly deserialize objects ([DeserializeObjectsFromCsv](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.DeserializeObjectsFromCsv*)). The property exists to have single CSV schema for both file and objects deserialization.
+Note that when you're deserializing a MIDI file, you can put any number to `ObjectIndex`. This property is irrelevant for MIDI file deserialization, but required to correctly deserialize objects ([DeserializeObjectsFromCsv](xref:Melanchall.DryWetMidi.Tools.CsvSerializer.DeserializeObjectsFromCsv*)). The property exists to have a single CSV schema for both file and objects deserialization.
 
 If `ObjectName` is `"Header"` then `ObjectData` will contain a single number – [time division](xref:Melanchall.DryWetMidi.Core.TimeDivision).
 
@@ -183,7 +172,7 @@ Note that if you deserialize a MIDI file from CSV, you don't need to manually so
 1,"MTrk",3,"Text",2/4,"B"
 ```
 
-will be correctly deserialized to the file with single track chunk containing following events:
+will be correctly deserialized to the file with a single track chunk containing the following events:
 
 1. _Text_ event with text of _A_ at time of `1/4`.
 2. _Text_ event with text of _B_ at time of `2/4`.

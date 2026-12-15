@@ -111,7 +111,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Gets the duration of the specified collection of <see cref="TrackChunk"/>. Duration is
         /// defined by the time of last MIDI event of the track chunks.
         /// </summary>
-        /// <param name="trackChunks">Collection <see cref="TrackChunk"/> to get duration of.</param>
+        /// <param name="trackChunks">Collection of <see cref="TrackChunk"/> to get duration of.</param>
         /// <param name="durationType">The type of time span representing the duration of <paramref name="trackChunks"/>.</param>
         /// <param name="tempoMap">Tempo map to calculate duration.</param>
         /// <returns>An implementation of <see cref="ITimeSpan"/> representing

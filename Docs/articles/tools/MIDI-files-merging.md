@@ -6,8 +6,8 @@ uid: a_files_merging
 
 [Merger](xref:Melanchall.DryWetMidi.Tools.Merger) provides two ways of merging MIDI files:
 
-* **sequentially** – placing files one after other;
-* **simultaneously** – placing files "one below other".
+* **sequentially** – placing files one after another;
+* **simultaneously** – placing files "one below another".
 
 Both routines are extension methods for `IEnumerable<MidiFile>`. Please see sections below to learn more about each method.
 
@@ -53,7 +53,7 @@ var midiFile = new PatternBuilder()
     .ToFile(TempoMap.Default);
 ```
 
-Here we have the file with a single A4 note of quarter length. The note starts at 1/2. So we have a space (`S`) of quarter length from the end of the note (`N`) to the end of a bar:
+Here we have the file with a single A4 note of quarter length. The note starts at 1/2. So we have a space (`S`) of quarter length from the end of the note (`A`) to the end of a bar:
 
 ```text
 0    4/4

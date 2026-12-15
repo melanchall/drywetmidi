@@ -17,7 +17,7 @@ Compiled versions of the app are built by the [Build PianoRoll Sample](https://g
 3. Extract the `DryWetMIDI.PianoRoll-<rid>.zip` archive from the downloaded artifact and then extract the app from that archive.
 4. Run the executable file from the extracted folder.
 
-Following table shows which artifact you need:
+The following table shows which artifact you need:
 
 | OS | CPU architecture | Artifact | Executable |
 | -- | ---------------- | -------- | ---------- |
@@ -43,7 +43,7 @@ dotnet publish Melanchall.DryWetMidi.PianoRoll/Melanchall.DryWetMidi.PianoRoll.c
 
 ## Interface overview
 
-Following image shows the main window of the app:
+The following image shows the main window of the app:
 
 ![Piano roll](images/PianoRoll/Overview.png)
 
@@ -84,7 +84,7 @@ Drag across empty space of the piano roll to draw a note in that row. Press `Esc
 
 ### Selecting notes
 
-Click a note to select it. `Ctrl`+click a note to add it to or remove it from the selection. `Ctrl`+drag across empty space to select the notes inside or touching the rectangle. Click empty space to clear the selection. Selected notes are orange:
+Click a note to select it. `Ctrl`+click a note to add it to or remove it from the selection. `Ctrl`+drag across empty space to add the notes inside or touching the rectangle to the selection. Click empty space to clear the selection. Selected notes are orange:
 
 ![Rectangle selection](images/PianoRoll/RectangleSelection.png)
 

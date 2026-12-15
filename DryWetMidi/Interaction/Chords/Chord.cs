@@ -213,7 +213,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <description>Unable to get channel since a chord doesn't contain notes.</description>
         /// </item>
         /// <item>
-        /// <description>Unable to get channel since chord's notes have different <see cref="Note.Velocity"/>.</description>
+        /// <description>Unable to get channel since chord's notes have different <see cref="Note.Channel"/>.</description>
         /// </item>
         /// </list>
         /// </exception>
