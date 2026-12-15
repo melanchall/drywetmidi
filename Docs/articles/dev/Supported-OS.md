@@ -62,6 +62,8 @@ LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = false;
 
 This switches DryWetMIDI's API, not the system-wide MIDI mode. The virtual device and endpoints watcher APIs will be unavailable, but multi-client access can still work through WinMM when Windows MIDI Services handles the legacy API (see the table below).
 
+If you're using Windows MIDI Services, please don't skip installing monthly Windows updates. For example, the September, October, and November 2026 D-week (optional non-security preview) updates have been essential because they fixed a large number of issues.
+
 The optional **Tools** package from the [Microsoft MIDI releases](https://github.com/microsoft/MIDI/releases) contains utilities such as `midi.exe`, which can help diagnose Windows MIDI Services and MIDI setup problems. Expand the release's **Assets** and choose the Tools installer for your Windows architecture (x64 or ARM64). Follow the release notes for installation and compatibility instructions.
 
 The following table shows what API can be used depending on the Windows version:
