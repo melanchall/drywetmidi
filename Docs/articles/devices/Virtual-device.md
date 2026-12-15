@@ -9,7 +9,7 @@ uid: a_dev_virtual
 > 
 > <advanced-windows-api/>
 
-With DryWetMIDI you can programmatically create virtual MIDI devices with the specified name using [`VirtualDevice.Create`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice.Create*) method. In fact, virtual device is an [input](xref:a_dev_input) and an [output](xref:a_dev_output) endpoints paired together in a way that any MIDI event sent to the output endpoint will be immediately transferred back from the virtual device and can be received by an application from its input endpoint.
+With DryWetMIDI you can programmatically create virtual MIDI devices with the specified name using [`VirtualDevice.Create`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice.Create*) method. In fact, virtual device is an [input](xref:a_dev_input) and an [output](xref:a_dev_output) endpoint paired together in a way that any MIDI event sent to the output endpoint will be immediately transferred back from the virtual device and can be received by an application from its input endpoint.
 
 Thus we have a [loopback](https://en.wikipedia.org/wiki/Loopback) device here. Loopback device is useful, for example, as an intermediate layer between an application and some software synthesizer. In this case:
 
@@ -49,7 +49,7 @@ namespace DwmExamples
 Output of the program:
 
 ```text
-Virtual device Virtual device created with endpoints:
+Virtual device Virtual device (MyDevice) created with endpoints:
   input = MyDevice
   output = MyDevice
 Input endpoint MyDevice got as regular input endpoint.

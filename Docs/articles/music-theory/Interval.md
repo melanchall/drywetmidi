@@ -27,7 +27,7 @@ var twoOctavesUp = -twoOctavesDown;
 
 ## Parsing
 
-Following strings can be parsed to `Interval`:
+The following strings can be parsed to `Interval`:
 
 * `HalfSteps`
 * `IntervalQuality IntervalNumber`

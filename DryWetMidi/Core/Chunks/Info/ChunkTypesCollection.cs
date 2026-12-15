@@ -26,17 +26,7 @@ namespace Melanchall.DryWetMidi.Core
         /// </summary>
         /// <param name="type">Type of chunk.</param>
         /// <param name="id">ID of chunk.</param>
-        /// <exception cref="ArgumentNullException">
-        /// <para>One of the following errors occurred:</para>
-        /// <list type="bullet">
-        /// <item>
-        /// <description><paramref name="type"/> is <c>null</c>.</description>
-        /// </item>
-        /// <item>
-        /// <description><paramref name="id"/> is <c>null</c>.</description>
-        /// </item>
-        /// </list>
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">

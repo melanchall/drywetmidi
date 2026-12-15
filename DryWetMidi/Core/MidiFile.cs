@@ -145,8 +145,7 @@ namespace Melanchall.DryWetMidi.Core
         public ChunksCollection Chunks { get; } = new ChunksCollection();
 
         /// <summary>
-        /// Gets original format of the file that was read or <c>null</c> if the current <see cref="MidiFile"/>
-        /// was created by constructor.
+        /// Gets original format of the file that was read.
         /// </summary>
         /// <exception cref="UnknownFileFormatException">File format is unknown.</exception>
         /// <exception cref="InvalidOperationException">Unable to get original format of the file. It means
@@ -359,7 +358,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="settings">Settings according to which the file must be written. Specify <c>null</c>
         /// (default value) to use default settings.</param>
         /// <param name="timeDivision">The time division to write to a file. Specify <c>null</c>
-        /// (default value) to use the default one - <see cref="TicksPerQuarterNoteTimeDivision.DefaultTicksPerQuarterNote"/>
+        /// (default value) to use the default one – <see cref="TicksPerQuarterNoteTimeDivision.DefaultTicksPerQuarterNote"/>
         /// ticks per quarter note.</param>
         /// <returns>An instance of the <see cref="MidiTokensWriter"/> wrapped around the specified file.</returns>
         /// <seealso cref="Write(string, bool, MidiFileFormat, WritingSettings)"/>
@@ -387,7 +386,6 @@ namespace Melanchall.DryWetMidi.Core
         /// </item>
         /// </list>
         /// </exception>
-        /// <exception cref="InvalidOperationException">Time division is <c>null</c>.</exception>
         /// <exception cref="TooManyTrackChunksException">Count of track chunks presented in the file
         /// exceeds maximum value allowed for MIDI file.</exception>
         public static MidiTokensWriter WriteLazy(
@@ -410,7 +408,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="stream">Stream to read file from.</param>
         /// <param name="settings">Settings according to which the file must be read. Specify <c>null</c> to use
         /// default settings.</param>
-        /// <returns>An instance of the <see cref="MidiFile"/> representing a MIDI file was read from the stream.</returns>
+        /// <returns>An instance of the <see cref="MidiFile"/> representing a MIDI file that was read from the stream.</returns>
         /// <remarks>
         /// The stream must be readable. Non-seekable streams use a bounded replay buffer for look-ahead.
         /// Seekable streams must provide their position and length via <see cref="Stream.Position"/>
@@ -738,18 +736,11 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="settings">Settings according to which the file must be written. Specify <c>null</c> to use
         /// default settings.</param>
         /// <param name="timeDivision">The time division to write to a file. Specify <c>null</c>
-        /// (default value) to use the default one - <see cref="TicksPerQuarterNoteTimeDivision.DefaultTicksPerQuarterNote"/>
+        /// (default value) to use the default one – <see cref="TicksPerQuarterNoteTimeDivision.DefaultTicksPerQuarterNote"/>
         /// ticks per quarter note.</param>
         /// <returns>An instance of the <see cref="MidiTokensWriter"/> wrapped around the <paramref name="stream"/>.</returns>
         /// <seealso cref="Write(Stream, MidiFileFormat, WritingSettings)"/>
-        /// <exception cref="ArgumentException"><paramref name="stream"/> doesn't support writing.</exception>
-        /// <exception cref="InvalidEnumArgumentException"><paramref name="format"/> specified an invalid value.</exception>
-        /// <exception cref="InvalidOperationException">Time division is <c>null</c>.</exception>
-        /// <exception cref="IOException">An I/O error occurred while writing to the stream.</exception>
-        /// <exception cref="ObjectDisposedException"><paramref name="stream"/> is disposed.</exception>
-        /// <exception cref="TooManyTrackChunksException">Count of track chunks presented in the file
-        /// exceeds maximum value allowed for MIDI file.</exception>
-        /// <exception cref="UnauthorizedAccessException">
+        /// <exception cref="ArgumentException">
         /// One of the following errors occurred:
         /// <list type="bullet">
         /// <item>
@@ -760,6 +751,11 @@ namespace Melanchall.DryWetMidi.Core
         /// </item>
         /// </list>
         /// </exception>
+        /// <exception cref="InvalidEnumArgumentException"><paramref name="format"/> specified an invalid value.</exception>
+        /// <exception cref="IOException">An I/O error occurred while writing to the stream.</exception>
+        /// <exception cref="ObjectDisposedException"><paramref name="stream"/> is disposed.</exception>
+        /// <exception cref="TooManyTrackChunksException">Count of track chunks presented in the file
+        /// exceeds maximum value allowed for MIDI file.</exception>
         public static MidiTokensWriter WriteLazy(
             Stream stream,
             WritingSettings? settings = null,

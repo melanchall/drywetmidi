@@ -15,6 +15,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <summary>
         /// Initializes a new instance of the <see cref="NoteEvent"/>.
         /// </summary>
+        /// <param name="eventType">The type of event.</param>
         protected NoteEvent(MidiEventType eventType)
             : base(eventType)
         {

@@ -231,10 +231,10 @@ And here is the file – [pianoroll-moonlight-sonata.mid](files/pianoroll-moonli
 
 Along with usage of spaces to separate bars visually for more readability you can see several new symbols in this example:
 
-* `'.'` and `'='` are both just fill symbols.
+* `'∙'` and `'='` are both just fill symbols.
 * `'['` and `']'` mean the start and the end of a multi-cell note correspondingly. These symbols can be changed too, see properties [MultiCellNoteStartSymbol](xref:Melanchall.DryWetMidi.Composing.PianoRollSettings.MultiCellNoteStartSymbol) and [MultiCellNoteEndSymbol](xref:Melanchall.DryWetMidi.Composing.PianoRollSettings.MultiCellNoteEndSymbol) of the [PianoRollSettings](xref:Melanchall.DryWetMidi.Composing.PianoRollSettings) that you can pass to the [PianoRoll](xref:Melanchall.DryWetMidi.Composing.PatternBuilder.PianoRoll*) method.
 
-Well, we can define long notes (multi-cell) along with single-cell ones. As for length of such notes, let's see at this note:
+Well, we can define long notes (multi-cell) along with single-cell ones. As for length of such notes, let's look at this note:
 
 ```text
 [====]
@@ -304,7 +304,7 @@ var midiFile = new PatternBuilder()
 midiFile.Write("pianoroll-custom.mid", true);
 ```
 
-And here the file – [pianoroll-custom.mid](files/pianoroll-custom.mid). But what we have in the piano roll string:
+And here is the file – [pianoroll-custom.mid](files/pianoroll-custom.mid). But what we have in the piano roll string:
 
 * `'*'` – ghost note (played with half of the current velocity);
 * `'║'` – double note (two notes, each with length of half of the single-cell note);

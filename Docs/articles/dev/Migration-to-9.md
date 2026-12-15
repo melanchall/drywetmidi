@@ -203,7 +203,7 @@ The same applies to [`TickGeneratorException`](xref:Melanchall.DryWetMidi.Multim
 
 ## Library configuration
 
-The new [`Melanchall.DryWetMidi.Configuration`](xref:Melanchall.DryWetMidi.Configuration) namespace contains the [`LibraryConfiguration`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration) class which allows to check what native API is used ([`GetApiType`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.GetApiType)) and what features are available on the current platform:
+The new [`Melanchall.DryWetMidi.Configuration`](xref:Melanchall.DryWetMidi.Configuration) namespace contains the [`LibraryConfiguration`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration) class which allows you to check what native API is used ([`GetApiType`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.GetApiType)) and what features are available on the current platform:
 
 * [`IsEndpointsWatcherApiAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsEndpointsWatcherApiAvailable);
 * [`IsVirtualDeviceApiAvailable`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.IsVirtualDeviceApiAvailable);
@@ -267,7 +267,7 @@ var objectsAtTime = timedObjects.AtTime(new MidiTimeSpan(1000), tempoMap);
 * `MetaEvent.GetStandardMetaEventStatusBytes`, `MidiChunk.GetStandardChunkIds` and `NoteEventUtilities.IsNoteOnCorrespondToNoteOff` methods have been removed.
 * `GetObjectData` methods have been removed from all exceptions of the library since binary serialization is obsolete in .NET.
 * If you implement [custom chunks](xref:a_custom_chunk) or [custom meta events](xref:a_custom_meta_event), you need to implement the new asynchronous `ReadContentAsync` and `WriteContentAsync` methods along with synchronous ones.
-* The new [`ReadingSettings.MaxMemorySize`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize) property allows to limit memory used for reading a MIDI file. If the limit is exceeded, [`MidiFileTooLargeException`](xref:Melanchall.DryWetMidi.Core.MidiFileTooLargeException) is thrown. Also too large variable-length quantity numbers now cause [`VlqNumberOverflowException`](xref:Melanchall.DryWetMidi.Core.VlqNumberOverflowException).
+* The new [`ReadingSettings.MaxMemorySize`](xref:Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize) property allows you to limit memory used for reading a MIDI file. If the limit is exceeded, [`MidiFileTooLargeException`](xref:Melanchall.DryWetMidi.Core.MidiFileTooLargeException) is thrown. Also too large variable-length quantity numbers now cause [`VlqNumberOverflowException`](xref:Melanchall.DryWetMidi.Core.VlqNumberOverflowException).
 
 ## Asynchronous API
 

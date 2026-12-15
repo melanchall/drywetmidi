@@ -41,7 +41,7 @@ You can see scales in action in the [`Melanchall.DryWetMidi.PianoRoll`](xref:a_s
 
 ## Parsing
 
-Following strings can be parsed to `Scale`:
+The following strings can be parsed to `Scale`:
 
 * `RootNote ScaleName`
 * `RootNote Interval Interval ... Interval`

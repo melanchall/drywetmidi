@@ -28,7 +28,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// <param name="noteTransformation">Transformation to apply to notes of the <paramref name="pattern"/>.</param>
         /// <param name="recursive">A value indicating whether nested patterns should be processed or not. The
         /// default value is <c>true</c>.</param>
-        /// <returns><see cref="Pattern"/> that created by transforming notes of the <paramref name="pattern"/>.</returns>
+        /// <returns><see cref="Pattern"/> that is created by transforming notes of the <paramref name="pattern"/>.</returns>
         /// <exception cref="ArgumentNullException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">
@@ -57,7 +57,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// <param name="noteTransformation">Transformation to apply to notes of the <paramref name="pattern"/>.</param>
         /// <param name="recursive">A value indicating whether nested patterns should be processed or not. The
         /// default value is <c>true</c>.</param>
-        /// <returns><see cref="Pattern"/> that created by transforming notes of the <paramref name="pattern"/>.</returns>
+        /// <returns><see cref="Pattern"/> that is created by transforming notes of the <paramref name="pattern"/>.</returns>
         /// <exception cref="ArgumentNullException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">
@@ -85,11 +85,11 @@ namespace Melanchall.DryWetMidi.Composing
         /// <summary>
         /// Creates a new <see cref="Pattern"/> by transforming chords in the specified pattern.
         /// </summary>
-        /// <param name="pattern">Pattern to transform notes of.</param>
+        /// <param name="pattern">Pattern to transform chords of.</param>
         /// <param name="chordTransformation">Transformation to apply to chords of the <paramref name="pattern"/>.</param>
         /// <param name="recursive">A value indicating whether nested patterns should be processed or not. The
         /// default value is <c>true</c>.</param>
-        /// <returns><see cref="Pattern"/> that created by transforming chords of the <paramref name="pattern"/>.</returns>
+        /// <returns><see cref="Pattern"/> that is created by transforming chords of the <paramref name="pattern"/>.</returns>
         /// <exception cref="ArgumentNullException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">
@@ -113,12 +113,12 @@ namespace Melanchall.DryWetMidi.Composing
         /// Creates a new <see cref="Pattern"/> by transforming chords in the specified pattern using predicate
         /// to select chords to transform.
         /// </summary>
-        /// <param name="pattern">Pattern to transform notes of.</param>
+        /// <param name="pattern">Pattern to transform chords of.</param>
         /// <param name="chordSelection">Predicate to select chords to transform.</param>
         /// <param name="chordTransformation">Transformation to apply to chords of the <paramref name="pattern"/>.</param>
         /// <param name="recursive">A value indicating whether nested patterns should be processed or not. The
         /// default value is <c>true</c>.</param>
-        /// <returns><see cref="Pattern"/> that created by transforming chords of the <paramref name="pattern"/>.</returns>
+        /// <returns><see cref="Pattern"/> that is created by transforming chords of the <paramref name="pattern"/>.</returns>
         /// <exception cref="ArgumentNullException">
         /// <para>One of the following errors occurred:</para>
         /// <list type="bullet">
@@ -250,7 +250,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// Combines the specified patterns into single one placing them after each other.
         /// </summary>
         /// <param name="patterns">Patterns to combine.</param>
-        /// <returns>Pattern that made up from <paramref name="patterns"/> following each other.</returns>
+        /// <returns>Pattern that is made up from <paramref name="patterns"/> following each other.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="patterns"/> is <c>null</c>.</exception>
         public static Pattern MergeSequentially(this IEnumerable<Pattern> patterns)
         {
@@ -270,7 +270,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// Combines the specified patterns into a single one, starting all of them at the same time (i.e. stacking patterns).
         /// </summary>
         /// <param name="patterns">Patterns to combine.</param>
-        /// <returns>Pattern that made up from <paramref name="patterns"/> arranged into stack.</returns>
+        /// <returns>Pattern that is made up from <paramref name="patterns"/> arranged into stack.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="patterns"/> is <c>null</c>.</exception>
         public static Pattern MergeSimultaneously(this IEnumerable<Pattern> patterns)
         {

@@ -23,14 +23,15 @@ namespace Melanchall.DryWetMidi.Interaction
 
         #region Methods
 
-        /// <inheritdoc cref="WriteObject" path="/member/exception" />
+        /// <inheritdoc cref="WriteObject" path="/exception" />
         /// <summary>
         /// Writes an object using asynchronous output. Objects must be supplied in
         /// non-descending time order. Cancellation can leave partially written output.
         /// </summary>
         /// <param name="timedObject">Object to write.</param>
         /// <param name="cancellationToken">Token used to cancel output.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="timedObject"/> is null.</exception>
+        /// <returns>A task representing writing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timedObject"/> is <c>null</c>.</exception>
         /// <exception cref="ObjectDisposedException">This writer or its underlying token writer is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another asynchronous operation is in progress.</exception>
         /// <exception cref="OperationCanceledException">The operation was canceled.</exception>
@@ -52,14 +53,15 @@ namespace Melanchall.DryWetMidi.Interaction
             }
         }
 
-        /// <inheritdoc cref="WriteObjects" path="/member/exception" />
+        /// <inheritdoc cref="WriteObjects" path="/exception" />
         /// <summary>
         /// Writes a sequence in non-descending time order using asynchronous output.
         /// The supplied token writer remains owned by the caller.
         /// </summary>
         /// <param name="timedObjects">Objects to write; null elements are ignored.</param>
         /// <param name="cancellationToken">Token used to cancel enumeration and output.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="timedObjects"/> is null.</exception>
+        /// <returns>A task representing writing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timedObjects"/> is <c>null</c>.</exception>
         /// <exception cref="ObjectDisposedException">This writer or its underlying token writer is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another asynchronous operation is in progress.</exception>
         /// <exception cref="OperationCanceledException">The operation was canceled.</exception>
@@ -91,14 +93,15 @@ namespace Melanchall.DryWetMidi.Interaction
             }
         }
 
-        /// <inheritdoc cref="WriteObjects" path="/member/exception" />
+        /// <inheritdoc cref="WriteObjects" path="/exception" />
         /// <summary>
         /// Writes asynchronously produced objects in non-descending time order.
         /// Cancellation or producer failure can leave partially written output.
         /// </summary>
         /// <param name="timedObjects">Objects to write; null elements are ignored.</param>
         /// <param name="cancellationToken">Token used to cancel enumeration and output.</param>
-        /// <exception cref="ArgumentNullException"><paramref name="timedObjects"/> is null.</exception>
+        /// <returns>A task representing writing.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timedObjects"/> is <c>null</c>.</exception>
         /// <exception cref="ObjectDisposedException">This writer or its underlying token writer is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another asynchronous operation is in progress.</exception>
         /// <exception cref="OperationCanceledException">The operation was canceled.</exception>
@@ -134,6 +137,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Emits deferred events asynchronously without disposing the supplied token writer.
         /// The token writer must subsequently be completed or disposed by its owner.
         /// </summary>
+        /// <returns>A task representing disposal.</returns>
         /// <exception cref="ObjectDisposedException">The underlying token writer is disposed while deferred events remain.</exception>
         /// <exception cref="InvalidOperationException">
         /// Another asynchronous operation is in progress, or the underlying token writer has no open track.

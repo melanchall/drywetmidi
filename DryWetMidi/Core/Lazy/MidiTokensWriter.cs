@@ -179,7 +179,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <summary>
         /// Writes the specified MIDI event.
         /// </summary>
-        /// <param name="midiEvent"></param>
+        /// <param name="midiEvent">MIDI event to write.</param>
         /// <exception cref="ArgumentNullException"><paramref name="midiEvent"/> is <c>null</c>.</exception>
         /// <exception cref="IOException">An I/O error occurred while writing the file.</exception>
         /// <exception cref="InvalidOperationException">
@@ -261,7 +261,7 @@ namespace Melanchall.DryWetMidi.Core
         /// </summary>
         /// <param name="cancellationToken">Token used to cancel writing.</param>
         /// <returns>A task representing writing.</returns>
-        /// <inheritdoc cref="StartTrackChunk" path="/member/exception"/>
+        /// <inheritdoc cref="StartTrackChunk" path="/exception"/>
         /// <exception cref="ObjectDisposedException">The writer or its underlying stream is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another writer operation is in progress.</exception>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
@@ -273,7 +273,7 @@ namespace Melanchall.DryWetMidi.Core
         /// </summary>
         /// <param name="cancellationToken">Token used to cancel writing.</param>
         /// <returns>A task representing writing.</returns>
-        /// <inheritdoc cref="EndTrackChunk" path="/member/exception"/>
+        /// <inheritdoc cref="EndTrackChunk" path="/exception"/>
         /// <exception cref="ObjectDisposedException">The writer or its underlying stream is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another writer operation is in progress.</exception>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
@@ -287,7 +287,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="cancellationToken">Token used to cancel writing.</param>
         /// <returns>A task representing writing.</returns>
         /// <remarks>Operations must not overlap. Dispose the writer after a failed or canceled write.</remarks>
-        /// <inheritdoc cref="WriteEvent" path="/member/exception"/>
+        /// <inheritdoc cref="WriteEvent" path="/exception"/>
         /// <exception cref="ObjectDisposedException">The writer or its underlying stream is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another writer or callback write is in progress.</exception>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
@@ -341,7 +341,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="chunk">The chunk to write.</param>
         /// <param name="cancellationToken">Token used to cancel writing.</param>
         /// <returns>A task representing writing.</returns>
-        /// <inheritdoc cref="WriteChunk" path="/member/exception"/>
+        /// <inheritdoc cref="WriteChunk" path="/exception"/>
         /// <exception cref="ObjectDisposedException">The writer or its underlying stream is disposed.</exception>
         /// <exception cref="InvalidOperationException">Another writer operation is in progress.</exception>
         /// <exception cref="TooManyTrackChunksException">The track count exceeds the MIDI file limit.</exception>

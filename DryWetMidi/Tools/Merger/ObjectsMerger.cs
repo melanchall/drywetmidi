@@ -53,7 +53,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// <summary>
         /// Adds the specified object to the current group.
         /// </summary>
-        /// <param name="obj">Object to add to the current group</param>
+        /// <param name="obj">Object to add to the current group.</param>
         public void AddObject(ILengthedObject obj)
         {
             _objects.Add(obj);

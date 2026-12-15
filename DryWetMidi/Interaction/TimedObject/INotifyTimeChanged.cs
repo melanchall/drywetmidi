@@ -3,7 +3,7 @@
 namespace Melanchall.DryWetMidi.Interaction
 {
     /// <summary>
-    /// Provides the event which fired when the time of an object has been changed.
+    /// Provides the event which is fired when the time of an object has been changed.
     /// </summary>
     public interface INotifyTimeChanged
     {

@@ -28,7 +28,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="statusByte">Status byte of event.</param>
         /// <exception cref="ArgumentNullException"><paramref name="type"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException">Event type specified by <paramref name="type"/> and
-        /// <paramref name="statusByte"/> already exists in the <see cref="EventsCollection"/>.</exception>
+        /// <paramref name="statusByte"/> already exists in the <see cref="EventTypesCollection"/>.</exception>
         public void Add([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] Type type, byte statusByte)
         {
             ThrowIfArgument.IsNull(nameof(type), type);

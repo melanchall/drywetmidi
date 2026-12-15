@@ -215,12 +215,10 @@ public override MidiChunk Clone()
 }
 ```
 
-The synchronous methods are now implemented. Complete the asynchronous overrides as
-shown below. The following example uses the synchronous methods to read and write
-the chunk:
+The synchronous methods are now implemented. Complete the asynchronous overrides as shown below. The following example uses the synchronous methods to read and write the chunk:
 
 ```csharp
-// Create a history chunk and populate it by some changes
+// Create a history chunk and populate it with some changes
 
 var historyChunk = new HistoryChunk();
 historyChunk.AddChange(new DateTime(2017, 3, 23), "Start the history!");
@@ -252,24 +250,11 @@ If you don't provide information about your custom chunk in `ReadingSettings`, t
 
 ## Asynchronous content I/O
 
-The two asynchronous content methods are abstract and must be overridden, just
-like the unchanged synchronous methods. There is no default implementation that
-calls `ReadContent` or `WriteContent`.
+The two asynchronous content methods are abstract and must be overridden, just like the unchanged synchronous methods. There is no default implementation that calls `ReadContent` or `WriteContent`.
 
-[`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and
-[`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*)
-call the corresponding asynchronous override.
-[`MidiTokensWriter.WriteChunkAsync`](xref:Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteChunkAsync*)
-also uses the asynchronous content override. [Lazy token reading](xref:a_file_lazy_reading_writing) instead returns
-custom-chunk bytes as tokens; it does not instantiate custom chunks or invoke
-their content overrides.
+[`MidiFile.ReadAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*) and [`MidiFile.WriteAsync`](xref:Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*) call the corresponding asynchronous override. [`MidiTokensWriter.WriteChunkAsync`](xref:Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteChunkAsync*) also uses the asynchronous content override. [Lazy token reading](xref:a_file_lazy_reading_writing) instead returns custom-chunk bytes as tokens; it does not instantiate custom chunks or invoke their content overrides.
 
-To await stream I/O, implement
-[`ReadContentAsync`](xref:Melanchall.DryWetMidi.Core.MidiChunk.ReadContentAsync(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.UInt32,System.Threading.CancellationToken))
-and
-[`WriteContentAsync`](xref:Melanchall.DryWetMidi.Core.MidiChunk.WriteContentAsync(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)).
-Keep the synchronous overrides for synchronous callers. Add these overrides to
-`HistoryChunk`:
+To await stream I/O, implement [`ReadContentAsync`](xref:Melanchall.DryWetMidi.Core.MidiChunk.ReadContentAsync(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.UInt32,System.Threading.CancellationToken)) and [`WriteContentAsync`](xref:Melanchall.DryWetMidi.Core.MidiChunk.WriteContentAsync(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)). Keep the synchronous overrides for synchronous callers. Add these overrides to `HistoryChunk`:
 
 ```csharp
 protected override async Task ReadContentAsync(
@@ -324,25 +309,13 @@ protected override async Task WriteContentAsync(
 }
 ```
 
-Like the synchronous implementation, these overrides process content only, not the
-chunk header. Read the number of bytes specified by `size`, and ensure
-`GetContentSize` matches the bytes written. Do not dispose the supplied reader or
-writer: they belong to the enclosing file operation. Pass the cancellation token
-to every asynchronous I/O call and await each operation before starting the next.
-Encoding and decoding strings still use CPU time.
+Like the synchronous implementation, these overrides process content only, not the chunk header. Read the number of bytes specified by `size`, and ensure `GetContentSize` matches the bytes written. Do not dispose the supplied reader or writer: they belong to the enclosing file operation. Pass the cancellation token to every asynchronous I/O call and await each operation before starting the next. Encoding and decoding strings still use CPU time.
 
-If an override needs to skip content or check for the end of input, use
-[`MidiReader.SetPositionAsync`](xref:Melanchall.DryWetMidi.Core.MidiReader.SetPositionAsync*)
-and
-[`MidiReader.EndReachedAsync`](xref:Melanchall.DryWetMidi.Core.MidiReader.EndReachedAsync*)
-instead of the synchronous position setter or end check. On non-seekable streams,
-these operations can require stream reads. Cancellation or failure while moving
-forward can leave the position partially advanced.
+If an override needs to skip content or check for the end of input, use [`MidiReader.SetPositionAsync`](xref:Melanchall.DryWetMidi.Core.MidiReader.SetPositionAsync*) and [`MidiReader.EndReachedAsync`](xref:Melanchall.DryWetMidi.Core.MidiReader.EndReachedAsync*) instead of the synchronous position setter or end check. On non-seekable streams, these operations can require stream reads. Cancellation or failure while moving forward can leave the position partially advanced.
 
 ### Synchronous-only custom chunks
 
-If a chunk deliberately supports only synchronous reading and writing, its
-asynchronous overrides must still be present. Make that limitation explicit:
+If a chunk deliberately supports only synchronous reading and writing, its asynchronous overrides must still be present. Make that limitation explicit:
 
 ```csharp
 protected override Task ReadContentAsync(
@@ -363,17 +336,11 @@ protected override Task WriteContentAsync(
 }
 ```
 
-Synchronous file operations continue to use `ReadContent` and `WriteContent`.
-Asynchronous file operations fail with `NotSupportedException` when they reach
-this chunk. `MidiTokensWriter.WriteChunkAsync` also fails when it invokes this
-chunk's `WriteContentAsync`. [Lazy token reading](xref:a_file_lazy_reading_writing) does not invoke custom chunk
-content methods.
+Synchronous file operations continue to use `ReadContent` and `WriteContent`. Asynchronous file operations fail with `NotSupportedException` when they reach this chunk. `MidiTokensWriter.WriteChunkAsync` also fails when it invokes this chunk's `WriteContentAsync`. [Lazy token reading](xref:a_file_lazy_reading_writing) does not invoke custom chunk content methods.
 
 ### Synchronous execution and completed tasks
 
-An override does not need `async` or `await` when it intentionally performs
-synchronous work. For a chunk whose synchronous methods operate only on memory,
-the overrides can execute that work directly and return a completed task:
+An override does not need `async` or `await` when it intentionally performs synchronous work. For a chunk whose synchronous methods operate only on memory, the overrides can execute that work directly and return a completed task:
 
 ```csharp
 protected override Task ReadContentAsync(
@@ -400,15 +367,6 @@ protected override Task WriteContentAsync(
 }
 ```
 
-This is synchronous execution, not asynchronous stream I/O. It finishes before
-the task is returned, and cancellation cannot interrupt the synchronous call.
-Use it only when the supplied `MidiReader` or `MidiWriter` will not perform
-blocking stream I/O. In particular, forwarding to synchronous methods can fail
-on streams that support only asynchronous I/O. Use the awaited overrides above
-when the reader or writer needs asynchronous stream access.
+This is synchronous execution, not asynchronous stream I/O. It finishes before the task is returned, and cancellation cannot interrupt the synchronous call. Use it only when the supplied `MidiReader` or `MidiWriter` will not perform blocking stream I/O. In particular, forwarding to synchronous methods can fail on streams that support only asynchronous I/O. Use the awaited overrides above when the reader or writer needs asynchronous stream access.
 
-For content that requires no reading or writing, an override can simply check
-cancellation and return `Task.CompletedTask`. An empty chunk must also return
-zero from `GetContentSize`; its reading override must not ignore a nonzero `size`.
-There is no need to use `Task.Run` or add an artificial `await` for these fast
-completed-task paths.
+For content that requires no reading or writing, an override can simply check cancellation and return `Task.CompletedTask`. An empty chunk must also return zero from `GetContentSize`; its reading override must not ignore a nonzero `size`. There is no need to use `Task.Run` or add an artificial `await` for these fast completed-task paths.

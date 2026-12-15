@@ -22,7 +22,7 @@
         UseCustomBuffer,
 
         /// <summary>
-        /// Put entire MIDI data to buffer in memory and read it from here.
+        /// Put entire MIDI data to buffer in memory and read it from there.
         /// </summary>
         BufferAllData
     }

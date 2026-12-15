@@ -18,7 +18,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a collection of <see cref="MidiEvent"/>.
         /// </summary>
         /// <param name="midiEvents">Collection of <see cref="MidiEvent"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="midiEvents"/>.
         /// Objects are ordered by time.</returns>
@@ -41,7 +41,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// returning them as a lazy collection.
         /// </summary>
         /// <param name="midiEvents">Collection of <see cref="MidiEvent"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>A lazy collection of objects built on top of <paramref name="midiEvents"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="midiEvents"/> is <c>null</c>.</exception>
@@ -61,7 +61,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a <see cref="EventsCollection"/>.
         /// </summary>
         /// <param name="eventsCollection"><see cref="EventsCollection"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="eventsCollection"/>.
         /// Objects are ordered by time.</returns>
@@ -83,7 +83,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a <see cref="TrackChunk"/>.
         /// </summary>
         /// <param name="trackChunk"><see cref="TrackChunk"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="trackChunk"/>.
         /// Objects are ordered by time.</returns>
@@ -102,7 +102,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a collection of <see cref="TrackChunk"/>.
         /// </summary>
         /// <param name="trackChunks">Collection of <see cref="TrackChunk"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="trackChunks"/>.
         /// Objects are ordered by time.</returns>
@@ -128,7 +128,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a <see cref="MidiFile"/>.
         /// </summary>
         /// <param name="midiFile"><see cref="MidiFile"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="midiFile"/>.
         /// Objects are ordered by time.</returns>
@@ -147,7 +147,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Extracts objects of the specified types from a collection of <see cref="ITimedObject"/>.
         /// </summary>
         /// <param name="timedObjects">Collection of <see cref="ITimedObject"/> to extract objects from.</param>
-        /// <param name="objectType">Combination of desired objects types.</param>
+        /// <param name="objectType">Combination of desired object types.</param>
         /// <param name="settings">Settings according to which objects should be detected and built.</param>
         /// <returns>Collection of objects of the specified types extracted from <paramref name="timedObjects"/>.
         /// Objects are ordered by time.</returns>

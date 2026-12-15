@@ -69,7 +69,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// number of half-steps and cents and type of the data.
         /// </summary>
         /// <param name="halfSteps">The number of half-steps to tune by.</param>
-        /// <param name="cents">the number of cents to tune by.</param>
+        /// <param name="cents">The number of cents to tune by.</param>
         /// <param name="valueType">The type of parameter's data which defines whether it
         /// represents exact value, increment or decrement.</param>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="valueType"/> specified an invalid value.</exception>

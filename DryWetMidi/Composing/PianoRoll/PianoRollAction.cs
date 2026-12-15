@@ -61,7 +61,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// defines the end time of the action.</param>
         /// <param name="action">Action to execute.</param>
         /// <returns>An instance of the <see cref="PianoRollAction"/> that holds information
-        /// of what to do when cells span between the <paramref name="startSymbol"/> and
+        /// of what to do when a cells span between the <paramref name="startSymbol"/> and
         /// <paramref name="endSymbol"/> is encountered.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="action"/> is <c>null</c>.</exception>
         public static PianoRollAction CreateMultiCell(

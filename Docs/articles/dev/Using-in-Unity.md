@@ -17,24 +17,24 @@ It's the simplest way. Just use built-in ways to import the official [DryWetMIDI
 
 ## Manual installation
 
-Instruction below shows how to integrate the full version of the DryWetMIDI into your Unity project manually. If you want to use the [nativeless version](xref:a_develop_nativeless), just take an archive with _-nativeless_ suffix on the second step and skip the third one.
+The instruction below shows how to integrate the full version of DryWetMIDI into your Unity project manually. If you want to use the [nativeless version](xref:a_develop_nativeless), just take an archive with _-nativeless_ suffix on the second step and skip the third one.
 
 1. Create _Melanchall_ folder in project's _Assets_ folder and _DryWetMIDI_ subfolder within the _Melanchall_ one.
 2. Download the library main binary:
-    * for _master_ branch take _DryWetMIDI.<release_number>-bin-netstandard20.zip_ archive from [Releases](https://github.com/melanchall/drywetmidi/releases) (_<release_number>_ is the number of the library release you want to take binaries of);
-    * for _develop_ branch go to https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&branchName=develop and download _DryWetMIDI.<release_number>-bin-netstandard20.zip_ from `Artifacts` → `Binaries`.
+    * for _master_ branch take _DryWetMIDI.<release_number>-bin-netstandard2.1.zip_ archive from [Releases](https://github.com/melanchall/drywetmidi/releases) (_<release_number>_ is the number of the library release you want to take binaries of);
+    * for _develop_ branch download _DryWetMIDI.<release_number>-bin-netstandard2.1.zip_ from the _Artifacts_ section (the _Binaries_ artifact) of the latest successful run of the [Build library](https://github.com/melanchall/drywetmidi/actions/workflows/build-library.yml?query=branch%3Adevelop+is%3Asuccess) workflow (or [Build nativeless library](https://github.com/melanchall/drywetmidi/actions/workflows/build-library-nativeless.yml?query=branch%3Adevelop+is%3Asuccess) one for the nativeless version) on GitHub Actions.
 3. Download native binaries required to work with MIDI devices and default playback:
     * for _master_ branch take _DryWetMIDI.<release_number>-bin-native.zip_ archive from [Releases](https://github.com/melanchall/drywetmidi/releases);
-    * for _develop_ branch go to https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&branchName=develop and download _DryWetMIDI.<release_number>-bin-native.zip_ from `Artifacts` → `Binaries`.
+    * for _develop_ branch download _DryWetMIDI.<release_number>-bin-native.zip_ from the _Artifacts_ section (the _Binaries_ artifact) of the latest successful run of the [Build library](https://github.com/melanchall/drywetmidi/actions/workflows/build-library.yml?query=branch%3Adevelop+is%3Asuccess) workflow on GitHub Actions.
 
-    (_master_ branch contains code that the library releases built on. _develop_ one is for current development so if you need the latest API, use this branch)
+    (_master_ branch contains code that the library releases are built on. _develop_ one is for current development so if you need the latest API, use this branch)
 4. Extract archives into project's _Assets_ → _Melanchall_ → _DryWetMIDI_ folder.
 
 ## Example
 
 Now you can use DryWetMIDI API in your Unity scripts.
 
-Following sample script (included in demo scene within the [full DryWetMIDI package](https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171)) will create a MIDI file containing all possible notes with length of `1/8` and will play the file via `Microsoft GS Wavetable Synth` output endpoint:
+The following sample script (included in demo scene within the [full DryWetMIDI package](https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171)) will create a MIDI file containing all possible notes with length of `1/8` and will play the file via `Microsoft GS Wavetable Synth` output endpoint:
 
 ```csharp
 using System;
@@ -156,4 +156,4 @@ public class DemoScript : MonoBehaviour
 ```
 
 > [!WARNING]
-> Pay attention to `OnApplicationQuit` method. You should always take care about disposing of MIDI endpoints. Without it all resources taken by an endpoint will live until GC collects them. In the case of Unity, it means Unity may need to be reopened to be able to use the same endpoints again (for example, on Windows).
+> Pay attention to `OnApplicationQuit` method. You should always take care of disposing of MIDI endpoints. Without it all resources taken by an endpoint will live until GC collects them. In the case of Unity, it means Unity may need to be reopened to be able to use the same endpoints again (for example, on Windows).

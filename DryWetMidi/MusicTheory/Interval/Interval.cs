@@ -436,10 +436,10 @@ namespace Melanchall.DryWetMidi.MusicTheory
         }
 
         /// <summary>
-        /// Converts the string representation of a musical interval to its <see cref="Scale"/> equivalent.
+        /// Converts the string representation of a musical interval to its <see cref="Interval"/> equivalent.
         /// </summary>
         /// <param name="input">A string containing an interval to convert.</param>
-        /// <returns>A <see cref="Scale"/> equivalent to the musical interval contained in <paramref name="input"/>.</returns>
+        /// <returns>An <see cref="Interval"/> equivalent to the musical interval contained in <paramref name="input"/>.</returns>
         /// <exception cref="ArgumentException"><paramref name="input"/> is empty or contains white-spaces only.</exception>
         /// <exception cref="FormatException"><paramref name="input"/> has invalid format.</exception>
         public static Interval Parse(ReadOnlySpan<char> input)
@@ -452,7 +452,7 @@ namespace Melanchall.DryWetMidi.MusicTheory
         #region Operators
 
         /// <summary>
-        /// Converts the value of a <see cref="Interval"/> to a <see cref="int"/>.
+        /// Converts the value of an <see cref="Interval"/> to an <see cref="int"/>.
         /// </summary>
         /// <param name="interval"><see cref="Interval"/> object to convert to an <see cref="int"/>.</param>
         /// <returns><paramref name="interval"/> represented as <see cref="int"/>.</returns>
@@ -462,7 +462,7 @@ namespace Melanchall.DryWetMidi.MusicTheory
         }
 
         /// <summary>
-        /// Converts the value of a <see cref="SevenBitNumber"/> to a <see cref="Interval"/>.
+        /// Converts the value of a <see cref="SevenBitNumber"/> to an <see cref="Interval"/>.
         /// </summary>
         /// <param name="interval"><see cref="SevenBitNumber"/> object to convert to an <see cref="Interval"/>.</param>
         /// <returns><paramref name="interval"/> represented as <see cref="Interval"/>.</returns>

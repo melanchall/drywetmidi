@@ -25,7 +25,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         #region Properties
 
         /// <summary>
-        /// Gets the actual notes that started or finished to play by <see cref="Playback"/>.
+        /// Gets the actual notes that started or finished playing by <see cref="Playback"/>.
         /// They can differ from the original ones, for example, due to <see cref="Playback.NoteCallback"/>
         /// being used. To get the original notes, use the <see cref="OriginalNotes"/> property.
         /// </summary>
@@ -36,7 +36,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         public ICollection<Note> Notes { get; }
 
         /// <summary>
-        /// Gets the original notes that started or finished to play by <see cref="Playback"/>.
+        /// Gets the original notes that started or finished playing by <see cref="Playback"/>.
         /// </summary>
         /// <remarks>
         /// Count of notes within this collection will be equal to the count of processed notes

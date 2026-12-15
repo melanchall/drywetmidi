@@ -26,7 +26,7 @@ For files read in format 2 ([`MultiSequence`](xref:Melanchall.DryWetMidi.Core.Mi
 
 ## Settings
 
-The [Sanitizer](xref:Melanchall.DryWetMidi.Tools.Sanitizer) class provides a rich set of options you can manage sanitizing of a MIDI file with.
+The [`SanitizingSettings`](xref:Melanchall.DryWetMidi.Tools.SanitizingSettings) class provides a rich set of options you can manage sanitizing of a MIDI file with.
 
 ### NoteMinLength
 

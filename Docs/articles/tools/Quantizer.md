@@ -79,13 +79,13 @@ public sealed class SoftQuantizer : Quantizer
 {
     protected override TimeProcessingInstruction OnObjectQuantizing(
         ITimedObject obj,
-        QuantizedTime quantizedTime,
+        QuantizedTime? quantizedTime,
         IGrid grid,
         LengthedObjectTarget target,
         TempoMap tempoMap,
         QuantizingSettings settings)
     {
-        return (MusicalTimeSpan)quantizedTime.ConvertedDistanceToGridTime > MusicalTimeSpan.Eighth
+        return quantizedTime != null && (MusicalTimeSpan)quantizedTime.ConvertedDistanceToGridTime > MusicalTimeSpan.Eighth
             ? TimeProcessingInstruction.Skip
             : base.OnObjectQuantizing(obj, quantizedTime, grid, target, tempoMap, settings);
     }
@@ -151,7 +151,7 @@ class Program
 }
 ```
 
-If we run the program, we'll get following output:
+If we run the program, we'll get the following output:
 
 ```text
 Notes before quantizing:

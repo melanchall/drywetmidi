@@ -101,7 +101,7 @@ namespace Melanchall.DryWetMidi.Common
         /// equivalent of the seven-bit number contained in <paramref name="input"/>, if the conversion succeeded,
         /// or zero if the conversion failed. The conversion fails if the <paramref name="input"/> is <c>null</c> or
         /// <see cref="string.Empty"/>, or is not of the correct format. This parameter is passed uninitialized;
-        /// any value originally supplied in result will be overwritten.</param>
+        /// any value originally supplied in <paramref name="sevenBitNumber"/> will be overwritten.</param>
         /// <returns><c>true</c> if <paramref name="input"/> was converted successfully; otherwise, <c>false</c>.</returns>
         public static bool TryParse(ReadOnlySpan<char> input, out SevenBitNumber sevenBitNumber)
         {

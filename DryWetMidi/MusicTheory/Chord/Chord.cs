@@ -161,7 +161,7 @@ namespace Melanchall.DryWetMidi.MusicTheory
         }
 
         /// <summary>
-        /// Creates an instance of the <see cref="Chord"/> as triad with possible addition of another notes by intervals
+        /// Creates an instance of the <see cref="Chord"/> as triad with possible addition of other notes by intervals
         /// from the root one.
         /// </summary>
         /// <param name="rootNoteName">The root note's name.</param>

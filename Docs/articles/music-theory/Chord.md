@@ -31,10 +31,10 @@ You can see chord names recognition in action in the [`Melanchall.DryWetMidi.Pia
 
 ## Parsing
 
-Following strings can be parsed to `Chord`:
+The following strings can be parsed to `Chord`:
 
-`RootNote ChordCharacteristic`
-`RootNote ChordCharacteristic BassNote`
+`RootNote ChordCharacteristic`  
+`RootNote ChordCharacteristic/BassNote`
 
 where
 
@@ -89,6 +89,7 @@ The following table shows which chords are currently supported for parsing from 
 |`7b5`<br/>`dom7dim5`<br/>`7dim5`|`0 4 6 10`|
 |`ø`<br/>`ø7`<br/>`m7b5`<br/>`min7dim5`<br/>`m7dim5`<br/>`min7b5`|`0 3 6 10`|
 |`aug7`<br/>`7#5`<br/>`7+5`|`0 4 8 10`|
+|`7#9`<br/>`7+9`|`0 4 7 10 15`|
 |`dim7`|`0 3 6 9`|
 |`add9`|`0 4 7 14`|
 |`minAdd9`<br/>`mAdd9`|`0 3 7 14`|

@@ -3,7 +3,7 @@
 namespace Melanchall.DryWetMidi.Interaction
 {
     /// <summary>
-    /// Provides the event which fired when the length of an object has been changed.
+    /// Provides the event which is fired when the length of an object has been changed.
     /// </summary>
     public interface INotifyLengthChanged
     {

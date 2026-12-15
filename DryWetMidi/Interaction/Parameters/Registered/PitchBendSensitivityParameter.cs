@@ -48,7 +48,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// number of half-steps and cents and type of the data.
         /// </summary>
         /// <param name="halfSteps">The number of half-steps of the sensitivity range.</param>
-        /// <param name="cents">the number of cents of the sensitivity range.</param>
+        /// <param name="cents">The number of cents of the sensitivity range.</param>
         /// <param name="valueType">The type of parameter's data which defines whether it
         /// represents exact value, increment or decrement.</param>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="valueType"/> specified an invalid value.</exception>

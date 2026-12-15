@@ -154,7 +154,7 @@ namespace Melanchall.DryWetMidi.Tools
         /// of the result MIDI file is not guaranteed in this case.
         /// </remarks>
         /// <returns>An instance of the <see cref="MidiFile"/> which represents <paramref name="midiFiles"/>
-        /// that are merged sequentially.</returns>
+        /// that are merged simultaneously.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="midiFiles"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException">
         /// <para>One of the following errors occurred:</para>

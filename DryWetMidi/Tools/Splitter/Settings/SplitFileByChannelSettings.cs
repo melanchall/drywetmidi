@@ -21,7 +21,7 @@ namespace Melanchall.DryWetMidi.Tools
 
         /// <summary>
         /// Gets or sets a predicate to filter events out before processing. If predicate returns <c>true</c>,
-        /// an event will be processed; if <c>false</c> - it won't. If the property is set to <c>null</c>
+        /// an event will be processed; if <c>false</c> – it won't. If the property is set to <c>null</c>
         /// (default value), all MIDI events will be processed.
         /// </summary>
         public Predicate<TimedEvent>? Filter { get; set; }

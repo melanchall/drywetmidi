@@ -4,7 +4,7 @@ uid: a_splitter
 
 # Splitter
 
-You can split MIDI objects in different ways using extension methods from the [Splitter](xref:Melanchall.DryWetMidi.Tools.Splitter) class. In following subsections we'll look at some available methods:
+You can split MIDI objects in different ways using extension methods from the [`Splitter`](xref:Melanchall.DryWetMidi.Tools.Splitter) class. In the following subsections we'll look at some available methods:
 
 * [objects splitting](Objects-splitting.md);
 * [MIDI file splitting](MIDI-file-splitting.md).

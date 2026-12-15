@@ -98,6 +98,8 @@ namespace Melanchall.DryWetMidi.Multimedia
         /// <summary>
         /// Releases all resources used by the current tick generator.
         /// </summary>
+        /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources;
+        /// <c>false</c> to release only unmanaged resources.</param>
         protected virtual void Dispose(bool disposing)
         {
         }

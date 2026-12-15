@@ -22,7 +22,7 @@ namespace Melanchall.DryWetMidi.Composing
         /// to use the <see cref="Velocity"/> property value (see <see cref="SetVelocity"/>).</param>
         /// <returns>The current <see cref="PatternBuilder"/>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="interval"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentOutOfRangeException">The number of result note is out of valid range.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">The number of the result note is out of valid range.</exception>
         public PatternBuilder Note(Interval interval, ITimeSpan? length = null, SevenBitNumber? velocity = null)
         {
             ThrowIfArgument.IsNull(nameof(interval), interval);

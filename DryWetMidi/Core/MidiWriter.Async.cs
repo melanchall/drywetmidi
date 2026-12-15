@@ -200,7 +200,7 @@ namespace Melanchall.DryWetMidi.Core
         }
 
         /// <summary>
-        /// Asynchronously flushes buffered MIDI bytes without closing the underlying stream.
+        /// Asynchronously flushes buffered MIDI bytes and disposes the writer without closing the underlying stream.
         /// </summary>
         /// <returns>A task representing disposal.</returns>
         /// <exception cref="IOException">An I/O error occurred while flushing the stream.</exception>

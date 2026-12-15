@@ -81,7 +81,7 @@ note {note} (note number = {note.NoteNumber})
 }
 ```
 
-Running the program, we'll see following output:
+Running the program, we'll see the following output:
 
 ```text
 Notes:
@@ -118,7 +118,7 @@ To understand how this policy works let's take a look at the following events se
 
 where empty circle and filled one mean _Note On_ and _Note Off_ events correspondingly; cross means any other event. So we have two overlapped notes here (we assume all note events have the same note number and channel).
 
-If we set `NoteStartDetectionPolicy` to [NoteStartDetectionPolicy.FirstNoteOn](xref:Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.FirstNoteOn), notes will be constructed in following way:
+If we set `NoteStartDetectionPolicy` to [`NoteStartDetectionPolicy.FirstNoteOn`](xref:Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.FirstNoteOn), notes will be constructed in the following way:
 
 ![NoteStartDetectionPolicy-FirstNoteOn](images/Getting-objects-NoteStartDetectionPolicy-FirstNoteOn.png)
 
@@ -196,7 +196,7 @@ chord
 }
 ```
 
-Running the program, we'll see following output:
+Running the program, we'll see the following output:
 
 ```text
 Chords:
@@ -301,7 +301,7 @@ With `GetTimedEvents` we'll just get all these events as is. `GetNotes` will giv
 
 ![GetObjects-GetChords](images/Getting-objects-GetObjects-GetChords.png)
 
-So if we run following simple program:
+So if we run the following simple program:
 
 ```csharp
 using System;
@@ -408,7 +408,7 @@ Console.WriteLine("Getting notes and timed events...");
 WriteTimedObjects(midiFile.GetObjects(ObjectType.Note | ObjectType.TimedEvent));
 ```
 
-which will give us following output:
+which will give us the following output:
 
 ```text
 Getting notes and timed events...
@@ -450,7 +450,7 @@ WriteTimedObjects(midiFile.GetObjects(
     }));
 ```
 
-which will give us following output:
+which will give us the following output:
 
 ```text
 Getting chords, notes and timed events...
@@ -493,11 +493,11 @@ If you take a look into the class, you'll discover two methods – [WithRests](x
 
 It will be much easier to understand how rests building works with examples. So let's look at the [WithRests](xref:Melanchall.DryWetMidi.Interaction.RestsUtilities.WithRests*) (there is no great value to discuss [GetRests](xref:Melanchall.DryWetMidi.Interaction.RestsUtilities.GetRests*) since it works in the same way but just returns rests only).
 
-Supposing we have following notes (with two different note numbers on two different channels):
+Supposing we have the following notes (with two different note numbers on two different channels):
 
 ![GetObjects-Rests-Initial](images/Getting-objects-GetObjects-Rests-Initial.png)
 
-Using following code:
+Using the following code:
 
 ```csharp
 var notesAndRests = notes
@@ -522,7 +522,7 @@ var notesAndRests = notes
     .WithRests(RestDetectionSettings.NoNotes);
 ```
 
-Using following code:
+Using the following code:
 
 ```csharp
 var notesAndRests = notes
@@ -532,7 +532,7 @@ var notesAndRests = notes
     });
 ```
 
- we'll get three rests now:
+we'll get three rests now:
 
 ![GetObjects-Rests-SeparateByChannel](images/Getting-objects-GetObjects-Rests-SeparateByChannel.png)
 
@@ -588,7 +588,7 @@ Code:
 var notesAndRests = notes
     .WithRests(new RestDetectionSettings
     {
-        KeySelector = obj => ((obj as Note)?.NoteNumber, (obj as Note)?.NoteNumber)
+        KeySelector = obj => ((obj as Note)?.Channel, (obj as Note)?.NoteNumber)
     });
 ```
 

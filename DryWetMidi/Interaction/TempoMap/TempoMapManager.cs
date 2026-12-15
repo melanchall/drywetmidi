@@ -36,7 +36,7 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Initializes a new instance of the <see cref="TempoMapManager"/> with the
         /// specified time division.
         /// </summary>
-        /// <param name="timeDivision">Time division of a new tempo that will be managed by this manager.</param>
+        /// <param name="timeDivision">Time division of a new tempo map that will be managed by this manager.</param>
         /// <exception cref="ArgumentNullException"><paramref name="timeDivision"/> is <c>null</c>.</exception>
         public TempoMapManager(TimeDivision timeDivision)
         {

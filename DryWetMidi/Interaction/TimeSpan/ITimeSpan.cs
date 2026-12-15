@@ -14,14 +14,14 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <remarks>
         /// If <paramref name="timeSpan"/> and the current time span have the same type,
-        /// the result time span will be of this type too; otherwise - of the <see cref="MathTimeSpan"/>.
+        /// the result time span will be of this type too; otherwise – of the <see cref="MathTimeSpan"/>.
         /// </remarks>
         /// <param name="timeSpan">Time span to add to the current one.</param>
         /// <param name="mode">Mode of the operation that defines meaning of time spans the
         /// operation will be performed on.</param>
         /// <returns>Time span that is a sum of the <paramref name="timeSpan"/> and the
         /// current time span.</returns>
-        /// <exception cref="ArgumentNullException"><paramref name="timeSpan"/> is invalid.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="timeSpan"/> is <c>null</c>.</exception>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="mode"/> specified an invalid value.</exception>
         ITimeSpan Add(ITimeSpan timeSpan, TimeSpanMode mode);
 
@@ -30,14 +30,14 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <remarks>
         /// If <paramref name="timeSpan"/> and the current time span have the same type,
-        /// the result time span will be of this type too; otherwise - of the <see cref="MathTimeSpan"/>.
+        /// the result time span will be of this type too; otherwise – of the <see cref="MathTimeSpan"/>.
         /// </remarks>
         /// <param name="timeSpan">Time span to subtract from the current one.</param>
         /// <param name="mode">Mode of the operation that defines meaning of time spans the
         /// operation will be performed on.</param>
-        /// <returns>Time span that is a difference between the <paramref name="timeSpan"/> and the
-        /// current time span.</returns>
-        /// <exception cref="ArgumentNullException"><paramref name="timeSpan"/> is invalid.</exception>
+        /// <returns>Time span that is a difference between the current time span and the
+        /// <paramref name="timeSpan"/>.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="timeSpan"/> is <c>null</c>.</exception>
         /// <exception cref="InvalidEnumArgumentException"><paramref name="mode"/> specified an invalid value.</exception>
         ITimeSpan Subtract(ITimeSpan timeSpan, TimeSpanMode mode);
 

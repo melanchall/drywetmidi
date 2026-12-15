@@ -90,8 +90,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="eventsCollection"><see cref="EventsCollection"/> that holds chords to manage.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="comparer">Comparer that will be used to order objects on enumerating and saving objects
@@ -127,8 +127,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="trackChunk"><see cref="TrackChunk"/> that holds chords to manage.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="comparer">Comparer that will be used to order objects on enumerating and saving objects
@@ -153,10 +153,10 @@ namespace Melanchall.DryWetMidi.Interaction
         /// Gets chords contained in the specified collection of <see cref="MidiEvent"/>. More info in the
         /// <see href="xref:a_getting_objects#getchords">Getting objects: GetChords</see> article.
         /// </summary>
-        /// <param name="midiEvents">Collection of<see cref="MidiFile"/> to search for chords.</param>
+        /// <param name="midiEvents">Collection of <see cref="MidiEvent"/> to search for chords.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Collection of chords contained in <paramref name="midiEvents"/> ordered by time.</returns>
@@ -182,8 +182,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="trackChunk"><see cref="TrackChunk"/> to search for chords.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Collection of chords contained in <paramref name="trackChunk"/> ordered by time.</returns>
@@ -210,8 +210,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="trackChunks">Track chunks to search for chords.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Collection of chords contained in <paramref name="trackChunks"/> ordered by time.</returns>
@@ -254,8 +254,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="file"><see cref="MidiFile"/> to search for chords.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Collection of chords contained in <paramref name="file"/> ordered by time.</returns>
@@ -281,8 +281,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="notes">Notes to create chords from.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Collection of chords made up from <paramref name="notes"/>.</returns>
@@ -306,8 +306,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="action">The action to perform on each <see cref="Chord"/> contained in the
         /// <paramref name="eventsCollection"/>.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -353,8 +353,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <paramref name="eventsCollection"/>.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to process.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -410,8 +410,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="action">The action to perform on each <see cref="Chord"/> contained in the
         /// <paramref name="trackChunk"/>.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -457,8 +457,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <paramref name="trackChunk"/>.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to process.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -509,8 +509,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="action">The action to perform on each <see cref="Chord"/> contained in the
         /// <paramref name="trackChunks"/>.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -557,8 +557,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <paramref name="trackChunks"/>.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to process.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -617,8 +617,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="action">The action to perform on each <see cref="Chord"/> contained in the
         /// <paramref name="file"/>.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -664,8 +664,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <paramref name="file"/>.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to process.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <param name="hint">Hint which tells the processing algorithm how it can optimize its performance.
@@ -713,8 +713,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="eventsCollection"><see cref="EventsCollection"/> to search for chords to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -738,8 +738,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="eventsCollection"><see cref="EventsCollection"/> to search for chords to remove.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -792,8 +792,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="trackChunk"><see cref="TrackChunk"/> to search for chords to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -817,8 +817,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="trackChunk"><see cref="TrackChunk"/> to search for chords to remove.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -853,8 +853,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="trackChunks">Collection of <see cref="TrackChunk"/> to search for chords to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -878,8 +878,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="trackChunks">Collection of <see cref="TrackChunk"/> to search for chords to remove.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -932,8 +932,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// </summary>
         /// <param name="file"><see cref="MidiFile"/> to search for chords to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>
@@ -957,8 +957,8 @@ namespace Melanchall.DryWetMidi.Interaction
         /// <param name="file"><see cref="MidiFile"/> to search for chords to remove.</param>
         /// <param name="match">The predicate that defines the conditions of the <see cref="Chord"/> to remove.</param>
         /// <param name="settings">Settings according to which chords should be detected and built.</param>
-        /// <param name="noteDetectionSettings">Settings according to which timed events should be detected
-        /// and built to construct notes.</param>
+        /// <param name="noteDetectionSettings">Settings according to which notes should be detected
+        /// and built to construct chords.</param>
         /// <param name="timedEventDetectionSettings">Settings according to which timed events should be detected
         /// and built to construct notes for chords.</param>
         /// <returns>Count of removed chords.</returns>

@@ -25,7 +25,7 @@ namespace Melanchall.DryWetMidi.Core
         /// reader methods. Whole-file buffering is used only when requested
         /// by <see cref="ReaderSettings.BufferingPolicy"/>.
         /// </remarks>
-        /// <inheritdoc cref="Read(Stream, ReadingSettings)" path="/member/exception"/>
+        /// <inheritdoc cref="Read(Stream, ReadingSettings)" path="/exception"/>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
         public static async Task<MidiFile> ReadAsync(
             Stream stream,
@@ -48,7 +48,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="settings">Reading settings, or <c>null</c> for defaults.</param>
         /// <param name="cancellationToken">Token used to cancel reading.</param>
         /// <returns>The MIDI file.</returns>
-        /// <inheritdoc cref="Read(string, ReadingSettings)" path="/member/exception"/>
+        /// <inheritdoc cref="Read(string, ReadingSettings)" path="/exception"/>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
         public static async Task<MidiFile> ReadAsync(
             string filePath,
@@ -90,7 +90,7 @@ namespace Melanchall.DryWetMidi.Core
         /// Stream writes and flushing are awaited. Cancellation or failure can
         /// leave partially written data in the stream.
         /// </remarks>
-        /// <inheritdoc cref="Write(Stream, MidiFileFormat, WritingSettings)" path="/member/exception"/>
+        /// <inheritdoc cref="Write(Stream, MidiFileFormat, WritingSettings)" path="/exception"/>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
         public async Task WriteAsync(
             Stream stream,
@@ -120,7 +120,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="cancellationToken">Token used to cancel writing.</param>
         /// <returns>A task representing writing.</returns>
         /// <remarks>Cancellation or failure can leave a partially written output file.</remarks>
-        /// <inheritdoc cref="Write(string, bool, MidiFileFormat, WritingSettings)" path="/member/exception"/>
+        /// <inheritdoc cref="Write(string, bool, MidiFileFormat, WritingSettings)" path="/exception"/>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>
         public async Task WriteAsync(
             string filePath,
@@ -150,7 +150,7 @@ namespace Melanchall.DryWetMidi.Core
         }
 
         /// <summary>
-        /// Creates a lazy reader without synchronous stream reads, including on nonseekable streams.
+        /// Creates a lazy reader without synchronous stream reads, including on non-seekable streams.
         /// </summary>
         /// <param name="stream">Readable stream, left open when the reader is disposed.</param>
         /// <param name="settings">Reading settings, or <c>null</c> for defaults.</param>
@@ -183,7 +183,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="cancellationToken">Token used to cancel initialization.</param>
         /// <returns>A token reader that owns the opened stream.</returns>
         /// <remarks>MIDI format validation is deferred until tokens are read.</remarks>
-        /// <inheritdoc cref="ReadLazy(string, ReadingSettings)" path="/member/exception"/>
+        /// <inheritdoc cref="ReadLazy(string, ReadingSettings)" path="/exception"/>
         /// <exception cref="ArgumentException">The file is empty.</exception>
         /// <exception cref="InvalidOperationException">A custom buffer was requested but not supplied.</exception>
         /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was canceled.</exception>

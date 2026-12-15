@@ -3,7 +3,7 @@
 namespace Melanchall.DryWetMidi.Multimedia
 {
     /// <summary>
-    /// Provides data for the <see cref="Playback.ErrorOccurred"/>.
+    /// Provides data for the <see cref="Playback.ErrorOccurred"/> event.
     /// </summary>
     public sealed class PlaybackErrorOccurredEventArgs
     {

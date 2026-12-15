@@ -97,7 +97,9 @@ namespace Melanchall.DryWetMidi.MusicTheory
         /// <summary>
         /// Gets the collection of chord's inversions.
         /// </summary>
+        /// <param name="chord">Chord to get inversions of.</param>
         /// <returns>Collection of chord's inversions.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="chord"/> is <c>null</c>.</exception>
         public static IEnumerable<Chord> GetInversions(this Chord chord)
         {
             ThrowIfArgument.IsNull(nameof(chord), chord);

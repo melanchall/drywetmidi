@@ -21,7 +21,7 @@ namespace Melanchall.DryWetMidi.Core
         /// <param name="cancellationToken">Token used to cancel enumeration.</param>
         /// <returns>An asynchronous sequence of tokens.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <c>null</c>.</exception>
-        /// <inheritdoc cref="MidiTokensReader.ReadTokenAsync(CancellationToken)" path="/member/exception"/>
+        /// <inheritdoc cref="MidiTokensReader.ReadTokenAsync(CancellationToken)" path="/exception"/>
         public static async IAsyncEnumerable<MidiToken> EnumerateTokensAsync(
             this MidiTokensReader reader,
             [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -70,7 +70,7 @@ namespace Melanchall.DryWetMidi.Core
         /// until a file's end or start of a next chunk occurred.
         /// </para>
         /// <para>
-        /// For example, the reader is now at the first MIDI events of a track chunk that contains 10 events.
+        /// For example, the reader is now at the first MIDI event of a track chunk that contains 10 events.
         /// The method will return an object that contains a lazy collection that will iterate over those 10 events
         /// only, because a next MIDI token in the file is not a MIDI event.
         /// </para>

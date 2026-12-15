@@ -6,22 +6,22 @@
     public enum SmpteFormat : byte
     {
         /// <summary>
-        /// 24 frame/sec.
+        /// 24 frames/sec.
         /// </summary>
         TwentyFour = 24,
 
         /// <summary>
-        /// 25 frame/sec.
+        /// 25 frames/sec.
         /// </summary>
         TwentyFive = 25,
 
         /// <summary>
-        /// 29.97 frame/sec (dropped 30).
+        /// 29.97 frames/sec (dropped 30).
         /// </summary>
         ThirtyDrop = 29,
 
         /// <summary>
-        /// 30 frame/sec.
+        /// 30 frames/sec.
         /// </summary>
         Thirty = 30
     }
