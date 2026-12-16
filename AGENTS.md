@@ -6,7 +6,7 @@ This file is the single source of repository rules for AI agent pull requests an
 
 - `DryWetMidi/` – the library (`netstandard2.1` and several `net*` targets).
 - `DryWetMidi.Tests/` – NUnit tests for the library.
-- `Docs/` – DocFX documentation site; see also `Docs/guidelines.txt` for in-code documentation guidelines.
+- `Docs/` – DocFX documentation site.
 - `Resources/Native/` – sources of the native libraries used by the multimedia API.
 - `Samples/` – sample applications with their own tests.
 
@@ -71,6 +71,7 @@ The test project targets only `net11.0`; do not pass another `-f` value to it. U
 - Document supported public behavior and contracts, not internal implementation details.
 - Reuse the corresponding synchronous API's documentation when appropriate, but also document async-specific cancellation, disposed-object, overlapping-operation, and state failures when the implementation can actually produce them.
 - When adding a local async summary alongside `inheritdoc`, scope inheritance to exclude the inherited summary so DocFX preserves the async-specific description. Use a path relative to the documentation tags, for example `path="/*[not(self::summary)]"` or `path="/exception"`.
+- Put code examples in an `<example>` element: introduce each sample with a `<para>` ending in a colon, followed by `<code language="csharp">`.
 - Use `OperationCanceledException` for cancellation contracts; do not promise the more specific `TaskCanceledException` for every canceled operation.
 
 ## Documentation articles
