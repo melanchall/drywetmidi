@@ -38,9 +38,8 @@ runs:
         Write-Host "Checking WMS API mode..."
         midi api-mode get
 
-    - name: Enable app-local WMS bootstrap
+    - name: Mark WMS active
       if: runner.os == 'Windows' && runner.arch == 'ARM64'
       shell: pwsh
       run: |
-        "DRYWETMIDI_ENABLE_APPLOCAL_WMS_BOOTSTRAP=true" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
         "WMS_ACTIVE=true" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append

@@ -303,7 +303,7 @@ DWORD GetWindowsBuildNumber()
     return versionInfo.dwBuildNumber;
 }
 
-CONFIGURATION_WMS_STATUS GetWmsStatus(Configuration* configuration, bool enableAppLocalWmsBootstrap)
+CONFIGURATION_WMS_STATUS GetWmsStatus(Configuration* configuration)
 {
     const auto windowsBuildNumber = GetWindowsBuildNumber();
     if (windowsBuildNumber < MinWmsWindowsBuildNumber)
@@ -311,15 +311,21 @@ CONFIGURATION_WMS_STATUS GetWmsStatus(Configuration* configuration, bool enableA
 
     try
     {
-        if (enableAppLocalWmsBootstrap)
+        winrt::hresult_error activationError{};
+        auto midiApiFactory = winrt::try_get_activation_factory<midi2::MidiApi>(activationError);
+
+        // The system-registered SDK or the one placed next to the executable is preferred;
+        // the SDK shipped next to this library is used only if those are unavailable
+        // (e.g. Unity or dotnet.exe host where the executable is in another directory).
+        if (!midiApiFactory)
         {
             const auto preloadError = PreloadMidi2Runtime();
             if (!preloadError.empty())
                 configuration->activityCallback(preloadError.c_str());
+
+            midiApiFactory = winrt::try_get_activation_factory<midi2::MidiApi>(activationError);
         }
 
-        winrt::hresult_error activationError{};
-        const auto midiApiFactory = winrt::try_get_activation_factory<midi2::MidiApi>(activationError);
         if (!midiApiFactory)
         {
             configuration->activityCallback(FormatError(activationError, L"Windows MIDI Services API not found"));
@@ -367,7 +373,6 @@ CONFIGURATION_WMS_STATUS GetWmsStatus(Configuration* configuration, bool enableA
 
 API_EXPORT CONFIGURATION_GETRESULT API_CALL GetConfiguration_Win(
     bool useWms,
-    bool enableAppLocalWmsBootstrap,
     NativeApiActivityCallback activityCallback,
     Configuration** configuration,
     int* errorCode)
@@ -381,7 +386,7 @@ API_EXPORT CONFIGURATION_GETRESULT API_CALL GetConfiguration_Win(
 
     if (useWms)
     {
-        config->wmsStatus = GetWmsStatus(config, enableAppLocalWmsBootstrap);
+        config->wmsStatus = GetWmsStatus(config);
 
         if (config->wmsStatus == CONFIGURATION_WMS_STATUS_AVAILABLE)
         {
