@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RollForward>Major</RollForward>
+    <!-- Set to a DryWetMIDI repo root (with trailing slash) to test local sources instead of NuGet:
+         dotnet build -p:DryWetMidiRepo=C:/src/drywetmidi/ -->
+    <DryWetMidiRepo></DryWetMidiRepo>
+    <DryWetMidiVersion>8.0.3</DryWetMidiVersion>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(DryWetMidiRepo)' == ''">
+    <PackageReference Include="Melanchall.DryWetMidi" Version="$(DryWetMidiVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DryWetMidiRepo)' != ''">
+    <ProjectReference Include="$(DryWetMidiRepo)DryWetMidi/Melanchall.DryWetMidi.csproj" SetTargetFramework="TargetFramework=net8.0" AdditionalProperties="SolutionDir=$(DryWetMidiRepo)" />
+  </ItemGroup>
+
+</Project>
