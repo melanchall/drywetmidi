@@ -788,10 +788,16 @@ void ReconcileEndpoints(
     FireEndpointCallbackFunction fireEndpointCallback,
     const char* endpointTypeName)
 {
+    if (sessionHandle->sessionClosed.load() == true)
+        return;
+
     std::vector<MIDIEndpointRef> currentEndpointsRefs = GetEndpointsRefs(getEndpointsCount, getEndpoint);
 
     for (auto it = endpointsIds.begin(); it != endpointsIds.end();)
     {
+        if (sessionHandle->sessionClosed.load() == true)
+            return;
+
         if (std::find(currentEndpointsRefs.begin(), currentEndpointsRefs.end(), it->first) != currentEndpointsRefs.end())
         {
             ++it;
@@ -807,6 +813,9 @@ void ReconcileEndpoints(
 
     for (MIDIEndpointRef endpointRef : currentEndpointsRefs)
     {
+        if (sessionHandle->sessionClosed.load() == true)
+            return;
+
         if (endpointsIds.find(endpointRef) != endpointsIds.end())
             continue;
 
