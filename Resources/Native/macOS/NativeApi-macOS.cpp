@@ -681,8 +681,9 @@ struct SessionHandle
     InputEndpointCallback inputEndpointCallback;
     OutputEndpointCallback outputEndpointCallback;
 
-    std::mutex idsLock;
-    std::unordered_map<MIDIEndpointRef, int> ids;
+    std::mutex endpointsIdsLock;
+    std::unordered_map<MIDIEndpointRef, int> sourcesIds;
+    std::unordered_map<MIDIEndpointRef, int> destinationsIds;
 };
 
 SessionHandle* retainedSessionHandles = nullptr;
@@ -718,45 +719,8 @@ void RetainSessionHandle(SessionHandle* sessionHandle)
     retainedSessionHandles = sessionHandle;
 }
 
-void HandleSource(MIDIEndpointRef source, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
+void FireInputEndpointCallback(SessionHandle* sessionHandle, MIDIEndpointRef source, int id, SESSION_CALLBACKOPERATION operation)
 {
-    if (sessionHandle->sessionClosed.load() == true)
-        return;
-
-    std::lock_guard<std::mutex> lock(sessionHandle->idsLock);
-
-    int id = 0;
-
-    if (operation == SESSION_CALLBACKOPERATION_ENDPOINTREMOVED)
-    {
-        auto it = sessionHandle->ids.find(source);
-        if (it != sessionHandle->ids.end())
-        {
-            id = it->second;
-            sessionHandle->ids.erase(it);
-        }
-        else
-        {
-            sessionHandle->configuration->activityCallback("Failed to retrieve cached unique ID for removed source");
-            return;
-        }
-    }
-    else
-    {
-        OSStatus status = MIDIObjectGetIntegerProperty(source, kMIDIPropertyUniqueID, &id);
-        if (status == noErr)
-        {
-            sessionHandle->ids[source] = id;
-        }
-        else
-        {
-            char buffer[256];
-            snprintf(buffer, sizeof(buffer), "Failed to get unique ID for added source (%d)", status);
-            sessionHandle->configuration->activityCallback(buffer);
-            return;
-        }
-    }
-
     if (sessionHandle->inputEndpointCallback == nullptr)
         return;
 
@@ -769,45 +733,8 @@ void HandleSource(MIDIEndpointRef source, SessionHandle* sessionHandle, SESSION_
     sessionHandle->inputEndpointCallback(inputEndpointInfo, operation);
 }
 
-void HandleDestination(MIDIEndpointRef destination, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
+void FireOutputEndpointCallback(SessionHandle* sessionHandle, MIDIEndpointRef destination, int id, SESSION_CALLBACKOPERATION operation)
 {
-    if (sessionHandle->sessionClosed.load() == true)
-        return;
-
-    std::lock_guard<std::mutex> lock(sessionHandle->idsLock);
-
-    int id = 0;
-
-    if (operation == SESSION_CALLBACKOPERATION_ENDPOINTREMOVED)
-    {
-        auto it = sessionHandle->ids.find(destination);
-        if (it != sessionHandle->ids.end())
-        {
-            id = it->second;
-            sessionHandle->ids.erase(it);
-        }
-        else
-        {
-            sessionHandle->configuration->activityCallback("Failed to retrieve cached unique ID for removed destination");
-            return;
-        }
-    }
-    else
-    {
-        OSStatus status = MIDIObjectGetIntegerProperty(destination, kMIDIPropertyUniqueID, &id);
-        if (status == noErr)
-        {
-            sessionHandle->ids[destination] = id;
-        }
-        else
-        {
-            char buffer[256];
-            snprintf(buffer, sizeof(buffer), "Failed to get unique ID for added destination (%d)", status);
-            sessionHandle->configuration->activityCallback(buffer);
-            return;
-        }
-    }
-
     if (sessionHandle->outputEndpointCallback == nullptr)
         return;
 
@@ -820,55 +747,93 @@ void HandleDestination(MIDIEndpointRef destination, SessionHandle* sessionHandle
     sessionHandle->outputEndpointCallback(outputEndpointInfo, operation);
 }
 
-void HandleEntitySources(MIDIEntityRef entity, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
+typedef ItemCount (*GetEndpointsCountFunction)();
+typedef MIDIEndpointRef (*GetEndpointFunction)(ItemCount index);
+typedef void (*FireEndpointCallbackFunction)(SessionHandle* sessionHandle, MIDIEndpointRef endpointRef, int id, SESSION_CALLBACKOPERATION operation);
+
+std::vector<MIDIEndpointRef> GetEndpointsRefs(GetEndpointsCountFunction getEndpointsCount, GetEndpointFunction getEndpoint)
 {
-    if (sessionHandle->sessionClosed.load() == true)
-        return;
+    std::vector<MIDIEndpointRef> endpointsRefs;
 
-    ItemCount _sourcesCount = MIDIEntityGetNumberOfSources(entity);
-
-    for (int i = 0; i < _sourcesCount; i++)
+    ItemCount endpointsCount = getEndpointsCount();
+    for (ItemCount i = 0; i < endpointsCount; i++)
     {
-        MIDIEndpointRef source = MIDIEntityGetSource(entity, i);
-        HandleSource(source, sessionHandle, operation);
+        MIDIEndpointRef endpointRef = getEndpoint(i);
+        if (endpointRef != 0)
+            endpointsRefs.push_back(endpointRef);
+    }
+
+    return endpointsRefs;
+}
+
+void CacheEndpointsIds(std::unordered_map<MIDIEndpointRef, int>& endpointsIds, GetEndpointsCountFunction getEndpointsCount, GetEndpointFunction getEndpoint)
+{
+    for (MIDIEndpointRef endpointRef : GetEndpointsRefs(getEndpointsCount, getEndpoint))
+    {
+        int id = 0;
+        OSStatus status = MIDIObjectGetIntegerProperty(endpointRef, kMIDIPropertyUniqueID, &id);
+        if (status == noErr)
+            endpointsIds[endpointRef] = id;
     }
 }
 
-void HandleEntityDestinations(MIDIEntityRef entity, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
+// CoreMIDI doesn't always report endpoints changes via kMIDIMsgObjectAdded/kMIDIMsgObjectRemoved
+// (for example, a device switched off becomes offline and its endpoints just disappear from the
+// list of sources and destinations), so cached endpoints are reconciled against the current ones
+void ReconcileEndpoints(
+    SessionHandle* sessionHandle,
+    std::unordered_map<MIDIEndpointRef, int>& endpointsIds,
+    GetEndpointsCountFunction getEndpointsCount,
+    GetEndpointFunction getEndpoint,
+    FireEndpointCallbackFunction fireEndpointCallback,
+    const char* endpointTypeName)
 {
-    if (sessionHandle->sessionClosed.load() == true)
-        return;
+    std::vector<MIDIEndpointRef> currentEndpointsRefs = GetEndpointsRefs(getEndpointsCount, getEndpoint);
 
-    ItemCount _destinationsCount = MIDIEntityGetNumberOfDestinations(entity);
-
-    for (int i = 0; i < _destinationsCount; i++)
+    for (auto it = endpointsIds.begin(); it != endpointsIds.end();)
     {
-        MIDIEndpointRef destination = MIDIEntityGetDestination(entity, i);
-        HandleDestination(destination, sessionHandle, operation);
+        if (std::find(currentEndpointsRefs.begin(), currentEndpointsRefs.end(), it->first) != currentEndpointsRefs.end())
+        {
+            ++it;
+            continue;
+        }
+
+        MIDIEndpointRef endpointRef = it->first;
+        int id = it->second;
+        it = endpointsIds.erase(it);
+
+        fireEndpointCallback(sessionHandle, endpointRef, id, SESSION_CALLBACKOPERATION_ENDPOINTREMOVED);
+    }
+
+    for (MIDIEndpointRef endpointRef : currentEndpointsRefs)
+    {
+        if (endpointsIds.find(endpointRef) != endpointsIds.end())
+            continue;
+
+        int id = 0;
+        OSStatus status = MIDIObjectGetIntegerProperty(endpointRef, kMIDIPropertyUniqueID, &id);
+        if (status != noErr)
+        {
+            char buffer[256];
+            snprintf(buffer, sizeof(buffer), "Failed to get unique ID for added %s (%d)", endpointTypeName, status);
+            sessionHandle->configuration->activityCallback(buffer);
+            continue;
+        }
+
+        endpointsIds[endpointRef] = id;
+        fireEndpointCallback(sessionHandle, endpointRef, id, SESSION_CALLBACKOPERATION_ENDPOINTADDED);
     }
 }
 
-void HandleEntity(MIDIEntityRef entity, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
+void ReconcileSessionEndpoints(SessionHandle* sessionHandle)
 {
     if (sessionHandle->sessionClosed.load() == true)
         return;
 
-    HandleEntitySources(entity, sessionHandle, operation);
-    HandleEntityDestinations(entity, sessionHandle, operation);
-}
+    std::lock_guard<std::mutex> lock(sessionHandle->endpointsIdsLock);
 
-void HandleDevice(MIDIDeviceRef device, SessionHandle* sessionHandle, SESSION_CALLBACKOPERATION operation)
-{
-    if (sessionHandle->sessionClosed.load() == true)
-        return;
-
-    ItemCount entitiesCount = MIDIDeviceGetNumberOfEntities(device);
-
-    for (int i = 0; i < entitiesCount; i++)
-    {
-        MIDIEntityRef entity = MIDIDeviceGetEntity(device, i);
-        HandleEntity(entity, sessionHandle, operation);
-    }
+    ReconcileEndpoints(sessionHandle, sessionHandle->sourcesIds, MIDIGetNumberOfSources, MIDIGetSource, FireInputEndpointCallback, "source");
+    ReconcileEndpoints(sessionHandle, sessionHandle->destinationsIds, MIDIGetNumberOfDestinations, MIDIGetDestination, FireOutputEndpointCallback, "destination");
 }
 
 void HandleNotification(const MIDINotification* message, SessionHandle* sessionHandle)
@@ -878,38 +843,22 @@ void HandleNotification(const MIDINotification* message, SessionHandle* sessionH
 
     switch (message->messageID)
     {
+    case kMIDIMsgSetupChanged:
     case kMIDIMsgObjectAdded:
     case kMIDIMsgObjectRemoved:
     {
-        SESSION_CALLBACKOPERATION operation = message->messageID == kMIDIMsgObjectAdded
-            ? SESSION_CALLBACKOPERATION_ENDPOINTADDED
-            : SESSION_CALLBACKOPERATION_ENDPOINTREMOVED;
+        ReconcileSessionEndpoints(sessionHandle);
+        break;
+    }
+    case kMIDIMsgPropertyChanged:
+    {
+        const MIDIObjectPropertyChangeNotification* propertyChangeNotification = (const MIDIObjectPropertyChangeNotification*)message;
+        CFStringRef propertyName = propertyChangeNotification->propertyName;
 
-        MIDIObjectAddRemoveNotification* n = (MIDIObjectAddRemoveNotification*)message;
-
-        switch (n->childType)
-        {
-        case kMIDIObjectType_Device:
-        {
-            HandleDevice(n->child, sessionHandle, operation);
-            break;
-        }
-        case kMIDIObjectType_Entity:
-        {
-            HandleEntity(n->child, sessionHandle, operation);
-            break;
-        }
-        case kMIDIObjectType_Source:
-        {
-            HandleSource(n->child, sessionHandle, operation);
-            break;
-        }
-        case kMIDIObjectType_Destination:
-        {
-            HandleDestination(n->child, sessionHandle, operation);
-            break;
-        }
-        }
+        if (propertyName != nullptr &&
+            (CFStringCompare(propertyName, kMIDIPropertyOffline, 0) == kCFCompareEqualTo ||
+             CFStringCompare(propertyName, kMIDIPropertyPrivate, 0) == kCFCompareEqualTo))
+            ReconcileSessionEndpoints(sessionHandle);
 
         break;
     }
@@ -963,6 +912,15 @@ void* ThreadProc(void* data)
 
     sessionHandle->clientCreationStatus = MIDIClientCreate(nameRef, NotifyProc, data, &sessionHandle->clientRef);
     CFRelease(nameRef);
+
+    // Notifications are delivered via the run loop of this thread, so the initial endpoints
+    // are cached before any notification can be handled
+    if (sessionHandle->clientCreationStatus == noErr)
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->endpointsIdsLock);
+        CacheEndpointsIds(sessionHandle->sourcesIds, MIDIGetNumberOfSources, MIDIGetSource);
+        CacheEndpointsIds(sessionHandle->destinationsIds, MIDIGetNumberOfDestinations, MIDIGetDestination);
+    }
 
     sessionHandle->clientCreated.store(true);
 
@@ -1019,32 +977,6 @@ API_EXPORT SESSION_OPENRESULT OpenSession_Mac(const char* name, Configuration* c
         }
 
         return SESSION_OPENRESULT_UNKNOWNERROR;
-    }
-
-    ItemCount sourcesCount = MIDIGetNumberOfSources();
-    for (ItemCount i = 0; i < sourcesCount; i++)
-    {
-        MIDIEndpointRef source = MIDIGetSource(i);
-        int id = 0;
-        OSStatus status = MIDIObjectGetIntegerProperty(source, kMIDIPropertyUniqueID, &id);
-        if (status == noErr)
-        {
-            std::lock_guard<std::mutex> lock(sessionHandle->idsLock);
-            sessionHandle->ids[source] = id;
-        }
-    }
-
-    ItemCount destinationsCount = MIDIGetNumberOfDestinations();
-    for (ItemCount i = 0; i < destinationsCount; i++)
-    {
-        MIDIEndpointRef destination = MIDIGetDestination(i);
-        int id = 0;
-        OSStatus status = MIDIObjectGetIntegerProperty(destination, kMIDIPropertyUniqueID, &id);
-        if (status == noErr)
-        {
-            std::lock_guard<std::mutex> lock(sessionHandle->idsLock);
-            sessionHandle->ids[destination] = id;
-        }
     }
 
     *handle = sessionHandle;
