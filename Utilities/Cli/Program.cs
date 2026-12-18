@@ -1,4 +1,5 @@
 using Melanchall.DryWetMidi.Cli.CheckApi;
+using Melanchall.DryWetMidi.Cli.ListEndpoints;
 using Melanchall.DryWetMidi.Cli.Receive;
 using Melanchall.DryWetMidi.Cli.Send;
 using System.CommandLine;
@@ -14,6 +15,7 @@ namespace Melanchall.DryWetMidi.Cli
                 CheckApiCommand.Create(),
                 SendCommand.Create(),
                 ReceiveCommand.Create(),
+                ListEndpointsCommand.Create(),
             };
 
             return rootCommand.Parse(args).Invoke();
