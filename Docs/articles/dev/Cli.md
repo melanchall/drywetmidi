@@ -173,7 +173,7 @@ Listens for incoming MIDI data from an input MIDI endpoint and immediately print
 drywetmidi list-endpoints
 ```
 
-Shows the tree of input (`[IN]`) and output (`[OUT]`) MIDI endpoints grouped by devices they belong to. Endpoints without information about a device are shown under the `Unknown device` node. If the [endpoints watcher API](xref:a_dev_watcher) is available, the tree is updated when endpoints are added to or removed from the system, and the last change is shown below the tree. Press `Esc` to exit.
+Shows the tree of input (`[IN]`) and output (`[OUT]`) MIDI endpoints grouped by devices they belong to. Endpoints without information about a device are shown under the `Unknown device` node. If the [endpoints watcher API](xref:a_dev_watcher) is available, the tree is updated when endpoints are added to or removed from the system, and the last changes are shown below the tree. Press `Esc` to exit (or `Ctrl+C` if the standard input is redirected).
 
 Example of the output:
 

@@ -20,16 +20,22 @@ namespace Melanchall.DryWetMidi.Cli.ListEndpoints
 
         public DeviceInformation DeviceInformation { get; }
 
+        public EndpointKey Key =>
+            new(Type, Id);
+
         public string Label =>
             $"{(Type == EndpointType.Input ? "[IN] " : "[OUT]")} {Name}";
 
         public static EndpointDescription Create(MidiEndpoint endpoint, DeviceInformation deviceInformation)
         {
-            var type = endpoint is InputEndpoint
+            return new EndpointDescription(GetEndpointType(endpoint), endpoint.Id, endpoint.Name, deviceInformation);
+        }
+
+        public static EndpointType GetEndpointType(MidiEndpoint endpoint)
+        {
+            return endpoint is InputEndpoint
                 ? EndpointType.Input
                 : EndpointType.Output;
-
-            return new EndpointDescription(type, endpoint.Id, endpoint.Name, deviceInformation);
         }
     }
 }

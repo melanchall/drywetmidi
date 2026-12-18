@@ -17,16 +17,26 @@ namespace Melanchall.DryWetMidi.Cli.ListEndpoints
 
         public bool Add(EndpointDescription endpointDescription)
         {
-            var endpointKey = new EndpointKey(endpointDescription.Type, endpointDescription.Id);
-            return _endpoints.TryAdd(endpointKey, endpointDescription);
+            return _endpoints.TryAdd(endpointDescription.Key, endpointDescription);
         }
 
-        public EndpointDescription Remove(EndpointType endpointType, string endpointId)
+        public EndpointDescription Remove(EndpointKey endpointKey)
         {
-            var endpointKey = new EndpointKey(endpointType, endpointId);
             return _endpoints.Remove(endpointKey, out var endpointDescription)
                 ? endpointDescription
                 : null;
+        }
+
+        public EndpointDescription Get(EndpointKey endpointKey)
+        {
+            return _endpoints.TryGetValue(endpointKey, out var endpointDescription)
+                ? endpointDescription
+                : null;
+        }
+
+        public IReadOnlyCollection<EndpointKey> GetKeys()
+        {
+            return _endpoints.Keys.ToArray();
         }
 
         public IReadOnlyList<string> GetLines()
