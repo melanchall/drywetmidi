@@ -23,7 +23,7 @@
     <Title>DryWetMIDI CLI</Title>
     <Authors>melanchall</Authors>
     <Owners>melanchall</Owners>
-    <Description>Command-line tool built on top of the DryWetMIDI library. Provides commands to check DryWetMIDI functions on the current system (check-api), send data to an output MIDI endpoint (send) and receive data from an input MIDI endpoint (receive).</Description>
+    <Description>Command-line tool built on top of the DryWetMIDI library. Provides commands to check DryWetMIDI functions on the current system (check-api), send data to an output MIDI endpoint (send), receive data from an input MIDI endpoint (receive) and list MIDI endpoints grouped by devices (list-endpoints).</Description>
     <PackageTags>midi;drywetmidi;cli;tool</PackageTags>
     <PackageProjectUrl>https://github.com/melanchall/drywetmidi</PackageProjectUrl>
     <RepositoryUrl>https://github.com/melanchall/drywetmidi</RepositoryUrl>

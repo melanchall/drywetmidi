@@ -10,7 +10,8 @@ The following commands are available:
 
 * **[check-api](Cli-check-api.md)** – executes basic checks of DryWetMIDI library functions taking special care about platform-specific features (see [Multimedia API](xref:a_develop_supported_os#multimedia-api));
 * **[send](#send)** – sends note and other events to an output MIDI endpoint;
-* **[receive](#receive)** – listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data.
+* **[receive](#receive)** – listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data;
+* **[list-endpoints](#list-endpoints)** – shows the tree of input and output MIDI endpoints grouped by devices and updates it when endpoints are added or removed.
 
 The tool is available for the following operating systems and CPU architectures:
 
@@ -18,7 +19,7 @@ The tool is available for the following operating systems and CPU architectures:
 * macOS: `x64` (Intel), `arm64` (Apple Silicon);
 * Linux: `x64`, `arm64`.
 
-Please note that `send` and `receive` commands use [devices API](xref:a_develop_supported_os#multimedia-api) which is not supported on Linux.
+Please note that `send`, `receive` and `list-endpoints` commands use [devices API](xref:a_develop_supported_os#multimedia-api) which is not supported on Linux.
 
 If you have questions regarding the tool, please feel free to create an [issue](https://github.com/melanchall/drywetmidi/issues/new) or [discussion](https://github.com/melanchall/drywetmidi/discussions/new/choose) on GitHub, or send an email. Of course, you can see [the source code](https://github.com/melanchall/drywetmidi/tree/develop/Utilities/Cli) of the tool.
 
@@ -109,6 +110,8 @@ Extract the downloaded archive to any folder, open your command line shell in th
 
 ## Usage
 
+Each command starts by printing the summary of the library configuration (see [`LibraryConfiguration.GetConfigurationSummary`](xref:Melanchall.DryWetMidi.Configuration.LibraryConfiguration.GetConfigurationSummary)): the version of DryWetMIDI, the native API used and the available capabilities.
+
 The tool has built-in help. To see the list of available commands, run:
 
 ```text
@@ -163,3 +166,26 @@ drywetmidi receive [--endpoint <name> | --all]
 ```
 
 Listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data. If neither `--endpoint` (`-e`) nor `--all` (`-a`) option is specified, the tool shows the list of all input MIDI endpoints in the system and asks you to select one (or all of them). Press `Esc` to stop listening.
+
+### list-endpoints
+
+```text
+drywetmidi list-endpoints
+```
+
+Shows the tree of input (`[IN]`) and output (`[OUT]`) MIDI endpoints grouped by devices they belong to. Endpoints without information about a device are shown under the `Unknown device` node. If the [endpoints watcher API](xref:a_dev_watcher) is available, the tree is updated when endpoints are added to or removed from the system, and the last changes are shown below the tree. Press `Esc` to exit (or `Ctrl+C` if the standard input is redirected).
+
+Example of the output:
+
+```text
+├─ Arturia KeyStep 37
+│  ├─ [IN]  KeyStep 37
+│  └─ [OUT] KeyStep 37
+├─ Roland UM-ONE
+│  ├─ [IN]  UM-ONE
+│  └─ [OUT] UM-ONE
+└─ Unknown device
+   └─ [OUT] Microsoft GS Wavetable Synth
+
+Last change: 18:21:05 + [IN]  KeyStep 37 (Arturia KeyStep 37)
+```

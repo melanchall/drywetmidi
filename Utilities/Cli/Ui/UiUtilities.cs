@@ -1,4 +1,5 @@
 ﻿using Melanchall.DryWetMidi.Common;
+using Melanchall.DryWetMidi.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +27,9 @@ namespace Melanchall.DryWetMidi.Cli.Ui
                 $"DryWetMIDI CLI ({version})",
                 "Powered by Melanchall's DryWetMIDI library",
                 SectionsLargeSeparator,
+                string.Empty,
+                LibraryConfiguration.GetConfigurationSummary(),
+                SectionsSmallSeparator,
                 string.Empty);
         }
 

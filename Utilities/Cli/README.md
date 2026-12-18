@@ -31,6 +31,7 @@ drywetmidi <command> [options]
 | `check-api` | Executes basic checks of DryWetMIDI functions and writes the report to the `DryWetMidiCheckApiReport.txt` file. |
 | `send` | Sends note and other events to an output MIDI endpoint. |
 | `receive` | Listens for incoming MIDI data from input MIDI endpoints. |
+| `list-endpoints` | Shows the tree of input and output MIDI endpoints grouped by devices and updates it when endpoints are added or removed. |
 
 Run `drywetmidi --help` or `drywetmidi <command> --help` to see the syntax and description of a command.
 
