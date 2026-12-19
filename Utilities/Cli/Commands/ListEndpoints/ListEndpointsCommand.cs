@@ -15,13 +15,18 @@ namespace Melanchall.DryWetMidi.Cli.ListEndpoints
     {
         private const string AddedEndpointMarker = "+";
         private const string RemovedEndpointMarker = "-";
+        private const int ExitRequestedEventIndex = 0;
+
+        private static readonly TimeSpan KeyPollingInterval = TimeSpan.FromMilliseconds(50);
 
         private static readonly object _lockObject = new();
         private static readonly EndpointsTree _endpointsTree = new();
+        private static readonly AutoResetEvent _renderRequestedEvent = new(false);
 
         private static IReadOnlyList<string> _lastChangesDescriptions = Array.Empty<string>();
         private static int _renderedLinesCount;
         private static bool _isWatchingStopped;
+        private static bool _isTreeChanged;
 
         public static Command Create()
         {
@@ -93,15 +98,18 @@ grouped by devices and updates it on endpoints changes");
             return 0;
         }
 
+        // The tree is rendered on the main thread only. On Unix getting the cursor position blocks
+        // while another thread is in Console.ReadKey, so rendering within an endpoints watcher
+        // callback would hang until a key is pressed
         private static void WaitForExit()
         {
             if (!Console.IsInputRedirected)
             {
-                UiUtilities.WaitForOneOfKeys(ConsoleKey.Escape);
+                WaitForEscapeKey();
                 return;
             }
 
-            using var exitRequestedEvent = new ManualResetEventSlim();
+            using var exitRequestedEvent = new ManualResetEvent(false);
 
             ConsoleCancelEventHandler cancelKeyPressHandler = (_, e) =>
             {
@@ -113,11 +121,43 @@ grouped by devices and updates it on endpoints changes");
 
             try
             {
-                exitRequestedEvent.Wait();
+                var waitHandles = new WaitHandle[] { exitRequestedEvent, _renderRequestedEvent };
+
+                while (WaitHandle.WaitAny(waitHandles) != ExitRequestedEventIndex)
+                {
+                    RenderTreeIfChanged();
+                }
             }
             finally
             {
                 Console.CancelKeyPress -= cancelKeyPressHandler;
+            }
+        }
+
+        private static void WaitForEscapeKey()
+        {
+            while (true)
+            {
+                while (Console.KeyAvailable)
+                {
+                    if (Console.ReadKey(true).Key == ConsoleKey.Escape)
+                        return;
+                }
+
+                if (_renderRequestedEvent.WaitOne(KeyPollingInterval))
+                    RenderTreeIfChanged();
+            }
+        }
+
+        private static void RenderTreeIfChanged()
+        {
+            lock (_lockObject)
+            {
+                if (!_isTreeChanged)
+                    return;
+
+                _isTreeChanged = false;
+                RenderTree();
             }
         }
 
@@ -147,7 +187,8 @@ grouped by devices and updates it on endpoints changes");
                     return;
 
                 _lastChangesDescriptions = changesDescriptions;
-                RenderTree();
+                _isTreeChanged = true;
+                _renderRequestedEvent.Set();
             }
         }
 
