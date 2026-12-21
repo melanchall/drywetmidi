@@ -151,6 +151,30 @@ method.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_EnumerateEventsResult_IsCompleted_" data-uid="Melanchall.DryWetMidi.Core.EnumerateEventsResult.IsCompleted*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_EnumerateEventsResult_IsCompleted" data-uid="Melanchall.DryWetMidi.Core.EnumerateEventsResult.IsCompleted">IsCompleted</h4>
+  <div class="markdown level1 summary">Gets a value indicating whether enumeration has reached the next non-event token
+or the end of the input. Early termination does not complete enumeration.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsCompleted { get; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_EnumerateEventsResult_NextToken_" data-uid="Melanchall.DryWetMidi.Core.EnumerateEventsResult.NextToken*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_EnumerateEventsResult_NextToken" data-uid="Melanchall.DryWetMidi.Core.EnumerateEventsResult.NextToken">NextToken</h4>
   <div class="markdown level1 summary">Gets a MIDI token following the last MIDI event iterated by the
@@ -158,7 +182,7 @@ method.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MidiToken NextToken { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">public MidiToken? NextToken { get; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

@@ -302,8 +302,8 @@ collection of notes and chord time.</div>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_Chord_Channel_remarks">Remarks</h5>
   <div class="markdown level1 remarks">Channel is a zero-based number in DryWetMIDI, valid values are from <code>0</code> to <code>15</code>.
-Other libraries and software can use one-based channel numbers (i.e.from <code>1</code>
-to <code>16</code>) so be aware about that: channel <code>10</code> in such software will be <code>9</code>
+Other libraries and software can use one-based channel numbers (i.e. from <code>1</code>
+to <code>16</code>), so be aware of that: channel <code>10</code> in such software will be <code>9</code>
 in DryWetMIDI.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -317,7 +317,7 @@ in DryWetMIDI.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
         <td><p>One of the following errors occurred:</p>
-<ul><li>Unable to get channel since a chord doesn't contain notes.</li><li>Unable to get channel since chord's notes have different <a class="xref" href="Melanchall.DryWetMidi.Interaction.Note.html#Melanchall_DryWetMidi_Interaction_Note_Velocity">Velocity</a>.</li></ul></td>
+<ul><li>Unable to get channel since a chord doesn't contain notes.</li><li>Unable to get channel since chord's notes have different <a class="xref" href="Melanchall.DryWetMidi.Interaction.Note.html#Melanchall_DryWetMidi_Interaction_Note_Channel">Channel</a>.</li></ul></td>
       </tr>
     </tbody>
   </table>
@@ -676,7 +676,7 @@ Objects splitting</a> article.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;LengthChangedEventArgs&gt; LengthChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;LengthChangedEventArgs&gt;? LengthChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -698,7 +698,7 @@ Objects splitting</a> article.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event TimedObjectsCollectionChangedEventHandler&lt;Note&gt; NotesCollectionChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event TimedObjectsCollectionChangedEventHandler&lt;Note&gt;? NotesCollectionChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -720,7 +720,7 @@ Objects splitting</a> article.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt; TimeChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt;? TimeChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

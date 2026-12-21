@@ -157,7 +157,7 @@ article to learn more.</div>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_ITimeSpan_Add_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TimeSpanMode__remarks">Remarks</h5>
   <div class="markdown level1 remarks">If <code class="paramref">timeSpan</code> and the current time span have the same type,
-the result time span will be of this type too; otherwise - of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
+the result time span will be of this type too; otherwise – of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -169,7 +169,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">timeSpan</code> is invalid.</td>
+        <td><code class="paramref">timeSpan</code> is <code>null</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -236,7 +236,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
-        <td>Time span that is the current time span shrinked by the <code class="paramref">divisor</code>.</td>
+        <td>Time span that is the current time span shrunk by the <code class="paramref">divisor</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -251,7 +251,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">divisor</code> is zero or negative.</td>
+        <td><code class="paramref">divisor</code> is zero, negative, or <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double.nan">NaN</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -352,14 +352,14 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
-        <td>Time span that is a difference between the <code class="paramref">timeSpan</code> and the
-    current time span.</td>
+        <td>Time span that is a difference between the current time span and the
+    <code class="paramref">timeSpan</code>.</td>
       </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_ITimeSpan_Subtract_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TimeSpanMode__remarks">Remarks</h5>
   <div class="markdown level1 remarks">If <code class="paramref">timeSpan</code> and the current time span have the same type,
-the result time span will be of this type too; otherwise - of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
+the result time span will be of this type too; otherwise – of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -371,7 +371,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">timeSpan</code> is invalid.</td>
+        <td><code class="paramref">timeSpan</code> is <code>null</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>

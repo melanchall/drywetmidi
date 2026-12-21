@@ -19,7 +19,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class Playback | DryWetMIDI ">
     
-    <meta name="description" content="Provides a way to play MIDI data through the specified output MIDI device. More info in the Playback article.">
+    <meta name="description" content="Provides a way to play MIDI data through the specified output MIDI endpoint. More info in the Playback article.">
       <link rel="shortcut icon" href="../images/favicon.png">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -91,7 +91,7 @@
 
 
   <h1 id="Melanchall_DryWetMidi_Multimedia_Playback" data-uid="Melanchall.DryWetMidi.Multimedia.Playback" class="text-break">Class Playback</h1>
-  <div class="markdown level0 summary">Provides a way to play MIDI data through the specified output MIDI device. More info in the
+  <div class="markdown level0 summary">Provides a way to play MIDI data through the specified output MIDI endpoint. More info in the
 <a class="xref" href="../articles/playback/Overview.html">Playback</a> article.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -140,13 +140,13 @@ Please see <a class="xref" href="../articles/playback/Custom-playback.html">Cust
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_IOutputDevice_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.IOutputDevice,Melanchall.DryWetMidi.Multimedia.PlaybackSettings)">Playback(IEnumerable&lt;ITimedObject&gt;, TempoMap, IOutputDevice, PlaybackSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_IOutputEndpoint_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.IOutputEndpoint,Melanchall.DryWetMidi.Multimedia.PlaybackSettings)">Playback(IEnumerable&lt;ITimedObject&gt;, TempoMap, IOutputEndpoint, PlaybackSettings?)</h4>
   <div class="markdown level1 summary">Initializes a new instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> with the specified
-collection of timed objects, tempo map and output MIDI device to play events through.</div>
+collection of timed objects, tempo map and output MIDI endpoint to play events through.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Playback(IEnumerable&lt;ITimedObject&gt; timedObjects, TempoMap tempoMap, IOutputDevice outputDevice, PlaybackSettings playbackSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public Playback(IEnumerable&lt;ITimedObject&gt; timedObjects, TempoMap tempoMap, IOutputEndpoint outputEndpoint, PlaybackSettings? playbackSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -166,12 +166,12 @@ collection of timed objects, tempo map and output MIDI device to play events thr
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMap.html">TempoMap</a></td>
         <td><span class="parametername">tempoMap</span></td>
-        <td>Tempo map used to calculate events times.</td>
+        <td>Tempo map used to calculate the times of events.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IOutputDevice.html">IOutputDevice</a></td>
-        <td><span class="parametername">outputDevice</span></td>
-        <td>Output MIDI device to play <code class="paramref">timedObjects</code> through.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html">IOutputEndpoint</a></td>
+        <td><span class="parametername">outputEndpoint</span></td>
+        <td>Output MIDI endpoint to play <code class="paramref">timedObjects</code> through.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackSettings.html">PlaybackSettings</a></td>
@@ -195,18 +195,18 @@ collection of timed objects, tempo map and output MIDI device to play events thr
 <ul><li>
       <code class="paramref">timedObjects</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li><li>
-      <code class="paramref">outputDevice</code> is <code>null</code>.</li></ul></td>
+      <code class="paramref">outputEndpoint</code> is <code>null</code>.</li></ul></td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.PlaybackSettings)">Playback(IEnumerable&lt;ITimedObject&gt;, TempoMap, PlaybackSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback__ctor_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.#ctor(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.PlaybackSettings)">Playback(IEnumerable&lt;ITimedObject&gt;, TempoMap, PlaybackSettings?)</h4>
   <div class="markdown level1 summary">Initializes a new instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> with the specified
 collection of timed objects and tempo map.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Playback(IEnumerable&lt;ITimedObject&gt; timedObjects, TempoMap tempoMap, PlaybackSettings playbackSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public Playback(IEnumerable&lt;ITimedObject&gt; timedObjects, TempoMap tempoMap, PlaybackSettings? playbackSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -226,7 +226,7 @@ collection of timed objects and tempo map.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMap.html">TempoMap</a></td>
         <td><span class="parametername">tempoMap</span></td>
-        <td>Tempo map used to calculate events times.</td>
+        <td>Tempo map used to calculate the times of events.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackSettings.html">PlaybackSettings</a></td>
@@ -261,7 +261,7 @@ collection of timed objects and tempo map.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EventCallback EventCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public EventCallback? EventCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -348,7 +348,7 @@ on playback stop or not. The default value is <code>true</code>.</div>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_IsSnappingEnabled_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.IsSnappingEnabled*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_IsSnappingEnabled" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.IsSnappingEnabled">IsSnappingEnabled</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether playback snapping is enabled or not. The property
-lets turn on or off all snap points at once.</div>
+lets you turn on or off all snap points at once.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -399,7 +399,7 @@ from the first event after the last one played.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public NoteCallback NoteCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public NoteCallback? NoteCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -420,7 +420,7 @@ from the first event after the last one played.</div>
   <p>
 In the following example every note to be played will be transposed by <code>10</code> half-steps up:
 </p>
-<pre><code class="lang-csharp">var playback = midiFile.GetPlayback(outputDevice);
+<pre><code class="lang-csharp">var playback = midiFile.GetPlayback(outputEndpoint);
 playback.NoteCallback = (rawNoteData, rawTime, rawLength, playbackTime) =&gt;
     new NotePlaybackData(
         (SevenBitNumber)(rawNoteData.NoteNumber + 10),
@@ -436,13 +436,13 @@ Next example shows how you can filter out notes with velocity below <code>100</c
     rawNoteData.Velocity &lt; 100
         ? null
         : rawNoteData;</code></pre>
-  <a id="Melanchall_DryWetMidi_Multimedia_Playback_OutputDevice_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.OutputDevice*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_OutputDevice" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.OutputDevice">OutputDevice</h4>
-  <div class="markdown level1 summary">Gets or sets the output MIDI device to play MIDI data through.</div>
+  <a id="Melanchall_DryWetMidi_Multimedia_Playback_OutputEndpoint_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.OutputEndpoint*"></a>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_OutputEndpoint" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.OutputEndpoint">OutputEndpoint</h4>
+  <div class="markdown level1 summary">Gets or sets the output MIDI endpoint to play MIDI data through.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IOutputDevice OutputDevice { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public IOutputEndpoint? OutputEndpoint { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -454,7 +454,7 @@ Next example shows how you can filter out notes with velocity below <code>100</c
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IOutputDevice.html">IOutputDevice</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html">IOutputEndpoint</a></td>
         <td></td>
       </tr>
     </tbody>
@@ -466,7 +466,7 @@ the region to play back.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan PlaybackEnd { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? PlaybackEnd { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -494,7 +494,7 @@ the region to play back.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan PlaybackStart { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? PlaybackStart { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -542,7 +542,7 @@ notes (which look redundant) or not. The default value is <code>false</code>.</d
   <h5 id="Melanchall_DryWetMidi_Multimedia_Playback_SendNoteOffEventsForNonActiveNotes_remarks">Remarks</h5>
   <div class="markdown level1 remarks">If there is a Note Off event and we are in the point (for example, by jumping with the
 <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_MoveToTime_Melanchall_DryWetMidi_Interaction_ITimeSpan_">MoveToTime(ITimeSpan)</a>) where there is no currently playing note with the
-same note number and channel, the event won't be played when this property set to <code>false</code>
+same note number and channel, the event won't be played when this property is set to <code>false</code>
 (which is the default value). To send Note Off event anyway, set this property to <code>true</code>.</div>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_SendNoteOnEventsForActiveNotes_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.SendNoteOnEventsForActiveNotes*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_SendNoteOnEventsForActiveNotes" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.SendNoteOnEventsForActiveNotes">SendNoteOnEventsForActiveNotes</h4>
@@ -571,7 +571,7 @@ notes (which look redundant) or not. The default value is <code>false</code>.</d
   <h5 id="Melanchall_DryWetMidi_Multimedia_Playback_SendNoteOnEventsForActiveNotes_remarks">Remarks</h5>
   <div class="markdown level1 remarks">If there is a Note On event and we are in the point (for example, by jumping with the
 <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_MoveToTime_Melanchall_DryWetMidi_Interaction_ITimeSpan_">MoveToTime(ITimeSpan)</a>) where there is currently playing note with the
-same note number and channel, the event won't be played when this property set to <code>false</code>
+same note number and channel, the event won't be played when this property is set to <code>false</code>
 (which is the default value). To send Note On event anyway, set this property to <code>true</code>.</div>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_Speed_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.Speed*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_Speed" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.Speed">Speed</h4>
@@ -610,7 +610,7 @@ var newBpm = 240;
 playback.Speed = newBpm / originalBpm;</code></pre>
 <p>
 We want to have BPM of <code>240</code> here so we just divide it by original BPM value. If
-original BPM was <code>120</code>, we'll get <code>2</code> which is exactly what we want - double the speed.
+original BPM was <code>120</code>, we'll get <code>2</code> which is exactly what we want – double the speed.
 If original value is <code>480</code>, we'll get <code>0.5</code> which means speed will be slowed down
 by two times.
 </p>
@@ -625,7 +625,8 @@ by two times.
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">value</code> is zero or negative.</td>
+        <td><code class="paramref">value</code> is zero, negative, or
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double.nan">NaN</a>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
@@ -635,7 +636,7 @@ by two times.
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_TempoMap_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TempoMap*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TempoMap" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TempoMap">TempoMap</h4>
-  <div class="markdown level1 summary">Gets the tempo map used to calculate events times. You should use this property
+  <div class="markdown level1 summary">Gets the tempo map used to calculate the times of events. You should use this property
 when the current playback has been created from a <a class="xref" href="Melanchall.DryWetMidi.Interaction.IObservableTimedObjectsCollection.html">IObservableTimedObjectsCollection</a>
 (more info in the <a class="xref" href="../articles/playback/Dynamic-changes.html">Dynamic changes</a> article).</div>
   <div class="markdown level1 conceptual"></div>
@@ -658,10 +659,34 @@ when the current playback has been created from a <a class="xref" href="Melancha
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Multimedia_Playback_TrackChannelAftertouch_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackChannelAftertouch*"></a>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TrackChannelAftertouch" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackChannelAftertouch">TrackChannelAftertouch</h4>
+  <div class="markdown level1 summary">Gets or sets whether channel aftertouch values are tracked when playback time changes.
+The default value is <code>true</code>.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TrackChannelAftertouch { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_TrackControlValue_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackControlValue*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TrackControlValue" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackControlValue">TrackControlValue</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether controller values must be tracked or not. If <code>true</code>, any jump
-in time will force playback send <a class="xref" href="Melanchall.DryWetMidi.Core.ControlChangeEvent.html">ControlChangeEvent</a> corresponding to the controller value at new time,
+in time will force playback to send the <a class="xref" href="Melanchall.DryWetMidi.Core.ControlChangeEvent.html">ControlChangeEvent</a> corresponding to the controller value at the new time,
 if needed. The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/playback/Data-tracking.html#midi-parameters-values-tracking">Data tracking: MIDI parameters values tracking</a>
 article.</div>
@@ -669,6 +694,30 @@ article.</div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public bool TrackControlValue { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Multimedia_Playback_TrackNoteAftertouch_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackNoteAftertouch*"></a>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TrackNoteAftertouch" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackNoteAftertouch">TrackNoteAftertouch</h4>
+  <div class="markdown level1 summary">Gets or sets whether note aftertouch values are tracked when playback time changes.
+The default value is <code>true</code>.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool TrackNoteAftertouch { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -713,7 +762,7 @@ will be treated as just Note On/Note Off events. The default value is <code>true
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_TrackPitchValue_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackPitchValue*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TrackPitchValue" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackPitchValue">TrackPitchValue</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether pitch value must be tracked or not. If <code>true</code>, any jump
-in time will force playback send <a class="xref" href="Melanchall.DryWetMidi.Core.PitchBendEvent.html">PitchBendEvent</a> corresponding to the pitch value at new time,
+in time will force playback to send the <a class="xref" href="Melanchall.DryWetMidi.Core.PitchBendEvent.html">PitchBendEvent</a> corresponding to the pitch value at the new time,
 if needed. The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/playback/Data-tracking.html#midi-parameters-values-tracking">Data tracking: MIDI parameters values tracking</a>
 article.</div>
@@ -740,7 +789,7 @@ article.</div>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_TrackProgram_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackProgram*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TrackProgram" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TrackProgram">TrackProgram</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether program must be tracked or not. If <code>true</code>, any jump
-in time will force playback send <a class="xref" href="Melanchall.DryWetMidi.Core.ProgramChangeEvent.html">ProgramChangeEvent</a> corresponding to the program at new time,
+in time will force playback to send the <a class="xref" href="Melanchall.DryWetMidi.Core.ProgramChangeEvent.html">ProgramChangeEvent</a> corresponding to the program at the new time,
 if needed. The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/playback/Data-tracking.html#midi-parameters-values-tracking">Data tracking: MIDI parameters values tracking</a>
 article.</div>
@@ -828,7 +877,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SnapPoint&lt;TData&gt; AddSnapPoint&lt;TData&gt;(ITimeSpan time, TData data)</code></pre>
+    <pre><code class="lang-csharp hljs">public SnapPoint&lt;TData&gt; AddSnapPoint&lt;TData&gt;(ITimeSpan time, TData data) where TData : notnull</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -905,14 +954,6 @@ article.</div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
-  </div>
-  <a id="Melanchall_DryWetMidi_Multimedia_Playback_Finalize_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.Finalize*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_Finalize" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.Finalize">~Playback()</h4>
-  <div class="markdown level1 summary">Finalizes the current instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a>.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected ~Playback()</code></pre>
   </div>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_GetCurrentTime_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.GetCurrentTime*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_GetCurrentTime_Melanchall_DryWetMidi_Interaction_TimeSpanType_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.GetCurrentTime(Melanchall.DryWetMidi.Interaction.TimeSpanType)">GetCurrentTime(TimeSpanType)</h4>
@@ -1191,8 +1232,8 @@ custom input object.</div>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1239,8 +1280,8 @@ custom input object.</div>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1282,8 +1323,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1293,7 +1334,7 @@ otherwise, <code>false</code>.</td>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool MoveToFirstSnapPoint&lt;TData&gt;(TData data)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool MoveToFirstSnapPoint&lt;TData&gt;(TData data) where TData : notnull</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1339,7 +1380,7 @@ with the specified data; otherwise, <code>false</code>.</td>
     <tbody>
       <tr>
         <td><span class="parametername">TData</span></td>
-        <td></td>
+        <td>The type of snap point data.</td>
       </tr>
     </tbody>
   </table>
@@ -1357,8 +1398,8 @@ with the specified data; otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1401,8 +1442,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1467,8 +1508,8 @@ within <code class="paramref">snapPointsGroup</code>; otherwise, <code>false</co
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1479,7 +1520,7 @@ time of playback) holding the specified data.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool MoveToNextSnapPoint&lt;TData&gt;(TData data)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool MoveToNextSnapPoint&lt;TData&gt;(TData data) where TData : notnull</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1494,7 +1535,7 @@ time of playback) holding the specified data.</div>
       <tr>
         <td><span class="xref">TData</span></td>
         <td><span class="parametername">data</span></td>
-        <td></td>
+        <td>Data of a snap point to move to.</td>
       </tr>
     </tbody>
   </table>
@@ -1525,7 +1566,7 @@ with the specified data; otherwise, <code>false</code>.</td>
     <tbody>
       <tr>
         <td><span class="parametername">TData</span></td>
-        <td></td>
+        <td>The type of snap point data.</td>
       </tr>
     </tbody>
   </table>
@@ -1543,8 +1584,8 @@ with the specified data; otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1587,8 +1628,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1653,8 +1694,8 @@ within <code class="paramref">snapPointsGroup</code>; otherwise, <code>false</co
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1665,7 +1706,7 @@ time of playback) holding the specified data.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool MoveToPreviousSnapPoint&lt;TData&gt;(TData data)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool MoveToPreviousSnapPoint&lt;TData&gt;(TData data) where TData : notnull</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1711,7 +1752,7 @@ with the specified data; otherwise, <code>false</code>.</td>
     <tbody>
       <tr>
         <td><span class="parametername">TData</span></td>
-        <td></td>
+        <td>The type of snap point data.</td>
       </tr>
     </tbody>
   </table>
@@ -1729,8 +1770,8 @@ with the specified data; otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1793,8 +1834,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1820,8 +1861,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1868,8 +1909,8 @@ otherwise, <code>false</code>.</td>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -1927,7 +1968,7 @@ otherwise, <code>false</code>.</td>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void RemoveSnapPointsByData&lt;TData&gt;(Predicate&lt;TData&gt; predicate)</code></pre>
+    <pre><code class="lang-csharp hljs">public void RemoveSnapPointsByData&lt;TData&gt;(Predicate&lt;TData&gt; predicate) where TData : notnull</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2021,7 +2062,7 @@ of the current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.h
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_SnapToEvents_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.SnapToEvents*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_SnapToEvents_System_Predicate_Melanchall_DryWetMidi_Core_MidiEvent__" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.SnapToEvents(System.Predicate{Melanchall.DryWetMidi.Core.MidiEvent})">SnapToEvents(Predicate&lt;MidiEvent&gt;)</h4>
   <div class="markdown level1 summary">Creates a new <a class="xref" href="Melanchall.DryWetMidi.Multimedia.SnapPointsGroup.html">SnapPointsGroup</a> that holds the specified predicate to select MIDI events
-which times will be used as snap points. For example, to get snap points at the markers points, you
+whose times will be used as snap points. For example, to get snap points at marker points, you
 can use this predicate: <code>e =&gt; e.EventType == MidiEventType.Marker</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -2100,8 +2141,8 @@ can use this predicate: <code>e =&gt; e.EventType == MidiEventType.Marker</code>
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -2128,8 +2169,8 @@ call <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html#Melanc
         <td>The current <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> is disposed.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html">MidiDeviceException</a></td>
-        <td>An error occurred on device.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Common.NativeApiException.html">NativeApiException</a></td>
+        <td>An error occurred on MIDI output endpoint.</td>
       </tr>
     </tbody>
   </table>
@@ -2157,13 +2198,13 @@ call <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Playback.html#Melanc
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_Playback_TryPlayEvent_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TryPlayEvent*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TryPlayEvent_Melanchall_DryWetMidi_Core_MidiEvent_System_Object_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TryPlayEvent(Melanchall.DryWetMidi.Core.MidiEvent,System.Object)">TryPlayEvent(MidiEvent, object)</h4>
-  <div class="markdown level1 summary">Tries to play the specified MIDI event. By default just sends the event to output device
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_TryPlayEvent_Melanchall_DryWetMidi_Core_MidiEvent_System_Object_" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.TryPlayEvent(Melanchall.DryWetMidi.Core.MidiEvent,System.Object)">TryPlayEvent(MidiEvent, object?)</h4>
+  <div class="markdown level1 summary">Tries to play the specified MIDI event. By default it just sends the event to MIDI output endpoint
 returning <code>true</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected virtual bool TryPlayEvent(MidiEvent midiEvent, object metadata)</code></pre>
+    <pre><code class="lang-csharp hljs">protected virtual bool TryPlayEvent(MidiEvent midiEvent, object? metadata)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2212,7 +2253,7 @@ about how to use <code class="paramref">metadata</code> parameter.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;PlaybackErrorOccurredEventArgs&gt; ErrorOccurred</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;PlaybackErrorOccurredEventArgs&gt;? ErrorOccurred</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2230,11 +2271,11 @@ about how to use <code class="paramref">metadata</code> parameter.</div>
     </tbody>
   </table>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_EventPlayed" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.EventPlayed">EventPlayed</h4>
-  <div class="markdown level1 summary">Occurs when MIDI event played.</div>
+  <div class="markdown level1 summary">Occurs when a MIDI event is played.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;MidiEventPlayedEventArgs&gt; EventPlayed</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;MidiEventPlayedEventArgs&gt;? EventPlayed</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2257,7 +2298,7 @@ need to restart playback due to value of the <a class="xref" href="Melanchall.Dr
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Finished</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Finished</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2275,12 +2316,12 @@ need to restart playback due to value of the <a class="xref" href="Melanchall.Dr
     </tbody>
   </table>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_NotesPlaybackFinished" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.NotesPlaybackFinished">NotesPlaybackFinished</h4>
-  <div class="markdown level1 summary">Occurs when notes finished to play. It will raised if playback's cursor
-gets out from notes.</div>
+  <div class="markdown level1 summary">Occurs when notes finish playing. It will be raised when the playback cursor
+leaves the time range of one or more notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;NotesEventArgs&gt; NotesPlaybackFinished</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;NotesEventArgs&gt;? NotesPlaybackFinished</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2298,12 +2339,12 @@ gets out from notes.</div>
     </tbody>
   </table>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Playback_NotesPlaybackStarted" data-uid="Melanchall.DryWetMidi.Multimedia.Playback.NotesPlaybackStarted">NotesPlaybackStarted</h4>
-  <div class="markdown level1 summary">Occurs when notes started to play. It will raised if playback's cursor
-gets in to notes.</div>
+  <div class="markdown level1 summary">Occurs when notes start playing. It will be raised when the playback cursor
+enters the time range of one or more notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;NotesEventArgs&gt; NotesPlaybackStarted</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;NotesEventArgs&gt;? NotesPlaybackStarted</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2325,7 +2366,7 @@ gets in to notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler RepeatStarted</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? RepeatStarted</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2347,7 +2388,7 @@ gets in to notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Started</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Started</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -2369,7 +2410,7 @@ gets in to notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Stopped</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Stopped</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

@@ -91,8 +91,8 @@
 
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html">Merger</a> provides two ways of merging MIDI files:</p>
 <ul>
-<li><strong>sequentially</strong> – placing files one after other;</li>
-<li><strong>simultaneously</strong> – placing files &quot;one below other&quot;.</li>
+<li><strong>sequentially</strong> – placing files one after another;</li>
+<li><strong>simultaneously</strong> – placing files &quot;one below another&quot;.</li>
 </ul>
 <p>Both routines are extension methods for <code>IEnumerable&lt;MidiFile&gt;</code>. Please see sections below to learn more about each method.</p>
 <h2 id="mergesequentially">MergeSequentially</h2>
@@ -101,8 +101,8 @@
 <p>Here we're merging three files each of two track chunks. So as you can see, events of the second file are placed right after the last event of the first file, and events of the third file are placed directly after the last event of the second one. In the code it looks like that:</p>
 <pre><code class="lang-csharp">midiFiles.MergeSequentially();
 </code></pre>
-<p>There is one important note about how merging works. Obviously files can have different time divisions. In short, a MIDI tick (single unit of time) can have different length in milliseconds. Just placing files one after another and using time division of the first file, for example, we'll ruine timings of MIDI events of the files being merged.</p>
-<p>To preserve correct timings of all MIDI events of all input files in the result one <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeSequentially_">MergeSequentially</a> does following steps:</p>
+<p>There is one important note about how merging works. Obviously files can have different time divisions. In short, a MIDI tick (single unit of time) can have different length in milliseconds. Just placing files one after another and using time division of the first file, for example, will ruin the timings of MIDI events in the files being merged.</p>
+<p>To preserve correct timings of all MIDI events from all input files in the result, the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeSequentially_">MergeSequentially</a> method performs the following steps:</p>
 <ol>
 <li>calculates new time division as the least common multiple of TPQNs (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html">ticks per quarter note</a>) of the input files;</li>
 <li>for each input file calculates a scale factor every delta-time in the file should be multiplied by;</li>
@@ -123,7 +123,7 @@
     .Build()
     .ToFile(TempoMap.Default);
 </code></pre>
-<p>Here we have the file with a single A4 note of quarter length. The note starts at 1/2. So we have a space (<code>S</code>) of quarter length from the end of the note (<code>N</code>) to the end of a bar:</p>
+<p>Here we have the file with a single A4 note of quarter length. The note starts at 1/2. So we have a space (<code>S</code>) of quarter length from the end of the note (<code>A</code>) to the end of a bar:</p>
 <pre><code class="lang-text">0    4/4
 |----|
 |  AS|

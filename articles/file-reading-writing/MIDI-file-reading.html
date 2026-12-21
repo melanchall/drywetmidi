@@ -92,14 +92,60 @@
 <p>The simplest code for MIDI file reading is:</p>
 <pre><code class="lang-csharp">var file = MidiFile.Read(&quot;Some great song.mid&quot;);
 </code></pre>
-<p>After that you have an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. Its <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks">Chunks</a> property returns a collection of chunks within the MIDI file read. Using this collection, you can manage chunks (add new, delete existing one and so on).</p>
-<p>MIDI file reading process can be finely adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a>. For example, if we want to abort reading on unknown chunk (about reading custom chunks see <a class="xref" href="../custom-data-structures/Custom-chunks.html">Custom chunks</a> article), you can set corresponding policy:</p>
+<p>After that you have an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a>. Its <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks"><code>Chunks</code></a> property returns a collection of chunks within the MIDI file read. Using this collection, you can manage chunks (add new, delete existing one and so on).</p>
+<p>MIDI file reading process can be finely adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html"><code>ReadingSettings</code></a>. For example, if you want to abort reading on unknown chunk (about reading custom chunks see <a class="xref" href="../custom-data-structures/Custom-chunks.html">Custom chunks</a> article), you can set corresponding policy:</p>
 <pre><code class="lang-csharp">var file = MidiFile.Read(&quot;Some great song.mid&quot;, new ReadingSettings
 {
     UnknownChunkIdPolicy = UnknownChunkIdPolicy.Abort
 });
 </code></pre>
 <p><code>ReadingSettings</code> has a lot of useful properties. You can read documentation on all of them to learn how you can adjust MIDI file reading.</p>
+<h2 id="asynchronous-reading">Asynchronous reading</h2>
+<p>Use <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_"><code>MidiFile.ReadAsync</code></a> to await file or stream I/O. Like <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_"><code>MidiFile.Read</code></a>, it constructs a complete <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a> in memory before returning; it does not yield chunks or events lazily. For token-by-token processing, see <a class="xref" href="Lazy-reading-writing.html">Lazy reading/writing</a>.</p>
+<p>Read a file with cancellation:</p>
+<pre><code class="lang-csharp">using (var cancellation = new CancellationTokenSource())
+{
+    cancellation.CancelAfter(TimeSpan.FromSeconds(10));
+
+    var file = await MidiFile.ReadAsync(
+        &quot;input.mid&quot;,
+        settings: new ReadingSettings
+        {
+            UnknownChunkIdPolicy = UnknownChunkIdPolicy.Abort
+        },
+        cancellationToken: cancellation.Token);
+}
+</code></pre>
+<p>File-path overloads own and dispose their streams. Stream overloads leave caller-supplied streams open on completion or failure, so dispose them separately. Cancellation is cooperative and raises <code>OperationCanceledException</code>; it cannot interrupt arbitrary synchronous custom chunk or event code. Parsing still uses CPU time, and asynchronous I/O does not move all work to a background thread. Custom chunks and meta events must implement their asynchronous content methods; an override that throws <code>NotSupportedException</code> makes asynchronous reading fail when that object is reached. See <a class="xref" href="../custom-data-structures/Custom-chunks.html">Custom chunks</a> and <a class="xref" href="../custom-data-structures/Custom-meta-events.html">Custom meta events</a> for asynchronous and synchronous-execution examples.</p>
+<h2 id="non-seekable-streams">Non-seekable streams</h2>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_"><code>MidiFile.Read</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_"><code>MidiFile.ReadAsync</code></a>, and the lazy readers support readable streams without seeking or length information. Such streams are common with network responses; for example, a web request can provide a stream for downloaded MIDI data. Whether a particular response stream supports seeking depends on the provider.</p>
+<p>A typical example is a response stream returned by <code>HttpClient.GetStreamAsync</code>:</p>
+<pre><code class="lang-csharp">using var client = new HttpClient();
+using var stream = await client.GetStreamAsync(&quot;https://example.com/song.mid&quot;);
+var midiFile = await MidiFile.ReadAsync(stream);
+</code></pre>
+<p>When using a non-seekable stream, only recently read bytes can be revisited. <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_NonSeekableStreamBufferSize"><code>ReaderSettings.NonSeekableStreamBufferSize</code></a> controls how many bytes are available for this replay. <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy"><code>ReaderSettings.BufferingPolicy</code></a> is ignored for these streams, including when set to <code>BufferAllData</code>.</p>
+<p>When using <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiReader.html"><code>MidiReader</code></a> directly, <code>Length</code> will return <code>long.MaxValue</code>, which means the length is unknown. Use <code>EndReached</code> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiReader.html#Melanchall_DryWetMidi_Core_MidiReader_EndReachedAsync_System_Threading_CancellationToken_"><code>EndReachedAsync</code></a> to check whether the end of stream (EOF) has been reached. This check may read one byte from the stream, but does not change <code>Position</code>. Moving back farther than the available replay data throws <code>InvalidOperationException</code>.</p>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_"><code>MidiFile.Read</code></a> loads the complete file into memory. To process a file without keeping the whole file in memory, use <a class="xref" href="Lazy-reading-writing.html">lazy reading</a>.</p>
+<h2 id="reading-limits">Reading limits</h2>
+<p>A malicious MIDI file (so-called MIDI bomb) can be crafted to consume huge amounts of memory or CPU time while being read, for example, by declaring a track chunk with millions of tiny events or by an endless stream of data. To protect your application, especially when you read files from untrusted sources, use the following properties of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html"><code>ReadingSettings</code></a> (all of them are <code>null</code> by default which means no limit):</p>
+<ul>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize"><code>MaxMemorySize</code></a> – max estimated size in bytes the file being read is allowed to occupy in memory; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html"><code>MidiFileTooLargeException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk"><code>MaxEventsCountPerTrackChunk</code></a> – max count of events in a single track chunk; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html"><code>TooManyEventsInTrackChunkException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount"><code>MaxEventsCount</code></a> – max count of events in the entire file; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TooManyEventsException.html"><code>TooManyEventsException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount"><code>MaxChunksCount</code></a> – max count of chunks (header chunk and skipped chunks are not counted); <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TooManyChunksException.html"><code>TooManyChunksException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead"><code>MaxBytesToRead</code></a> – max count of bytes to read from the stream starting from its initial position; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html"><code>TooManyBytesToReadException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize"><code>MaxEventDataSize</code></a> – max declared data size of a meta or system exclusive event; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.EventDataTooLargeException.html"><code>EventDataTooLargeException</code></a> is thrown if the limit is exceeded;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime"><code>MaxDeltaTime</code></a> – max delta-time of an event; <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html"><code>DeltaTimeTooLargeException</code></a> is thrown if the limit is exceeded.</li>
+</ul>
+<pre><code class="lang-csharp">var midiFile = MidiFile.Read(&quot;Song.mid&quot;, new ReadingSettings
+{
+    MaxEventsCount = 1_000_000,
+    MaxBytesToRead = 10 * 1024 * 1024,
+    MaxEventDataSize = 64 * 1024,
+});
+</code></pre>
+<p><code>MaxBytesToRead</code>, <code>MaxEventDataSize</code> and <code>MaxDeltaTime</code> are also applied to <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_">lazy reading</a>.</p>
 <h2 id="reading-corrupted-files">Reading corrupted files</h2>
 <p>DryWetMIDI allows to read MIDI files with various violations of <a href="https://midi.org/standard-midi-files-specification">SMF</a> standard. Example below shows how to read a MIDI file with different errors:</p>
 <pre><code class="lang-csharp">var file = MidiFile.Read(&quot;Some great song.mid&quot;, new ReadingSettings
@@ -116,7 +162,7 @@
     UnknownFileFormatPolicy = UnknownFileFormatPolicy.Ignore,
 });
 </code></pre>
-<p>Please read more about these properties in the API section to learn about what options are available to handle each error. If some policies are set to <code>Abort</code>, an instance of corresponding exception will be thrown. Types of all such exceptions are derived from <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.MidiException.html">MidiException</a> and listed in the <em>Exceptions</em> section of <code>Read</code> methods (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">by file path</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">by stream</a>) on API documentation.</p>
+<p>Please read more about these properties in the API section to learn about what options are available to handle each error. If some policies are set to <code>Abort</code>, an instance of corresponding exception will be thrown. Types of all such exceptions are derived from <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.MidiException.html"><code>MidiException</code></a> and listed in the <em>Exceptions</em> section of <code>Read</code> methods (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">by file path</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">by stream</a>) on API documentation.</p>
 
 </article>
           </div>

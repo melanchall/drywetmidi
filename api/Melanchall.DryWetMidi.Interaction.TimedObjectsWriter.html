@@ -103,6 +103,7 @@ low memory consumption. See
   <div class="implements">
     <h5>Implements</h5>
     <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -129,7 +130,7 @@ low memory consumption. See
   <h6><strong>Assembly</strong>: Melanchall.DryWetMidi.dll</h6>
   <h5 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class TimedObjectsWriter : IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class TimedObjectsWriter : IDisposable, IAsyncDisposable</code></pre>
   </div>
   <h3 id="constructors">Constructors
 </h3>
@@ -185,6 +186,53 @@ and also flushes all remaining data to the underlying stream.</div>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
+  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_DisposeAsync_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.DisposeAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_DisposeAsync" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.DisposeAsync">DisposeAsync()</h4>
+  <div class="markdown level1 summary">Emits deferred events asynchronously without disposing the supplied token writer.
+The token writer must subsequently be completed or disposed by its owner.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing disposal.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The underlying token writer is disposed while deferred events remain.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another asynchronous operation is in progress, or the underlying token writer has no open track.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing deferred events.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObject_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObject*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObject_Melanchall_DryWetMidi_Interaction_ITimedObject_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObject(Melanchall.DryWetMidi.Interaction.ITimedObject)">WriteObject(ITimedObject)</h4>
   <div class="markdown level1 summary">Writes the specified object with the underlying <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>.</div>
@@ -238,13 +286,100 @@ order by their times.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectAsync_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectAsync_Melanchall_DryWetMidi_Interaction_ITimedObject_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectAsync(Melanchall.DryWetMidi.Interaction.ITimedObject,System.Threading.CancellationToken)">WriteObjectAsync(ITimedObject, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes an object using asynchronous output. Objects must be supplied in
+non-descending time order. Cancellation can leave partially written output.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask WriteObjectAsync(ITimedObject timedObject, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a></td>
+        <td><span class="parametername">timedObject</span></td>
+        <td>Object to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel output.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Object's time is less than the current
+    time of the underlying writer.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the object.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A track chunk is not started
+    (see <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunk">StartTrackChunk()</a>).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">timedObject</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>This writer or its underlying token writer is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another asynchronous operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>The operation was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">WriteObjects(IEnumerable&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">WriteObjects(IEnumerable&lt;ITimedObject?&gt;)</h4>
   <div class="markdown level1 summary">Writes the specified objects with the underlying <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteObjects(IEnumerable&lt;ITimedObject&gt; timedObjects)</code></pre>
+    <pre><code class="lang-csharp hljs">public void WriteObjects(IEnumerable&lt;ITimedObject?&gt; timedObjects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -291,9 +426,186 @@ order by their times.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectsAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_System_Collections_Generic_IAsyncEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectsAsync(System.Collections.Generic.IAsyncEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Threading.CancellationToken)">WriteObjectsAsync(IAsyncEnumerable&lt;ITimedObject?&gt;, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes asynchronously produced objects in non-descending time order.
+Cancellation or producer failure can leave partially written output.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteObjectsAsync(IAsyncEnumerable&lt;ITimedObject?&gt; timedObjects, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.iasyncenumerable-1">IAsyncEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;</td>
+        <td><span class="parametername">timedObjects</span></td>
+        <td>Objects to write; null elements are ignored.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel enumeration and output.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An object's time is less than the current
+    time of the underlying writer.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the object.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A track chunk is not started
+    (see <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunk">StartTrackChunk()</a>).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">timedObjects</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>This writer or its underlying token writer is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another asynchronous operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>The operation was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectsAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.WriteObjectsAsync(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Threading.CancellationToken)">WriteObjectsAsync(IEnumerable&lt;ITimedObject?&gt;, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes a sequence in non-descending time order using asynchronous output.
+The supplied token writer remains owned by the caller.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteObjectsAsync(IEnumerable&lt;ITimedObject?&gt; timedObjects, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;</td>
+        <td><span class="parametername">timedObjects</span></td>
+        <td>Objects to write; null elements are ignored.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel enumeration and output.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An object's time is less than the current
+    time of the underlying writer.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the object.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A track chunk is not started
+    (see <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunk">StartTrackChunk()</a>).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">timedObjects</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>This writer or its underlying token writer is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another asynchronous operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>The operation was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a>
   </div>
 
 </article>

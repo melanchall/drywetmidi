@@ -394,8 +394,15 @@ by reference to events in the <code class="paramref">trackChunk</code>.</div>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_TrackChunkUtilities_Merge_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk___remarks">Remarks</h5>
-  <div class="markdown level1 remarks">Note that events will be cloned so events in the result track chunk will not be equal
-by reference to events in the <code class="paramref">trackChunks</code>.</div>
+  <div class="markdown level1 remarks"><p>
+Note that events will be cloned so events in the result track chunk will not be equal
+by reference to events in the <code class="paramref">trackChunks</code>. The result track chunk is
+always a new instance even if <code class="paramref">trackChunks</code> contains a single track chunk.
+</p>
+<p>
+  <code>null</code> elements of the <code class="paramref">trackChunks</code> are ignored. If there are no events
+to merge, an empty track chunk is returned.
+</p></div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>

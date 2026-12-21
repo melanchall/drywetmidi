@@ -106,13 +106,13 @@
     manager.Objects.Add(new TimedEvent(new ProgramChangeEvent((SevenBitNumber)7), 100));
 }
 </code></pre>
-<p>All changes made with a manager will not be saved until <code>SaveChanges</code> or <code>Dispose</code> method will be called. So the recommended practice to work with managers is</p>
+<p>All changes made with a manager will not be saved until the <code>SaveChanges</code> or <code>Dispose</code> method is called. So the recommended practice to work with managers is</p>
 <pre><code class="lang-csharp">using (var notesManager = trackChunk.ManageNotes())
 {
     // ...
 }
 </code></pre>
-<p>or if managing is happen in different parts of  a program</p>
+<p>or if managing happens in different parts of a program</p>
 <pre><code class="lang-csharp">var notesManager = new TimedObjectsManager&lt;Note&gt;(trackChunk.Events);
 // ...
 notesManager.SaveChanges();
@@ -136,7 +136,7 @@ var notesManager = new TimedObjectsManager&lt;Note&gt;(trackChunk.Events);
 
 timedEventsManager.SaveChanges();
 </code></pre>
-<p>will cause changes made with the <code>notesManager</code> will be lost because <code>SaveChanges</code> (or <code>Dispose</code> in first code snippet) of <code>timedEventsManager</code> executed after <code>SaveChanges</code> of <code>notesManager</code>, and thus rewrites underlying events collection. You need to save changes made with a previous manager before managing objects with the next one.</p>
+<p>will cause changes made with the <code>notesManager</code> to be lost because <code>SaveChanges</code> (or <code>Dispose</code> in the first code snippet) of <code>timedEventsManager</code> is executed after <code>SaveChanges</code> of <code>notesManager</code>, and thus rewrites the underlying events collection. You need to save changes made with a previous manager before managing objects with the next one.</p>
 
 </article>
           </div>

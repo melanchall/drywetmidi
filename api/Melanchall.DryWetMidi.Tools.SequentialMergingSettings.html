@@ -159,7 +159,7 @@ or not. The default value is <code>true</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan DelayBetweenFiles { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? DelayBetweenFiles { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -185,7 +185,7 @@ up is supported. See <a class="xref" href="Melanchall.DryWetMidi.Interaction.Tim
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan FileDurationRoundingStep { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? FileDurationRoundingStep { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -209,7 +209,7 @@ of an input MIDI file within the result one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Func&lt;MidiFile, MidiEvent&gt; FileEndMarkerEventFactory { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public Func&lt;MidiFile, MidiEvent?&gt;? FileEndMarkerEventFactory { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -233,7 +233,7 @@ of an input MIDI file within the result one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Func&lt;MidiFile, MidiEvent&gt; FileStartMarkerEventFactory { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public Func&lt;MidiFile, MidiEvent?&gt;? FileStartMarkerEventFactory { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

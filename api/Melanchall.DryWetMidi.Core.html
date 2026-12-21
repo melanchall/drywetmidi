@@ -127,15 +127,24 @@ Classes
       <section>Represents a Copyright Notice meta event.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.CuePointEvent.html">CuePointEvent</a></h4>
       <section>Represents a Cue Point meta event.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></h4>
+      <section>The exception that is thrown when delta-time of an event being read exceeds
+<a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.DeviceNameEvent.html">DeviceNameEvent</a></h4>
       <section>Represents a Device Name meta event.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EndOfTrackEvent.html">EndOfTrackEvent</a></h4>
       <section>Represents an End Of Track meta event.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EnumerateEventsAsyncResult.html">EnumerateEventsAsyncResult</a></h4>
+      <section>Contains the asynchronous sequence returned by
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEventsAsync_Melanchall_DryWetMidi_Core_MidiTokensReader_">EnumerateEventsAsync(MidiTokensReader)</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EnumerateEventsResult.html">EnumerateEventsResult</a></h4>
       <section>Represents a result of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEvents_Melanchall_DryWetMidi_Core_MidiTokensReader_">EnumerateEvents(MidiTokensReader)</a>
 method.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EscapeSysExEvent.html">EscapeSysExEvent</a></h4>
       <section>Represents an "escape" system exclusive event which defines an escape sequence.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></h4>
+      <section>The exception that is thrown when size of the data of a system exclusive or meta event being read
+exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EventType.html">EventType</a></h4>
       <section>Represents an event's identity described by its type and corresponding status byte.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.EventTypesCollection.html">EventTypesCollection</a></h4>
@@ -189,6 +198,9 @@ be compared for equality.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings.html">MidiFileEqualityCheckSettings</a></h4>
       <section>Holds settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects should
 be compared for equality.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></h4>
+      <section>The exception that is thrown when size of MIDI data to read exceeds
+<a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileUtilities.html">MidiFileUtilities</a></h4>
       <section>Provides useful methods to manipulate an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html">MidiReader</a></h4>
@@ -282,6 +294,18 @@ SMPTE and MIDI time code.</section>
       <section>Represents a Time Signature meta event.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TimingClockEvent.html">TimingClockEvent</a></h4>
       <section>Represents Timing Clock event.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></h4>
+      <section>The exception that is thrown when count of bytes to process while reading MIDI data exceeds
+<a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a></h4>
+      <section>The exception that is thrown when count of chunks of a MIDI file being read exceeds
+<a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount">MaxChunksCount</a>.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a></h4>
+      <section>The exception that is thrown when count of events in all track chunks of a MIDI file being read
+exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a>.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a></h4>
+      <section>The exception that is thrown when count of events in a track chunk being read exceeds
+<a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyTrackChunksException.html">TooManyTrackChunksException</a></h4>
       <section>The exception that is thrown while writing a MIDI file when the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks">Chunks</a>
 contains more than <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16.maxvalue">MaxValue</a> track chunks which is the maximum allowed count for
@@ -310,6 +334,8 @@ the one declared in the header chunk of this file.</section>
       <section>The exception that is thrown when a MIDI file format is unknown.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownMetaEvent.html">UnknownMetaEvent</a></h4>
       <section>Represents an unknown meta event.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></h4>
+      <section>The exception that is thrown when a variable-length quantity exceeds the supported byte or value range.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.WriterSettings.html">WriterSettings</a></h4>
       <section>Settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiWriter.html">MidiWriter</a> should write MIDI data.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></h4>
@@ -328,7 +354,7 @@ MIDI data reading/writing rules can be applied.</section>
 The default is <a class="xref" href="Melanchall.DryWetMidi.Core.EndOfTrackStoringPolicy.html#Melanchall_DryWetMidi_Core_EndOfTrackStoringPolicy_Omit">Omit</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.ExtraTrackChunkPolicy.html">ExtraTrackChunkPolicy</a></h4>
       <section>Specifies how reading engine should react on new track chunk if already read chunks
-count greater or equals the one declared at the file header. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.ExtraTrackChunkPolicy.html#Melanchall_DryWetMidi_Core_ExtraTrackChunkPolicy_Read">Read</a>.</section>
+count is greater than or equal to the one declared in the file header. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.ExtraTrackChunkPolicy.html#Melanchall_DryWetMidi_Core_ExtraTrackChunkPolicy_Read">Read</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html">InvalidChannelEventParameterValuePolicy</a></h4>
       <section>Specifies how reading engine should react on invalid value of a channel event's
 parameter value. Valid values are 0-127 so, for example, 128 is the invalid one
@@ -339,11 +365,11 @@ chunk's size and the one declared in its header. The default is <a class="xref" 
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html">InvalidMetaEventParameterValuePolicy</a></h4>
       <section>Specifies how reading engine should react on invalid value of a meta event's
 parameter value. For example, <code>255</code> is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.KeySignatureEvent.html#Melanchall_DryWetMidi_Core_KeySignatureEvent_Scale">Scale</a>
-and will be processed according with this policy. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>.</section>
+and will be processed according to this policy. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html">InvalidSystemCommonEventParameterValuePolicy</a></h4>
       <section>Specifies how reading engine should react on invalid value of a system common event's
 parameter value. For example, <code>255</code> is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.SongSelectEvent.html#Melanchall_DryWetMidi_Core_SongSelectEvent_Number">Number</a>
-and will be processed according with this policy. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>.</section>
+and will be processed according to this policy. The default is <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiEventType.html">MidiEventType</a></h4>
       <section>The type of a MIDI event.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></h4>
@@ -368,7 +394,7 @@ The default is <a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesPo
       <section>Specifies how reading engine should react on <code>Note On</code> events with velocity of zero.
 The default is <a class="xref" href="Melanchall.DryWetMidi.Core.SilentNoteOnPolicy.html#Melanchall_DryWetMidi_Core_SilentNoteOnPolicy_NoteOff">NoteOff</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html">UnexpectedTrackChunksCountPolicy</a></h4>
-      <section>Specifies how reading engine should react on unexpected track chunks count. The default is
+      <section>Specifies how the reading engine should react to an unexpected number of track chunks. The default is
 <a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html#Melanchall_DryWetMidi_Core_UnexpectedTrackChunksCountPolicy_Ignore">Ignore</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventInstruction.html">UnknownChannelEventInstruction</a></h4>
       <section>Instruction for reading engine which tells how unknown channel event should be handled.</section>

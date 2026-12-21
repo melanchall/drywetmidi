@@ -19,7 +19,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class PianoRollSettings | DryWetMIDI ">
     
-    <meta name="description" content="Settings to control handling of a piano roll be the  method. More info in the Pattern: Piano roll: Customization article.">
+    <meta name="description" content="Settings to control the handling of a piano roll by the  method. More info in the Pattern: Piano roll: Customization article.">
       <link rel="shortcut icon" href="../images/favicon.png">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -91,8 +91,8 @@
 
 
   <h1 id="Melanchall_DryWetMidi_Composing_PianoRollSettings" data-uid="Melanchall.DryWetMidi.Composing.PianoRollSettings" class="text-break">Class PianoRollSettings</h1>
-  <div class="markdown level0 summary">Settings to control handling of a piano roll be the
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_System_String_Melanchall_DryWetMidi_Composing_PianoRollSettings_">PianoRoll(string, PianoRollSettings)</a> method. More info in the
+  <div class="markdown level0 summary">Settings to control the handling of a piano roll by the
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_System_String_Melanchall_DryWetMidi_Composing_PianoRollSettings_">PianoRoll(string, PianoRollSettings?)</a> method. More info in the
 <a class="xref" href="../articles/composing/Pattern.html#customization">Pattern: Piano roll: Customization</a> article.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -135,7 +135,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IEnumerable&lt;PianoRollAction&gt; CustomActions { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;PianoRollAction&gt;? CustomActions { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -206,12 +206,12 @@ is <code>']'</code>.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td>Space (' ') is the prohibted character.</td>
+        <td>Space (' ') is the prohibited character.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td>One of the following errors occurred:
-<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_SingleCellNoteSymbol">SingleCellNoteSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteStartSymbol">MultiCellNoteStartSymbol</a> property.</li><li>The symbol used for a custom action wuthin the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
+<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_SingleCellNoteSymbol">SingleCellNoteSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteStartSymbol">MultiCellNoteStartSymbol</a> property.</li><li>The symbol used for a custom action within the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
       </tr>
     </tbody>
   </table>
@@ -250,12 +250,12 @@ is <code>'['</code>.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td>Space (' ') is the prohibted character.</td>
+        <td>Space (' ') is the prohibited character.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td>One of the following errors occurred:
-<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_SingleCellNoteSymbol">SingleCellNoteSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteEndSymbol">MultiCellNoteEndSymbol</a> property.</li><li>The symbol used for a custom action wuthin the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
+<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_SingleCellNoteSymbol">SingleCellNoteSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteEndSymbol">MultiCellNoteEndSymbol</a> property.</li><li>The symbol used for a custom action within the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
       </tr>
     </tbody>
   </table>
@@ -294,12 +294,12 @@ is <code>'|'</code>.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td>Space (' ') is the prohibted character.</td>
+        <td>Space (' ') is the prohibited character.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td>One of the following errors occurred:
-<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteStartSymbol">MultiCellNoteStartSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteEndSymbol">MultiCellNoteEndSymbol</a> property.</li><li>The symbol used for a custom action wuthin the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
+<ul><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteStartSymbol">MultiCellNoteStartSymbol</a> property.</li><li>The same symbol defined by the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteEndSymbol">MultiCellNoteEndSymbol</a> property.</li><li>The symbol used for a custom action within the <a class="xref" href="Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_CustomActions">CustomActions</a>.</li></ul></td>
       </tr>
     </tbody>
   </table>

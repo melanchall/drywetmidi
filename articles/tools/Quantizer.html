@@ -90,11 +90,12 @@
 <h1 id="quantizer">Quantizer</h1>
 
 <p>DryWetMIDI provides a tool to perform quantization of objects of different types by the specified grid. The class aimed to solve this task is <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Quantizer.html">Quantizer</a>. Sections below describe usage of the tool in detail.</p>
+<p>You can try out quantizing in the <a class="xref" href="../../samples/Piano-roll.html#quantizing-notes"><code>Melanchall.DryWetMidi.PianoRoll</code></a> sample app.</p>
 <p>Note that quantizing routine modifies passed objects instead of returning new ones with quantized times. So be sure you've cloned input objects if you want to save them. All classes implementing <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a> as well as <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> have <code>Clone</code> method you can use for that purpose.</p>
-<p>Also there are <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizerUtilities.html">QuantizerUtilities</a> class that contains useful methods to quantize objects inside <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> without necessity to work with objects collections directly.</p>
+<p>Also, the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizerUtilities.html">QuantizerUtilities</a> class contains useful methods to quantize objects inside <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> without the need to work directly with object collections.</p>
 <p>Please note that the article doesn't cover all settings and use cases so please read API documentation on <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Quantizer.html">Quantizer</a> to get complete information.</p>
 <h2 id="general-information">General information</h2>
-<p>First of all let's see how arbitrary <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimedObject.html">timed objects</a> quantized:</p>
+<p>First of all, let's see how arbitrary <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimedObject.html">timed objects</a> are quantized:</p>
 <p><img src="images/Quantizer/QuantizeStart.png" alt="Quantize"></p>
 <p>Quantizing can be adjusted in many ways by the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html">QuantizingSettings</a>. Please read documentation on the class to see all available properties. For example, image below shows quantizing with different values of <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingLevel">QuantizingLevel</a>:</p>
 <p><img src="images/Quantizer/QuantizingLevel.png" alt="Using quantizing level"></p>
@@ -109,9 +110,9 @@
 <p>By default if an object is quantized, it will be entirely moved to a grid position. So if you quantize start time, end time can be changed since the object will be moved. You can see the process in action on the first image of the article. Of course this behavior can be altered. Just set <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_FixOppositeEnd">FixOppositeEnd</a> to <code>true</code> to prevent changing of time that is not the target of quantizing. The following image illustrates quantizing of start time with the property set to <code>true</code>:</p>
 <p><img src="images/Quantizer/FixOppositeEnd.png" alt="Quantizing with FixOppositeEnd set to true"></p>
 <p>Of course this property works in case of end time quantizing too.</p>
-<p>When the start time of an object is not fixed, there is a chance that the object's end time will be quantized in such a way that the start time will be negative due to the object is moved to the left. Negative time is invalid so you can set <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingBeyondZeroPolicy">QuantizingSettings.QuantizingBeyondZeroPolicy</a> property to desired value to handle this situation. The image below shows how quantizing works if the property set to <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html#Melanchall_DryWetMidi_Tools_QuantizingBeyondZeroPolicy_FixAtZero">FixAtZero</a>:</p>
+<p>When the start time of an object is not fixed, there is a chance that the object's end time will be quantized in such a way that the start time will be negative because the object is moved to the left. Negative time is invalid, so you can set the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingBeyondZeroPolicy">QuantizingSettings.QuantizingBeyondZeroPolicy</a> property to a desired value to handle this situation. The image below shows how quantizing works if the property is set to <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html#Melanchall_DryWetMidi_Tools_QuantizingBeyondZeroPolicy_FixAtZero">FixAtZero</a>:</p>
 <p><img src="images/Quantizer/QuantizeEndBeyondZero.png" alt="Quantizing with QuantizeEndBeyondZero set to FixAtZero"></p>
-<p>Also if one side (start or end) of an object is fixed, there is a chance that the object's opposite time will be quantized in such a way that the object will be reversed resulting to negative length. You can handle this situation with the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingBeyondFixedEndPolicy">QuantizingSettings.QuantizingBeyondFixedEndPolicy</a> property. The image below shows some options in action when start time is being quantized beyond the end one:</p>
+<p>Also, if one side (start or end) of an object is fixed, there is a chance that the object's opposite time will be quantized in such a way that the object will be reversed, resulting in a negative length. You can handle this situation with the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingBeyondFixedEndPolicy">QuantizingSettings.QuantizingBeyondFixedEndPolicy</a> property. The image below shows some options in action when the start time is quantized beyond the end time:</p>
 <p><img src="images/Quantizer/QuantizeBeyondFixedEnd.png" alt="Quantize start time beyond fixed end"></p>
 <h2 id="custom-quantizing">Custom quantizing</h2>
 <p>You can derive from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Quantizer.html">Quantizer</a> class and override its <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Quantizer.html#Melanchall_DryWetMidi_Tools_Quantizer_OnObjectQuantizing_">OnObjectQuantizing</a> method. Inside this method you can decide whether quantizing for an object should be performed or not and if yes, what new time should be set.</p>
@@ -124,19 +125,19 @@
 <p><strong>C</strong>: <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizedTime.html#Melanchall_DryWetMidi_Tools_QuantizedTime_DistanceToGridTime">DistanceToGridTime</a></p>
 <p>The distance between an object's current time and the nearest grid time. There is also <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizedTime.html#Melanchall_DryWetMidi_Tools_QuantizedTime_ConvertedDistanceToGridTime">ConvertedDistanceToGridTime</a> which holds the distance as <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimeSpan.html">time span</a> of the type specified by <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_DistanceCalculationType">DistanceCalculationType</a> property of quantization settings.</p>
 <p><strong>D</strong>: <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizedTime.html#Melanchall_DryWetMidi_Tools_QuantizedTime_Shift">Shift</a></p>
-<p>The distance an object is going to be moved on toward the new time. If <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingLevel">QuantizingLevel</a> is less than <code>1.0</code>, <code>D</code> will be less than <code>C</code>.</p>
+<p>The distance an object is going to be moved toward the new time. If <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html#Melanchall_DryWetMidi_Tools_QuantizingSettings_QuantizingLevel">QuantizingLevel</a> is less than <code>1.0</code>, <code>D</code> will be less than <code>C</code>.</p>
 <p>Let's create a simple custom quantizer. We will call it <code>SoftQuantizer</code>:</p>
 <pre><code class="lang-csharp">public sealed class SoftQuantizer : Quantizer
 {
     protected override TimeProcessingInstruction OnObjectQuantizing(
         ITimedObject obj,
-        QuantizedTime quantizedTime,
+        QuantizedTime? quantizedTime,
         IGrid grid,
         LengthedObjectTarget target,
         TempoMap tempoMap,
         QuantizingSettings settings)
     {
-        return (MusicalTimeSpan)quantizedTime.ConvertedDistanceToGridTime &gt; MusicalTimeSpan.Eighth
+        return quantizedTime != null &amp;&amp; (MusicalTimeSpan)quantizedTime.ConvertedDistanceToGridTime &gt; MusicalTimeSpan.Eighth
             ? TimeProcessingInstruction.Skip
             : base.OnObjectQuantizing(obj, quantizedTime, grid, target, tempoMap, settings);
     }
@@ -197,7 +198,7 @@
     }
 }
 </code></pre>
-<p>If we run the program, we'll get following output:</p>
+<p>If we run the program, we'll get the following output:</p>
 <pre><code class="lang-text">Notes before quantizing:
 Note [A5]: time = [1/16], length = [1/8]
 Note [B2]: time = [7/16], length = [1/8]

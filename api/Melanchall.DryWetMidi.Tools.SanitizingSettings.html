@@ -135,7 +135,7 @@ More info in the <a class="xref" href="../articles/tools/Sanitizer.html#settings
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public NoteDetectionSettings NoteDetectionSettings { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public NoteDetectionSettings? NoteDetectionSettings { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -157,12 +157,14 @@ More info in the <a class="xref" href="../articles/tools/Sanitizer.html#settings
   <div class="markdown level1 summary">Gets or sets a maximum length for a new note restored by an orphaned Note On event.
 This property is used only when <a class="xref" href="Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_OrphanedNoteOnEventsPolicy">OrphanedNoteOnEventsPolicy</a> is set to
 <a class="xref" href="Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html#Melanchall_DryWetMidi_Tools_OrphanedNoteOnEventsPolicy_CompleteNote">CompleteNote</a>. The default value is 1/4 (<a class="xref" href="Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html#Melanchall_DryWetMidi_Interaction_MusicalTimeSpan_Quarter">Quarter</a>).
+A zero value creates a zero-length note with Note Off placed immediately after Note On.
+If the property is set to <code>null</code>, the default value will be used.
 More info in the <a class="xref" href="../articles/tools/Sanitizer.html#orphanednoteoneventspolicy">Sanitizer: OrphanedNoteOnEventsPolicy</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan NoteMaxLengthForOrphanedNoteOnEvent { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? NoteMaxLengthForOrphanedNoteOnEvent { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -188,7 +190,7 @@ More info in the <a class="xref" href="../articles/tools/Sanitizer.html#noteminl
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan NoteMinLength { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? NoteMinLength { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -261,7 +263,9 @@ are detected. More info in the
   <a id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedControlChangeEvents_" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedControlChangeEvents*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedControlChangeEvents" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedControlChangeEvents">RemoveDuplicatedControlChangeEvents</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether duplicated Control Change (see <a class="xref" href="Melanchall.DryWetMidi.Core.ControlChangeEvent.html">ControlChangeEvent</a>)
-events should be removed or not. The default value is <code>true</code>. More info in the
+events should be removed or not. Values are tracked per MIDI output port, channel, and controller,
+and invalidated by Reset All Controllers. Parameter selection, data entry, data increment/decrement,
+and channel-mode messages are preserved. The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/tools/Sanitizer.html#removeduplicatedcontrolchangeevents">Sanitizer: RemoveDuplicatedControlChangeEvents</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -286,6 +290,8 @@ events should be removed or not. The default value is <code>true</code>. More in
   <a id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedNotes_" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedNotes*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedNotes" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedNotes">RemoveDuplicatedNotes</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether duplicated notes should be removed or not.
+Notes must have the same MIDI output port, channel, note number, start time, and length.
+Notes removed by minimum length or velocity filtering are not used to detect duplicates.
 The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/tools/Sanitizer.html#removeduplicatednotes">Sanitizer: RemoveDuplicatedNotes</a> article.</div>
   <div class="markdown level1 conceptual"></div>
@@ -311,7 +317,8 @@ The default value is <code>true</code>. More info in the
   <a id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedPitchBendEvents_" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedPitchBendEvents*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedPitchBendEvents" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveDuplicatedPitchBendEvents">RemoveDuplicatedPitchBendEvents</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether duplicated Pitch Bend (see <a class="xref" href="Melanchall.DryWetMidi.Core.PitchBendEvent.html">PitchBendEvent</a>)
-events should be removed or not. The default value is <code>true</code>. More info in the
+events should be removed or not. Values are tracked per MIDI output port and channel,
+and invalidated by Reset All Controllers. The default value is <code>true</code>. More info in the
 <a class="xref" href="../articles/tools/Sanitizer.html#removeduplicatedpitchbendevents">Sanitizer: RemoveDuplicatedPitchBendEvents</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -436,7 +443,8 @@ The default value is <code>true</code>. More info in the
   <a id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveEventsOnUnusedChannels_" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveEventsOnUnusedChannels*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveEventsOnUnusedChannels" data-uid="Melanchall.DryWetMidi.Tools.SanitizingSettings.RemoveEventsOnUnusedChannels">RemoveEventsOnUnusedChannels</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether events on unused channels should be removed or not.
-Unused channel means there are no notes on this channel. The default value is <code>true</code>.
+Unused channel means there are no notes on this channel at its MIDI output port.
+The default value is <code>true</code>.
 More info in the <a class="xref" href="../articles/tools/Sanitizer.html#removeeventsonunusedchannels">Sanitizer: RemoveEventsOnUnusedChannels</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>

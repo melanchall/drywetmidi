@@ -136,7 +136,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ChunkTypesCollection CustomChunkTypes { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ChunkTypesCollection? CustomChunkTypes { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -163,7 +163,7 @@ these requirements.</p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EventTypesCollection CustomMetaEventTypes { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public EventTypesCollection? CustomMetaEventTypes { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -191,7 +191,7 @@ meta event's text. The default is <code>null</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DecodeTextCallback DecodeTextCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public DecodeTextCallback? DecodeTextCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -251,8 +251,8 @@ The default is <a class="xref" href="Melanchall.DryWetMidi.Core.EndOfTrackStorin
   </table>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_ExtraTrackChunkPolicy_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.ExtraTrackChunkPolicy*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_ExtraTrackChunkPolicy" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.ExtraTrackChunkPolicy">ExtraTrackChunkPolicy</h4>
-  <div class="markdown level1 summary">Gets or sets reaction of the reading engine on new track chunk if already read
-track chunks count is greater or equals the one declared in the file's header chunk.
+  <div class="markdown level1 summary">Gets or sets the reading engine's reaction to a new track chunk when the number of track chunks already read
+is greater than or equal to the number declared in the file's header chunk.
 The default is <a class="xref" href="Melanchall.DryWetMidi.Core.ExtraTrackChunkPolicy.html#Melanchall_DryWetMidi_Core_ExtraTrackChunkPolicy_Read">Read</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -315,7 +315,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChannelEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>Valid values are 0-127 so, for example, 128 is the invalid one
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidChannelEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidChannelEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a> will be thrown if
 event's parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -402,7 +402,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_InvalidMetaEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>For example, 255 is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.KeySignatureEvent.html#Melanchall_DryWetMidi_Core_KeySignatureEvent_Scale">Scale</a>
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a> will be thrown if event's
 parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -446,7 +446,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_InvalidSystemCommonEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>For example, 255 is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.SongSelectEvent.html#Melanchall_DryWetMidi_Core_SongSelectEvent_Number">Number</a>
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a> will be thrown if event's
 parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -464,6 +464,325 @@ parameter value just read is invalid.</p></div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxBytesToRead*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxBytesToRead">MaxBytesToRead</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum count of bytes of the input stream that are allowed to be processed
+(read or skipped) while reading MIDI data. If the count is exceeded, <a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a>
+is thrown. The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? MaxBytesToRead { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Bytes are counted from the position of the stream at the moment reading starts. Data skipped
+according to the policies of the settings (for example, unknown chunks or extra track chunks)
+is counted too. If a chunk or an event declares data going beyond the limit, the exception is thrown
+before the data is processed. For a seekable stream, data beyond the end of the stream is not counted.</p>
+<p>Unlike <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>, the limit bounds the time of reading, including
+reading from non-seekable streams which can provide an endless sequence of bytes.</p>
+<p>Applies to <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_">ReadAsync(Stream, ReadingSettings?, CancellationToken)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">ReadLazy(Stream, ReadingSettings?)</a> and their overloads.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxChunksCount*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxChunksCount">MaxChunksCount</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum count of chunks a file being read is allowed to contain.
+If the count is exceeded, <a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a> is thrown.
+The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? MaxChunksCount { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Only chunks stored in the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks">Chunks</a> are counted, so the header chunk
+and chunks skipped according to <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChunkIdPolicy">UnknownChunkIdPolicy</a> or <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_ExtraTrackChunkPolicy">ExtraTrackChunkPolicy</a>
+are not taken into account. The exception is thrown before the content of an extra chunk is read.
+Applies to <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_">ReadAsync(Stream, ReadingSettings?, CancellationToken)</a>
+and their overloads.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxDeltaTime*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxDeltaTime">MaxDeltaTime</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum delta-time of an event being read from a track chunk.
+If the delta-time of an event exceeds the value, <a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a> is thrown.
+The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? MaxDeltaTime { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Delta-times are read as 64-bit numbers, so a file can contain values much greater than
+the maximum allowed by the Standard MIDI Files specification (<code>0x0FFFFFFF</code>). Sum of such
+delta-times can overflow absolute times of events calculated after reading. Delta-times of
+all events in track chunks are checked, including events skipped according to the policies of the settings.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventDataSize*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventDataSize">MaxEventDataSize</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum size in bytes of the data of a system exclusive or meta event being read.
+If the size declared by an event exceeds the value, <a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a> is thrown.
+The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? MaxEventDataSize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The size is the length of the event's data declared in the MIDI data, so the exception is thrown
+before the data is read. The limit applies to all meta events, including custom and unknown ones.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCount*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCount">MaxEventsCount</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum total count of events all track chunks of a file being read are allowed
+to contain. If the count is exceeded, <a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a> is thrown.
+The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? MaxEventsCount { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Only events stored in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html#Melanchall_DryWetMidi_Core_TrackChunk_Events">Events</a> are counted, so events
+skipped according to the policies of the settings are not taken into account.
+Applies to <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_">ReadAsync(Stream, ReadingSettings?, CancellationToken)</a>
+and their overloads.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCountPerTrackChunk*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum count of events a single track chunk being read is allowed to contain.
+If the count is exceeded, <a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a> is thrown.
+The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public int? MaxEventsCountPerTrackChunk { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Only events stored in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html#Melanchall_DryWetMidi_Core_TrackChunk_Events">Events</a> are counted, so events
+skipped according to the policies of the settings are not taken into account.
+Applies to <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_">ReadAsync(Stream, ReadingSettings?, CancellationToken)</a>
+and their overloads.</p>
+<p>Since a file can contain many track chunks, use <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a> to limit
+the total count of events in a file.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>Value is negative.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MaxMemorySize">MaxMemorySize</h4>
+  <div class="markdown level1 summary">Gets or sets the maximum estimated size in bytes that a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> being read is
+allowed to occupy in memory. If the estimate exceeds the value while reading,
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a> is thrown. The default is <code>null</code> which means no limit.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public long? MaxMemorySize { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>?</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>The size is calculated from the objects (chunks, events, strings, arrays, backing arrays of
+collections) created during reading, so it can be much greater than the size of the data in the input
+stream. Applies to <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a> and its overloads.</p>
+<p>Accuracy: the estimated size of a file is within ±5% of the memory actually occupied by
+the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> for built-in chunks and events (verified on 64-bit .NET 5 to .NET 10, where
+measured values are between -2% and +2.2%). Memory used by the reading process itself (buffers,
+temporary objects) is not counted. Chunks and events of custom types are measured by inspecting
+their fields, so the estimate is accurate as long as the objects they reference are not shared
+with other objects.</p>
+<p>Performance: tracking the size makes reading slower. For built-in events with a small
+payload the overhead is about 5-10% of reading time (1-15% on the files used for measurement);
+for events with larger payloads it can reach tens of percent. Custom meta events and custom
+chunks are measured via reflection and reading them can be several times slower. Leave
+the property <code>null</code> if the limit is not needed.</p></div>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_MissedEndOfTrackPolicy_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MissedEndOfTrackPolicy*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_MissedEndOfTrackPolicy" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.MissedEndOfTrackPolicy">MissedEndOfTrackPolicy</h4>
   <div class="markdown level1 summary">Gets or sets reaction of the reading engine on missed <code>End Of Track</code> event.
@@ -597,7 +916,8 @@ have enough bytes to read MIDI data.</p></div>
   </table>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_ReaderSettings_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.ReaderSettings*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_ReaderSettings" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.ReaderSettings">ReaderSettings</h4>
-  <div class="markdown level1 summary">Gets or sets settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html">MidiReader</a> should read MIDI data.</div>
+  <div class="markdown level1 summary">Gets or sets settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html">MidiReader</a> should read MIDI data.
+If the property is set to <code>null</code>, the default value will be used.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -619,7 +939,7 @@ have enough bytes to read MIDI data.</p></div>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_ReaderSettings_remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>These settings specify reading binary data without knowledge about MIDI data structures.</p></div>
+  <div class="markdown level1 remarks"><p>These settings specify reading binary data without knowledge of MIDI data structures.</p></div>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_SilentNoteOnPolicy_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.SilentNoteOnPolicy*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_SilentNoteOnPolicy" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.SilentNoteOnPolicy">SilentNoteOnPolicy</h4>
   <div class="markdown level1 summary">Gets or sets reaction of the reading engine on <code>Note On</code> events with velocity of zero.
@@ -694,7 +1014,8 @@ default value is <code>false</code> which means all chunks will be read.</div>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_TextEncoding_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.TextEncoding*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_TextEncoding" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.TextEncoding">TextEncoding</h4>
   <div class="markdown level1 summary">Gets or sets an <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding">Encoding</a> that will be used to read the text of a
-text-based meta events. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.</div>
+text-based meta event. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.
+If the property is set to <code>null</code>, the default value will be used.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -719,7 +1040,7 @@ text-based meta events. The default is <a class="xref" href="https://learn.micro
   <div class="markdown level1 remarks"><p>Value of this property will be used only if <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_DecodeTextCallback">DecodeTextCallback</a> is not set.</p></div>
   <a id="Melanchall_DryWetMidi_Core_ReadingSettings_UnexpectedTrackChunksCountPolicy_" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.UnexpectedTrackChunksCountPolicy*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ReadingSettings_UnexpectedTrackChunksCountPolicy" data-uid="Melanchall.DryWetMidi.Core.ReadingSettings.UnexpectedTrackChunksCountPolicy">UnexpectedTrackChunksCountPolicy</h4>
-  <div class="markdown level1 summary">Gets or sets reaction of the reading engine on unexpected track chunks count. The default is
+  <div class="markdown level1 summary">Gets or sets the reading engine's reaction to an unexpected number of track chunks. The default is
 <a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html#Melanchall_DryWetMidi_Core_UnexpectedTrackChunksCountPolicy_Ignore">Ignore</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -742,10 +1063,10 @@ text-based meta events. The default is <a class="xref" href="https://learn.micro
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ReadingSettings_UnexpectedTrackChunksCountPolicy_remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>This policy will be taken into account if actual track chunks count is less or greater than
-tracks number specified in the file's header chunk. If <a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html#Melanchall_DryWetMidi_Core_UnexpectedTrackChunksCountPolicy_Abort">Abort</a>
+  <div class="markdown level1 remarks"><p>This policy applies if the actual number of track chunks is less than or greater than
+the number of tracks specified in the file's header chunk. If <a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html#Melanchall_DryWetMidi_Core_UnexpectedTrackChunksCountPolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountException.html">UnexpectedTrackChunksCountException</a> will be thrown if
-track chunks count is unexpected.</p></div>
+the number of track chunks is unexpected.</p></div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -768,7 +1089,7 @@ set to <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolic
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public UnknownChannelEventCallback UnknownChannelEventCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public UnknownChannelEventCallback? UnknownChannelEventCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

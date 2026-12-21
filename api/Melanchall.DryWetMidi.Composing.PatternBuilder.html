@@ -133,8 +133,8 @@ var bassChord = new[] { Interval.Twelve };
 // Build the composition
 var pattern = new PatternBuilder()
 
-    // The length of all main theme's notes within four first bars is
-    // triplet eight so set it which will free us from necessity to specify
+    // The length of all notes in the main theme within the first four bars is
+    // an eighth-note triplet, so we don't need to specify
     // the length of each note explicitly
     .SetNoteLength(MusicalTimeSpan.Eighth.Triplet())
 
@@ -190,7 +190,7 @@ var pattern = new PatternBuilder()
     .Chord(bassChord, Octave.Get(2).CSharp) // C#2 (C#2, C#3)
     .Chord(bassChord, Octave.Get(1).B)      // B1  (B1, B2)
 
-    // Remaining four chords has half length
+    // The remaining four chords have half the length
     .SetNoteLength(MusicalTimeSpan.Half)
 
     .Chord(bassChord, Octave.Get(1).A)      // A1  (A1, A2)
@@ -408,8 +408,8 @@ specified explicitly. The length can be altered with <a class="xref" href="Melan
   <div class="markdown level1 remarks"><p>
 There are methods to add notes and chords that don't take length as an argument. In these
 cases the value of the <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_NoteLength">NoteLength</a> property will be used. For example,
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Note, ITimeSpan, SevenBitNumber?)</a> or
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, Note, ITimeSpan, SevenBitNumber?)</a>.
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Note, ITimeSpan?, SevenBitNumber?)</a> or
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, Note?, ITimeSpan?, SevenBitNumber?)</a>.
 </p></div>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Octave_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Octave*"></a>
   <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Octave" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Octave">Octave</h4>
@@ -439,8 +439,8 @@ specified explicitly. Octave can be altered with <a class="xref" href="Melanchal
   <div class="markdown level1 remarks"><p>
 There are methods to add notes and chords where octave is not specified explicitly. In these
 cases the value of the <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Octave">Octave</a> property will be used. For example,
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(NoteName, ITimeSpan, SevenBitNumber?)</a> or
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, NoteName, ITimeSpan, SevenBitNumber?)</a>.
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(NoteName, ITimeSpan?, SevenBitNumber?)</a> or
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, NoteName, ITimeSpan?, SevenBitNumber?)</a>.
 </p></div>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_RootNote_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.RootNote*"></a>
   <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_RootNote" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.RootNote">RootNote</h4>
@@ -470,7 +470,7 @@ Root note can be altered with <a class="xref" href="Melanchall.DryWetMidi.Compos
   <div class="markdown level1 remarks"><p>
 There are methods to add notes by interval where root note is not specified explicitly.
 In these cases the value of the <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_RootNote">RootNote</a> property will be used. For example,
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Interval, ITimeSpan, SevenBitNumber?)</a>.
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Interval, ITimeSpan?, SevenBitNumber?)</a>.
 </p></div>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Step_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Step*"></a>
   <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Step" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Step">Step</h4>
@@ -530,8 +530,8 @@ specified explicitly. Velocity can be altered with <a class="xref" href="Melanch
   <div class="markdown level1 remarks"><p>
 There are methods to add notes and chords that don't take velocity as an argument. In these
 cases the value of the <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Velocity">Velocity</a> property will be used. For example,
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Note, ITimeSpan, SevenBitNumber?)</a> or
-<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, Note, ITimeSpan, SevenBitNumber?)</a>.
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Note(Note, ITimeSpan?, SevenBitNumber?)</a> or
+<a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__">Chord(IEnumerable&lt;Interval&gt;, Note?, ITimeSpan?, SevenBitNumber?)</a>.
 </p></div>
   <h3 id="methods">Methods
 </h3>
@@ -615,7 +615,7 @@ cases the value of the <a class="xref" href="Melanchall.DryWetMidi.Composing.Pat
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Build_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Build*"></a>
   <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Build" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Build">Build()</h4>
-  <div class="markdown level1 summary">Build an instance of the <a class="xref" href="Melanchall.DryWetMidi.Composing.Pattern.html">Pattern</a> holding all actions
+  <div class="markdown level1 summary">Builds an instance of the <a class="xref" href="Melanchall.DryWetMidi.Composing.Pattern.html">Pattern</a> holding all actions
 defined via builder.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -639,12 +639,12 @@ defined via builder.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(Chord, Octave, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(Chord, Octave?, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord using the specified octave, length and velocity.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(Chord chord, Octave octave = null, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(Chord chord, Octave? octave = null, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -712,13 +712,13 @@ defined via builder.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Interval},Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Interval&gt;, Note, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Interval},Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Interval&gt;, Note?, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord by the specified intervals relative to the root note using specified
 length and velocity.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Interval&gt; intervals, Note rootNote = null, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Interval&gt; intervals, Note? rootNote = null, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -734,7 +734,7 @@ length and velocity.</div>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a>&gt;</td>
         <td><span class="parametername">intervals</span></td>
         <td>The <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> objects which define
-    a numbers of half steps from the <code class="paramref">rootNote</code>.</td>
+    a number of half steps from the <code class="paramref">rootNote</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a></td>
@@ -789,17 +789,17 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td>The number of result chord's note is out of valid range.</td>
+        <td>The number of a result chord's note is out of valid range.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Interval},Melanchall.DryWetMidi.MusicTheory.NoteName,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Interval&gt;, NoteName, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Interval__Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Interval},Melanchall.DryWetMidi.MusicTheory.NoteName,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Interval&gt;, NoteName, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord by the specified intervals, root note's name, length and velocity.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Interval&gt; intervals, NoteName rootNoteName, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Interval&gt; intervals, NoteName rootNoteName, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -871,12 +871,12 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_NoteName__Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.NoteName},Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;NoteName&gt;, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_NoteName__Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.NoteName},Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;NoteName&gt;, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord by the specified notes names using specified velocity and length, and default octave.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;NoteName&gt; noteNames, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;NoteName&gt; noteNames, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -941,12 +941,12 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Note__Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Note},Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Note&gt;, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_MusicTheory_Note__Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.MusicTheory.Note},Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(IEnumerable&lt;Note&gt;, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord by the specified notes using specified velocity and length.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Note&gt; notes, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(IEnumerable&lt;Note&gt; notes, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1008,12 +1008,12 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_String_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.String,Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(string, Octave, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Chord_System_String_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Chord(System.String,Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Chord(string, Octave?, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a chord using the specified octave, length and velocity.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(string chord, Octave octave = null, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Chord(string chord, Octave? octave = null, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1242,7 +1242,7 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_MoveToFirstAnchor_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.MoveToFirstAnchor*"></a>
   <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_MoveToFirstAnchor" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.MoveToFirstAnchor">MoveToFirstAnchor()</h4>
-  <div class="markdown level1 summary">Move to the first anchor.</div>
+  <div class="markdown level1 summary">Moves to the first anchor.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -1371,7 +1371,7 @@ the <code class="paramref">rootNote</code> by the <code class="paramref">interva
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
-        <td>The are no anchors.</td>
+        <td>There are no anchors.</td>
       </tr>
     </tbody>
   </table>
@@ -1658,13 +1658,13 @@ you can call the <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBu
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(Interval, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(Interval, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a note by the specified interval relative to the current root note using
 specified length and velocity.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Note(Interval interval, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Note(Interval interval, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1726,17 +1726,17 @@ specified length and velocity.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td>The number of result note is out of valid range.</td>
+        <td>The number of the result note is out of valid range.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(Note, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(Note, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a note using specified velocity and length.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Note(Note note, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Note(Note note, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1798,12 +1798,12 @@ specified length and velocity.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.NoteName,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(NoteName, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(Melanchall.DryWetMidi.MusicTheory.NoteName,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(NoteName, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a note by the specified note name using specified velocity and length, and default octave.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Note(NoteName noteName, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Note(NoteName noteName, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1868,12 +1868,12 @@ specified length and velocity.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_System_String_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(System.String,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(string, ITimeSpan, SevenBitNumber?)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Note_System_String_Melanchall_DryWetMidi_Interaction_ITimeSpan_System_Nullable_Melanchall_DryWetMidi_Common_SevenBitNumber__" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Note(System.String,Melanchall.DryWetMidi.Interaction.ITimeSpan,System.Nullable{Melanchall.DryWetMidi.Common.SevenBitNumber})">Note(string, ITimeSpan?, SevenBitNumber?)</h4>
   <div class="markdown level1 summary">Adds a note using specified velocity and length.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Note(string note, ITimeSpan length = null, SevenBitNumber? velocity = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Note(string note, ITimeSpan? length = null, SevenBitNumber? velocity = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1995,13 +1995,13 @@ specified length and velocity.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.PianoRoll*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_System_String_Melanchall_DryWetMidi_Composing_PianoRollSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.PianoRoll(System.String,Melanchall.DryWetMidi.Composing.PianoRollSettings)">PianoRoll(string, PianoRollSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_System_String_Melanchall_DryWetMidi_Composing_PianoRollSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.PianoRoll(System.String,Melanchall.DryWetMidi.Composing.PianoRollSettings)">PianoRoll(string, PianoRollSettings?)</h4>
   <div class="markdown level1 summary">Inserts notes data by the specified piano roll string. More info in the
 <a class="xref" href="../articles/composing/Pattern.html#piano-roll">Pattern: Piano roll</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder PianoRoll(string pianoRoll, PianoRollSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder PianoRoll(string pianoRoll, PianoRollSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2051,9 +2051,7 @@ specified length and velocity.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">pianoRoll</code> is <code>null</code>, a zero-length string,
-contains only white space, or contains one or more invalid characters as defined by
-<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
+        <td><code class="paramref">pianoRoll</code> is <code>null</code> or a zero-length string.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
@@ -2269,12 +2267,12 @@ contains only white space, or contains one or more invalid characters as defined
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(RepeatSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(RepeatSettings?)</h4>
   <div class="markdown level1 summary">Repeats the previous action one time.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(RepeatSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(RepeatSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2311,7 +2309,7 @@ contains only white space, or contains one or more invalid characters as defined
   <h5 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_Melanchall_DryWetMidi_Composing_RepeatSettings__remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetNoteLength_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetNoteLength(ITimeSpan)</a>, <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetOctave_Melanchall_DryWetMidi_MusicTheory_Octave_">SetOctave(Octave)</a>,
 <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetStep_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetStep(ITimeSpan)</a> and <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetVelocity_Melanchall_DryWetMidi_Common_SevenBitNumber_">SetVelocity(SevenBitNumber)</a> are not
-actions and will not be repeated since default values applies immediately on next actions.</div>
+actions and will not be repeated since default values apply immediately on next actions.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -2328,12 +2326,12 @@ actions and will not be repeated since default values applies immediately on nex
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(System.Int32,Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(int, RepeatSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(System.Int32,Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(int, RepeatSettings?)</h4>
   <div class="markdown level1 summary">Repeats the previous action the specified number of times.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(int repeatsNumber, RepeatSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(int repeatsNumber, RepeatSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2375,7 +2373,7 @@ actions and will not be repeated since default values applies immediately on nex
   <h5 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings__remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetNoteLength_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetNoteLength(ITimeSpan)</a>, <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetOctave_Melanchall_DryWetMidi_MusicTheory_Octave_">SetOctave(Octave)</a>,
 <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetStep_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetStep(ITimeSpan)</a> and <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetVelocity_Melanchall_DryWetMidi_Common_SevenBitNumber_">SetVelocity(SevenBitNumber)</a> are not
-actions and will not be repeated since default values applies immediately on next actions.</div>
+actions and will not be repeated since default values apply immediately on next actions.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -2396,12 +2394,12 @@ actions and will not be repeated since default values applies immediately on nex
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat*"></a>
-  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(System.Int32,System.Int32,Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(int, int, RepeatSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings_" data-uid="Melanchall.DryWetMidi.Composing.PatternBuilder.Repeat(System.Int32,System.Int32,Melanchall.DryWetMidi.Composing.RepeatSettings)">Repeat(int, int, RepeatSettings?)</h4>
   <div class="markdown level1 summary">Repeats the specified number of previous actions.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(int actionsCount, int repeatsNumber, RepeatSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PatternBuilder Repeat(int actionsCount, int repeatsNumber, RepeatSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2448,7 +2446,7 @@ actions and will not be repeated since default values applies immediately on nex
   <h5 id="Melanchall_DryWetMidi_Composing_PatternBuilder_Repeat_System_Int32_System_Int32_Melanchall_DryWetMidi_Composing_RepeatSettings__remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetNoteLength_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetNoteLength(ITimeSpan)</a>, <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetOctave_Melanchall_DryWetMidi_MusicTheory_Octave_">SetOctave(Octave)</a>,
 <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetStep_Melanchall_DryWetMidi_Interaction_ITimeSpan_">SetStep(ITimeSpan)</a> and <a class="xref" href="Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetVelocity_Melanchall_DryWetMidi_Common_SevenBitNumber_">SetVelocity(SevenBitNumber)</a> are not
-actions and will not be repeated since default values applies immediately on next actions.</div>
+actions and will not be repeated since default values apply immediately on next actions.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>

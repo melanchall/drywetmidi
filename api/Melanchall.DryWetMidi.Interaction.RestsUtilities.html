@@ -131,13 +131,13 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.GetRests*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.GetRests(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.RestDetectionSettings)">GetRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.GetRests(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.RestDetectionSettings)">GetRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings?)</h4>
   <div class="markdown level1 summary">Returns rests between objects within the specified collection according to
 the provided settings. Rests in the result collection are ordered by time.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ICollection&lt;Rest&gt; GetRests(this IEnumerable&lt;ITimedObject&gt; timedObjects, RestDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ICollection&lt;Rest&gt; GetRests(this IEnumerable&lt;ITimedObject&gt; timedObjects, RestDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -192,14 +192,14 @@ the provided settings. Rests in the result collection are ordered by time.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.WithRests*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.WithRests(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.RestDetectionSettings)">WithRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.RestsUtilities.WithRests(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.RestDetectionSettings)">WithRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings?)</h4>
   <div class="markdown level1 summary">Returns a collection of the specified objects and rests between them according to
 the provided settings. Objects (including rests) in the result collection are
 ordered by time.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; WithRests(this IEnumerable&lt;ITimedObject&gt; timedObjects, RestDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; WithRests(this IEnumerable&lt;ITimedObject&gt; timedObjects, RestDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

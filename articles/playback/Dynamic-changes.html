@@ -90,8 +90,11 @@
 <h1 id="dynamic-changes">Dynamic changes</h1>
 
 <p>Playback API allows you to modify objects during playback. So you can, for example, add or remove a note or chord or any other MIDI event, or change tempo at some point in time. With this feature it’s possible to even build a MIDI sequencer or piano roll like in your favorite DAW.</p>
+<p>The <a class="xref" href="../../samples/Piano-roll.html#playback"><code>Melanchall.DryWetMidi.PianoRoll</code></a> sample app is an example of such a piano roll: you can edit notes there while they are playing.</p>
 <p>Following code is a small demonstration of what you can do:</p>
-<pre><code class="lang-csharp">using Melanchall.DryWetMidi.Common;
+<pre><code class="lang-csharp">using System;
+using System.Linq;
+using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Interaction;
 using Melanchall.DryWetMidi.Multimedia;
@@ -118,8 +121,8 @@ namespace DynamicPlayback
                         .SetLength(NoteLength, tempoMap))
             };
 
-            var outputDevice = OutputDevice.GetByName(&quot;Microsoft GS Wavetable Synth&quot;);
-            var playback = new Playback(observableCollection, tempoMap, outputDevice);
+            var outputEndpoint = OutputEndpoint.GetByName(&quot;Microsoft GS Wavetable Synth&quot;);
+            var playback = new Playback(observableCollection, tempoMap, outputEndpoint);
             playback.Loop = true;
 
             Console.WriteLine(&quot;Press any key to start playback...&quot;);
@@ -134,7 +137,7 @@ namespace DynamicPlayback
             HandleChanges(observableCollection, tempoMap);
 
             playback.Dispose();
-            outputDevice.Dispose();
+            outputEndpoint.Dispose();
         }
 
         private static void HandleChanges(
@@ -300,7 +303,7 @@ FilterObjects(collection);
 FixObjects(collection, tempoMap);
 </code></pre>
 <p>it will trigger playback’s logic of data tracking multiple times which will degrade performance (you may notice lags in playback).</p>
-<p>Of course you can create your own class implementing <code>IObservableTimedObjectsCollection</code> (and <code>IEnumerable&lt;ITimedObject&gt;</code>) and pass this collection to <code>Playback</code>. As the <code>ObservableTimedObjectsCollection</code> described above, your class should fire <code>CollectionChanged</code> event which arguments object (<a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.html">ObservableTimedObjectsCollectionChangedEventArgs</a>) contains following data:</p>
+<p>Of course you can create your own class implementing <code>IObservableTimedObjectsCollection</code> (and <code>IEnumerable&lt;ITimedObject&gt;</code>) and pass this collection to <code>Playback</code>. Like the <code>ObservableTimedObjectsCollection</code> described above, your class should fire the <code>CollectionChanged</code> event whose arguments object (<a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.html"><code>ObservableTimedObjectsCollectionChangedEventArgs</code></a>) contains following data:</p>
 <ul>
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.html#Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_AddedObjects">AddedObjects</a>;</li>
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.html#Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_RemovedObjects">RemovedObjects</a>;</li>
@@ -372,7 +375,7 @@ var removed = collection.Remove(collection.First());
 <p>So time spans between the tempo change and events become 2x shorter (so they will be played earlier making playback faster).</p>
 <p>It's important to note that when you change the tempo map, some time-based things other than MIDI events within the playback will be scaled too. To explain this better, let's take a look at the current time of the playback which can be accessed via <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_GetCurrentTime_">GetCurrentTime</a> methods. For example, we have such a playback state:</p>
 <p><img src="images/BeforeTempoChange.png" alt="BeforeTempoChange"></p>
-<p>If we change the <em>Set Tempo</em> event so that the tempo will be 180 BPM (instead of current 90 BPM), the data will be shrinked by two times:</p>
+<p>If we change the <em>Set Tempo</em> event so that the tempo will be 180 BPM (instead of the current 90 BPM), the data will shrink by half:</p>
 <p><img src="images/AfterTempoChange.png" alt="AfterTempoChange"></p>
 <p>As you can see, the current time has been scaled too. Initially it was at the middle of the note. Scaling of the current time ensures it remains at the middle of that note so the playback will be smooth and without unexpected time jumps.</p>
 <p>To preserve relative positions, following properties will be scaled too:</p>

@@ -103,6 +103,7 @@ low memory consumption. See
   <div class="implements">
     <h5>Implements</h5>
     <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -129,7 +130,7 @@ low memory consumption. See
   <h6><strong>Assembly</strong>: Melanchall.DryWetMidi.dll</h6>
   <h5 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class MidiTokensWriter : IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class MidiTokensWriter : IDisposable, IAsyncDisposable</code></pre>
   </div>
   <h3 id="methods">Methods
 </h3>
@@ -142,6 +143,53 @@ and also flushes all remaining data to the underlying stream.</div>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_DisposeAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.DisposeAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_DisposeAsync" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.DisposeAsync">DisposeAsync()</h4>
+  <div class="markdown level1 summary">Finishes an open track, patches chunk sizes and track count, flushes
+asynchronously, and disposes the stream if the writer owns it.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing finalization.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another writer operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while finalizing the file.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_EndTrackChunk_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.EndTrackChunk*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_EndTrackChunk" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.EndTrackChunk">EndTrackChunk()</h4>
   <div class="markdown level1 summary">Ends the current track chunk.</div>
@@ -162,6 +210,73 @@ and also flushes all remaining data to the underlying stream.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred while writing the file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_EndTrackChunkAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.EndTrackChunkAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_EndTrackChunkAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.EndTrackChunkAsync(System.Threading.CancellationToken)">EndTrackChunkAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Ends a track chunk using asynchronous stream writes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task EndTrackChunkAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another writer operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -189,6 +304,73 @@ called.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred while writing the file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunkAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.StartTrackChunkAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunkAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.StartTrackChunkAsync(System.Threading.CancellationToken)">StartTrackChunkAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Starts a track chunk using asynchronous stream writes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task StartTrackChunkAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another writer operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -240,6 +422,90 @@ called.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteChunkAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteChunkAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteChunkAsync_Melanchall_DryWetMidi_Core_MidiChunk_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteChunkAsync(Melanchall.DryWetMidi.Core.MidiChunk,System.Threading.CancellationToken)">WriteChunkAsync(MidiChunk, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes a chunk using asynchronous stream writes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteChunkAsync(MidiChunk chunk, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a></td>
+        <td><span class="parametername">chunk</span></td>
+        <td>The chunk to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">chunk</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another chunk is being written, end it first.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another writer operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyTrackChunksException.html">TooManyTrackChunksException</a></td>
+        <td>The track count exceeds the MIDI file limit.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteEvent_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteEvent*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteEvent_Melanchall_DryWetMidi_Core_MidiEvent_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteEvent(Melanchall.DryWetMidi.Core.MidiEvent)">WriteEvent(MidiEvent)</h4>
   <div class="markdown level1 summary">Writes the specified MIDI event.</div>
@@ -261,7 +527,7 @@ called.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a></td>
         <td><span class="parametername">midiEvent</span></td>
-        <td></td>
+        <td>MIDI event to write.</td>
       </tr>
     </tbody>
   </table>
@@ -291,9 +557,97 @@ is prohibited.</li></ul></td>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteEventAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteEventAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteEventAsync_Melanchall_DryWetMidi_Core_MidiEvent_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensWriter.WriteEventAsync(Melanchall.DryWetMidi.Core.MidiEvent,System.Threading.CancellationToken)">WriteEventAsync(MidiEvent, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes an event using asynchronous stream writes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteEventAsync(MidiEvent midiEvent, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a></td>
+        <td><span class="parametername">midiEvent</span></td>
+        <td>The event to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteEventAsync_Melanchall_DryWetMidi_Core_MidiEvent_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Operations must not overlap. Dispose the writer after a failed or canceled write.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">midiEvent</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>One of the following errors occurred:
+<ul><li>A track chunk is not started (see <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_StartTrackChunk">StartTrackChunk()</a>).</li><li><code class="paramref">midiEvent</code> is of <a class="xref" href="Melanchall.DryWetMidi.Core.EndOfTrackEvent.html">EndOfTrackEvent</a> type but
+previously written event is of the same type, writing of two End of Track events
+is prohibited.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another writer or callback write is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a>
   </div>
   <h3 id="seealso">See Also</h3>
   <div class="seealso">

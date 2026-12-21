@@ -157,7 +157,7 @@ time span.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
         <td><span class="parametername">timeSpan</span></td>
-        <td></td>
+        <td>Number of ticks representing the time span.</td>
       </tr>
     </tbody>
   </table>
@@ -252,7 +252,7 @@ time span.</div>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Add_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TimeSpanMode__remarks">Remarks</h5>
   <div class="markdown level1 remarks">If <code class="paramref">timeSpan</code> and the current time span have the same type,
-the result time span will be of this type too; otherwise - of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
+the result time span will be of this type too; otherwise – of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -264,7 +264,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">timeSpan</code> is invalid.</td>
+        <td><code class="paramref">timeSpan</code> is <code>null</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -296,14 +296,14 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo(Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">CompareTo(MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo(Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">CompareTo(MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Compares the current instance with another object of the same type and returns
 an integer that indicates whether the current instance precedes, follows, or
 occurs in the same position in the sort order as the other object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int CompareTo(MidiTimeSpan other)</code></pre>
+    <pre><code class="lang-csharp hljs">public int CompareTo(MidiTimeSpan? other)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -340,14 +340,14 @@ return value has these meanings:</p>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo(System.Object)">CompareTo(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_CompareTo_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.CompareTo(System.Object)">CompareTo(object?)</h4>
   <div class="markdown level1 summary">Compares the current instance with another object of the same type and returns
 an integer that indicates whether the current instance precedes, follows, or
 occurs in the same position in the sort order as the other object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int CompareTo(object other)</code></pre>
+    <pre><code class="lang-csharp hljs">public int CompareTo(object? other)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -385,7 +385,7 @@ return value has these meanings:</p>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Divide_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Divide*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Divide_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Divide(Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">Divide(MidiTimeSpan)</h4>
-  <div class="markdown level1 summary">Divides the current time span by the specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> returning ration
+  <div class="markdown level1 summary">Divides the current time span by the specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a>, returning the ratio
 between them.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -479,7 +479,7 @@ between them.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
-        <td>Time span that is the current time span shrinked by the <code class="paramref">divisor</code>.</td>
+        <td>Time span that is the current time span shrunk by the <code class="paramref">divisor</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -494,17 +494,17 @@ between them.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">divisor</code> is zero or negative.</td>
+        <td><code class="paramref">divisor</code> is zero, negative, or <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double.nan">NaN</a>.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals(Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">Equals(MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals(Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">Equals(MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Indicates whether the current object is equal to another object of the same type.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool Equals(MidiTimeSpan other)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool Equals(MidiTimeSpan? other)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -539,12 +539,12 @@ between them.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -574,7 +574,7 @@ between them.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -582,7 +582,7 @@ between them.</div>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_GetHashCode_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.GetHashCode*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_GetHashCode" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.GetHashCode">GetHashCode()</h4>
-  <div class="markdown level1 summary">Returns the hash code for this instance.</div>
+  <div class="markdown level1 summary">Serves as the default hash function.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -599,7 +599,7 @@ between them.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
-        <td>A 32-bit signed integer hash code.</td>
+        <td>A hash code for the current object.</td>
       </tr>
     </tbody>
   </table>
@@ -661,13 +661,13 @@ between them.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Parse_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Parse_System_String_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Parse(System.String)">Parse(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
   <div class="markdown level1 summary">Converts the string representation of a MIDI time span to its <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a>
 equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiTimeSpan Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiTimeSpan Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -680,7 +680,7 @@ equivalent.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a time span to convert.</td>
       </tr>
@@ -713,7 +713,7 @@ equivalent.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -763,14 +763,14 @@ equivalent.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
-        <td>Time span that is a difference between the <code class="paramref">timeSpan</code> and the
-    current time span.</td>
+        <td>Time span that is a difference between the current time span and the
+    <code class="paramref">timeSpan</code>.</td>
       </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Subtract_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TimeSpanMode__remarks">Remarks</h5>
   <div class="markdown level1 remarks">If <code class="paramref">timeSpan</code> and the current time span have the same type,
-the result time span will be of this type too; otherwise - of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
+the result time span will be of this type too; otherwise – of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -782,7 +782,7 @@ the result time span will be of this type too; otherwise - of the <a class="xref
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">timeSpan</code> is invalid.</td>
+        <td><code class="paramref">timeSpan</code> is <code>null</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -816,13 +816,13 @@ the result time span will be of this type too; otherwise - of the <a class="xref
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_TryParse_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_TryParse_System_String_Melanchall_DryWetMidi_Interaction_MidiTimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.TryParse(System.String,Melanchall.DryWetMidi.Interaction.MidiTimeSpan@)">TryParse(string, out MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_Interaction_MidiTimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.Interaction.MidiTimeSpan@)">TryParse(ReadOnlySpan&lt;char&gt;, out MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a MIDI time span to its <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a>
 equivalent. A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out MidiTimeSpan timeSpan)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out MidiTimeSpan? timeSpan)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -835,7 +835,7 @@ equivalent. A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a time span to convert.</td>
       </tr>
@@ -932,12 +932,12 @@ equivalent. A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Equality_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Equality_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Equality(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator ==(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Equality_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Equality(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator ==(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1032,12 +1032,12 @@ equivalent. A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThan*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThan(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &gt;(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThan(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &gt;(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Indicates whether a specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> is greater than another one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator &gt;(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator &gt;(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1073,36 +1073,19 @@ equivalent. A return value indicates whether the conversion succeeded.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><code>true</code> if the value of <code class="paramref">timeSpan1</code> is greater than the value of
-<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">timeSpan1</code> is <code>null</code>.</li><li>
-      <code class="paramref">timeSpan2</code> is <code>null</code>.</li></ul></td>
+<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>. If <code class="paramref">timeSpan1</code> or <code class="paramref">timeSpan2</code> is <code>null</code>,
+<code>false</code> is returned.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThanOrEqual_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThanOrEqual*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThanOrEqual_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThanOrEqual(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &gt;=(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_GreaterThanOrEqual_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_GreaterThanOrEqual(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &gt;=(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Indicates whether a specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> is greater than or equal to
 another one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator &gt;=(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator &gt;=(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1138,25 +1121,8 @@ another one.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><code>true</code> if the value of <code class="paramref">timeSpan1</code> is greater than or equal to the value of
-<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">timeSpan1</code> is <code>null</code>.</li><li>
-      <code class="paramref">timeSpan2</code> is <code>null</code>.</li></ul></td>
+<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>. If <code class="paramref">timeSpan1</code> or <code class="paramref">timeSpan2</code> is <code>null</code>,
+<code>false</code> is returned.</td>
       </tr>
     </tbody>
   </table>
@@ -1201,12 +1167,12 @@ another one.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Inequality_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Inequality_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Inequality(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator !=(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_Inequality_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_Inequality(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator !=(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1246,12 +1212,12 @@ another one.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThan*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThan(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &lt;(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThan(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &lt;(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Indicates whether a specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> is less than another one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator &lt;(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator &lt;(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1287,36 +1253,19 @@ another one.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><code>true</code> if the value of <code class="paramref">timeSpan1</code> is less than the value of
-<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">timeSpan1</code> is <code>null</code>.</li><li>
-      <code class="paramref">timeSpan2</code> is <code>null</code>.</li></ul></td>
+<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>. If <code class="paramref">timeSpan1</code> or <code class="paramref">timeSpan2</code> is <code>null</code>,
+<code>false</code> is returned.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThanOrEqual_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThanOrEqual*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThanOrEqual_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThanOrEqual(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &lt;=(MidiTimeSpan, MidiTimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiTimeSpan_op_LessThanOrEqual_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_Melanchall_DryWetMidi_Interaction_MidiTimeSpan_" data-uid="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.op_LessThanOrEqual(Melanchall.DryWetMidi.Interaction.MidiTimeSpan,Melanchall.DryWetMidi.Interaction.MidiTimeSpan)">operator &lt;=(MidiTimeSpan?, MidiTimeSpan?)</h4>
   <div class="markdown level1 summary">Indicates whether a specified <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html">MidiTimeSpan</a> is less than or equal to
 another one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator &lt;=(MidiTimeSpan timeSpan1, MidiTimeSpan timeSpan2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator &lt;=(MidiTimeSpan? timeSpan1, MidiTimeSpan? timeSpan2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1352,25 +1301,8 @@ another one.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><code>true</code> if the value of <code class="paramref">timeSpan1</code> is less than or equal to the value of
-<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="exceptions">Exceptions</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Condition</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">timeSpan1</code> is <code>null</code>.</li><li>
-      <code class="paramref">timeSpan2</code> is <code>null</code>.</li></ul></td>
+<code class="paramref">timeSpan2</code>; otherwise, <code>false</code>. If <code class="paramref">timeSpan1</code> or <code class="paramref">timeSpan2</code> is <code>null</code>,
+<code>false</code> is returned.</td>
       </tr>
     </tbody>
   </table>

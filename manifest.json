@@ -1,5 +1,10 @@
 {
-  "source_base_path": "D:/a/1/s/Docs",
+  "sitemap": {
+    "baseUrl": "https://melanchall.github.io/drywetmidi/",
+    "changefreq": "monthly",
+    "priority": 0.1
+  },
+  "source_base_path": "D:/a/drywetmidi/drywetmidi/Docs",
   "xrefmap": "xrefmap.yml",
   "files": [
     {
@@ -9,6 +14,16 @@
           "relative_path": "index.json"
         }
       }
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "404.md",
+      "output": {
+        ".html": {
+          "relative_path": "404.html"
+        }
+      },
+      "version": ""
     },
     {
       "type": "Conceptual",
@@ -72,10 +87,40 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "articles/dev/Cli-check-api.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dev/Cli-check-api.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dev/Cli.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dev/Cli.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "articles/dev/Manual-build.md",
       "output": {
         ".html": {
           "relative_path": "articles/dev/Manual-build.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/dev/Migration-to-9.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/dev/Migration-to-9.html"
         }
       },
       "version": ""
@@ -132,56 +177,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/dev/Utilities.md",
-      "output": {
-        ".html": {
-          "relative_path": "articles/dev/Utilities.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "articles/dev/Utility-CheckDwmApi.md",
-      "output": {
-        ".html": {
-          "relative_path": "articles/dev/Utility-CheckDwmApi.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Resource",
-      "source_relative_path": "articles/dev/images/CheckDwmApi-Artifacts.png",
-      "output": {
-        "resource": {
-          "relative_path": "articles/dev/images/CheckDwmApi-Artifacts.png"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Resource",
-      "source_relative_path": "articles/dev/images/CheckDwmApi-Commit.png",
-      "output": {
-        "resource": {
-          "relative_path": "articles/dev/images/CheckDwmApi-Commit.png"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Resource",
-      "source_relative_path": "articles/dev/images/CheckDwmApi-DownloadArtifact.png",
-      "output": {
-        "resource": {
-          "relative_path": "articles/dev/images/CheckDwmApi-DownloadArtifact.png"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "articles/devices/Common-problems.md",
       "output": {
         ".html": {
@@ -192,40 +187,40 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/devices/Devices-connector.md",
+      "source_relative_path": "articles/devices/Endpoints-connector.md",
       "output": {
         ".html": {
-          "relative_path": "articles/devices/Devices-connector.html"
+          "relative_path": "articles/devices/Endpoints-connector.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/devices/Devices-watcher.md",
+      "source_relative_path": "articles/devices/Endpoints-watcher.md",
       "output": {
         ".html": {
-          "relative_path": "articles/devices/Devices-watcher.html"
+          "relative_path": "articles/devices/Endpoints-watcher.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/devices/Input-device.md",
+      "source_relative_path": "articles/devices/Input-endpoint.md",
       "output": {
         ".html": {
-          "relative_path": "articles/devices/Input-device.html"
+          "relative_path": "articles/devices/Input-endpoint.html"
         }
       },
       "version": ""
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "articles/devices/Output-device.md",
+      "source_relative_path": "articles/devices/Output-endpoint.md",
       "output": {
         ".html": {
-          "relative_path": "articles/devices/Output-device.html"
+          "relative_path": "articles/devices/Output-endpoint.html"
         }
       },
       "version": ""
@@ -252,10 +247,10 @@
     },
     {
       "type": "Resource",
-      "source_relative_path": "articles/devices/images/CustomInputDevice.png",
+      "source_relative_path": "articles/devices/images/CustomInputEndpoint.png",
       "output": {
         "resource": {
-          "relative_path": "articles/devices/images/CustomInputDevice.png"
+          "relative_path": "articles/devices/images/CustomInputEndpoint.png"
         }
       },
       "version": ""
@@ -272,10 +267,10 @@
     },
     {
       "type": "Resource",
-      "source_relative_path": "articles/devices/images/DevicesConnector.png",
+      "source_relative_path": "articles/devices/images/EndpointsConnector.png",
       "output": {
         "resource": {
-          "relative_path": "articles/devices/images/DevicesConnector.png"
+          "relative_path": "articles/devices/images/EndpointsConnector.png"
         }
       },
       "version": ""
@@ -1455,10 +1450,30 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.FeatureNotAvailableException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Common.FeatureNotAvailableException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.FourBitNumber.yml",
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Common.FourBitNumber.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.FourBitNumberJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Common.FourBitNumberJsonConverter.html"
         }
       },
       "version": ""
@@ -1485,10 +1500,30 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.NativeApiException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Common.NativeApiException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.SevenBitNumber.yml",
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Common.SevenBitNumber.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Common.SevenBitNumberJsonConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Common.SevenBitNumberJsonConverter.html"
         }
       },
       "version": ""
@@ -1659,6 +1694,66 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Composing.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.ApiType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.ApiType.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.LibraryActivityMessageReceivedEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.LibraryActivityMessageReceivedEventArgs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.WindowsConfiguration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.WindowsConfiguration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.WindowsMidiServicesStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.WindowsMidiServicesStatus.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Configuration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Configuration.html"
         }
       },
       "version": ""
@@ -1855,6 +1950,16 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.DeviceNameEvent.yml",
       "output": {
         ".html": {
@@ -1885,6 +1990,16 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.EnumerateEventsAsyncResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.EnumerateEventsAsyncResult.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.EnumerateEventsResult.yml",
       "output": {
         ".html": {
@@ -1899,6 +2014,16 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Core.EscapeSysExEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.EventDataTooLargeException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.EventDataTooLargeException.html"
         }
       },
       "version": ""
@@ -2189,6 +2314,16 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Core.MidiFileFormat.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.MidiFileTooLargeException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html"
         }
       },
       "version": ""
@@ -2695,6 +2830,46 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.TooManyBytesToReadException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.TooManyChunksException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.TooManyChunksException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.TooManyEventsException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.TooManyEventsException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.TooManyTrackChunksException.yml",
       "output": {
         ".html": {
@@ -2875,6 +3050,16 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.VlqNumberOverflowException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Core.WriterSettings.yml",
       "output": {
         ".html": {
@@ -2939,6 +3124,16 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Interaction.BarBeatTicksTimeSpan.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.html"
         }
       },
       "version": ""
@@ -3035,10 +3230,10 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanSettings.yml",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanParsingException.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanSettings.html"
+          "relative_path": "api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanParsingException.html"
         }
       },
       "version": ""
@@ -3149,16 +3344,6 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Interaction.LengthConverter.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Interaction.LengthedObjectPart.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Interaction.LengthedObjectPart.html"
         }
       },
       "version": ""
@@ -3765,6 +3950,16 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.DevicesConnector.yml",
       "output": {
         ".html": {
@@ -3799,6 +3994,56 @@
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Multimedia.DevicesWatcher.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.EndpointAddedRemovedEventArgs.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.EndpointAddedRemovedEventArgs.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorEventCallback.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorEventCallback.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorUtilities.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorUtilities.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.html"
         }
       },
       "version": ""
@@ -3855,10 +4100,30 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.IOutputDevice.yml",
       "output": {
         ".html": {
           "relative_path": "api/Melanchall.DryWetMidi.Multimedia.IOutputDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html"
         }
       },
       "version": ""
@@ -3875,10 +4140,10 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.InputDeviceProperty.yml",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.InputDeviceProperty.html"
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html"
         }
       },
       "version": ""
@@ -3915,10 +4180,10 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.MidiDeviceException.yml",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.MidiDeviceException.html"
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html"
         }
       },
       "version": ""
@@ -4015,30 +4280,10 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.OutputDeviceOption.yml",
+      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.yml",
       "output": {
         ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.OutputDeviceOption.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.OutputDeviceProperty.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.OutputDeviceProperty.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "ManagedReference",
-      "source_relative_path": "obj/api/Melanchall.DryWetMidi.Multimedia.OutputDeviceTechnology.yml",
-      "output": {
-        ".html": {
-          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.OutputDeviceTechnology.html"
+          "relative_path": "api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html"
         }
       },
       "version": ""
@@ -5168,576 +5413,6 @@
     },
     {
       "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS1/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS1/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS1/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS1/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS1/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS1/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS10/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS10/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS10/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS10/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS10/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS10/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS11/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS11/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS11/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS11/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS11/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS11/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS12/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS12/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS12/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS12/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS12/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS12/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS13/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS13/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS13/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS13/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS13/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS13/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS14/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS14/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS14/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS14/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS14/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS14/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS15/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS15/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS15/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS15/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS15/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS15/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS16/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS16/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS16/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS16/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS16/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS16/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS17/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS17/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS17/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS17/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS17/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS17/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS18/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS18/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS18/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS18/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS18/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS18/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS19/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS19/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS19/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS19/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS19/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS19/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS2/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS2/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS2/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS2/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS2/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS2/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS3/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS3/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS3/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS3/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS3/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS3/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS4/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS4/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS4/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS4/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS4/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS4/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS5/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS5/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS5/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS5/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS5/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS5/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS6/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS6/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS6/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS6/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS6/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS6/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS7/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS7/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS7/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS7/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS7/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS7/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS8/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS8/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS8/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS8/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS8/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS8/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS9/description.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS9/description.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS9/new.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS9/new.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "obsolete/OBS9/old.md",
-      "output": {
-        ".html": {
-          "relative_path": "obsolete/OBS9/old.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
       "source_relative_path": "obsolete/obsolete.md",
       "output": {
         ".html": {
@@ -5747,11 +5422,164 @@
       "version": ""
     },
     {
+      "type": "Resource",
+      "source_relative_path": "robots.txt",
+      "output": {
+        "resource": {
+          "relative_path": "robots.txt"
+        }
+      },
+      "version": ""
+    },
+    {
       "type": "Conceptual",
-      "source_relative_path": "obsolete/template.md",
+      "source_relative_path": "samples/Piano-roll.md",
       "output": {
         ".html": {
-          "relative_path": "obsolete/template.html"
+          "relative_path": "samples/Piano-roll.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/GenerateDialog.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/GenerateDialog.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/HelpWindow.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/HelpWindow.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/Merge.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/Merge.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/MidiStatusWarning.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/MidiStatusWarning.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/NoteDrawing.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/NoteDrawing.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/Overview.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/Overview.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/ProcessDialogMerge.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/ProcessDialogMerge.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/ProcessDialogQuantize.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/ProcessDialogQuantize.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/ProcessDialogSplit.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/ProcessDialogSplit.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/Quantize.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/Quantize.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/RectangleSelection.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/RectangleSelection.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/SplitGrid.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/SplitGrid.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "samples/images/PianoRoll/VelocityEditing.png",
+      "output": {
+        "resource": {
+          "relative_path": "samples/images/PianoRoll/VelocityEditing.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "samples/toc.md",
+      "output": {
+        ".html": {
+          "relative_path": "samples/toc.html"
+        },
+        ".json": {
+          "relative_path": "samples/toc.json"
         }
       },
       "version": ""

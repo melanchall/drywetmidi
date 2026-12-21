@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="a_playback_commonproblems">
 <h1 id="common-problems">Common problems</h1>
 
-<h2 id="playback-doesnt-produce-sound-or-events-logs">Playback doesn't produce sound or events logs</h2>
+<h2 id="playback-doesnt-produce-sound-or-event-logs">Playback doesn't produce sound or event logs</h2>
 <p>Make sure an instance of <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> class is held by class field, global variable or something else that can live longer than the method where you instantiate <code>Playback</code>. In this case</p>
 <pre><code class="lang-csharp">private void StartPlayback()
 {
@@ -99,7 +99,7 @@
 </code></pre>
 <p><code>playback</code> variable will &quot;die&quot; (will be ready to be collected by GC) after the program exits the <code>StartPlayback</code> method so playback won't work.</p>
 <h2 id="setactive-can-only-be-called-from-the-main-thread-in-unity">SetActive can only be called from the main thread in Unity</h2>
-<p>Sometimes you want to handle <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#events">playback events</a> or use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_EventCallback">event</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_NoteCallback">note</a> callbacks. Your code can be executed on a separate thread in these cases. It can happen because <code>Playback</code>'s internals (like <a href="Tick-generator.html">tick generator</a>'s tick handling) work on separate thread.</p>
+<p>Sometimes you want to handle <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#events">playback events</a> or use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_EventCallback">event</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_NoteCallback">note</a> callbacks. Your code can be executed on a separate thread in these cases. It can happen because <code>Playback</code>'s internals (like <a href="Tick-generator.html">tick generator</a>'s tick handling) work on a separate thread.</p>
 <p>But UI related things like call of <code>SetActive</code> can be executed on UI thread only. You can use the solution from here: <a href="https://stackoverflow.com/a/56715254">https://stackoverflow.com/a/56715254</a>.</p>
 <p>Related issues on GitHub:</p>
 <ul>

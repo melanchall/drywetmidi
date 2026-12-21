@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="a_mt_chord_progression">
 <h1 id="chord-progression">Chord progression</h1>
 
-<p><a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.ChordProgression.html">ChordProgression</a> represents a set of <a href="Chord.html">chords</a> which represents musical chord progression. Some examples of usage:</p>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.ChordProgression.html">ChordProgression</a> represents a set of <a href="Chord.html">chords</a> that form a musical chord progression. Some examples of usage:</p>
 <pre><code class="lang-csharp">// Get I-II-IV chord progression for C Major scale
 var chordProgression = ChordProgression.Parse(&quot;I-II-IV&quot;, Scale.Parse(&quot;C major&quot;));
 
@@ -97,11 +97,11 @@ var chordProgression = ChordProgression.Parse(&quot;I-II-IV&quot;, Scale.Parse(&
 var chords = chordProgression.Chords;
 </code></pre>
 <h2 id="parsing">Parsing</h2>
-<p>Following strings can be parsed to <code>ChordProgression</code>:</p>
+<p>The following strings can be parsed to <code>ChordProgression</code>:</p>
 <p><code>DegreeNumber ChordCharacteristic - DegreeNumber ChordCharacteristic - ... - DegreeNumber ChordCharacteristic</code></p>
 <p>where</p>
 <ul>
-<li><strong>DegreeNumber</strong> is a scale degree as a roman number, for example, <code>I</code> or <code>IV</code>.</li>
+<li><strong>DegreeNumber</strong> is a scale degree as a Roman numeral, for example, <code>I</code> or <code>IV</code>.</li>
 <li><strong>ChordCharacteristic</strong> is a combination of chord quality, altered and added tones and so on. See the <a href="Chord.html#parsing">Parsing</a> section of the <a href="Chord.html">Chord</a> article to learn more.</li>
 </ul>
 <p>Examples of valid chord progression strings:</p>

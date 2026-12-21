@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8MRCH2SM36"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8MRCH2SM36');
+</script>
+
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>DryWetMIDI CLI | DryWetMIDI </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="DryWetMIDI CLI | DryWetMIDI ">
+    
+    
+      <link rel="shortcut icon" href="../../images/favicon.png">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="a_develop_cli">
+<h1 id="drywetmidi-cli">DryWetMIDI CLI</h1>
+
+<p><strong>DryWetMIDI CLI</strong> is a command-line tool (the command is <code>drywetmidi</code>) built on top of the DryWetMIDI library. It's used to check MIDI-related things on your system. You may be kindly asked to run it to help investigate issues with the library.</p>
+<p>The following commands are available:</p>
+<ul>
+<li><strong><a href="Cli-check-api.html">check-api</a></strong> – executes basic checks of DryWetMIDI library functions taking special care about platform-specific features (see <a class="xref" href="Supported-OS.html#multimedia-api">Multimedia API</a>);</li>
+<li><strong><a href="#send">send</a></strong> – sends note and other events to an output MIDI endpoint;</li>
+<li><strong><a href="#receive">receive</a></strong> – listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data;</li>
+<li><strong><a href="#list-endpoints">list-endpoints</a></strong> – shows the tree of input and output MIDI endpoints grouped by devices and updates it when endpoints are added or removed.</li>
+</ul>
+<p>The tool is available for the following operating systems and CPU architectures:</p>
+<ul>
+<li>Windows: <code>x64</code>, <code>arm64</code>;</li>
+<li>macOS: <code>x64</code> (Intel), <code>arm64</code> (Apple Silicon);</li>
+<li>Linux: <code>x64</code>, <code>arm64</code>.</li>
+</ul>
+<p>Please note that <code>send</code>, <code>receive</code> and <code>list-endpoints</code> commands use <a class="xref" href="Supported-OS.html#multimedia-api">devices API</a> which is not supported on Linux.</p>
+<p>If you have questions regarding the tool, please feel free to create an <a href="https://github.com/melanchall/drywetmidi/issues/new">issue</a> or <a href="https://github.com/melanchall/drywetmidi/discussions/new/choose">discussion</a> on GitHub, or send an email. Of course, you can see <a href="https://github.com/melanchall/drywetmidi/tree/develop/Utilities/Cli">the source code</a> of the tool.</p>
+<h2 id="installation">Installation</h2>
+<p>There are two ways to get the tool:</p>
+<ul>
+<li>install it as a <a href="#install-as-net-tool">.NET tool</a> (requires .NET SDK);</li>
+<li>download a <a href="#download-standalone-bundle">standalone bundle</a> (no .NET installation required).</li>
+</ul>
+<h3 id="install-as-net-tool">Install as .NET tool</h3>
+<p>The tool is published on NuGet as the <a href="https://www.nuget.org/packages/Melanchall.DryWetMidi.Cli">Melanchall.DryWetMidi.Cli</a> package. You need to have <a href="https://dotnet.microsoft.com/download">.NET SDK</a> 10 or later installed. The tool is self-contained and the right version for your operating system and CPU architecture is selected automatically, so you don't need to care about it.</p>
+<p>To install the tool globally, run:</p>
+<pre><code class="lang-text">dotnet tool install --global Melanchall.DryWetMidi.Cli
+</code></pre>
+<p>After that the <code>drywetmidi</code> command is available in your command line shell:</p>
+<pre><code class="lang-text">drywetmidi --help
+</code></pre>
+<p>To install the latest prerelease version of the tool, add the <code>--prerelease</code> option:</p>
+<pre><code class="lang-text">dotnet tool install --global Melanchall.DryWetMidi.Cli --prerelease
+</code></pre>
+<p>To update the tool to the latest version, run:</p>
+<pre><code class="lang-text">dotnet tool update --global Melanchall.DryWetMidi.Cli
+</code></pre>
+<p>To uninstall the tool, run:</p>
+<pre><code class="lang-text">dotnet tool uninstall --global Melanchall.DryWetMidi.Cli
+</code></pre>
+<p>Also you can run the tool without installing it via <code>dnx</code> (available starting with .NET SDK 10):</p>
+<pre><code class="lang-text">dnx Melanchall.DryWetMidi.Cli check-api
+</code></pre>
+<h3 id="download-standalone-bundle">Download standalone bundle</h3>
+<p>If you don't have .NET SDK installed, you can download a standalone bundle of the tool – a ZIP archive containing the <code>drywetmidi</code> executable along with native libraries it requires. Bundles are named as <code>DryWetMIDI.CLI.&lt;Version&gt;-&lt;OS&gt;-&lt;CPU-Arch&gt;.zip</code> where <code>&lt;OS&gt;</code> is your operating system (<code>win</code>, <code>osx</code> or <code>linux</code>) and <code>&lt;CPU-Arch&gt;</code> is the CPU architecture (<code>x64</code> or <code>arm64</code>).</p>
+<p>You can find bundles in the <em>Assets</em> section of a <a href="https://github.com/melanchall/drywetmidi/releases">release on GitHub</a>. The latest development version of bundles can be found in the <em>Artifacts</em> section (the <em>Binaries</em> artifact) of the latest successful run of the <a href="https://github.com/melanchall/drywetmidi/actions/workflows/build-cli.yml?query=branch%3Adevelop+is%3Asuccess">Build CLI</a> workflow on GitHub Actions. Please note that you need to be signed in to GitHub to download artifacts. Also artifacts are kept only for a limited period of time, so please always take the latest run.</p>
+<p>If you're unsure what your CPU architecture is, you can execute a command in your command line shell:</p>
+<ul>
+<li><strong>Windows</strong>:<br>
+in cmd:
+<pre><code class="lang-text">echo %PROCESSOR_ARCHITECTURE%
+</code></pre>
+in PowerShell:
+<pre><code class="lang-text">$env:PROCESSOR_ARCHITECTURE
+</code></pre>
+</li>
+<li><strong>macOS / Linux</strong>:
+<pre><code class="lang-text">uname -m
+</code></pre>
+</li>
+</ul>
+<p>If you see, for example, <code>AMD64</code> or <code>x86_64</code>, your CPU architecture is <code>x64</code>. If you see <code>ARM64</code> or <code>aarch64</code>, your CPU architecture is <code>arm64</code>. In general, Intel and AMD processors use <code>x64</code> architecture, while Apple Silicon (M1, M2 and so on) processors use <code>arm64</code> architecture.</p>
+<p>Extract the downloaded archive to any folder, open your command line shell in that folder and run the tool:</p>
+<ul>
+<li><strong>Windows</strong>:
+<pre><code class="lang-text">.\drywetmidi --help
+</code></pre>
+</li>
+<li><strong>macOS / Linux</strong>:
+<pre><code class="lang-text">./drywetmidi --help
+</code></pre>
+</li>
+</ul>
+<div class="NOTE">
+<h5>Note</h5>
+<p>The tool is not signed, so on macOS you may see a message that the developer cannot be verified if the archive has been downloaded via a web browser. To allow the tool to run, remove the quarantine attribute from the extracted files by running <code>xattr -dr com.apple.quarantine .</code> in the folder.</p>
+</div>
+<h2 id="usage">Usage</h2>
+<p>Each command starts by printing the summary of the library configuration (see <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_GetConfigurationSummary"><code>LibraryConfiguration.GetConfigurationSummary</code></a>): the version of DryWetMIDI, the native API used and the available capabilities.</p>
+<p>The tool has built-in help. To see the list of available commands, run:</p>
+<pre><code class="lang-text">drywetmidi --help
+</code></pre>
+<p>To see the description and syntax of a specific command, run:</p>
+<pre><code class="lang-text">drywetmidi &lt;command&gt; --help
+</code></pre>
+<p>for example:</p>
+<pre><code class="lang-text">drywetmidi check-api --help
+</code></pre>
+<p>To see the version of the tool, run:</p>
+<pre><code class="lang-text">drywetmidi --version
+</code></pre>
+<h2 id="commands">Commands</h2>
+<h3 id="check-api">check-api</h3>
+<pre><code class="lang-text">drywetmidi check-api [--non-interactive] [--fail-on-task-failure]
+</code></pre>
+<p>Executes basic checks of DryWetMIDI library functions and produces the report. Please read the <a href="Cli-check-api.html">check-api</a> article to learn more.</p>
+<h3 id="send">send</h3>
+<pre><code class="lang-text">drywetmidi send [--endpoint &lt;name&gt;]
+</code></pre>
+<p>Sends note and other events to an output MIDI endpoint. If the <code>--endpoint</code> (<code>-e</code>) option is not specified, the tool shows the list of all output MIDI endpoints in the system and asks you to select one.</p>
+<p>Then the tool asks you for data to send. You can specify the data in one of the following formats:</p>
+<ul>
+<li>a note with optional length: <code>C4</code>, <code>C4 1/8</code>, <code>C4 0:0:2</code> and so on;</li>
+<li>a sequence of hex bytes of MIDI events: <code>90 3C 64</code> and so on.</li>
+</ul>
+<h3 id="receive">receive</h3>
+<pre><code class="lang-text">drywetmidi receive [--endpoint &lt;name&gt; | --all]
+</code></pre>
+<p>Listens for incoming MIDI data from an input MIDI endpoint and immediately prints the data. If neither <code>--endpoint</code> (<code>-e</code>) nor <code>--all</code> (<code>-a</code>) option is specified, the tool shows the list of all input MIDI endpoints in the system and asks you to select one (or all of them). Press <code>Esc</code> to stop listening.</p>
+<h3 id="list-endpoints">list-endpoints</h3>
+<pre><code class="lang-text">drywetmidi list-endpoints
+</code></pre>
+<p>Shows the tree of input (<code>[IN]</code>) and output (<code>[OUT]</code>) MIDI endpoints grouped by devices they belong to. Endpoints without information about a device are shown under the <code>Unknown device</code> node. If the <a class="xref" href="../devices/Endpoints-watcher.html">endpoints watcher API</a> is available, the tree is updated when endpoints are added to or removed from the system, and the last changes are shown below the tree. Press <code>Esc</code> to exit (or <code>Ctrl+C</code> if the standard input is redirected).</p>
+<p>Example of the output:</p>
+<pre><code class="lang-text">├─ Arturia KeyStep 37
+│  ├─ [IN]  KeyStep 37
+│  └─ [OUT] KeyStep 37
+├─ Roland UM-ONE
+│  ├─ [IN]  UM-ONE
+│  └─ [OUT] UM-ONE
+└─ Unknown device
+   └─ [OUT] Microsoft GS Wavetable Synth
+
+Last change: 18:21:05 + [IN]  KeyStep 37 (Arturia KeyStep 37)
+</code></pre>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      2026 / Generated by <a href="https://dotnet.github.io/docfx">DocFX</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

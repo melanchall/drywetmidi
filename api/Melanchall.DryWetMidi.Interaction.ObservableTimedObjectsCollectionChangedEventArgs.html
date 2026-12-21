@@ -137,7 +137,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ICollection&lt;ITimedObject&gt; AddedObjects { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ICollection&lt;ITimedObject&gt;? AddedObjects { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -154,13 +154,39 @@
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_AllDataRemoved_" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.AllDataRemoved*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_AllDataRemoved" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.AllDataRemoved">AllDataRemoved</h4>
+  <div class="markdown level1 summary">Gets or sets a value indicating whether all data was removed from the collection.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool AllDataRemoved { get; set; }</code></pre>
+  </div>
+  <h5 class="propertyValue">Property Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_AllDataRemoved_remarks">Remarks</h5>
+  <div class="markdown level1 remarks">In a batch operation, when this is <code>true</code>, a consumer can treat the collection as empty without
+checking the added, removed, or changed objects individually.</div>
   <a id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_ChangedObjects_" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.ChangedObjects*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollectionChangedEventArgs_ChangedObjects" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.ChangedObjects">ChangedObjects</h4>
   <div class="markdown level1 summary">Gets or sets a collection of changed objects.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ICollection&lt;ChangedTimedObject&gt; ChangedObjects { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ICollection&lt;ChangedTimedObject&gt;? ChangedObjects { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -183,7 +209,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ICollection&lt;ITimedObject&gt; RemovedObjects { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ICollection&lt;ITimedObject&gt;? RemovedObjects { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

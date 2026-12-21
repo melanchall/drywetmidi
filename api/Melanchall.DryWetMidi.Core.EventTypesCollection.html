@@ -178,7 +178,7 @@
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
         <td>Event type specified by <code class="paramref">type</code> and
-    <code class="paramref">statusByte</code> already exists in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>.</td>
+    <code class="paramref">statusByte</code> already exists in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventTypesCollection.html">EventTypesCollection</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -202,102 +202,6 @@
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.EventType.html">EventType</a>&gt;</td>
         <td>An enumerator that can be used to iterate through the collection.</td>
-      </tr>
-    </tbody>
-  </table>
-  <a id="Melanchall_DryWetMidi_Core_EventTypesCollection_TryGetStatusByte_" data-uid="Melanchall.DryWetMidi.Core.EventTypesCollection.TryGetStatusByte*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_EventTypesCollection_TryGetStatusByte_System_Type_System_Byte__" data-uid="Melanchall.DryWetMidi.Core.EventTypesCollection.TryGetStatusByte(System.Type,System.Byte@)">TryGetStatusByte(Type, out byte)</h4>
-  <div class="markdown level1 summary">Gets the status byte associated with the specified event type.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool TryGetStatusByte(Type type, out byte statusByte)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
-        <td><span class="parametername">type</span></td>
-        <td>Event type to get status byte for.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
-        <td><span class="parametername">statusByte</span></td>
-        <td>When this method returns, contains the status byte associated with
-    the specified event type, if the type is found; otherwise, 0. This parameter is passed
-    uninitialized.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the <a class="xref" href="Melanchall.DryWetMidi.Core.EventTypesCollection.html">EventTypesCollection</a> contains a status byte for the
-specified event type; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <a id="Melanchall_DryWetMidi_Core_EventTypesCollection_TryGetType_" data-uid="Melanchall.DryWetMidi.Core.EventTypesCollection.TryGetType*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_EventTypesCollection_TryGetType_System_Byte_System_Type__" data-uid="Melanchall.DryWetMidi.Core.EventTypesCollection.TryGetType(System.Byte,System.Type@)">TryGetType(byte, out Type)</h4>
-  <div class="markdown level1 summary">Gets the event type associated with the specified status byte.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool TryGetType(byte statusByte, out Type type)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
-        <td><span class="parametername">statusByte</span></td>
-        <td>The status byte of the event type to get.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
-        <td><span class="parametername">type</span></td>
-        <td>When this method returns, contains the event type associated with
-    the specified status byte, if the status byte is found; otherwise, <code>null</code>. This parameter
-    is passed uninitialized.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the <a class="xref" href="Melanchall.DryWetMidi.Core.EventTypesCollection.html">EventTypesCollection</a> contains an event type with the
-specified status byte; otherwise, <code>false</code>.</td>
       </tr>
     </tbody>
   </table>

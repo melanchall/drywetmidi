@@ -131,11 +131,12 @@ be compared for equality.</div>
   <a id="Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_ChunkEqualityCheckSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings.ChunkEqualityCheckSettings*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_ChunkEqualityCheckSettings" data-uid="Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings.ChunkEqualityCheckSettings">ChunkEqualityCheckSettings</h4>
   <div class="markdown level1 summary">Gets or sets settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a> objects should
-be compared for equality.</div>
+be compared for equality.
+If the property is set to <code>null</code>, the default value will be used.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MidiChunkEqualityCheckSettings ChunkEqualityCheckSettings { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public MidiChunkEqualityCheckSettings? ChunkEqualityCheckSettings { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -179,7 +180,7 @@ should be compared or not.</div>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_CompareOriginalFormat_remarks">Remarks</h5>
   <div class="markdown level1 remarks">In <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects created by reading MIDI data from file or stream
 <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_OriginalFormat">OriginalFormat</a> is always set if format was valid. But if format was invalid or
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> is created from scratch using constrictor, the property will throw
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> is created from scratch using constructor, the property will throw
 exception so you may want to exclude this property from comparison process.</div>
 
 </article>

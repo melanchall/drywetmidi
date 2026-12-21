@@ -132,14 +132,14 @@
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Multimedia_MidiClock__ctor_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.#ctor*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock__ctor_System_Boolean_Melanchall_DryWetMidi_Multimedia_TickGenerator_System_TimeSpan_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.#ctor(System.Boolean,Melanchall.DryWetMidi.Multimedia.TickGenerator,System.TimeSpan)">MidiClock(bool, TickGenerator, TimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock__ctor_System_Boolean_Melanchall_DryWetMidi_Multimedia_TickGenerator_System_TimeSpan_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.#ctor(System.Boolean,Melanchall.DryWetMidi.Multimedia.TickGenerator,System.TimeSpan)">MidiClock(bool, TickGenerator?, TimeSpan)</h4>
   <div class="markdown level1 summary">Initializes a new instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiClock.html">MidiClock</a> with the specified
 value indicating whether first tick should be generated immediately after clock started, and
 tick generator.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MidiClock(bool startImmediately, TickGenerator tickGenerator, TimeSpan interval)</code></pre>
+    <pre><code class="lang-csharp hljs">public MidiClock(bool startImmediately, TickGenerator? tickGenerator, TimeSpan interval)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -160,8 +160,8 @@ tick generator.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.TickGenerator.html">TickGenerator</a></td>
         <td><span class="parametername">tickGenerator</span></td>
-        <td>Tick generator used as timer firing at the specified interval. Null for
-    no tick generator.</td>
+        <td>Tick generator used as timer firing at the specified interval. Pass
+    <code>null</code> for no tick generator and manual ticking.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a></td>
@@ -293,14 +293,6 @@ tick generator.</div>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
-  <a id="Melanchall_DryWetMidi_Multimedia_MidiClock_Finalize_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.Finalize*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock_Finalize" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.Finalize">~MidiClock()</h4>
-  <div class="markdown level1 summary">Finalizes the current instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.MidiClock.html">MidiClock</a>.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">protected ~MidiClock()</code></pre>
-  </div>
   <a id="Melanchall_DryWetMidi_Multimedia_MidiClock_ResetCurrentTime_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.ResetCurrentTime*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock_ResetCurrentTime" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.ResetCurrentTime">ResetCurrentTime()</h4>
   <div class="markdown level1 summary">Resets the current time of the clock setting it to zero.</div>
@@ -412,7 +404,7 @@ tick generator.</div>
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_MidiClock_Stop_" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.Stop*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock_Stop" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.Stop">Stop()</h4>
-  <div class="markdown level1 summary">Stops the clock.Current time will not be changed.</div>
+  <div class="markdown level1 summary">Stops the clock. Current time will not be changed.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -444,11 +436,11 @@ tick generator.</div>
   <h3 id="events">Events
 </h3>
   <h4 id="Melanchall_DryWetMidi_Multimedia_MidiClock_Ticked" data-uid="Melanchall.DryWetMidi.Multimedia.MidiClock.Ticked">Ticked</h4>
-  <div class="markdown level1 summary">Occurs when new tick generated.</div>
+  <div class="markdown level1 summary">Occurs when a new tick is generated.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Ticked</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Ticked</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

@@ -129,6 +129,11 @@
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public sealed class MidiReader : IDisposable</code></pre>
   </div>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks">Asynchronous methods leave the underlying stream open and must not overlap other operations
+on this reader. Their optional cancellation tokens default to no cancellation.
+Buffers are filled on the first read, using synchronous or asynchronous I/O according
+to the operation requested.</div>
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Core_MidiReader__ctor_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.#ctor*"></a>
@@ -210,6 +215,10 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_EndReached_remarks">Remarks</h5>
+  <div class="markdown level1 remarks">On a non-seekable stream this check can read one look-ahead byte without advancing
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html#Melanchall_DryWetMidi_Core_MidiReader_Position">Position</a>. Repeated checks reuse the byte or cached EOF. Retained replay
+bytes remain readable after physical EOF.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -252,6 +261,10 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_Length_remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Returns <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64.maxvalue">MaxValue</a> when the underlying stream is non-seekable.
+This value represents an unknown length, not the number of available bytes.
+Use <a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html#Melanchall_DryWetMidi_Core_MidiReader_EndReached">EndReached</a> to detect the end of the stream.</div>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_Position_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Position*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_Position" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Position">Position</h4>
   <div class="markdown level1 summary">Gets or sets the position within the underlying stream.</div>
@@ -275,6 +288,10 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_Position_remarks">Remarks</h5>
+  <div class="markdown level1 remarks">On non-seekable streams, forward movement consumes bytes and stops at EOF if necessary.
+Backward movement is limited to retained replay history. EOF detection does not change
+the position. An I/O failure can leave forward movement partially completed.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -292,6 +309,10 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
         <td>Property was called after the reader was disposed.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A backward position is outside the non-seekable stream's replay buffer.</td>
+      </tr>
     </tbody>
   </table>
   <h3 id="methods">Methods
@@ -304,6 +325,71 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_EndReachedAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.EndReachedAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_EndReachedAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.EndReachedAsync(System.Threading.CancellationToken)">EndReachedAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously determines whether the end of the underlying stream is reached.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;bool&gt; EndReachedAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel checking the stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a>&gt;</td>
+        <td>A task containing <code>true</code> if the end of the stream is reached; otherwise, <code>false</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_EndReachedAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Checking a non-seekable stream can require an asynchronous read into its replay buffer.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Property was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Checking the stream was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_Read3ByteDword_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Read3ByteDword*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_Read3ByteDword" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Read3ByteDword">Read3ByteDword()</h4>
   <div class="markdown level1 summary">Reads a DWORD value (32-bit unsigned integer) presented by 3 bytes from the underlying
@@ -351,6 +437,73 @@ stream and advances the current position by three bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_Read3ByteDwordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Read3ByteDwordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_Read3ByteDwordAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.Read3ByteDwordAsync(System.Threading.CancellationToken)">Read3ByteDwordAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a big-endian unsigned integer stored in three bytes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;uint&gt; Read3ByteDwordAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read a 3-byte DWORD.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadByte_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadByte*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadByte" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadByte">ReadByte()</h4>
   <div class="markdown level1 summary">Reads a byte from the underlying stream and advances the current position by one byte.</div>
@@ -394,6 +547,73 @@ stream and advances the current position by three bytes.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadByteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadByteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadByteAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadByteAsync(System.Threading.CancellationToken)">ReadByteAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads one byte and advances the current position.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;byte&gt; ReadByteAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>&gt;</td>
+        <td>A task containing the next byte.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.endofstreamexception">EndOfStreamException</a></td>
+        <td>The end of the underlying stream is reached.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -463,6 +683,78 @@ and advances the current position by that number of bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadBytesAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadBytesAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadBytesAsync_System_Int32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadBytesAsync(System.Int32,System.Threading.CancellationToken)">ReadBytesAsync(int, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads up to the requested number of bytes and advances the current position.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;byte[]&gt; ReadBytesAsync(int count, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">count</span></td>
+        <td>Non-negative number of bytes to read.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]&gt;</td>
+        <td>A task containing the bytes read, possibly fewer than requested at the end of the stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><code class="paramref">count</code> is negative.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadDword_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadDword*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadDword" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadDword">ReadDword()</h4>
   <div class="markdown level1 summary">Reads a DWORD value (32-bit unsigned integer) from the underlying stream and
@@ -510,6 +802,73 @@ advances the current position by four bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadDwordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadDwordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadDwordAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadDwordAsync(System.Threading.CancellationToken)">ReadDwordAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a big-endian 32-bit unsigned integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;uint&gt; ReadDwordAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read a DWORD.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadInt16_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadInt16*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadInt16" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadInt16">ReadInt16()</h4>
   <div class="markdown level1 summary">Reads an INT16 value (16-bit signed integer) from the underlying stream and
@@ -553,7 +912,74 @@ advances the current position by two bytes.</div>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
-        <td>Not enough bytes in the stream to read a INT16.</td>
+        <td>Not enough bytes in the stream to read an INT16.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadInt16Async_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadInt16Async*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadInt16Async_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadInt16Async(System.Threading.CancellationToken)">ReadInt16Async(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a big-endian 16-bit signed integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;short&gt; ReadInt16Async(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read an INT16.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -600,6 +1026,73 @@ advances the current position by two bytes.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadSByteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadSByteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadSByteAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadSByteAsync(System.Threading.CancellationToken)">ReadSByteAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a signed byte.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;sbyte&gt; ReadSByteAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a>&gt;</td>
+        <td>A task containing the signed byte read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.endofstreamexception">EndOfStreamException</a></td>
+        <td>The end of the underlying stream is reached.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -667,10 +1160,82 @@ data as string, and advances the current position by that number of characters.<
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadStringAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadStringAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadStringAsync_System_Int32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadStringAsync(System.Int32,System.Threading.CancellationToken)">ReadStringAsync(int, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads an ASCII string of up to the specified length.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;string&gt; ReadStringAsync(int count, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">count</span></td>
+        <td>Non-negative number of characters to read.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;</td>
+        <td>A task containing the string read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><code class="paramref">count</code> is negative.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqLongNumber_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqLongNumber*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqLongNumber" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqLongNumber">ReadVlqLongNumber()</h4>
   <div class="markdown level1 summary">Reads a 64-bit signed integer presented in compressed format called variable-length quantity (VLQ)
-to the underlying stream.</div>
+from the underlying stream.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -719,10 +1284,86 @@ number is between 0 and 127, it is thus represented exactly as one byte.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqLongNumberAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqLongNumberAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqLongNumberAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqLongNumberAsync(System.Threading.CancellationToken)">ReadVlqLongNumberAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a 64-bit variable-length quantity.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;long&gt; ReadVlqLongNumberAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqLongNumberAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Numbers in VLQ format are represented 7 bits per byte, most significant bits first.
+All bytes except the last have bit 7 set, and the last byte has bit 7 clear. If the
+number is between 0 and 127, it is thus represented exactly as one byte.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read a variable-length quantity
+    number.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>The number exceeds the supported range.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqNumber_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqNumber*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqNumber" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqNumber">ReadVlqNumber()</h4>
   <div class="markdown level1 summary">Reads a 32-bit signed integer presented in compressed format called variable-length quantity (VLQ)
-to the underlying stream.</div>
+from the underlying stream.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -771,6 +1412,82 @@ number is between 0 and 127, it is thus represented exactly as one byte.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqNumberAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqNumberAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqNumberAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadVlqNumberAsync(System.Threading.CancellationToken)">ReadVlqNumberAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a 32-bit variable-length quantity.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;int&gt; ReadVlqNumberAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_ReadVlqNumberAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Numbers in VLQ format are represented 7 bits per byte, most significant bits first.
+All bytes except the last have bit 7 set, and the last byte has bit 7 clear. If the
+number is between 0 and 127, it is thus represented exactly as one byte.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read a variable-length quantity
+    number.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>The number exceeds the supported range.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadWord_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadWord*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadWord" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadWord">ReadWord()</h4>
   <div class="markdown level1 summary">Reads a WORD value (16-bit unsigned integer) from the underlying stream and
@@ -815,6 +1532,153 @@ advances the current position by two bytes.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
         <td>Not enough bytes in the stream to read a WORD.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_ReadWordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadWordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_ReadWordAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.ReadWordAsync(System.Threading.CancellationToken)">ReadWordAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads a big-endian 16-bit unsigned integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask&lt;ushort&gt; ReadWordAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a>&gt;</td>
+        <td>A task containing the integer read.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the reader was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>Not enough bytes in the stream to read a WORD.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiReader_SetPositionAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.SetPositionAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiReader_SetPositionAsync_System_Int64_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiReader.SetPositionAsync(System.Int64,System.Threading.CancellationToken)">SetPositionAsync(long, CancellationToken)</h4>
+  <div class="markdown level1 summary">Sets the reader's position, asynchronously consuming bytes when moving forward on a non-seekable stream.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask SetPositionAsync(long position, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td><span class="parametername">position</span></td>
+        <td>Non-negative absolute position to move to.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel moving the position.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing moving the position.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiReader_SetPositionAsync_System_Int64_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Moving backward on a non-seekable stream requires the requested bytes to remain in its replay buffer.
+Moving forward can stop at the end of a non-seekable stream before the requested position.
+Cancellation or failure can leave the position partially advanced. The reader and its stream remain open.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><code class="paramref">position</code> is negative.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>The requested backward position is outside the non-seekable stream's replay buffer.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The reader or its underlying stream was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Moving the position was canceled.</td>
       </tr>
     </tbody>
   </table>

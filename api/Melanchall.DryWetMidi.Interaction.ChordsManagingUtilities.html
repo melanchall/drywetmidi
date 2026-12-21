@@ -131,13 +131,13 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(MidiFile, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(MidiFile, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Gets chords contained in the specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#getchords">Getting objects: GetChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this MidiFile file, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this MidiFile file, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -162,8 +162,8 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -205,20 +205,20 @@
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(MidiFile, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(MidiFile, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html">GetObjectsUtilities</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(TrackChunk, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(TrackChunk, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Gets chords contained in the specified <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#getchords">Getting objects: GetChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this TrackChunk trackChunk, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this TrackChunk trackChunk, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -243,8 +243,8 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -286,20 +286,20 @@
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(TrackChunk, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(TrackChunk, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(TrackChunk, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(TrackChunk, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(TrackChunk, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(TrackChunk, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(TrackChunk, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(TrackChunk, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html">GetObjectsUtilities</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiEvent__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiEvent},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;MidiEvent&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiEvent__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiEvent},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;MidiEvent&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Gets chords contained in the specified collection of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#getchords">Getting objects: GetChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this IEnumerable&lt;MidiEvent&gt; midiEvents, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this IEnumerable&lt;MidiEvent&gt; midiEvents, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -314,7 +314,7 @@
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a>&gt;</td>
         <td><span class="parametername">midiEvents</span></td>
-        <td>Collection of<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> to search for chords.</td>
+        <td>Collection of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a> to search for chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordDetectionSettings.html">ChordDetectionSettings</a></td>
@@ -324,8 +324,8 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -366,13 +366,13 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Gets chords contained in the specified collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#getchords">Getting objects: GetChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ICollection&lt;Chord&gt; GetChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -397,8 +397,8 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -440,19 +440,19 @@
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
-      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(IEnumerable&lt;TrackChunk&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">RemoveChords(IEnumerable&lt;TrackChunk&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a></div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html">GetObjectsUtilities</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.Note},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;Note&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.GetChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.Note},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">GetChords(IEnumerable&lt;Note&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Creates chords from notes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;Chord&gt; GetChords(this IEnumerable&lt;Note&gt; notes, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;Chord&gt; GetChords(this IEnumerable&lt;Note&gt; notes, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -477,8 +477,8 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -574,13 +574,13 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedObjectsComparer_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedObjectsComparer)">ManageChords(EventsCollection, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, TimedObjectsComparer)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedObjectsComparer_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedObjectsComparer)">ManageChords(EventsCollection, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, TimedObjectsComparer?)</h4>
   <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectsManager-1.html">TimedObjectsManager&lt;TObject&gt;</a> initializing it with the
 specified events collection. More info in the <a class="xref" href="../articles/high-level-managing/Objects-managers.html">Objects managers</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TimedObjectsManager&lt;Chord&gt; ManageChords(this EventsCollection eventsCollection, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, TimedObjectsComparer comparer = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TimedObjectsManager&lt;Chord&gt; ManageChords(this EventsCollection eventsCollection, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, TimedObjectsComparer? comparer = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -605,8 +605,8 @@ specified events collection. More info in the <a class="xref" href="../articles/
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -655,14 +655,14 @@ specified events collection. More info in the <a class="xref" href="../articles/
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedObjectsComparer_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedObjectsComparer)">ManageChords(TrackChunk, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, TimedObjectsComparer)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ManageChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedObjectsComparer_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ManageChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedObjectsComparer)">ManageChords(TrackChunk, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, TimedObjectsComparer?)</h4>
   <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectsManager-1.html">TimedObjectsManager&lt;TObject&gt;</a> initializing it with the
 events collection of the specified track chunk.  More info in the
 <a class="xref" href="../articles/high-level-managing/Objects-managers.html">Objects managers</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TimedObjectsManager&lt;Chord&gt; ManageChords(this TrackChunk trackChunk, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, TimedObjectsComparer comparer = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TimedObjectsManager&lt;Chord&gt; ManageChords(this TrackChunk trackChunk, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, TimedObjectsComparer? comparer = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -687,8 +687,8 @@ events collection of the specified track chunk.  More info in the
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -737,13 +737,13 @@ events collection of the specified track chunk.  More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(EventsCollection, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(EventsCollection, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this EventsCollection eventsCollection, Action&lt;Chord&gt; action, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this EventsCollection eventsCollection, Action&lt;Chord&gt; action, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -774,8 +774,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -833,13 +833,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(EventsCollection, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(EventsCollection, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this EventsCollection eventsCollection, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this EventsCollection eventsCollection, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -875,8 +875,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -935,13 +935,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.MidiFile,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.MidiFile,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this MidiFile file, Action&lt;Chord&gt; action, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this MidiFile file, Action&lt;Chord&gt; action, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -972,8 +972,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1031,13 +1031,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.MidiFile,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.MidiFile,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this MidiFile file, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this MidiFile file, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1073,8 +1073,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1133,13 +1133,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(TrackChunk, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(TrackChunk, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this TrackChunk trackChunk, Action&lt;Chord&gt; action, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this TrackChunk trackChunk, Action&lt;Chord&gt; action, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1170,8 +1170,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1229,13 +1229,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(TrackChunk, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(TrackChunk, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this TrackChunk trackChunk, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this TrackChunk trackChunk, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1271,8 +1271,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Processin
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1331,14 +1331,14 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Action{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the collection of
 <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Action&lt;Chord&gt; action, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Action&lt;Chord&gt; action, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1369,8 +1369,8 @@ always be faster and will consume less memory.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1428,14 +1428,14 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.ProcessChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Action{Melanchall.DryWetMidi.Interaction.Chord},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings,Melanchall.DryWetMidi.Interaction.ChordProcessingHint)">ProcessChords(IEnumerable&lt;TrackChunk&gt;, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each <a class="xref" href="Melanchall.DryWetMidi.Interaction.Chord.html">Chord</a> contained in the collection of
 <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processchords">Processing objects: ProcessChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Action&lt;Chord&gt; action, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null, ChordProcessingHint hint = ChordProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1471,8 +1471,8 @@ always be faster and will consume less memory.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1531,13 +1531,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">ProcessObjects</a>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.action-1">Action</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html">ObjectProcessingHint</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(EventsCollection, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(EventsCollection, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all chords from the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this EventsCollection eventsCollection, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this EventsCollection eventsCollection, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1562,8 +1562,8 @@ always be faster and will consume less memory.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1608,13 +1608,13 @@ always be faster and will consume less memory.</div>
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(EventsCollection, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_EventsCollection_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.EventsCollection,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(EventsCollection, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes chords that match the specified conditions from the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this EventsCollection eventsCollection, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this EventsCollection eventsCollection, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1644,8 +1644,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1693,13 +1693,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(MidiFile, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(MidiFile, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all chords from the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this MidiFile file, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this MidiFile file, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1724,8 +1724,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1770,13 +1770,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.MidiFile,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.MidiFile,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes chords that match the specified conditions from the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this MidiFile file, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this MidiFile file, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1806,8 +1806,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1855,13 +1855,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(TrackChunk, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(TrackChunk, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all chords from the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this TrackChunk trackChunk, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this TrackChunk trackChunk, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1886,8 +1886,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -1932,13 +1932,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(TrackChunk, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_TrackChunk_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(Melanchall.DryWetMidi.Core.TrackChunk,System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(TrackChunk, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes chords that match the specified conditions from the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this TrackChunk trackChunk, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this TrackChunk trackChunk, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1968,8 +1968,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -2017,13 +2017,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(IEnumerable&lt;TrackChunk&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all chords from the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2048,8 +2048,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>
@@ -2094,13 +2094,13 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <div><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">RemoveObjects</a>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>&gt;, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectType.html">ObjectType</a>, <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a>)</div>
   </div>
   <a id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(IEnumerable&lt;TrackChunk&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.RemoveChords(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},System.Predicate{Melanchall.DryWetMidi.Interaction.Chord},Melanchall.DryWetMidi.Interaction.ChordDetectionSettings,Melanchall.DryWetMidi.Interaction.NoteDetectionSettings,Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings)">RemoveChords(IEnumerable&lt;TrackChunk&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes chords that match the specified conditions from the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.
 More info in the <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removechords">Removing objects: RemoveChords</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Predicate&lt;Chord&gt; match, ChordDetectionSettings settings = null, NoteDetectionSettings noteDetectionSettings = null, TimedEventDetectionSettings timedEventDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveChords(this IEnumerable&lt;TrackChunk&gt; trackChunks, Predicate&lt;Chord&gt; match, ChordDetectionSettings? settings = null, NoteDetectionSettings? noteDetectionSettings = null, TimedEventDetectionSettings? timedEventDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2130,8 +2130,8 @@ More info in the <a class="xref" href="../articles/high-level-managing/Removing-
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html">NoteDetectionSettings</a></td>
         <td><span class="parametername">noteDetectionSettings</span></td>
-        <td>Settings according to which timed events should be detected
-    and built to construct notes.</td>
+        <td>Settings according to which notes should be detected
+    and built to construct chords.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html">TimedEventDetectionSettings</a></td>

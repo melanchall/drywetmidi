@@ -98,11 +98,11 @@ Classes
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.ConstantBounds.html">ConstantBounds</a></h4>
       <section>Time range which is constant for each object to be processed.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a></h4>
-      <section>Privides settings that control the process of CSV deserialization.</section>
+      <section>Provides settings that control the process of CSV deserialization.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.CsvException.html">CsvException</a></h4>
       <section>Represents an exception that occurs during CSV deserialization.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a></h4>
-      <section>Privides settings that control the process of CSV serialization.</section>
+      <section>Provides settings that control the process of CSV serialization.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html">CsvSerializer</a></h4>
       <section>Provides methods to serialize MIDI data to CSV and deserialize it back. More info in the
 <a class="xref" href="../articles/tools/CSV-serializer.html">CSV serializer</a> article.</section>
@@ -160,21 +160,21 @@ More info in the <a class="xref" href="../articles/tools/Sanitizer.html#settings
       <section>Settings according to which a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> should be split by vertical split methods.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.SplitByObjectsSettings.html">SplitByObjectsSettings</a></h4>
       <section>Defines how a MIDI file should be split by objects using
-<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings, ObjectDetectionSettings)</a> method.
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings?, ObjectDetectionSettings?)</a> method.
 More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#splitbyobjects">MIDI file splitting: SplitByObjects</a> article.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.html">SplitFileByChannelSettings</a></h4>
       <section>Defines how a MIDI file should be split by channel using
-<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">SplitByChannel(MidiFile, SplitFileByChannelSettings)</a> method.</section>
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">SplitByChannel(MidiFile, SplitFileByChannelSettings?)</a> method.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings.html">SplitFileByChunksSettings</a></h4>
       <section>Defines how a MIDI file should be split by chunks using
-<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">SplitByChunks(MidiFile, SplitFileByChunksSettings)</a> method.</section>
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">SplitByChunks(MidiFile, SplitFileByChunksSettings?)</a> method.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html">Splitter</a></h4>
       <section>Provides methods to split MIDI data in many different ways. More info in the
 <a class="xref" href="../articles/tools/Splitter.html">Splitter</a> article.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.TimeProcessingInstruction.html">TimeProcessingInstruction</a></h4>
-      <section>Holds the new time that will be set to an object is being processed and action
-indicating whether quantization should be cancelled or not.</section>
+      <section>Holds the new time that will be set to an object being processed and the action
+indicating whether the object should be skipped or not.</section>
     <h3 id="interfaces">
 Interfaces
 </h3>
@@ -198,12 +198,12 @@ corresponding Note Off ones. The default value is <a class="xref" href="Melancha
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizerTarget.html">QuantizerTarget</a></h4>
       <section>An object's target (start, end, both ends) to quantize.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizingBeyondFixedEndPolicy.html">QuantizingBeyondFixedEndPolicy</a></h4>
-      <section>Policy which defines how a quantizer should act in case of object's side
-is going to be moved beyond an opposite one that is fixed. The default value is
+      <section>Policy that defines how a quantizer should act when an object's side is about to move
+beyond the fixed opposite side. The default value is
 <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizingBeyondFixedEndPolicy.html#Melanchall_DryWetMidi_Tools_QuantizingBeyondFixedEndPolicy_CollapseAndFix">CollapseAndFix</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html">QuantizingBeyondZeroPolicy</a></h4>
-      <section>Policy which defines how a quantizer should act in case of an object is going
-to be moved beyond zero. The default value is <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html#Melanchall_DryWetMidi_Tools_QuantizingBeyondZeroPolicy_FixAtZero">FixAtZero</a>.</section>
+      <section>Policy that defines how a quantizer should act when an object is about to be moved
+beyond zero. The default value is <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html#Melanchall_DryWetMidi_Tools_QuantizingBeyondZeroPolicy_FixAtZero">FixAtZero</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.ResultTrackChunksCreationPolicy.html">ResultTrackChunksCreationPolicy</a></h4>
       <section>Defines a strategy for result track chunks creation when merging MIDI files sequentially. The
 default value is <a class="xref" href="Melanchall.DryWetMidi.Tools.ResultTrackChunksCreationPolicy.html#Melanchall_DryWetMidi_Tools_ResultTrackChunksCreationPolicy_CreateForEachFile">CreateForEachFile</a>.</section>
@@ -211,7 +211,7 @@ default value is <a class="xref" href="Melanchall.DryWetMidi.Tools.ResultTrackCh
       <section>Specifies how shift for <a class="xref" href="Melanchall.DryWetMidi.Tools.Repeater.html">Repeater</a> should be calculated. More info in the
 <a class="xref" href="../articles/tools/Repeater.html">Repeater</a> article.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.TimeProcessingAction.html">TimeProcessingAction</a></h4>
-      <section>Indicates whether an object is being processed should be skipped or not.
+      <section>Indicates whether an object being processed should be skipped or not.
 The default value is <a class="xref" href="Melanchall.DryWetMidi.Tools.TimeProcessingAction.html#Melanchall_DryWetMidi_Tools_TimeProcessingAction_Apply">Apply</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Tools.UnknownRecordPolicy.html">UnknownRecordPolicy</a></h4>
       <section>Specifies how CSV deserialization engine should react on an unknown record.

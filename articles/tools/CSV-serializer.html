@@ -90,7 +90,7 @@
 <h1 id="csv-serializer">CSV serializer</h1>
 
 <p>With the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializer.html">CsvSerializer</a> you can either serialize objects to CSV or deserialize them back from CSV.</p>
-<p>In this article the comma (<code>,</code>) used as a values delimiter. You can change it with the <code>Delimiter</code> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a> (for serialization) and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a> (for deserialization).</p>
+<p>In this article, the comma (<code>,</code>) is used as a delimiter between values. You can change it with the <code>Delimiter</code> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a> (for serialization) and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a> (for deserialization).</p>
 <h2 id="example">Example</h2>
 <p>Here is a quick example of CSV:</p>
 <pre><code class="lang-text">0,&quot;MThd&quot;,0,&quot;Header&quot;,96
@@ -117,6 +117,41 @@
 </li>
 </ul>
 <p>See detailed description of the format in the next section.</p>
+<h2 id="asynchronous-csv-io">Asynchronous CSV I/O</h2>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_"><code>CsvSerializer.SerializeToCsvAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_DeserializeFileFromCsvAsync_"><code>CsvSerializer.DeserializeFileFromCsvAsync</code></a> await stream writes and reads. Formatting, parsing, and object reconstruction run on the calling thread until an incomplete I/O operation is awaited. Subsequent processing runs on the continuation thread; these methods do not schedule CPU-bound processing on a background worker.</p>
+<p>CSV import is a bulk operation: the returned task completes with a fully materialized result, not a lazy asynchronous sequence. Export writes CSV data as the input is processed. Caller-supplied streams remain caller-owned; path overloads manage their own file streams. Cancellation or failure can leave partial output, and no rollback or atomic replacement is implied.</p>
+<p>For example, export a MIDI file to CSV and import it again:</p>
+<pre><code class="lang-csharp">using (var cancellation = new CancellationTokenSource())
+{
+    cancellation.CancelAfter(TimeSpan.FromSeconds(30));
+
+    try
+    {
+        var midiFile = await MidiFile.ReadAsync(
+            &quot;input.mid&quot;,
+            cancellationToken: cancellation.Token);
+
+        await midiFile.SerializeToCsvAsync(
+            &quot;output.csv&quot;,
+            overwriteFile: true,
+            cancellationToken: cancellation.Token);
+
+        var restoredFile = await CsvSerializer.DeserializeFileFromCsvAsync(
+            &quot;output.csv&quot;,
+            cancellationToken: cancellation.Token);
+
+        await restoredFile.WriteAsync(
+            &quot;restored.mid&quot;,
+            overwriteFile: true,
+            cancellationToken: cancellation.Token);
+    }
+    catch (OperationCanceledException)
+    {
+        Console.WriteLine(&quot;Canceled; output files may be incomplete.&quot;);
+    }
+}
+</code></pre>
+<p>Do not mutate the input, its settings, or its collections while an operation uses them. Asynchronous I/O does not add thread safety.</p>
 <h2 id="format">Format</h2>
 <p>Each record in CSV representation is in the following form:</p>
 <pre><code class="lang-text">ChunkIndex,ChunkId,ObjectIndex,ObjectName,ObjectData
@@ -128,7 +163,7 @@
 2,&quot;MTrk&quot;,1,&quot;Note&quot;,110,100,3,E2,127,0
 </code></pre>
 <p>Here we have a single note <em>E7</em> (the object #0) and a chord (the object #1) with two notes: <em>D3</em> and <em>E2</em>.</p>
-<p>Note that when you're deserializing a MIDI file, you can put any number to <code>ObjectIndex</code>. This property is irrelevant for MIDI file deserialization, but required to correctly deserialize objects (<a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_DeserializeObjectsFromCsv_">DeserializeObjectsFromCsv</a>). The property exists to have single CSV schema for both file and objects deserialization.</p>
+<p>Note that when you're deserializing a MIDI file, you can put any number to <code>ObjectIndex</code>. This property is irrelevant for MIDI file deserialization, but required to correctly deserialize objects (<a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_DeserializeObjectsFromCsv_"><code>DeserializeObjectsFromCsv</code></a>). The property exists to have a single CSV schema for both file and objects deserialization.</p>
 <p>If <code>ObjectName</code> is <code>&quot;Header&quot;</code> then <code>ObjectData</code> will contain a single number – <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TimeDivision.html">time division</a>.</p>
 <p>If <code>ObjectName</code> is <code>&quot;Note&quot;</code> then <code>ObjectData</code> will be in the following format:</p>
 <pre><code class="lang-text">Time,Length,Channel,Note,Velocity,OffVelocity
@@ -336,7 +371,7 @@
 </table>
 <p>where <strong>Modifiers</strong> are:</p>
 <ul>
-<li><strong>BytesArray</strong> – <code>Data</code> will be serialized as <code>&quot;B1 B2 B3 ...&quot;</code> where format of the string controlled by the <code>BytesArrayFormat</code> and <code>BytesArrayDelimiter</code> properties of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a>;</li>
+<li><strong>BytesArray</strong> – <code>Data</code> will be serialized as <code>&quot;B1 B2 B3 ...&quot;</code> where the format of the string is controlled by the <code>BytesArrayFormat</code> and <code>BytesArrayDelimiter</code> properties of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a>;</li>
 <li><strong>Note</strong> – <code>Note</code> property is serialized as either the note number or letter (<em>C4</em>, for example) depending on the <code>NoteFormat</code> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html">CsvSerializationSettings</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a>.</li>
 </ul>
 <p>By the way, when you're deserializing CSV data, you can set <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html#Melanchall_DryWetMidi_Tools_CsvDeserializationSettings_TimeType">TimeType</a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html#Melanchall_DryWetMidi_Tools_CsvDeserializationSettings_LengthType">LengthType</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html#Melanchall_DryWetMidi_Tools_CsvDeserializationSettings_NoteFormat">NoteFormat</a> properties of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html">CsvDeserializationSettings</a> to <code>null</code> to let the library detect formats automatically (which is the default behavior). Of course, you can tell the engine exact formats to simplify its work.</p>
@@ -347,7 +382,7 @@
 1,&quot;MTrk&quot;,2,&quot;NoteOn&quot;,3/4,4,100,127
 1,&quot;MTrk&quot;,3,&quot;Text&quot;,2/4,&quot;B&quot;
 </code></pre>
-<p>will be correctly deserialized to the file with single track chunk containing following events:</p>
+<p>will be correctly deserialized to the file with a single track chunk containing the following events:</p>
 <ol>
 <li><em>Text</em> event with text of <em>A</em> at time of <code>1/4</code>.</li>
 <li><em>Text</em> event with text of <em>B</em> at time of <code>2/4</code>.</li>

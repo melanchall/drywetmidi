@@ -132,12 +132,12 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(MidiFile, ObjectType, IGrid, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(MidiFile, ObjectType, IGrid, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> using the specified grid and default quantizer.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this MidiFile midiFile, ObjectType objectType, IGrid grid, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this MidiFile midiFile, ObjectType objectType, IGrid grid, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -193,16 +193,25 @@
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">grid</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(MidiFile, Quantizer, ObjectType, IGrid, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(MidiFile, Quantizer, ObjectType, IGrid, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> using the specified grid and custom quantizer
 (see <a class="xref" href="../articles/tools/Quantizer.html#custom-quantizing">Quantizer: Custom quantizing</a> article).</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this MidiFile midiFile, Quantizer quantizer, ObjectType objectType, IGrid grid, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this MidiFile midiFile, Quantizer quantizer, ObjectType objectType, IGrid grid, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -264,15 +273,24 @@
       <code class="paramref">quantizer</code> is <code>null</code>.</li><li>
       <code class="paramref">grid</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(TrackChunk, ObjectType, IGrid, TempoMap, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(TrackChunk, ObjectType, IGrid, TempoMap, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> using the specified grid and default quantizer.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this TrackChunk trackChunk, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this TrackChunk trackChunk, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -334,16 +352,21 @@
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(TrackChunk, Quantizer, ObjectType, IGrid, TempoMap, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(TrackChunk, Quantizer, ObjectType, IGrid, TempoMap, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> using the specified grid and custom quantizer
 (see <a class="xref" href="../articles/tools/Quantizer.html#custom-quantizing">Quantizer: Custom quantizing</a> article).</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this TrackChunk trackChunk, Quantizer quantizer, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this TrackChunk trackChunk, Quantizer quantizer, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -411,15 +434,20 @@
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, IGrid, TempoMap, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(IEnumerable&lt;TrackChunk?&gt;, ObjectType, IGrid, TempoMap, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> using the specified grid and default quantizer.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -481,16 +509,21 @@
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(IEnumerable&lt;TrackChunk&gt;, Quantizer, ObjectType, IGrid, TempoMap, QuantizingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.QuantizerUtilities.QuantizeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Tools.Quantizer,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.QuantizingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">QuantizeObjects(IEnumerable&lt;TrackChunk?&gt;, Quantizer, ObjectType, IGrid, TempoMap, QuantizingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Quantizes objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> using the specified grid and custom quantizer
 (see <a class="xref" href="../articles/tools/Quantizer.html#custom-quantizing">Quantizer: Custom quantizing</a> article).</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, Quantizer quantizer, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings quantizerSettings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void QuantizeObjects(this IEnumerable&lt;TrackChunk?&gt; trackChunks, Quantizer quantizer, ObjectType objectType, IGrid grid, TempoMap tempoMap, QuantizingSettings? quantizerSettings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -557,6 +590,11 @@
       <code class="paramref">quantizer</code> is <code>null</code>.</li><li>
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative, repeated, or less than the previous time, or
+randomization bounds contain no nonnegative times in ascending order.</td>
       </tr>
     </tbody>
   </table>

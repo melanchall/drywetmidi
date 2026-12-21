@@ -19,7 +19,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class HighPrecisionTickGenerator | DryWetMIDI ">
     
-    <meta name="description" content="Tick generator providing most accurate ticking, allowing firing intervals of 1 ms which is the smallest possible one.">
+    <meta name="description" content="Tick generator providing the most accurate ticking, allowing firing intervals of 1 ms which is the smallest possible one.">
       <link rel="shortcut icon" href="../images/favicon.png">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -91,7 +91,7 @@
 
 
   <h1 id="Melanchall_DryWetMidi_Multimedia_HighPrecisionTickGenerator" data-uid="Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator" class="text-break">Class HighPrecisionTickGenerator</h1>
-  <div class="markdown level0 summary">Tick generator providing most accurate ticking, allowing firing intervals of 1 ms which
+  <div class="markdown level0 summary">Tick generator providing the most accurate ticking, allowing firing intervals of 1 ms which
 is the smallest possible one.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -134,6 +134,8 @@ is the smallest possible one.</div>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public sealed class HighPrecisionTickGenerator : TickGenerator, IDisposable</code></pre>
   </div>
+  <h5 id="Melanchall_DryWetMidi_Multimedia_HighPrecisionTickGenerator_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks"><p>This API can be used on macOS and Windows only. Attempt to use it on other systems will result in an exception. Also please note that this API is not available in the <a class="xref" href="../articles/dev/Nativeless-package.html">nativeless version</a> of the library. You may also want to see the <a class="xref" href="../articles/dev/Supported-OS.html">Supported OS</a> article.</p></div>
   <h3 id="fields">Fields
 </h3>
   <h4 id="Melanchall_DryWetMidi_Multimedia_HighPrecisionTickGenerator_MaxInterval" data-uid="Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator.MaxInterval">MaxInterval</h4>
@@ -213,7 +215,8 @@ is the smallest possible one.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><span class="parametername">disposing</span></td>
-        <td></td>
+        <td><code>true</code> to release both managed and unmanaged resources;
+<code>false</code> to release only unmanaged resources.</td>
       </tr>
     </tbody>
   </table>

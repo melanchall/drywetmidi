@@ -101,6 +101,7 @@
   <div class="implements">
     <h5>Implements</h5>
     <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -127,8 +128,11 @@
   <h6><strong>Assembly</strong>: Melanchall.DryWetMidi.dll</h6>
   <h5 id="Melanchall_DryWetMidi_Core_MidiWriter_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class MidiWriter : IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class MidiWriter : IDisposable, IAsyncDisposable</code></pre>
   </div>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiWriter_remarks"><strong>Remarks</strong></h5>
+  <div class="markdown level0 remarks">Asynchronous methods leave the underlying stream open and must not overlap other operations
+on this writer. Their optional cancellation tokens default to no cancellation.</div>
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter__ctor_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.#ctor*"></a>
@@ -177,11 +181,6 @@
       <code class="paramref">stream</code> is <code>null</code>.</li><li>
       <code class="paramref">settings</code> is <code>null</code>.</li></ul></td>
       </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">stream</code> does not support writing,
-or is already closed.</td>
-      </tr>
     </tbody>
   </table>
   <h3 id="properties">Properties
@@ -219,6 +218,48 @@ or is already closed.</td>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_DisposeAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.DisposeAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_DisposeAsync" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.DisposeAsync">DisposeAsync()</h4>
+  <div class="markdown level1 summary">Asynchronously flushes buffered MIDI bytes and disposes the writer without closing the underlying stream.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing disposal.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while flushing the stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The underlying stream has been disposed.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_Write3ByteDword_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.Write3ByteDword*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_Write3ByteDword_System_UInt32_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.Write3ByteDword(System.UInt32)">Write3ByteDword(uint)</h4>
   <div class="markdown level1 summary">Writes a DWORD value (32-bit unsigned integer) to the underlying stream as three bytes
@@ -264,6 +305,74 @@ and advances the current position by three bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_Write3ByteDwordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.Write3ByteDwordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_Write3ByteDwordAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.Write3ByteDwordAsync(System.UInt32,System.Threading.CancellationToken)">Write3ByteDwordAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes an unsigned integer as three big-endian bytes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task Write3ByteDwordAsync(uint value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteByte_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteByte*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteByte_System_Byte_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteByte(System.Byte)">WriteByte(byte)</h4>
   <div class="markdown level1 summary">Writes an unsigned byte to the underlying stream and advances the stream position
@@ -306,6 +415,74 @@ by one byte.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteByteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteByteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteByteAsync_System_Byte_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteByteAsync(System.Byte,System.Threading.CancellationToken)">WriteByteAsync(byte, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes an unsigned byte.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteByteAsync(byte value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The byte to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -357,6 +534,222 @@ by one byte.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytes_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytes*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytes_System_Byte___System_Int32_System_Int32_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytes(System.Byte[],System.Int32,System.Int32)">WriteBytes(byte[], int, int)</h4>
+  <div class="markdown level1 summary">Writes a range of bytes from an array to the underlying stream.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void WriteBytes(byte[] bytes, int offset, int length)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">bytes</span></td>
+        <td>The byte array containing the data to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">offset</span></td>
+        <td>The zero-based index of the first byte to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">length</span></td>
+        <td>The number of bytes to write.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><code class="paramref">offset</code> or <code class="paramref">length</code> specifies a range outside the array.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytesAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytesAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytesAsync_System_Byte___System_Int32_System_Int32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytesAsync(System.Byte[],System.Int32,System.Int32,System.Threading.CancellationToken)">WriteBytesAsync(byte[], int, int, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a range of a byte array.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteBytesAsync(byte[] bytes, int offset, int length, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">bytes</span></td>
+        <td>The array containing the bytes to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">offset</span></td>
+        <td>Zero-based start of the range.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">length</span></td>
+        <td>Number of bytes to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">bytes</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td>The range is outside <code class="paramref">bytes</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytesAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytesAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteBytesAsync_System_Byte___System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteBytesAsync(System.Byte[],System.Threading.CancellationToken)">WriteBytesAsync(byte[], CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a byte array.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteBytesAsync(byte[] bytes, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
+        <td><span class="parametername">bytes</span></td>
+        <td>The bytes to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">bytes</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteDword_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteDword*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteDword_System_UInt32_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteDword(System.UInt32)">WriteDword(uint)</h4>
   <div class="markdown level1 summary">Writes a DWORD value (32-bit unsigned integer) to the underlying stream and
@@ -402,9 +795,77 @@ advances the current position by four bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteDwordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteDwordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteDwordAsync_System_UInt32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteDwordAsync(System.UInt32,System.Threading.CancellationToken)">WriteDwordAsync(uint, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a big-endian 32-bit unsigned integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteDwordAsync(uint value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteInt16_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteInt16*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteInt16_System_Int16_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteInt16(System.Int16)">WriteInt16(short)</h4>
-  <div class="markdown level1 summary">Writes a INT16 value (16-bit signed integer) to the underlying stream and
+  <div class="markdown level1 summary">Writes an INT16 value (16-bit signed integer) to the underlying stream and
 advances the current position by two bytes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -444,6 +905,74 @@ advances the current position by two bytes.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteInt16Async_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteInt16Async*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteInt16Async_System_Int16_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteInt16Async(System.Int16,System.Threading.CancellationToken)">WriteInt16Async(short, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a big-endian 16-bit signed integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteInt16Async(short value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int16">short</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -491,13 +1020,81 @@ advances the current position by two bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteSByteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteSByteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteSByteAsync_System_SByte_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteSByteAsync(System.SByte,System.Threading.CancellationToken)">WriteSByteAsync(sbyte, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a signed byte.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteSByteAsync(sbyte value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.sbyte">sbyte</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The byte to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteString_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteString*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteString_System_String_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteString(System.String)">WriteString(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteString_System_String_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteString(System.String)">WriteString(string?)</h4>
   <div class="markdown level1 summary">Writes a string to the underlying stream as set of ASCII bytes.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void WriteString(string value)</code></pre>
+    <pre><code class="lang-csharp hljs">public void WriteString(string? value)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -532,6 +1129,74 @@ advances the current position by two bytes.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
         <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteStringAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteStringAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteStringAsync_System_String_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteStringAsync(System.String,System.Threading.CancellationToken)">WriteStringAsync(string?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a string as ASCII bytes.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteStringAsync(string? value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The string to write; <code>null</code> and empty strings write no bytes.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
       </tr>
     </tbody>
   </table>
@@ -633,6 +1298,150 @@ number is between 0 and 127, it is thus represented exactly as one byte.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteVlqNumberAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_System_Int32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteVlqNumberAsync(System.Int32,System.Threading.CancellationToken)">WriteVlqNumberAsync(int, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a 32-bit variable-length quantity.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteVlqNumberAsync(int value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Numbers in VLQ format are represented 7 bits per byte, most significant bits first.
+All bytes except the last have bit 7 set, and the last byte has bit 7 clear. If the
+number is between 0 and 127, it is thus represented exactly as one byte.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteVlqNumberAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_System_Int64_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteVlqNumberAsync(System.Int64,System.Threading.CancellationToken)">WriteVlqNumberAsync(long, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a 64-bit variable-length quantity.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteVlqNumberAsync(long value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteVlqNumberAsync_System_Int64_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Numbers in VLQ format are represented 7 bits per byte, most significant bits first.
+All bytes except the last have bit 7 set, and the last byte has bit 7 clear. If the
+number is between 0 and 127, it is thus represented exactly as one byte.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteWord_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteWord*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteWord_System_UInt16_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteWord(System.UInt16)">WriteWord(ushort)</h4>
   <div class="markdown level1 summary">Writes a WORD value (16-bit unsigned integer) to the underlying stream and
@@ -678,9 +1487,80 @@ advances the current position by two bytes.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiWriter_WriteWordAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteWordAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiWriter_WriteWordAsync_System_UInt16_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiWriter.WriteWordAsync(System.UInt16,System.Threading.CancellationToken)">WriteWordAsync(ushort, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes a big-endian 16-bit unsigned integer.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task WriteWordAsync(ushort value, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint16">ushort</a></td>
+        <td><span class="parametername">value</span></td>
+        <td>The integer to write.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after the writer was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
+  </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a>
   </div>
 
 </article>

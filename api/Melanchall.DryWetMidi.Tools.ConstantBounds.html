@@ -279,7 +279,7 @@ to calculate bounds relative to.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Tuple&lt;long, long&gt; GetBounds(long time, TempoMap tempoMap)</code></pre>
+    <pre><code class="lang-csharp hljs">public (long MinTime, long MaxTime) GetBounds(long time, TempoMap tempoMap)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -313,7 +313,7 @@ to calculate bounds relative to.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.tuple-2">Tuple</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>&gt;</td>
+        <td>(<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int64,system.int64-.mintime">MinTime</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.valuetuple-system.int64,system.int64-.maxtime">MaxTime</a>)</td>
         <td>Pair where first item is minimum time and the second one is maximum time.</td>
       </tr>
     </tbody>

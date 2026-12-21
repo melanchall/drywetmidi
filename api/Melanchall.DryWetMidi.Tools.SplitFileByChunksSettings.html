@@ -92,7 +92,7 @@
 
   <h1 id="Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings" class="text-break">Class SplitFileByChunksSettings</h1>
   <div class="markdown level0 summary">Defines how a MIDI file should be split by chunks using
-<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">SplitByChunks(MidiFile, SplitFileByChunksSettings)</a> method.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">SplitByChunks(MidiFile, SplitFileByChunksSettings?)</a> method.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
@@ -131,12 +131,12 @@
   <a id="Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_Filter_" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings.Filter*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_Filter" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings.Filter">Filter</h4>
   <div class="markdown level1 summary">Gets or sets a predicate to filter chunks out before processing. If predicate returns <code>true</code>,
-a chunk will be processed; if <code>false</code> - it won't. If the property set to <code>null</code> (default
+a chunk will be processed; if <code>false</code> – it won't. If the property is set to <code>null</code> (default
 value), all MIDI chunks will be processed.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Predicate&lt;MidiChunk&gt; Filter { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public Predicate&lt;MidiChunk&gt;? Filter { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

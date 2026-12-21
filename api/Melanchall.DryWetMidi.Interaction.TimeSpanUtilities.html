@@ -340,12 +340,12 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_Parse_" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_Parse_System_String_" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.Parse(System.String)">Parse(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
   <div class="markdown level1 summary">Converts the string representation of a time span to its <a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a> equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ITimeSpan Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ITimeSpan Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -358,7 +358,7 @@ otherwise, <code>false</code>.</td>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a time span to convert.</td>
       </tr>
@@ -390,7 +390,7 @@ otherwise, <code>false</code>.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -485,16 +485,21 @@ pass a zero time span to the <code class="paramref">time</code> (for example, <c
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
         <td><code class="paramref">roundingPolicy</code> specified an invalid value.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
+        <td><code class="paramref">step</code> is an instance of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>
+and <code class="paramref">roundingPolicy</code> is not <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimeSpanRoundingPolicy.html#Melanchall_DryWetMidi_Interaction_TimeSpanRoundingPolicy_NoRounding">NoRounding</a>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_System_String_Melanchall_DryWetMidi_Interaction_ITimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse(System.String,Melanchall.DryWetMidi.Interaction.ITimeSpan@)">TryParse(string, out ITimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_Interaction_ITimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.Interaction.ITimeSpan@)">TryParse(ReadOnlySpan&lt;char&gt;, out ITimeSpan?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a time span to its <a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a> equivalent.
 A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out ITimeSpan timeSpan)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out ITimeSpan? timeSpan)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -507,7 +512,7 @@ A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a time span to convert.</td>
       </tr>
@@ -538,13 +543,13 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_System_String_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ITimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse(System.String,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.ITimeSpan@)">TryParse(string, TimeSpanType, out ITimeSpan)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimeSpanUtilities_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ITimeSpan__" data-uid="Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.ITimeSpan@)">TryParse(ReadOnlySpan&lt;char&gt;, TimeSpanType, out ITimeSpan?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a time span to its <a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a> equivalent using
 the specified type of time span. A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, TimeSpanType timeSpanType, out ITimeSpan timeSpan)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, TimeSpanType timeSpanType, out ITimeSpan? timeSpan)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -557,14 +562,14 @@ the specified type of time span. A return value indicates whether the conversion
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a time span to convert.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimeSpanType.html">TimeSpanType</a></td>
         <td><span class="parametername">timeSpanType</span></td>
-        <td>the type of time span to convert <code class="paramref">input</code> to.</td>
+        <td>The type of time span to convert <code class="paramref">input</code> to.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>

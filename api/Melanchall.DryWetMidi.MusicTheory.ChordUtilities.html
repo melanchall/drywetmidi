@@ -267,7 +267,7 @@
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a></td>
         <td><span class="parametername">chord</span></td>
-        <td></td>
+        <td>Chord to get inversions of.</td>
       </tr>
     </tbody>
   </table>
@@ -283,6 +283,21 @@
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a>&gt;</td>
         <td>Collection of chord's inversions.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">chord</code> is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -327,7 +342,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a>&gt;</td>
-        <td>Notes of the chord regarding to <code class="paramref">octave</code>.</td>
+        <td>Notes of the chord in the specified <code class="paramref">octave</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -390,7 +405,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a></td>
-        <td>Root note of the chord regarding to <code class="paramref">octave</code>.</td>
+        <td>Root note of the chord in the specified <code class="paramref">octave</code>.</td>
       </tr>
     </tbody>
   </table>

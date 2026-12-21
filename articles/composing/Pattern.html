@@ -123,8 +123,8 @@ var bassChord = new[] { Interval.Twelve };
 // Build the composition
 var pattern = new PatternBuilder()
      
-    // The length of all main theme's notes within four first bars is
-    // triplet eight so set it which will free us from necessity to specify
+    // The length of all notes in the main theme within the first four bars is
+    // an eighth-note triplet, so we don't need to specify
     // the length of each note explicitly
 
     .SetNoteLength(MusicalTimeSpan.Eighth.Triplet())
@@ -192,7 +192,7 @@ var pattern = new PatternBuilder()
     .Chord(bassChord, Octave.Get(2).CSharp) // C#2 (C#2, C#3)
     .Chord(bassChord, Octave.Get(1).B)      // B1  (B1, B2)
     
-    // Remaining four chords has half length
+    // The remaining four chords have half length
 
     .SetNoteLength(MusicalTimeSpan.Half)
     
@@ -224,7 +224,7 @@ midiFile.Write(&quot;pianoroll-simple.mid&quot;, true);
 </code></pre>
 <p>Each line starts with a note. Think about the line as a piano roll lane in your favorite DAW. So notes on the first line will be <em>F#2</em>, on the second line – <em>D2</em> and on the third one – <em>C2</em>. Each character then <strong>except spaces</strong> means one cell. The length of a cell is determined by the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_SetNoteLength_">SetNoteLength</a> method.</p>
 <p><code>'|'</code> symbol means a single-cell note, i.e. the note's length is equal to a cell's length. So each note in the example will be an 8th one. By the way, you can alter this symbol with the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_SingleCellNoteSymbol">SingleCellNoteSymbol</a> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html">PianoRollSettings</a> passed to the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_">PianoRoll</a> method.</p>
-<p>Hyphen (<code>'-'</code>) means nothing except a step of a cell's length. We will call it as <strong>fill symbol</strong>.</p>
+<p>Hyphen (<code>'-'</code>) means nothing except a step of a cell's length. We will call it a <strong>fill symbol</strong>.</p>
 <div class="WARNING">
 <h5>Warning</h5>
 <p>Spaces will be cut from the piano roll string before processing. So it's required to use a fill symbol to specify an empty space (rest) to get correct results. For example, this pattern:</p>
@@ -287,10 +287,10 @@ midiFile.Write(&quot;pianoroll-moonlight-sonata.mid&quot;, true);
 <p>And here is the file – <a href="files/pianoroll-moonlight-sonata.mid">pianoroll-moonlight-sonata.mid</a>.</p>
 <p>Along with usage of spaces to separate bars visually for more readability you can see several new symbols in this example:</p>
 <ul>
-<li><code>'.'</code> and <code>'='</code> are both just fill symbols.</li>
+<li><code>'∙'</code> and <code>'='</code> are both just fill symbols.</li>
 <li><code>'['</code> and <code>']'</code> mean the start and the end of a multi-cell note correspondingly. These symbols can be changed too, see properties <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteStartSymbol">MultiCellNoteStartSymbol</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html#Melanchall_DryWetMidi_Composing_PianoRollSettings_MultiCellNoteEndSymbol">MultiCellNoteEndSymbol</a> of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html">PianoRollSettings</a> that you can pass to the <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PatternBuilder.html#Melanchall_DryWetMidi_Composing_PatternBuilder_PianoRoll_">PianoRoll</a> method.</li>
 </ul>
-<p>Well, we can define long notes (multi-cell) along with single-cell ones. As for length of such notes, let's see at this note:</p>
+<p>Well, we can define long notes (multi-cell) along with single-cell ones. As for length of such notes, let's look at this note:</p>
 <pre><code class="lang-text">[====]
 </code></pre>
 <p>The length will be of six cells:</p>
@@ -346,11 +346,11 @@ var midiFile = new PatternBuilder()
     .ToFile(TempoMap.Default, (FourBitNumber)9);
 midiFile.Write(&quot;pianoroll-custom.mid&quot;, true);
 </code></pre>
-<p>And here the file – <a href="files/pianoroll-custom.mid">pianoroll-custom.mid</a>. But what we have in the piano roll string:</p>
+<p>And here is the file – <a href="files/pianoroll-custom.mid">pianoroll-custom.mid</a>. But what we have in the piano roll string:</p>
 <ul>
 <li><code>'*'</code> – ghost note (played with half of the current velocity);</li>
 <li><code>'║'</code> – double note (two notes, each with length of half of the single-cell note);</li>
-<li><code>'!'</code> – flam (ghost thirthy-second note right before main beat).</li>
+<li><code>'!'</code> – flam (ghost thirty-second note right before main beat).</li>
 </ul>
 <p>We've used <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollAction.html#Melanchall_DryWetMidi_Composing_PianoRollAction_CreateSingleCell_">PianoRollAction.CreateSingleCell</a> method here to specify single-cell actions. But you can also define multi-cell ones – <a class="xref" href="../../api/Melanchall.DryWetMidi.Composing.PianoRollAction.html#Melanchall_DryWetMidi_Composing_PianoRollAction_CreateMultiCell_">PianoRollAction.CreateMultiCell</a> method is what we need for this purpose. For example, if we want to be able to put quiet notes:</p>
 <pre><code class="lang-csharp">var pianoRollSettings = new PianoRollSettings

@@ -95,15 +95,33 @@
 <p>If a file with this name already exists, you'll get an exception. To overwrite existing file pass <code>true</code> to <code>overwriteFile</code> parameter:</p>
 <pre><code class="lang-csharp">file.Write(&quot;Some great song.mid&quot;, overwriteFile: true);
 </code></pre>
+<h2 id="asynchronous-writing">Asynchronous writing</h2>
+<p>Use <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_"><code>MidiFile.WriteAsync</code></a> to await writing a complete <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a> to a file or stream. It accepts the same output format and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.WritingSettings.html"><code>WritingSettings</code></a> options as <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_"><code>MidiFile.Write</code></a>:</p>
+<pre><code class="lang-csharp">await file.WriteAsync(&quot;output.mid&quot;, overwriteFile: true);
+</code></pre>
+<p>This is a bulk operation over an existing file object, not lazy object streaming. For writing events or timed objects incrementally, see <a class="xref" href="Lazy-reading-writing.html">Lazy reading/writing</a>.</p>
+<p>Write with cancellation:</p>
+<pre><code class="lang-csharp">using (var cancellation = new CancellationTokenSource())
+{
+    cancellation.CancelAfter(TimeSpan.FromSeconds(10));
+
+    await file.WriteAsync(
+        &quot;output.mid&quot;,
+        overwriteFile: true,
+        cancellationToken: cancellation.Token);
+}
+</code></pre>
+<p>File-path overloads own and dispose their streams. Stream overloads leave caller-supplied streams open on completion or failure. Await writing before disposing a supplied stream or starting another operation on it; do not mutate the file while it is being written.</p>
+<p>Cancellation raises <code>OperationCanceledException</code> and can leave partially written output, as can other failures. Overwriting is not an atomic replacement and does not roll back on failure. Encoding and custom chunk or event code still use CPU time; asynchronous I/O does not guarantee background-thread execution or interrupt arbitrary synchronous custom code. Custom chunks and meta events must implement their asynchronous content methods; an override that throws <code>NotSupportedException</code> makes asynchronous writing fail when that object is reached. See <a class="xref" href="../custom-data-structures/Custom-chunks.html">Custom chunks</a> and <a class="xref" href="../custom-data-structures/Custom-meta-events.html">Custom meta events</a> for asynchronous and synchronous-execution examples.</p>
 <h2 id="compression">Compression</h2>
-<p>You can set specific policies via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a> to reduce the size of an output file. For example, to use running status and thus don't write status bytes of channel events of the same type, set properties shown in the following code:</p>
+<p>You can set specific policies via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.WritingSettings.html"><code>WritingSettings</code></a> to reduce the size of an output file. For example, to use running status and thus not write status bytes of channel events of the same type, set the properties shown in the following code:</p>
 <pre><code class="lang-csharp">file.Write(&quot;Some great song.mid&quot;, settings: new WritingSettings
 {
     UseRunningStatus = true,
     NoteOffAsSilentNoteOn = true
 });
 </code></pre>
-<p>Complete list of available properties is placed in the documentation of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a>.</p>
+<p>Complete list of available properties is placed in the documentation of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.WritingSettings.html"><code>WritingSettings</code></a>.</p>
 
 </article>
           </div>

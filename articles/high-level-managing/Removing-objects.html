@@ -108,7 +108,7 @@
 <pre><code class="lang-csharp">midiFile.RemoveTimedEvents(
     e =&gt; e.Event.EventType == MidiEventType.Text);
 </code></pre>
-<p>After this instruction executed, the file will be equal to this one:</p>
+<p>After this instruction is executed, the file will be equal to this one:</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(
     new TrackChunk(
         new NoteOnEvent() { DeltaTime = 10 },

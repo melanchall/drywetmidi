@@ -90,14 +90,16 @@
 <h1 id="custom-meta-events">Custom meta events</h1>
 
 <p>Meta events specify non-MIDI information useful to specific applications. As with <a class="xref" href="Custom-chunks.html">custom chunks</a>, future or custom meta events may be designed. Format of meta events allows programs which don't know about these new events to skip them without reading process failure. DryWetMIDI allows you to implement custom meta events which can be written to a MIDI file <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html">track chunk</a> and be read from it.</p>
-<p>For example, let's create an event which will hold an image. Custom meta event must be derived from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html">MetaEvent</a> and must implement four abstract methods:</p>
+<p>For example, let's create an event which will hold an image. Custom meta event must be derived from <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html"><code>MetaEvent</code></a> and must implement six abstract methods:</p>
 <ul>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_">ReadContent</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_">WriteContent</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_">GetContentSize</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiEvent.html#Melanchall_DryWetMidi_Core_MidiEvent_CloneEvent">CloneEvent</a>.</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_"><code>ReadContent</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_"><code>WriteContent</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_System_Threading_CancellationToken_"><code>ReadContentAsync</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_"><code>WriteContentAsync</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_"><code>GetContentSize</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiEvent.html#Melanchall_DryWetMidi_Core_MidiEvent_CloneEvent"><code>CloneEvent</code></a>.</li>
 </ul>
-<p>Also a class must have a parameterless constructor.</p>
+<p>Also a class must have a parameterless constructor:</p>
 <pre><code class="lang-csharp">public sealed class ImageEvent : MetaEvent
 {
     public ImageEvent()
@@ -123,6 +125,23 @@
         throw new NotImplementedException();
     }
 
+    protected override Task ReadContentAsync(
+        MidiReader reader,
+        ReadingSettings settings,
+        int size,
+        CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    protected override Task WriteContentAsync(
+        MidiWriter writer,
+        WritingSettings settings,
+        CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
     protected override int GetContentSize(WritingSettings settings)
     {
         throw new NotImplementedException();
@@ -134,7 +153,7 @@
     }
 }
 </code></pre>
-<p>Now we implement methods mentioned above. Start from the <code>ReadContent</code>:</p>
+<p>Now we implement methods mentioned above. Start with the <code>ReadContent</code>:</p>
 <pre><code class="lang-csharp">protected override void ReadContent(MidiReader reader, ReadingSettings settings, int size)
 {
     if (size == 0)
@@ -173,12 +192,102 @@
 </code></pre>
 <p>Value returned by this method will be written to the event as its content size.</p>
 <p>To support cloning of an event we need to implement <code>CloneEvent</code> method:</p>
-<pre><code class="lang-csharp">public override MidiEvent CloneEvent()
+<pre><code class="lang-csharp">protected override MidiEvent CloneEvent()
 {
     return new ImageEvent(Image?.Clone() as Image);
 }
 </code></pre>
-<p>The custom meta event is completely implemented. In order to read and write it we must assign a status byte to the event. You have to pick a value from the <strong>[0x5F; 0x7E]</strong> range which will be the status byte of your event type. You can get status bytes of standard meta events via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MetaEvent.html#Melanchall_DryWetMidi_Core_MetaEvent_GetStandardMetaEventStatusBytes">MetaEvent.GetStandardMetaEventStatusBytes</a>. See code sample below to know how to read and write custom meta event:</p>
+<h2 id="asynchronous-content-methods">Asynchronous content methods</h2>
+<p>The asynchronous content overrides are mandatory, just like the synchronous ones. Add <code>using System.Threading;</code> and <code>using System.Threading.Tasks;</code> for the following examples. Implement awaited stream I/O for <code>ImageEvent</code> as follows:</p>
+<pre><code class="lang-csharp">protected override async Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    int size,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+
+    if (size == 0)
+        return;
+
+    var imageBytes = await reader.ReadBytesAsync(size, cancellationToken)
+        .ConfigureAwait(false);
+    if (imageBytes.Length != size &amp;&amp;
+        settings.NotEnoughBytesPolicy == NotEnoughBytesPolicy.Abort)
+    {
+        throw new System.IO.EndOfStreamException(&quot;Not enough bytes to read the image.&quot;);
+    }
+
+    var converter = new ImageConverter();
+    Image = (Image)converter.ConvertFrom(imageBytes);
+}
+
+protected override async Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+
+    if (Image == null)
+        return;
+
+    var converter = new ImageConverter();
+    var imageBytes = (byte[])converter.ConvertTo(Image, typeof(byte[]));
+
+    await writer.WriteBytesAsync(imageBytes, cancellationToken).ConfigureAwait(false);
+}
+</code></pre>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_"><code>MidiFile.ReadAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_"><code>MidiFile.WriteAsync</code></a>, and asynchronous event operations on <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html"><code>MidiTokensReader</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html"><code>MidiTokensWriter</code></a>, use these overrides. The byte array above is needed by <code>ImageConverter</code>; other custom events can read and write individual fields directly.</p>
+<p>Read and write only the content, not the status bytes or length prefix. <code>size</code> is the declared content length; unread trailing bytes are skipped by the event reader. Do not read beyond it, and ensure <code>GetContentSize</code> matches the number of bytes written. Do not dispose the supplied reader or writer. Pass the token to each asynchronous I/O operation and await operations sequentially. <code>GetContentSize</code>, cloning and image conversion remain synchronous CPU work. Cancellation is cooperative and cannot interrupt image conversion; cancellation or failure can leave input consumed or output partially written.</p>
+<h3 id="synchronous-only-implementations">Synchronous-only implementations</h3>
+<p>There is no automatic fallback to <code>ReadContent</code> or <code>WriteContent</code>. An event that deliberately supports only synchronous I/O must explicitly reject async use:</p>
+<pre><code class="lang-csharp">protected override Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    int size,
+    CancellationToken cancellationToken)
+{
+    throw new NotSupportedException(&quot;This event supports only synchronous reading.&quot;);
+}
+
+protected override Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    throw new NotSupportedException(&quot;This event supports only synchronous writing.&quot;);
+}
+</code></pre>
+<p>Synchronous operations still call the synchronous overrides. Async operations fail with <code>NotSupportedException</code> when they reach this event.</p>
+<h3 id="fast-synchronous-implementations">Fast synchronous implementations</h3>
+<p>For genuinely memory-only work, an override can perform synchronous work and return <code>Task.CompletedTask</code>:</p>
+<pre><code class="lang-csharp">protected override Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    int size,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    ReadContent(reader, settings, size);
+
+    return Task.CompletedTask;
+}
+
+protected override Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    WriteContent(writer, settings);
+
+    return Task.CompletedTask;
+}
+</code></pre>
+<p>This is not asynchronous stream I/O. Use it only when the synchronous methods cannot block on the supplied reader or writer. Ordinary reader/writer buffering does not guarantee this: it can refill or flush synchronously. Delegating to synchronous methods can also fail on async-only streams. For an empty event, check cancellation and return <code>Task.CompletedTask</code> without I/O; validate that the expected content is empty and return zero from <code>GetContentSize</code>.</p>
+<h2 id="registering-and-using-the-event">Registering and using the event</h2>
+<p>In order to read and write the custom meta event we must assign a status byte to the event. You have to pick a value from the <strong>[0x5F; 0x7E]</strong> range which will be the status byte of your event type. See code sample below to know how to read and write custom meta event:</p>
 <pre><code class="lang-csharp">// Define collection of custom meta event types along with
 // corresponding status bytes.
 
@@ -217,6 +326,24 @@ var updatedFile = MidiFile.Read(
     {
         CustomMetaEventTypes = customMetaEventTypes
     });
+</code></pre>
+<p>The same registration is used by the asynchronous file operations:</p>
+<pre><code class="lang-csharp">await file.WriteAsync(
+    &quot;My Great Song.mid&quot;,
+    overwriteFile: true,
+    settings: new WritingSettings
+    {
+        CustomMetaEventTypes = customMetaEventTypes
+    },
+    cancellationToken: cancellationToken);
+
+var updatedFileAsync = await MidiFile.ReadAsync(
+    &quot;My Great Song.mid&quot;,
+    settings: new ReadingSettings
+    {
+        CustomMetaEventTypes = customMetaEventTypes
+    },
+    cancellationToken: cancellationToken);
 </code></pre>
 
 </article>

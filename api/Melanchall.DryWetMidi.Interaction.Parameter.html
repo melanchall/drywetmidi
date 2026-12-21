@@ -162,8 +162,8 @@ the channel of Control Change events that represent the parameter.</div>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_Parameter_Channel_remarks">Remarks</h5>
   <div class="markdown level1 remarks">Channel is a zero-based number in DryWetMIDI, valid values are from <code>0</code> to <code>15</code>.
-Other libraries and software can use one-based channel numbers (i.e.from <code>1</code>
-to <code>16</code>) so be aware about that: channel <code>10</code> in such software will be <code>9</code>
+Other libraries and software can use one-based channel numbers (i.e. from <code>1</code>
+to <code>16</code>), so be aware of that: channel <code>10</code> in such software will be <code>9</code>
 in DryWetMIDI.</div>
   <a id="Melanchall_DryWetMidi_Interaction_Parameter_Time_" data-uid="Melanchall.DryWetMidi.Interaction.Parameter.Time*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_Parameter_Time" data-uid="Melanchall.DryWetMidi.Interaction.Parameter.Time">Time</h4>
@@ -302,7 +302,7 @@ parameter. In fact, each <a class="xref" href="Melanchall.DryWetMidi.Interaction
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt; TimeChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt;? TimeChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

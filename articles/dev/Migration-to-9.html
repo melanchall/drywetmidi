@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8MRCH2SM36"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8MRCH2SM36');
+</script>
+
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Migration to 9.0.0 | DryWetMIDI </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Migration to 9.0.0 | DryWetMIDI ">
+    
+    
+      <link rel="shortcut icon" href="../../images/favicon.png">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="a_develop_migration_to_9">
+<h1 id="migration-to-900">Migration to 9.0.0</h1>
+
+<p>DryWetMIDI 9.0.0 contains a number of breaking changes compared to 8.x versions. This article lists them and explains how existing code should be updated. The most significant change is that the API for working with MIDI devices has been replaced with the API for working with MIDI <strong>endpoints</strong>.</p>
+<p>If you use an AI assistant to write code with DryWetMIDI, keep in mind that it may have been trained on code for older versions of the library. If the generated code uses types like <code>InputDevice</code>, <code>OutputDevice</code> or <code>DevicesWatcher</code>, it targets the old API and must be updated as described below.</p>
+<h2 id="target-frameworks">Target frameworks</h2>
+<p>DryWetMIDI 9.0.0 targets <code>netstandard2.1</code>, <code>net5.0</code>, <code>net7.0</code>, <code>net8.0</code> and <code>net9.0</code>. Support for <code>netstandard2.0</code> and .NET Framework 4.5 (<code>net45</code>) has been dropped. If your project targets .NET Framework, you need to migrate it to a modern .NET version to use DryWetMIDI 9.0.0.</p>
+<h2 id="midi-devices--midi-endpoints">MIDI devices → MIDI endpoints</h2>
+<p>A physical or virtual MIDI device can have multiple endpoints (for example, several inputs and outputs), and endpoints are what is actually used to send and receive MIDI data. The old naming called these endpoints &quot;devices&quot;, which didn't reflect reality. In 9.0.0 all such types and members have been renamed to use the word <strong>endpoint</strong>. Information about the device an endpoint belongs to can be retrieved via the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html#Melanchall_DryWetMidi_Multimedia_MidiEndpoint_GetDeviceInformation"><code>MidiEndpoint.GetDeviceInformation</code></a> method.</p>
+<p>Old types are still present in the library, but they are empty and marked as obsolete with error (see <a href="../../obsolete/obsolete.html#obs21">OBS21</a>), so any code using them fails to compile with a message describing the replacement.</p>
+<h3 id="renamed-types">Renamed types</h3>
+<table>
+<thead>
+<tr>
+<th>8.x</th>
+<th>9.0.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html"><code>InputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>OutputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html"><code>OutputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>MidiDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html"><code>MidiEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>IInputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html"><code>IInputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>IOutputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html"><code>IOutputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesWatcher</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.html"><code>EndpointsWatcher</code></a></td>
+</tr>
+<tr>
+<td><code>DeviceAddedRemovedEventArgs</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointAddedRemovedEventArgs.html"><code>EndpointAddedRemovedEventArgs</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnector</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html"><code>EndpointsConnector</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnectorUtilities</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorUtilities.html"><code>EndpointsConnectorUtilities</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnectorEventCallback</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorEventCallback.html"><code>EndpointsConnectorEventCallback</code></a></td>
+</tr>
+<tr>
+<td><code>MidiDeviceException</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Common.NativeApiException.html"><code>NativeApiException</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.VirtualDevice.html"><code>VirtualDevice</code></a> keeps its name since it represents a device indeed. But it's not an endpoint anymore (it was derived from <code>MidiDevice</code> before), it's a standalone disposable object which provides input and output endpoints.</p>
+<h3 id="renamed-members">Renamed members</h3>
+<table>
+<thead>
+<tr>
+<th>8.x</th>
+<th>9.0.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Playback.OutputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_OutputEndpoint"><code>Playback.OutputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>Recording.InputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Recording.html#Melanchall_DryWetMidi_Multimedia_Recording_InputEndpoint"><code>Recording.InputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>VirtualDevice.InputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.VirtualDevice.html#Melanchall_DryWetMidi_Multimedia_VirtualDevice_InputEndpoint"><code>VirtualDevice.InputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>VirtualDevice.OutputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.VirtualDevice.html#Melanchall_DryWetMidi_Multimedia_VirtualDevice_OutputEndpoint"><code>VirtualDevice.OutputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesWatcher.DeviceAdded</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.html#Melanchall_DryWetMidi_Multimedia_EndpointsWatcher_EndpointAdded"><code>EndpointsWatcher.EndpointAdded</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesWatcher.DeviceRemoved</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.html#Melanchall_DryWetMidi_Multimedia_EndpointsWatcher_EndpointRemoved"><code>EndpointsWatcher.EndpointRemoved</code></a></td>
+</tr>
+<tr>
+<td><code>DeviceAddedRemovedEventArgs.Device</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointAddedRemovedEventArgs.html#Melanchall_DryWetMidi_Multimedia_EndpointAddedRemovedEventArgs_Endpoint"><code>EndpointAddedRemovedEventArgs.Endpoint</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnector.AreDevicesConnected</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html#Melanchall_DryWetMidi_Multimedia_EndpointsConnector_AreEndpointsConnected"><code>EndpointsConnector.AreEndpointsConnected</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnector.InputDevice</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html#Melanchall_DryWetMidi_Multimedia_EndpointsConnector_InputEndpoint"><code>EndpointsConnector.InputEndpoint</code></a></td>
+</tr>
+<tr>
+<td><code>DevicesConnector.OutputDevices</code></td>
+<td><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html#Melanchall_DryWetMidi_Multimedia_EndpointsConnector_OutputEndpoints"><code>EndpointsConnector.OutputEndpoints</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>Parameters have been renamed too: methods like <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html#Melanchall_DryWetMidi_Multimedia_PlaybackUtilities_GetPlayback_"><code>PlaybackUtilities.GetPlayback</code></a> and constructors of <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html"><code>Playback</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Recording.html"><code>Recording</code></a> now take <code>outputEndpoint</code> or <code>inputEndpoint</code> instead of <code>outputDevice</code> or <code>inputDevice</code>. If you use named arguments, update the names.</p>
+<h3 id="sending-and-receiving-events">Sending and receiving events</h3>
+<p>Old code:</p>
+<pre><code class="lang-csharp">using var inputDevice = InputDevice.GetByName(&quot;MIDI In&quot;);
+inputDevice.EventReceived += (_, e) =&gt; Console.WriteLine(e.Event);
+inputDevice.StartEventsListening();
+
+using var outputDevice = OutputDevice.GetByName(&quot;MIDI Out&quot;);
+outputDevice.SendEvent(new NoteOnEvent());
+</code></pre>
+<p>New code:</p>
+<pre><code class="lang-csharp">using var inputEndpoint = InputEndpoint.GetByName(&quot;MIDI In&quot;);
+inputEndpoint.EventReceived += (_, e) =&gt; Console.WriteLine(e.Event);
+inputEndpoint.StartEventsListening();
+
+using var outputEndpoint = OutputEndpoint.GetByName(&quot;MIDI Out&quot;);
+outputEndpoint.SendEvent(new NoteOnEvent());
+</code></pre>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEventReceivedEventArgs.html"><code>MidiEventReceivedEventArgs</code></a> now also provides the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEventReceivedEventArgs.html#Melanchall_DryWetMidi_Multimedia_MidiEventReceivedEventArgs_Timestamp"><code>Timestamp</code></a> property, and its constructor takes a timestamp along with an event. If you implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html"><code>IInputEndpoint</code></a> by yourself, you need to implement the new <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html#Melanchall_DryWetMidi_Multimedia_IInputEndpoint_GetCurrentTimestamp"><code>GetCurrentTimestamp</code></a> method also.</p>
+<h3 id="enumerating-endpoints">Enumerating endpoints</h3>
+<p><code>GetByIndex</code> and <code>GetDevicesCount</code> methods have been removed. Use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html#Melanchall_DryWetMidi_Multimedia_InputEndpoint_GetAll"><code>InputEndpoint.GetAll</code></a> / <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html#Melanchall_DryWetMidi_Multimedia_OutputEndpoint_GetAll"><code>OutputEndpoint.GetAll</code></a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html#Melanchall_DryWetMidi_Multimedia_InputEndpoint_GetByName_System_String_"><code>InputEndpoint.GetByName</code></a> / <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html#Melanchall_DryWetMidi_Multimedia_OutputEndpoint_GetByName_System_String_"><code>OutputEndpoint.GetByName</code></a> instead. Endpoints also have the new <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html#Melanchall_DryWetMidi_Multimedia_MidiEndpoint_Id"><code>Id</code></a> property:</p>
+<pre><code class="lang-csharp">// Old code:
+// var count = OutputDevice.GetDevicesCount();
+// var outputDevice = OutputDevice.GetByIndex(0);
+
+var outputEndpoints = OutputEndpoint.GetAll();
+var count = outputEndpoints.Count;
+var outputEndpoint = outputEndpoints.First();
+</code></pre>
+<h3 id="device-properties">Device properties</h3>
+<p><code>GetProperty</code> and <code>GetSupportedProperties</code> methods along with <code>InputDeviceProperty</code>, <code>OutputDeviceProperty</code>, <code>OutputDeviceOption</code> and <code>OutputDeviceTechnology</code> enums have been removed. Use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html#Melanchall_DryWetMidi_Multimedia_MidiEndpoint_GetDeviceInformation"><code>MidiEndpoint.GetDeviceInformation</code></a> to get information about the device an endpoint belongs to:</p>
+<pre><code class="lang-csharp">var deviceInformation = inputEndpoint.GetDeviceInformation();
+if (deviceInformation != null)
+    Console.WriteLine($&quot;{deviceInformation.Name} by {deviceInformation.Manufacturer}&quot;);
+</code></pre>
+<p>The method returns an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html"><code>DeviceInformation</code></a> class with the following properties: <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html#Melanchall_DryWetMidi_Multimedia_DeviceInformation_Id"><code>Id</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html#Melanchall_DryWetMidi_Multimedia_DeviceInformation_Name"><code>Name</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html#Melanchall_DryWetMidi_Multimedia_DeviceInformation_Manufacturer"><code>Manufacturer</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html#Melanchall_DryWetMidi_Multimedia_DeviceInformation_Model"><code>Model</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html#Melanchall_DryWetMidi_Multimedia_DeviceInformation_DriverVersion"><code>DriverVersion</code></a>. Multiple endpoints can return information about the same device.</p>
+<h3 id="watching-endpoints">Watching endpoints</h3>
+<p>Old code:</p>
+<pre><code class="lang-csharp">DevicesWatcher.Instance.DeviceAdded += (_, e) =&gt; Console.WriteLine($&quot;Added: {e.Device.Name}&quot;);
+DevicesWatcher.Instance.DeviceRemoved += (_, e) =&gt; Console.WriteLine($&quot;Removed: {e.Device.Name}&quot;);
+</code></pre>
+<p>New code:</p>
+<pre><code class="lang-csharp">EndpointsWatcher.Instance.EndpointAdded += (_, e) =&gt; Console.WriteLine($&quot;Added: {e.Endpoint.Name}&quot;);
+EndpointsWatcher.Instance.EndpointRemoved += (_, e) =&gt; Console.WriteLine($&quot;Removed: {e.Endpoint.Name}&quot;);
+</code></pre>
+<p>Please read the <a class="xref" href="../devices/Endpoints-watcher.html">Endpoints watcher</a> article to learn more.</p>
+<h3 id="connecting-endpoints">Connecting endpoints</h3>
+<p>Old code:</p>
+<pre><code class="lang-csharp">var devicesConnector = inputDevice.Connect(outputDevice1, outputDevice2);
+</code></pre>
+<p>New code:</p>
+<pre><code class="lang-csharp">var endpointsConnector = inputEndpoint.Connect(outputEndpoint1, outputEndpoint2);
+</code></pre>
+<p>The <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorUtilities.html#Melanchall_DryWetMidi_Multimedia_EndpointsConnectorUtilities_Connect_Melanchall_DryWetMidi_Multimedia_IInputEndpoint_Melanchall_DryWetMidi_Multimedia_IOutputEndpoint___"><code>Connect</code></a> extension method now returns <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html"><code>EndpointsConnector</code></a>. Please read the <a class="xref" href="../devices/Endpoints-connector.html">Endpoints connector</a> article to learn more.</p>
+<h3 id="virtual-devices">Virtual devices</h3>
+<p>Old code:</p>
+<pre><code class="lang-csharp">using var virtualDevice = VirtualDevice.Create(&quot;MyDevice&quot;);
+var inputDevice = virtualDevice.InputDevice;
+var outputDevice = virtualDevice.OutputDevice;
+</code></pre>
+<p>New code:</p>
+<pre><code class="lang-csharp">using var virtualDevice = VirtualDevice.Create(&quot;MyDevice&quot;);
+var inputEndpoint = virtualDevice.InputEndpoint;
+var outputEndpoint = virtualDevice.OutputEndpoint;
+</code></pre>
+<h3 id="playback-and-recording">Playback and recording</h3>
+<p>Old code:</p>
+<pre><code class="lang-csharp">using var outputDevice = OutputDevice.GetByName(&quot;MIDI Out&quot;);
+using var playback = midiFile.GetPlayback(outputDevice);
+playback.Start();
+
+using var inputDevice = InputDevice.GetByName(&quot;MIDI In&quot;);
+using var recording = new Recording(TempoMap.Default, inputDevice);
+</code></pre>
+<p>New code:</p>
+<pre><code class="lang-csharp">using var outputEndpoint = OutputEndpoint.GetByName(&quot;MIDI Out&quot;);
+using var playback = midiFile.GetPlayback(outputEndpoint);
+playback.Start();
+
+using var inputEndpoint = InputEndpoint.GetByName(&quot;MIDI In&quot;);
+using var recording = new Recording(TempoMap.Default, inputEndpoint);
+</code></pre>
+<h3 id="exceptions">Exceptions</h3>
+<p><code>MidiDeviceException</code> has been removed. Errors of the native API are now reported via <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.NativeApiException.html"><code>NativeApiException</code></a> which provides <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.NativeApiException.html#Melanchall_DryWetMidi_Common_NativeApiException_MainErrorCode"><code>MainErrorCode</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.NativeApiException.html#Melanchall_DryWetMidi_Common_NativeApiException_AdditionalErrorCode"><code>AdditionalErrorCode</code></a> properties instead of the single <code>ErrorCode</code> one. If a feature is not supported on the current platform, <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.FeatureNotAvailableException.html"><code>FeatureNotAvailableException</code></a> is thrown:</p>
+<pre><code class="lang-csharp">// Old code:
+// catch (MidiDeviceException ex) { Console.WriteLine(ex.ErrorCode); }
+
+try
+{
+    outputEndpoint.SendEvent(new NoteOnEvent());
+}
+catch (NativeApiException ex)
+{
+    Console.WriteLine($&quot;{ex.MainErrorCode} / {ex.AdditionalErrorCode}&quot;);
+}
+</code></pre>
+<p>The same applies to <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.TickGeneratorException.html"><code>TickGeneratorException</code></a>: the <code>ErrorCode</code> property has been replaced with <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.TickGeneratorException.html#Melanchall_DryWetMidi_Multimedia_TickGeneratorException_MainErrorCode"><code>MainErrorCode</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.TickGeneratorException.html#Melanchall_DryWetMidi_Multimedia_TickGeneratorException_AdditionalErrorCode"><code>AdditionalErrorCode</code></a> ones.</p>
+<h2 id="library-configuration">Library configuration</h2>
+<p>The new <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.html"><code>Melanchall.DryWetMidi.Configuration</code></a> namespace contains the <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html"><code>LibraryConfiguration</code></a> class which allows you to check what native API is used (<a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_GetApiType"><code>GetApiType</code></a>) and what features are available on the current platform:</p>
+<ul>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_IsEndpointsWatcherApiAvailable"><code>IsEndpointsWatcherApiAvailable</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_IsVirtualDeviceApiAvailable"><code>IsVirtualDeviceApiAvailable</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_IsEndpointsMultiClientAccessAvailable"><code>IsEndpointsMultiClientAccessAvailable</code></a>.</li>
+</ul>
+<p>Windows-specific settings are grouped in the <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.WindowsConfiguration.html"><code>WindowsConfiguration</code></a> class available via the <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html#Melanchall_DryWetMidi_Configuration_LibraryConfiguration_WindowsConfiguration"><code>LibraryConfiguration.WindowsConfiguration</code></a> property. For example, you can disable <a href="https://microsoft.github.io/MIDI/">Windows MIDI Services</a> and force using the legacy WinMM API, or change sizes of buffers for receiving system exclusive events:</p>
+<pre><code class="lang-csharp">LibraryConfiguration.WindowsConfiguration.UseWindowsMidiServices = false;
+LibraryConfiguration.WindowsConfiguration.SysExBufferSize = 4096;
+</code></pre>
+<p>Note that some settings must be changed before the first use of the MIDI devices API. Please see the documentation of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Configuration.WindowsConfiguration.html"><code>WindowsConfiguration</code></a> class for details.</p>
+<h2 id="time-and-length">Time and length</h2>
+<h3 id="barbeatutilities">BarBeatUtilities</h3>
+<p>The <code>BarBeatUtilities</code> class has been renamed to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.html"><code>BarBeatTimeSpanUtilities</code></a> (see <a href="../../obsolete/obsolete.html#obs22">OBS22</a>):</p>
+<pre><code class="lang-csharp">// Old code:
+// var barLength = BarBeatUtilities.GetBarLength(0, tempoMap);
+
+var barLength = BarBeatTimeSpanUtilities.GetBarLength(0, tempoMap);
+</code></pre>
+<h3 id="bars-and-beats-as-fractional-numbers">Bars and beats as fractional numbers</h3>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.BarBeatTicksTimeSpan.html#Melanchall_DryWetMidi_Interaction_BarBeatTicksTimeSpan_Bars"><code>BarBeatTicksTimeSpan.Bars</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.BarBeatTicksTimeSpan.html#Melanchall_DryWetMidi_Interaction_BarBeatTicksTimeSpan_Beats"><code>BarBeatTicksTimeSpan.Beats</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.BarBeatFractionTimeSpan.html#Melanchall_DryWetMidi_Interaction_BarBeatFractionTimeSpan_Bars"><code>BarBeatFractionTimeSpan.Bars</code></a> properties are of <code>double</code> type now (they were <code>long</code> before). Constructors of these classes take <code>double</code> values for bars and beats accordingly. If you assign the properties to <code>long</code> variables, you need to add explicit casts or change types of variables.</p>
+<h3 id="musical-time-span-from-double">Musical time span from double</h3>
+<p>The <code>DoubleToMusicalTimeSpanSettings</code> class has been removed. <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html#Melanchall_DryWetMidi_Interaction_MusicalTimeSpan_FromDouble_System_Double_System_Double_"><code>MusicalTimeSpan.FromDouble</code></a> now takes an optional <code>epsilon</code> argument instead. If conversion is impossible, <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanParsingException.html"><code>DoubleToMusicalTimeSpanParsingException</code></a> is thrown.</p>
+<h3 id="searching-objects-at-time">Searching objects at time</h3>
+<p><code>LengthedObjectPart</code> enum and <code>StartAtTime</code>, <code>EndAtTime</code> and <code>AtTime</code> methods with the <code>matchBy</code> parameter have been removed (see <a href="../../obsolete/obsolete.html#obs20">OBS20</a>). Use <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime_"><code>TimedObjectUtilities.AtTime</code></a> which takes time as <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimeSpan.html"><code>ITimeSpan</code></a>, or <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange_"><code>TimedObjectUtilities.AtTimeRange</code></a>. To search by time in MIDI ticks, use <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html"><code>MidiTimeSpan</code></a>:</p>
+<pre><code class="lang-csharp">var objectsAtTime = timedObjects.AtTime(new MidiTimeSpan(1000), tempoMap);
+</code></pre>
+<h2 id="parsing">Parsing</h2>
+<p><code>Parse</code> and <code>TryParse</code> methods of <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.FourBitNumber.html"><code>FourBitNumber</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.SevenBitNumber.html"><code>SevenBitNumber</code></a>, time span classes, <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.html"><code>TimeSpanUtilities</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Note.html"><code>Note</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Interval.html"><code>Interval</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Octave.html"><code>Octave</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Chord.html"><code>Chord</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.ChordProgression.html"><code>ChordProgression</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Scale.html"><code>Scale</code></a> take <code>ReadOnlySpan&lt;char&gt;</code> instead of <code>string</code> now. Since <code>string</code> is implicitly converted to <code>ReadOnlySpan&lt;char&gt;</code>, your source code will most likely compile without changes, but you need to recompile it against the new version of the library.</p>
+<h2 id="music-theory">Music theory</h2>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.ScaleIntervals.html"><code>ScaleIntervals</code></a> fields and the <a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.ScaleIntervals.html#Melanchall_DryWetMidi_MusicTheory_ScaleIntervals_GetByName_System_String_"><code>ScaleIntervals.GetByName</code></a> method return <code>ICollection&lt;Interval&gt;</code> instead of <code>IEnumerable&lt;Interval&gt;</code>.</p>
+<h2 id="tools">Tools</h2>
+<ul>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.IBounds.html#Melanchall_DryWetMidi_Tools_IBounds_GetBounds_System_Int64_Melanchall_DryWetMidi_Interaction_TempoMap_"><code>IBounds.GetBounds</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.ConstantBounds.html#Melanchall_DryWetMidi_Tools_ConstantBounds_GetBounds_System_Int64_Melanchall_DryWetMidi_Interaction_TempoMap_"><code>ConstantBounds.GetBounds</code></a> return <code>(long, long)</code> value tuple instead of <code>Tuple&lt;long, long&gt;</code>. If you implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.IBounds.html"><code>IBounds</code></a>, change the return type of your implementation.</li>
+<li>The public constructor of <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.PartProcessingContext.html"><code>PartProcessingContext</code></a> has been removed.</li>
+</ul>
+<h2 id="core">Core</h2>
+<ul>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision"><code>MidiFile.TimeDivision</code></a> can't be set to <code>null</code> anymore.</li>
+<li><code>ChunkTypesCollection.TryGetId</code>, <code>ChunkTypesCollection.TryGetType</code>, <code>EventTypesCollection.TryGetStatusByte</code> and <code>EventTypesCollection.TryGetType</code> methods are not public anymore.</li>
+<li><code>MetaEvent.GetStandardMetaEventStatusBytes</code>, <code>MidiChunk.GetStandardChunkIds</code> and <code>NoteEventUtilities.IsNoteOnCorrespondToNoteOff</code> methods have been removed.</li>
+<li><code>GetObjectData</code> methods have been removed from all exceptions of the library since binary serialization is obsolete in .NET.</li>
+<li>If you implement <a class="xref" href="../custom-data-structures/Custom-chunks.html">custom chunks</a> or <a class="xref" href="../custom-data-structures/Custom-meta-events.html">custom meta events</a>, you need to implement the new asynchronous <code>ReadContentAsync</code> and <code>WriteContentAsync</code> methods along with synchronous ones.</li>
+<li>The new <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize"><code>ReadingSettings.MaxMemorySize</code></a> property allows you to limit memory used for reading a MIDI file. If the limit is exceeded, <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html"><code>MidiFileTooLargeException</code></a> is thrown. Also too large variable-length quantity numbers now cause <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html"><code>VlqNumberOverflowException</code></a>.</li>
+</ul>
+<h2 id="asynchronous-api">Asynchronous API</h2>
+<p>9.0.0 introduces asynchronous counterparts for I/O operations, for example, <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_"><code>MidiFile.ReadAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_"><code>MidiFile.WriteAsync</code></a>. This is not a breaking change, but you may want to use the new methods in asynchronous code:</p>
+<pre><code class="lang-csharp">var midiFile = await MidiFile.ReadAsync(&quot;Song.mid&quot;, cancellationToken: cancellationToken);
+</code></pre>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      2026 / Generated by <a href="https://dotnet.github.io/docfx">DocFX</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

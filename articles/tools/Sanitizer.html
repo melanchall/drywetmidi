@@ -100,8 +100,9 @@
 });
 </code></pre>
 <p>Here we're removing all notes that are shorter than <code>1/4</code> leaving track chunks without events untouched. Please see detailed descriptions of settings below.</p>
+<p>For files read in format 2 (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFileFormat.html#Melanchall_DryWetMidi_Core_MidiFileFormat_MultiSequence"><code>MultiSequence</code></a>), each track is sanitized independently, using its own tempo map and channel state. For other formats, simultaneous tracks share channel state only when they target the same MIDI output port. A track without a <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.PortPrefixEvent.html"><code>PortPrefixEvent</code></a> initially targets port 0; subsequent port prefixes change the destination of following events.</p>
 <h2 id="settings">Settings</h2>
-<p>The <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Sanitizer.html">Sanitizer</a> class provides a rich set of options you can manage sanitizing of a MIDI file with.</p>
+<p>The <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html"><code>SanitizingSettings</code></a> class provides a rich set of options you can manage sanitizing of a MIDI file with.</p>
 <h3 id="noteminlength">NoteMinLength</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_NoteMinLength">NoteMinLength</a> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html">SanitizingSettings</a> sets a minimum length for notes within an input file. All notes that are shorter than this value will be removed.</p>
 <p>The default value is <code>null</code> which means notes can have any length. The same behavior can be achieved with a value of zero length. This should be read as &quot;a note should not be removed if its length is zero or greater&quot;.</p>
@@ -126,13 +127,15 @@
 </code></pre>
 <h3 id="removeduplicatednotes">RemoveDuplicatedNotes</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedNotes">RemoveDuplicatedNotes</a> property of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html">SanitizingSettings</a> determines whether duplicated notes should be removed or not. The default value is <code>true</code>.</p>
-<p>Notes are considered duplicated when they are meet all the following conditions:</p>
+<p>Notes are considered duplicated when they meet all the following conditions:</p>
 <ul>
 <li>same note number;</li>
 <li>same channel;</li>
 <li>same time;</li>
-<li>same length.</li>
+<li>same length;</li>
+<li>same MIDI output port.</li>
 </ul>
+<p>Notes rejected by <code>NoteMinLength</code> or <code>NoteMinVelocity</code> do not prevent an otherwise matching note from being retained.</p>
 <p>For example, if we have such a file with two notes (with number of <code>70</code> and length of <code>20</code>):</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(
     new TrackChunk(
@@ -147,7 +150,7 @@
 <h3 id="removeemptytrackchunks">RemoveEmptyTrackChunks</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveEmptyTrackChunks">RemoveEmptyTrackChunks</a> property determines whether track chunks without MIDI events should be removed or not.</p>
 <h3 id="orphanednoteoneventspolicy">OrphanedNoteOnEventsPolicy</h3>
-<p>In some MIDI files you can encounter <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteOnEvent.html">Note On</a> events without corresponding <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteOffEvent.html">Note Off</a> ones. For example, here we're creating a file with the first event is an orphaned <em>Note On</em> one:</p>
+<p>In some MIDI files you can encounter <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteOnEvent.html">Note On</a> events without corresponding <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteOffEvent.html">Note Off</a> ones. For example, here we're creating a file where the first event is an orphaned <em>Note On</em> event:</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(
     new TrackChunk(
         new NoteOnEvent(),
@@ -157,10 +160,11 @@
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Sanitizer.html">Sanitizer</a> allows to handle such orphaned <em>Note On</em> events in different ways with the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_OrphanedNoteOnEventsPolicy">OrphanedNoteOnEventsPolicy</a> property.</p>
 <p>Following image shows how <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html#Melanchall_DryWetMidi_Tools_OrphanedNoteOnEventsPolicy_Remove">OrphanedNoteOnEventsPolicy.Remove</a> option (which is the default one) works:</p>
 <p><img src="images/Sanitizer/OrphanedNoteOnEvents_Remove.png" alt="SanitizingSettings.OrphanedNoteOnEventsPolicy.Remove"></p>
-<p>But what if such orphaned Note On events are just a result of corresponding Note Off ones were lost for some reason? You'll probably want to restore notes. In this case you can use <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html#Melanchall_DryWetMidi_Tools_OrphanedNoteOnEventsPolicy_CompleteNote">OrphanedNoteOnEventsPolicy.CompleteNote</a> option. It will add a <em>Note Off</em> event for each orphaned <em>Note On</em> one. The length of the note is controlled by the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_NoteMaxLengthForOrphanedNoteOnEvent">NoteMaxLengthForOrphanedNoteOnEvent</a> property. Please see the image below which describes the process:</p>
+<p>But what if such orphaned Note On events are just a result of the corresponding Note Off events being lost for some reason? You'll probably want to restore notes. In this case, you can use the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html#Melanchall_DryWetMidi_Tools_OrphanedNoteOnEventsPolicy_CompleteNote">OrphanedNoteOnEventsPolicy.CompleteNote</a> option. It will add a <em>Note Off</em> event for each orphaned <em>Note On</em> event. The length of the note is controlled by the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_NoteMaxLengthForOrphanedNoteOnEvent">NoteMaxLengthForOrphanedNoteOnEvent</a> property. Please see the image below, which describes the process:</p>
 <p><img src="images/Sanitizer/OrphanedNoteOnEvents_CompleteNote.png" alt="SanitizingSettings.OrphanedNoteOnEventsPolicy.CompleteNote"></p>
 <p>As you can see from the name of the property, it's the <strong>maximum</strong> length of a note. If Note On event with the same channel and note number is encountered during the new note, the note's length will be reduced so its end will be at the start of a next note:</p>
 <p><img src="images/Sanitizer/NoteMaxLengthForOrphanedNoteOnEvent.png" alt="SanitizingSettings.NoteMaxLengthForOrphanedNoteOnEvent"></p>
+<p>Only notes targeting the same MIDI output port limit the restored note's length. A zero maximum length creates a zero-length note, with its Note Off immediately after its Note On. If a port prefix changes during a restored note, additional port prefixes route its generated Note Off to the original port and then restore the track's destination.</p>
 <h3 id="removeorphanednoteoffevents">RemoveOrphanedNoteOffEvents</h3>
 <p>Obviously <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteOffEvent.html">Note Off</a> events can be orphaned too (see <a href="#orphanednoteoneventspolicy">OrphanedNoteOnEventsPolicy</a> above) and you can remove such events too using the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveOrphanedNoteOffEvents">RemoveOrphanedNoteOffEvents</a> property:</p>
 <p><img src="images/Sanitizer/RemoveOrphanedNoteOffEvents.png" alt="SanitizingSettings.RemoveOrphanedNoteOffEvents"></p>
@@ -187,10 +191,10 @@
 </code></pre>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedSetTempoEvents">RemoveDuplicatedSetTempoEvents</a> property allows to remove redundant <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.SetTempoEvent.html">Set Tempo</a> events:</p>
 <p><img src="images/Sanitizer/RemoveDuplicatedSetTempoEvents.png" alt="SanitizingSettings.RemoveDuplicatedSetTempoEvents"></p>
-<p>So <em>Set Tempo</em> events are considered duplicated when they are have the same microseconds per quarter note value.</p>
+<p>So <em>Set Tempo</em> events are considered duplicated when they have the same microseconds per quarter note value.</p>
 <h3 id="removeduplicatedtimesignatureevents">RemoveDuplicatedTimeSignatureEvents</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedTimeSignatureEvents">RemoveDuplicatedTimeSignatureEvents</a> does the same actions as the <a href="#removeduplicatedsettempoevents">RemoveDuplicatedSetTempoEvents</a> one but for duplicated <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TimeSignatureEvent.html">Time Signature</a> events.</p>
-<p><em>Time Signature</em> events are considered duplicated when they are meet all the following conditions:</p>
+<p><em>Time Signature</em> events are considered duplicated when they meet all the following conditions:</p>
 <ul>
 <li>same numerator;</li>
 <li>same denominator;</li>
@@ -199,22 +203,25 @@
 </ul>
 <h3 id="removeduplicatedpitchbendevents">RemoveDuplicatedPitchBendEvents</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedPitchBendEvents">RemoveDuplicatedPitchBendEvents</a> does the same actions as the <a href="#removeduplicatedsettempoevents">RemoveDuplicatedSetTempoEvents</a> or <a href="#removeduplicatedtimesignatureevents">RemoveDuplicatedTimeSignatureEvents</a> one but for duplicated <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.PitchBendEvent.html">Pitch Bend</a> events.</p>
-<p><em>Pitch Bend</em> events are considered duplicated when they are meet all the following conditions:</p>
+<p><em>Pitch Bend</em> events are considered duplicated when they meet all the following conditions:</p>
 <ul>
 <li>same pitch value;</li>
 <li>same channel.</li>
 </ul>
+<p>Pitch-bend values are tracked independently for each channel and MIDI output port. <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.ControlName.html#Melanchall_DryWetMidi_Common_ControlName_ResetAllControllers"><code>ResetAllControllers</code></a> invalidates the remembered pitch-bend value for its destination.</p>
 <h3 id="removeduplicatedsequencetracknameevents">RemoveDuplicatedSequenceTrackNameEvents</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedSequenceTrackNameEvents">RemoveDuplicatedSequenceTrackNameEvents</a> does the same actions as the <a href="#removeduplicatedsettempoevents">RemoveDuplicatedSetTempoEvents</a> or <a href="#removeduplicatedtimesignatureevents">RemoveDuplicatedTimeSignatureEvents</a> one but for duplicated <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.SequenceTrackNameEvent.html">Sequence/Track Name</a> events.</p>
 <p><em>Sequence/Track Name</em> events are considered duplicated when they have the same text.</p>
 <h3 id="removeduplicatedcontrolchangeevents">RemoveDuplicatedControlChangeEvents</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveDuplicatedControlChangeEvents">RemoveDuplicatedControlChangeEvents</a> does the same actions as the <a href="#removeduplicatedsettempoevents">RemoveDuplicatedSetTempoEvents</a> or <a href="#removeduplicatedtimesignatureevents">RemoveDuplicatedTimeSignatureEvents</a> one but for duplicated <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ControlChangeEvent.html">Control Change</a> events.</p>
-<p><em>Control Change</em> events are considered duplicated when they are meet all the following conditions:</p>
+<p><em>Control Change</em> events are considered duplicated when they meet all the following conditions:</p>
 <ul>
 <li>same control number;</li>
 <li>same control value;</li>
 <li>same channel.</li>
 </ul>
+<p>Values are tracked independently for each controller, channel, and MIDI output port. <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.ControlName.html#Melanchall_DryWetMidi_Common_ControlName_ResetAllControllers"><code>ResetAllControllers</code></a> invalidates the remembered values for its destination.</p>
+<p>RPN/NRPN selection, Data Entry, Data Increment, Data Decrement, and channel-mode messages (controllers <code>120</code> through <code>127</code>) are preserved rather than deduplicated. Repeated commands can have effects even when their numeric values match.</p>
 <h3 id="removeeventsonunusedchannels">RemoveEventsOnUnusedChannels</h3>
 <p>If a MIDI file doesn't contain notes on some channel, we can safely remove all events on that channel. For example, the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ControlChangeEvent.html">Control Change</a> event on channel <code>2</code> in the following example is redundant:</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(
@@ -226,6 +233,7 @@
 </code></pre>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_RemoveEventsOnUnusedChannels">RemoveEventsOnUnusedChannels</a> property turns on or off removing such channel events that have no effect since there are no notes on those channels:</p>
 <p><img src="images/Sanitizer/RemoveEventsOnUnusedChannels.png" alt="SanitizingSettings.RemoveEventsOnUnusedChannels"></p>
+<p>Channel usage is evaluated separately for each MIDI output port. Notes on channel 0 of one port do not keep channel events on channel 0 of another port.</p>
 <h3 id="trim">Trim</h3>
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_Trim">Trim</a> property allows to automatically remove an empty space at the start of a MIDI file. For example:</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(

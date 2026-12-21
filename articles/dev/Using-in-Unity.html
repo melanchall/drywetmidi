@@ -94,33 +94,33 @@
 <li>import the <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171">DryWetMIDI asset</a> (or <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-nativeless-228998">DryWetMIDI.Nativeless</a> one) from the Unity Asset Store;</li>
 <li>install the library manually.</li>
 </ul>
-<p>There are also ways to import a NuGet package via 3d party tools (for example, <a href="https://github.com/GlitchEnzo/NuGetForUnity">NuGetForUnity</a>).</p>
+<p>There are also ways to import a NuGet package via 3rd-party tools (for example, <a href="https://github.com/GlitchEnzo/NuGetForUnity">NuGetForUnity</a>).</p>
 <h2 id="unity-asset">Unity asset</h2>
 <p>It's the simplest way. Just use built-in ways to import the official <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171">DryWetMIDI asset</a> (or <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-nativeless-228998">DryWetMIDI.Nativeless</a> one) into your Unity project from the Asset Store.</p>
 <h2 id="manual-installation">Manual installation</h2>
-<p>Instruction below shows how to integrate the full version of the DryWetMIDI into your Unity project manually. If you want to use the <a class="xref" href="Nativeless-package.html">nativeless version</a>, just take an archive with <em>-nativeless</em> suffix on the second step and skip the third one.</p>
+<p>The instruction below shows how to integrate the full version of DryWetMIDI into your Unity project manually. If you want to use the <a class="xref" href="Nativeless-package.html">nativeless version</a>, just take an archive with <em>-nativeless</em> suffix on the second step and skip the third one.</p>
 <ol>
 <li><p>Create <em>Melanchall</em> folder in project's <em>Assets</em> folder and <em>DryWetMIDI</em> subfolder within the <em>Melanchall</em> one.</p>
 </li>
 <li><p>Download the library main binary:</p>
 <ul>
-<li>for <em>master</em> branch take <em>DryWetMIDI.&lt;release_number&gt;-bin-netstandard20.zip</em> archive from <a href="https://github.com/melanchall/drywetmidi/releases">Releases</a> (<em>&lt;release_number&gt;</em> is the number of the library release you want to take binaries of);</li>
-<li>for <em>develop</em> branch go to <a href="https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&amp;branchName=develop">https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&amp;branchName=develop</a> and download <em>DryWetMIDI.&lt;release_number&gt;-bin-netstandard20.zip</em> from <code>Artifacts</code> → <code>Binaries</code>.</li>
+<li>for <em>master</em> branch take <em>DryWetMIDI.&lt;release_number&gt;-bin-netstandard2.1.zip</em> archive from <a href="https://github.com/melanchall/drywetmidi/releases">Releases</a> (<em>&lt;release_number&gt;</em> is the number of the library release you want to take binaries of);</li>
+<li>for <em>develop</em> branch download <em>DryWetMIDI.&lt;release_number&gt;-bin-netstandard2.1.zip</em> from the <em>Artifacts</em> section (the <em>Binaries</em> artifact) of the latest successful run of the <a href="https://github.com/melanchall/drywetmidi/actions/workflows/build-library.yml?query=branch%3Adevelop+is%3Asuccess">Build library</a> workflow (or <a href="https://github.com/melanchall/drywetmidi/actions/workflows/build-library-nativeless.yml?query=branch%3Adevelop+is%3Asuccess">Build nativeless library</a> one for the nativeless version) on GitHub Actions.</li>
 </ul>
 </li>
 <li><p>Download native binaries required to work with MIDI devices and default playback:</p>
 <ul>
 <li>for <em>master</em> branch take <em>DryWetMIDI.&lt;release_number&gt;-bin-native.zip</em> archive from <a href="https://github.com/melanchall/drywetmidi/releases">Releases</a>;</li>
-<li>for <em>develop</em> branch go to <a href="https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&amp;branchName=develop">https://dev.azure.com/Melanchall/DryWetMIDI/_build/latest?definitionId=6&amp;branchName=develop</a> and download <em>DryWetMIDI.&lt;release_number&gt;-bin-native.zip</em> from <code>Artifacts</code> → <code>Binaries</code>.</li>
+<li>for <em>develop</em> branch download <em>DryWetMIDI.&lt;release_number&gt;-bin-native.zip</em> from the <em>Artifacts</em> section (the <em>Binaries</em> artifact) of the latest successful run of the <a href="https://github.com/melanchall/drywetmidi/actions/workflows/build-library.yml?query=branch%3Adevelop+is%3Asuccess">Build library</a> workflow on GitHub Actions.</li>
 </ul>
-<p>(<em>master</em> branch contains code that the library releases built on. <em>develop</em> one is for current development so if you need the latest API, use this branch)</p>
+<p>(<em>master</em> branch contains code that the library releases are built on. <em>develop</em> one is for current development so if you need the latest API, use this branch)</p>
 </li>
 <li><p>Extract archives into project's <em>Assets</em> → <em>Melanchall</em> → <em>DryWetMIDI</em> folder.</p>
 </li>
 </ol>
 <h2 id="example">Example</h2>
 <p>Now you can use DryWetMIDI API in your Unity scripts.</p>
-<p>Following sample script (included in demo scene within the <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171">full DryWetMIDI package</a>) will create a MIDI file containing all possible notes with length of <code>1/8</code> and will play the file via <code>Microsoft GS Wavetable Synth</code> output device:</p>
+<p>The following sample script (included in demo scene within the <a href="https://assetstore.unity.com/packages/tools/audio/drywetmidi-222171">full DryWetMIDI package</a>) will create a MIDI file containing all possible notes with length of <code>1/8</code> and will play the file via <code>Microsoft GS Wavetable Synth</code> output endpoint:</p>
 <pre><code class="lang-csharp">using System;
 using System.Linq;
 using System.Text;
@@ -134,14 +134,14 @@ using UnityEngine;
 
 public class DemoScript : MonoBehaviour
 {
-    private const string OutputDeviceName = &quot;Microsoft GS Wavetable Synth&quot;;
+    private const string OutputEndpointName = &quot;Microsoft GS Wavetable Synth&quot;;
 
-    private OutputDevice _outputDevice;
+    private OutputEndpoint _outputEndpoint;
     private Playback _playback;
 
     private void Start()
     {
-        InitializeOutputDevice();
+        InitializeOutputEndpoint();
         var midiFile = CreateTestFile();
         InitializeFilePlayback(midiFile);
         StartPlayback();
@@ -149,7 +149,7 @@ public class DemoScript : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        Debug.Log(&quot;Releasing playback and device...&quot;);
+        Debug.Log(&quot;Releasing playback and endpoint...&quot;);
 
         if (_playback != null)
         {
@@ -158,26 +158,26 @@ public class DemoScript : MonoBehaviour
             _playback.Dispose();
         }
 
-        if (_outputDevice != null)
-            _outputDevice.Dispose();
+        if (_outputEndpoint != null)
+            _outputEndpoint.Dispose();
 
-        Debug.Log(&quot;Playback and device released.&quot;);
+        Debug.Log(&quot;Playback and endpoint released.&quot;);
     }
 
-    private void InitializeOutputDevice()
+    private void InitializeOutputEndpoint()
     {
-        Debug.Log($&quot;Initializing output device [{OutputDeviceName}]...&quot;);
+        Debug.Log($&quot;Initializing output endpoint [{OutputEndpointName}]...&quot;);
 
-        var allOutputDevices = OutputDevice.GetAll();
-        if (!allOutputDevices.Any(d =&gt; d.Name == OutputDeviceName))
+        var allOutputEndpoints = OutputEndpoint.GetAll();
+        if (!allOutputEndpoints.Any(d =&gt; d.Name == OutputEndpointName))
         {
-            var allDevicesList = string.Join(Environment.NewLine, allOutputDevices.Select(d =&gt; $&quot;  {d.Name}&quot;));
-            Debug.Log($&quot;There is no [{OutputDeviceName}] device presented in the system. Here the list of all device:{Environment.NewLine}{allDevicesList}&quot;);
+            var allEndpointsList = string.Join(Environment.NewLine, allOutputEndpoints.Select(d =&gt; $&quot;  {d.Name}&quot;));
+            Debug.Log($&quot;There is no [{OutputEndpointName}] endpoint presented in the system. Here the list of all endpoints:{Environment.NewLine}{allEndpointsList}&quot;);
             return;
         }
 
-        _outputDevice = OutputDevice.GetByName(OutputDeviceName);
-        Debug.Log($&quot;Output device [{OutputDeviceName}] initialized.&quot;);
+        _outputEndpoint = OutputEndpoint.GetByName(OutputEndpointName);
+        Debug.Log($&quot;Output endpoint [{OutputEndpointName}] initialized.&quot;);
     }
 
     private MidiFile CreateTestFile()
@@ -204,12 +204,12 @@ public class DemoScript : MonoBehaviour
     {
         Debug.Log(&quot;Initializing playback...&quot;);
 
-        _playback = midiFile.GetPlayback(_outputDevice);
+        _playback = midiFile.GetPlayback(_outputEndpoint);
         _playback.Loop = true;
         _playback.NotesPlaybackStarted += OnNotesPlaybackStarted;
         _playback.NotesPlaybackFinished += OnNotesPlaybackFinished;
        
-        Debug.Log($&quot;Output device [{OutputDeviceName}] initialized.&quot;);
+        Debug.Log(&quot;Playback initialized.&quot;);
     }
 
     private void StartPlayback()
@@ -240,7 +240,7 @@ public class DemoScript : MonoBehaviour
 </code></pre>
 <div class="WARNING">
 <h5>Warning</h5>
-<p>Pay attention to <code>OnApplicationQuit</code> method. You should always take care about disposing of MIDI devices. Without it all resources taken by the device will live until GC collects them. In the case of Unity, it means Unity may need to be reopened to be able to use the same devices again (for example, on Windows).</p>
+<p>Pay attention to <code>OnApplicationQuit</code> method. You should always take care of disposing of MIDI endpoints. Without it all resources taken by an endpoint will live until GC collects them. In the case of Unity, it means Unity may need to be reopened to be able to use the same endpoints again (for example, on Windows).</p>
 </div>
 
 </article>

@@ -194,14 +194,14 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_CompareTo_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.CompareTo*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_CompareTo_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.CompareTo(Melanchall.DryWetMidi.MusicTheory.Note)">CompareTo(Note)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_CompareTo_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.CompareTo(Melanchall.DryWetMidi.MusicTheory.Note)">CompareTo(Note?)</h4>
   <div class="markdown level1 summary">Compares the current instance with another object of the same type and returns
 an integer that indicates whether the current instance precedes, follows, or
 occurs in the same position in the sort order as the other object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int CompareTo(Note other)</code></pre>
+    <pre><code class="lang-csharp hljs">public int CompareTo(Note? other)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -238,12 +238,12 @@ return value has these meanings:</p>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_Equals_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -273,7 +273,7 @@ return value has these meanings:</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -414,12 +414,12 @@ invalid value.</td>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a></div>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_Parse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_Parse_System_String_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Parse(System.String)">Parse(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical note to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a> equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Note Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Note Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -432,7 +432,7 @@ invalid value.</td>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a note to convert.</td>
       </tr>
@@ -464,7 +464,7 @@ invalid value.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -552,16 +552,20 @@ invalid value.</td>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
         <td>Result note's number is out of valid range.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">interval</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_TryParse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_TryParse_System_String_Melanchall_DryWetMidi_MusicTheory_Note__" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.TryParse(System.String,Melanchall.DryWetMidi.MusicTheory.Note@)">TryParse(string, out Note)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_MusicTheory_Note__" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.MusicTheory.Note@)">TryParse(ReadOnlySpan&lt;char&gt;, out Note?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical note to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a> equivalent.
 A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out Note note)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out Note? note)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -574,7 +578,7 @@ A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a note to convert.</td>
       </tr>
@@ -672,12 +676,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_op_Equality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_op_Equality_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Equality(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.MusicTheory.Note)">operator ==(Note, Note)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_op_Equality_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Equality(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.MusicTheory.Note)">operator ==(Note?, Note?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Note note1, Note note2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Note? note1, Note? note2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -717,12 +721,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Note_op_Inequality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.MusicTheory.Note)">operator !=(Note, Note)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Note_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Note_Melanchall_DryWetMidi_MusicTheory_Note_" data-uid="Melanchall.DryWetMidi.MusicTheory.Note.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Note,Melanchall.DryWetMidi.MusicTheory.Note)">operator !=(Note?, Note?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Note.html">Note</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Note note1, Note note2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Note? note1, Note? note2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

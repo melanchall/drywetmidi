@@ -118,8 +118,9 @@ var customScale1 = new Scale(new[] { Interval.One, Interval.Seven, Interval.Two 
 var customScaleParsed = Scale.TryParse(&quot;C# +1 +7 +2&quot;, out var customScale2);
 </code></pre>
 <p>Last example shows parsing of custom scale defined by tonic (C#) and intervals between adjacent degrees (+1, +7 and +2). So notes of the scale are C#, D, A and B.</p>
+<p>You can see scales in action in the <a class="xref" href="../../samples/Piano-roll.html#generating-notes"><code>Melanchall.DryWetMidi.PianoRoll</code></a> sample app which can generate notes by a scale.</p>
 <h2 id="parsing">Parsing</h2>
-<p>Following strings can be parsed to <code>Scale</code>:</p>
+<p>The following strings can be parsed to <code>Scale</code>:</p>
 <ul>
 <li><code>RootNote ScaleName</code></li>
 <li><code>RootNote Interval Interval ... Interval</code></li>

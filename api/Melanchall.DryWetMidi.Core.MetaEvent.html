@@ -237,32 +237,6 @@ See <a href="https://midi.org/standard-midi-files-specification">https://midi.or
       </tr>
     </tbody>
   </table>
-  <a id="Melanchall_DryWetMidi_Core_MetaEvent_GetStandardMetaEventStatusBytes_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.GetStandardMetaEventStatusBytes*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MetaEvent_GetStandardMetaEventStatusBytes" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.GetStandardMetaEventStatusBytes">GetStandardMetaEventStatusBytes()</h4>
-  <div class="markdown level1 summary">Returns array of status bytes of standard meta events.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static byte[] GetStandardMetaEventStatusBytes()</code></pre>
-  </div>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
-        <td>Array of status bytes of standard meta events.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 id="Melanchall_DryWetMidi_Core_MetaEvent_GetStandardMetaEventStatusBytes_remarks">Remarks</h5>
-  <div class="markdown level1 remarks">This method can be used for choosing status byte for custom meta event to prevent
-the status byte is equal to one of the standard ones.</div>
   <a id="Melanchall_DryWetMidi_Core_MetaEvent_ReadContent_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.ReadContent*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MetaEvent_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.ReadContent(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.Int32)">ReadContent(MidiReader, ReadingSettings, int)</h4>
   <div class="markdown level1 summary">Reads content of a MIDI meta event.</div>
@@ -298,6 +272,111 @@ the status byte is equal to one of the standard ones.</div>
       </tr>
     </tbody>
   </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after <code class="paramref">reader</code>
+    was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the <code class="paramref">reader</code>'s
+    underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MetaEvent_ReadContentAsync_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.ReadContentAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MetaEvent_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.ReadContentAsync(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.Int32,System.Threading.CancellationToken)">ReadContentAsync(MidiReader, ReadingSettings, int, CancellationToken)</h4>
+  <div class="markdown level1 summary">Reads content of a MIDI meta event asynchronously.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract Task ReadContentAsync(MidiReader reader, ReadingSettings settings, int size, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html">MidiReader</a></td>
+        <td><span class="parametername">reader</span></td>
+        <td>Original reader to read the content with. The reader remains owned by the caller.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the event's content must be read.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
+        <td><span class="parametername">size</span></td>
+        <td>Size of the event's content.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing reading the content.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MetaEvent_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_Int32_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Use asynchronous reader methods and pass <code class="paramref">cancellationToken</code> to them.
+The reader is positioned at the start of the payload. Any unread payload bytes are
+skipped by the caller after this method completes.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after <code class="paramref">reader</code>
+    was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the <code class="paramref">reader</code>'s
+    underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MetaEvent_WriteContent_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.WriteContent*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MetaEvent_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.WriteContent(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings)">WriteContent(MidiWriter, WritingSettings)</h4>
   <div class="markdown level1 summary">Writes content of a MIDI meta event.</div>
@@ -325,6 +404,105 @@ the status byte is equal to one of the standard ones.</div>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
         <td><span class="parametername">settings</span></td>
         <td>Settings according to which the event's content must be written.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after <code class="paramref">writer</code>
+    was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the <code class="paramref">writer</code>'s
+    underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MetaEvent_WriteContentAsync_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.WriteContentAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MetaEvent_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MetaEvent.WriteContentAsync(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)">WriteContentAsync(MidiWriter, WritingSettings, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes content of a MIDI meta event asynchronously.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected abstract Task WriteContentAsync(MidiWriter writer, WritingSettings settings, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiWriter.html">MidiWriter</a></td>
+        <td><span class="parametername">writer</span></td>
+        <td>Original writer to write the content with. The writer remains owned by the caller.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the event's content must be written.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing the content.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MetaEvent_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Use asynchronous writer methods and pass <code class="paramref">cancellationToken</code> to them.
+Write only the payload, without the event's status or length.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>Method was called after <code class="paramref">writer</code>
+    was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred on the <code class="paramref">writer</code>'s
+    underlying stream.</td>
       </tr>
     </tbody>
   </table>

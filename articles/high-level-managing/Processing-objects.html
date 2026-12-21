@@ -109,7 +109,7 @@
     e =&gt; ((TextEvent)e.Event).Text = &quot;C&quot;,
     e =&gt; e.Event.EventType == MidiEventType.Text);
 </code></pre>
-<p>After this instruction executed, the file will be equal to this one:</p>
+<p>After this instruction is executed, the file will be equal to this one:</p>
 <pre><code class="lang-csharp">var midiFile = new MidiFile(
     new TrackChunk(
         new TextEvent(&quot;C&quot;),
@@ -162,6 +162,15 @@
         new TextEvent(&quot;C&quot;) { DeltaTime = 10 }));
 </code></pre>
 <p>Looks right. In the first track chunk <em>Text</em> and <em>Note Off</em> events are even-indexed ones (<code>0</code> and <code>2</code>), so the time of each one will be <code>10</code>. <em>Note On</em> event will be left untouched so its time remains <code>0</code>. As for the second track chunk, the only event is even-indexed of course and thus is processed.</p>
+<p>A custom constructor can also return <code>null</code>. In this case the default construction method will be used for the current object, i.e. an instance of the base <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEvent.html"><code>TimedEvent</code></a> class will be created, exactly as if no custom constructor was specified. So you can build custom objects only for the data you're interested in and let the library create default objects for everything else. For example, to create <code>CustomTimedEvent</code> only for <em>Text</em> events:</p>
+<pre><code class="lang-csharp">var timedEvents = midiFile.GetTimedEvents(new TimedEventDetectionSettings
+{
+    Constructor = data =&gt; data.Event.EventType == MidiEventType.Text
+        ? new CustomTimedEvent(data.Event, data.Time, data.EventIndex)
+        : null
+});
+</code></pre>
+<p>Returned collection will contain all timed events of the file, but only <em>Text</em> events will be of the <code>CustomTimedEvent</code> type. The same rule applies to the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html#Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Constructor"><code>NoteDetectionSettings.Constructor</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ChordDetectionSettings.html#Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Constructor"><code>ChordDetectionSettings.Constructor</code></a> properties: if the method returns <code>null</code>, a default <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.Note.html"><code>Note</code></a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.Chord.html"><code>Chord</code></a> will be created. Returning <code>null</code> never excludes an object from the result.</p>
 <p>Optionally you can pass <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEventProcessingHint.html">TimedEventProcessingHint</a> to set a hint for the processing engine which can improve performance. Please read about available options by the specified link. For example, if you know that time of events won't be changed, you can set <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEventProcessingHint.html#Melanchall_DryWetMidi_Interaction_TimedEventProcessingHint_None">TimedEventProcessingHint.None</a> option to eliminate events resorting (which is required if times can be changed) and to reduce the time needed to perform the processing:</p>
 <pre><code class="lang-csharp">midiFile.ProcessTimedEvents(
     e =&gt; ((TextEvent)e.Event).Text = &quot;C&quot;,
@@ -215,7 +224,7 @@ midiFile.ProcessNotes(
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ChordProcessingHint.html#Melanchall_DryWetMidi_Interaction_ChordProcessingHint_NoteTimeOrLengthCanBeChanged">NoteTimeOrLengthCanBeChanged</a>: time or length of a note within a chord's notes can be changed;</li>
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ChordProcessingHint.html#Melanchall_DryWetMidi_Interaction_ChordProcessingHint_NotesCollectionCanBeChanged">NotesCollectionCanBeChanged</a>: chord's notes collection can be changed, for example, a note can be added or removed.</li>
 </ul>
-<p>By default those two options are not enabled. So if you want to say the engine that all chord's properties can be changed:</p>
+<p>By default those two options are not enabled. So if you want to tell the engine that all chord's properties can be changed:</p>
 <pre><code class="lang-csharp">midiFile.ProcessChords(
     c =&gt; c.Velocity += (SevenBitNumber)10,
     hint: ChordProcessingHint.AllPropertiesCanBeChanged);

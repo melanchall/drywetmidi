@@ -90,7 +90,7 @@
 <h1 id="custom-chunks">Custom chunks</h1>
 
 <p>MIDI files are made up of <strong>chunks</strong>. Each chunk has a 4-character ID and a 32-bit length, which is the number of bytes in the chunk. This structure allows future or custom chunk types to be designed which may be easily ignored if encountered by a program written before a chunk type is introduced or if the program doesn't know about the type. DryWetMIDI allows you to implement custom chunks which can be written to a MIDI file and be read from it.</p>
-<p>For example, we want to design a chunk that will contain information about changes in whatever we want. A change is described by <strong>date</strong> (day, month, year) and <strong>comment</strong>. Let's create a class to store a single change.</p>
+<p>For example, we want to design a chunk that will contain information about changes in whatever we want. A change is described by <strong>date</strong> (day, month, year) and <strong>comment</strong>. Let's create a class to store a single change:</p>
 <pre><code class="lang-csharp">public sealed class Change
 {
     public Change(DateTime date, string comment)
@@ -104,14 +104,16 @@
     public string Comment { get; }
 }
 </code></pre>
-<p>Now we are going to implement a custom chunk. Custom chunk class must be derived from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a> and must implement four abstract methods:</p>
+<p>Now we are going to implement a custom chunk. Custom chunk class must be derived from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html"><code>MidiChunk</code></a> and must implement six abstract methods:</p>
 <ul>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_">ReadContent</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_">WriteContent</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_">GetContentSize</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_Clone">Clone</a>.</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_"><code>ReadContent</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_"><code>WriteContent</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_System_Threading_CancellationToken_"><code>ReadContentAsync</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_"><code>WriteContentAsync</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_"><code>GetContentSize</code></a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_Clone"><code>Clone</code></a>.</li>
 </ul>
-<p>Also, the class must have a parameterless constructor which calls the constructor of the base class (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a>) passing chunk's ID to it. ID is a 4-character string which will be <strong>Hstr</strong> for our chunk. The ID of a custom chunk should not be the same as one of standard chunks IDs. To get IDs of standard chunks you can call <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_GetStandardChunkIds">MidiChunk.GetStandardChunkIds</a>.</p>
+<p>Also, the class must have a parameterless constructor which calls the constructor of the base class (<a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html"><code>MidiChunk</code></a>) passing chunk's ID to it. ID is a 4-character string which will be <code>Hstr</code> for our chunk. The ID of a custom chunk must not be <code>MThd</code> (the standard header chunk ID) or <code>MTrk</code> (the standard track chunk ID).</p>
 <p>The class will look like this:</p>
 <pre><code class="lang-csharp">public sealed class HistoryChunk : MidiChunk
 {
@@ -139,6 +141,23 @@
         throw new NotImplementedException();
     }
 
+    protected override Task ReadContentAsync(
+        MidiReader reader,
+        ReadingSettings settings,
+        uint size,
+        CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    protected override Task WriteContentAsync(
+        MidiWriter writer,
+        WritingSettings settings,
+        CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
     protected override uint GetContentSize(WritingSettings settings)
     {
         throw new NotImplementedException();
@@ -150,8 +169,8 @@
     }
 }
 </code></pre>
-<p>Before we will start to implement four methods mentioned above, we need to determine the structure of change records according to which it should be read and written.</p>
-<p>Chunk's content will be started with the count of changes. We will write this count as a <a href="https://en.wikipedia.org/wiki/Variable-length_quantity">variable-length quantity</a> (VLQ) number. The count followed by change records.</p>
+<p>Before we start to implement these methods, we need to determine the structure of change records according to which it should be read and written.</p>
+<p>Chunk's content will start with the count of changes. We will write this count as a <a href="https://en.wikipedia.org/wiki/Variable-length_quantity">variable-length quantity</a> (VLQ) number. The count is followed by change records.</p>
 <p>Each change is:</p>
 <ul>
 <li>one byte for <strong>day</strong>;</li>
@@ -160,7 +179,7 @@
 <li>VLQ number bytes representing size of bytes array which is encoded comment;</li>
 <li>bytes which represent an encoded comment string.</li>
 </ul>
-<p>To store comments, we will use <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.unicode#system-text-encoding-unicode" title="Encoding.Unicode">Unicode</a> encoding.</p>
+<p>To store comments, we will use <a href="https://learn.microsoft.com/en-us/dotnet/api/system.text.encoding.unicode"><code>Encoding.Unicode</code></a> encoding.</p>
 <p>Let's implement the <code>ReadContent</code> method:</p>
 <pre><code class="lang-csharp">protected override void ReadContent(MidiReader reader, ReadingSettings settings, uint size)
 {
@@ -220,20 +239,33 @@
     }
 }
 </code></pre>
-<p>Every chunk starts with an ID and its size. DryWetMIDI calls <code>GetContentSize</code> method of the <code>MidiChunk</code> to write its return value as chunk's size. You must calculate the real size of the chunk's content in order to programs which will read a MIDI file with your custom chunk will be able to skip it by advancing the position of the reader on this size. Let's implement <code>GetContentSize</code>:</p>
+<p>Every chunk starts with an ID and its size. DryWetMIDI calls the <code>GetContentSize</code> method of the <code>MidiChunk</code> to write its return value as the chunk's size. This calculation is synchronous CPU work, including during asynchronous writing; there is no <code>GetContentSizeAsync</code> method. It should calculate a size, not read or write a stream. You must calculate the real size of the chunk's content so that programs that read a MIDI file with your custom chunk can skip it by advancing the reader's position by this size. Let's implement <code>GetContentSize</code> along with a helper method that calculates the length of a VLQ number:</p>
 <pre><code class="lang-csharp">protected override uint GetContentSize(WritingSettings settings)
 {
     return (uint)(
-        _changes.Count.GetVlqLength() +
+        GetVlqLength(_changes.Count) +
         _changes.Select(c =&gt;
         {
-            var commentLength = Encoding.Unicode.GetByteCount(c.Comment.ToCharArray());
+            var commentLength = Encoding.Unicode.GetByteCount(c.Comment ?? string.Empty);
             return 4 /* 1 for day, 1 for month, 2 for year */ +
-                    commentLength.GetVlqLength() +
+                    GetVlqLength(commentLength) +
                     commentLength;
         })
         .DefaultIfEmpty()
         .Sum());
+}
+
+private static int GetVlqLength(int number)
+{
+    var length = 1;
+
+    while (number &gt; 127)
+    {
+        number &gt;&gt;= 7;
+        length++;
+    }
+
+    return length;
 }
 </code></pre>
 <p>Implementation of <code>Clone</code> method is pretty easy:</p>
@@ -244,8 +276,8 @@
     return result;
 }
 </code></pre>
-<p>That's all! The custom chunk is completely implemented. See code sample below to know how to read and write it:</p>
-<pre><code class="lang-csharp">// Create a history chunk and populate it by some changes
+<p>The synchronous methods are now implemented. Complete the asynchronous overrides as shown below. The following example uses the synchronous methods to read and write the chunk:</p>
+<pre><code class="lang-csharp">// Create a history chunk and populate it with some changes
 
 var historyChunk = new HistoryChunk();
 historyChunk.AddChange(new DateTime(2017, 3, 23), &quot;Start the history!&quot;);
@@ -272,7 +304,111 @@ var fileWithHistoryChunk = MidiFile.Read(
 
 var historyChunks = fileWithHistoryChunk.Chunks.OfType&lt;HistoryChunk&gt;();
 </code></pre>
-<p>If you don't provide information about your custom chunk in <code>ReadingSettings</code>, the chunks will be read as <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>.</p>
+<p>If you don't provide information about your custom chunk in <code>ReadingSettings</code>, the chunks will be read as <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.UnknownChunk.html"><code>UnknownChunk</code></a>.</p>
+<h2 id="asynchronous-content-io">Asynchronous content I/O</h2>
+<p>The two asynchronous content methods are abstract and must be overridden, just like the unchanged synchronous methods. There is no default implementation that calls <code>ReadContent</code> or <code>WriteContent</code>.</p>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_"><code>MidiFile.ReadAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_"><code>MidiFile.WriteAsync</code></a> call the corresponding asynchronous override. <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_WriteChunkAsync_"><code>MidiTokensWriter.WriteChunkAsync</code></a> also uses the asynchronous content override. <a class="xref" href="../file-reading-writing/Lazy-reading-writing.html">Lazy token reading</a> instead returns custom-chunk bytes as tokens; it does not instantiate custom chunks or invoke their content overrides.</p>
+<p>To await stream I/O, implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_System_Threading_CancellationToken_"><code>ReadContentAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_"><code>WriteContentAsync</code></a>. Keep the synchronous overrides for synchronous callers. Add these overrides to <code>HistoryChunk</code>:</p>
+<pre><code class="lang-csharp">protected override async Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    uint size,
+    CancellationToken cancellationToken)
+{
+    var changesCount = await reader.ReadVlqNumberAsync(cancellationToken)
+        .ConfigureAwait(false);
+
+    for (var i = 0; i &lt; changesCount; i++)
+    {
+        var day = await reader.ReadByteAsync(cancellationToken).ConfigureAwait(false);
+        var month = await reader.ReadByteAsync(cancellationToken).ConfigureAwait(false);
+        var year = await reader.ReadWordAsync(cancellationToken).ConfigureAwait(false);
+
+        var commentLength = await reader.ReadVlqNumberAsync(cancellationToken)
+            .ConfigureAwait(false);
+        var commentBytes = await reader.ReadBytesAsync(commentLength, cancellationToken)
+            .ConfigureAwait(false);
+        var comment = Encoding.Unicode.GetString(commentBytes);
+
+        AddChange(new DateTime(year, month, day), comment);
+    }
+}
+
+protected override async Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    await writer.WriteVlqNumberAsync(_changes.Count, cancellationToken)
+        .ConfigureAwait(false);
+
+    foreach (var change in _changes)
+    {
+        var date = change.Date;
+        await writer.WriteByteAsync((byte)date.Day, cancellationToken)
+            .ConfigureAwait(false);
+        await writer.WriteByteAsync((byte)date.Month, cancellationToken)
+            .ConfigureAwait(false);
+        await writer.WriteWordAsync((ushort)date.Year, cancellationToken)
+            .ConfigureAwait(false);
+
+        var commentBytes = Encoding.Unicode.GetBytes(change.Comment ?? string.Empty);
+        await writer.WriteVlqNumberAsync(commentBytes.Length, cancellationToken)
+            .ConfigureAwait(false);
+        await writer.WriteBytesAsync(commentBytes, cancellationToken)
+            .ConfigureAwait(false);
+    }
+}
+</code></pre>
+<p>Like the synchronous implementation, these overrides process content only, not the chunk header. Read the number of bytes specified by <code>size</code>, and ensure <code>GetContentSize</code> matches the bytes written. Do not dispose the supplied reader or writer: they belong to the enclosing file operation. Pass the cancellation token to every asynchronous I/O call and await each operation before starting the next. Encoding and decoding strings still use CPU time.</p>
+<p>If an override needs to skip content or check for the end of input, use <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiReader.html#Melanchall_DryWetMidi_Core_MidiReader_SetPositionAsync_"><code>MidiReader.SetPositionAsync</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiReader.html#Melanchall_DryWetMidi_Core_MidiReader_EndReachedAsync_"><code>MidiReader.EndReachedAsync</code></a> instead of the synchronous position setter or end check. On non-seekable streams, these operations can require stream reads. Cancellation or failure while moving forward can leave the position partially advanced.</p>
+<h3 id="synchronous-only-custom-chunks">Synchronous-only custom chunks</h3>
+<p>If a chunk deliberately supports only synchronous reading and writing, its asynchronous overrides must still be present. Make that limitation explicit:</p>
+<pre><code class="lang-csharp">protected override Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    uint size,
+    CancellationToken cancellationToken)
+{
+    throw new NotSupportedException(&quot;This chunk supports only synchronous reading.&quot;);
+}
+
+protected override Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    throw new NotSupportedException(&quot;This chunk supports only synchronous writing.&quot;);
+}
+</code></pre>
+<p>Synchronous file operations continue to use <code>ReadContent</code> and <code>WriteContent</code>. Asynchronous file operations fail with <code>NotSupportedException</code> when they reach this chunk. <code>MidiTokensWriter.WriteChunkAsync</code> also fails when it invokes this chunk's <code>WriteContentAsync</code>. <a class="xref" href="../file-reading-writing/Lazy-reading-writing.html">Lazy token reading</a> does not invoke custom chunk content methods.</p>
+<h3 id="synchronous-execution-and-completed-tasks">Synchronous execution and completed tasks</h3>
+<p>An override does not need <code>async</code> or <code>await</code> when it intentionally performs synchronous work. For a chunk whose synchronous methods operate only on memory, the overrides can execute that work directly and return a completed task:</p>
+<pre><code class="lang-csharp">protected override Task ReadContentAsync(
+    MidiReader reader,
+    ReadingSettings settings,
+    uint size,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    ReadContent(reader, settings, size);
+
+    return Task.CompletedTask;
+}
+
+protected override Task WriteContentAsync(
+    MidiWriter writer,
+    WritingSettings settings,
+    CancellationToken cancellationToken)
+{
+    cancellationToken.ThrowIfCancellationRequested();
+    WriteContent(writer, settings);
+
+    return Task.CompletedTask;
+}
+</code></pre>
+<p>This is synchronous execution, not asynchronous stream I/O. It finishes before the task is returned, and cancellation cannot interrupt the synchronous call. Use it only when the supplied <code>MidiReader</code> or <code>MidiWriter</code> will not perform blocking stream I/O. In particular, forwarding to synchronous methods can fail on streams that support only asynchronous I/O. Use the awaited overrides above when the reader or writer needs asynchronous stream access.</p>
+<p>For content that requires no reading or writing, an override can simply check cancellation and return <code>Task.CompletedTask</code>. An empty chunk must also return zero from <code>GetContentSize</code>; its reading override must not ignore a nonzero <code>size</code>. There is no need to use <code>Task.Run</code> or add an artificial <code>await</code> for these fast completed-task paths.</p>
 
 </article>
           </div>

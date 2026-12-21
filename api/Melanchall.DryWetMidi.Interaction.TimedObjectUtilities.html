@@ -131,12 +131,12 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_Melanchall_DryWetMidi_Core_EventsCollection_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects(Melanchall.DryWetMidi.Core.EventsCollection,System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">AddObjects(EventsCollection, IEnumerable&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_Melanchall_DryWetMidi_Core_EventsCollection_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects(Melanchall.DryWetMidi.Core.EventsCollection,System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">AddObjects(EventsCollection, IEnumerable&lt;ITimedObject?&gt;)</h4>
   <div class="markdown level1 summary">Adds the specified collection of objects to <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void AddObjects(this EventsCollection eventsCollection, IEnumerable&lt;ITimedObject&gt; timedObjects)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void AddObjects(this EventsCollection eventsCollection, IEnumerable&lt;ITimedObject?&gt; timedObjects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -179,12 +179,12 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_Melanchall_DryWetMidi_Core_TrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects(Melanchall.DryWetMidi.Core.TrackChunk,System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">AddObjects(TrackChunk, IEnumerable&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AddObjects_Melanchall_DryWetMidi_Core_TrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AddObjects(Melanchall.DryWetMidi.Core.TrackChunk,System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">AddObjects(TrackChunk, IEnumerable&lt;ITimedObject?&gt;)</h4>
   <div class="markdown level1 summary">Adds the specified collection of objects to <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void AddObjects(this TrackChunk trackChunk, IEnumerable&lt;ITimedObject&gt; timedObjects)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void AddObjects(this TrackChunk trackChunk, IEnumerable&lt;ITimedObject?&gt; timedObjects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -226,13 +226,13 @@
       </tr>
     </tbody>
   </table>
-  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTime*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTime``1(System.Collections.Generic.IEnumerable{``0},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap)">AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, ITimeSpan, TempoMap)</h4>
-  <div class="markdown level1 summary">Filters collection of <a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a> to return objects at the specified time.</div>
+  <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTimeRange*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTimeRange``1(System.Collections.Generic.IEnumerable{``0},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap)">AtTimeRange&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, ITimeSpan, TempoMap)</h4>
+  <div class="markdown level1 summary">Gets timed objects that occur within the specified time range.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TObject&gt; AtTime&lt;TObject&gt;(this IEnumerable&lt;TObject&gt; objects, ITimeSpan time, TempoMap tempoMap) where TObject : ITimedObject</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TObject&gt; AtTimeRange&lt;TObject&gt;(this IEnumerable&lt;TObject?&gt; timedObjects, ITimeSpan startTime, ITimeSpan endTime, TempoMap tempoMap) where TObject : ITimedObject</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -246,18 +246,23 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TObject&gt;</td>
-        <td><span class="parametername">objects</span></td>
-        <td>A collection to filter.</td>
+        <td><span class="parametername">timedObjects</span></td>
+        <td>The collection of timed objects to search.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
-        <td><span class="parametername">time</span></td>
-        <td>Time to filter objects by.</td>
+        <td><span class="parametername">startTime</span></td>
+        <td>The inclusive start of the time range.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
+        <td><span class="parametername">endTime</span></td>
+        <td>The inclusive end of the time range.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMap.html">TempoMap</a></td>
         <td><span class="parametername">tempoMap</span></td>
-        <td>Tempo map to filter <code class="paramref">objects</code> by <code class="paramref">time</code>.</td>
+        <td>The tempo map used to convert the time range to MIDI ticks.</td>
       </tr>
     </tbody>
   </table>
@@ -272,7 +277,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TObject&gt;</td>
-        <td>A collection that contains objects from the input sequence that are at the specified time.</td>
+        <td>The objects that occur within the specified time range.</td>
       </tr>
     </tbody>
   </table>
@@ -287,14 +292,17 @@
     <tbody>
       <tr>
         <td><span class="parametername">TObject</span></td>
-        <td>The type of the elements of <code class="paramref">objects</code>.</td>
+        <td>The type of timed objects to return.</td>
       </tr>
     </tbody>
   </table>
-  <h5 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">Note that changes made on the objects returned by this method will not be saved to an underlying
-data source (events collection, track chunk, file). To change properties of timed objects and
-save them you need to use a manager appropriate for an object's type.</div>
+  <h5 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap__examples">Examples</h5>
+  <p>
+For <code>timedObjects.AtTimeRange(new MidiTimeSpan(100), new MidiTimeSpan(200), tempoMap)</code>, a timed event
+is returned if its time is between ticks 100 and 200, inclusive. A <a class="xref" href="Melanchall.DryWetMidi.Interaction.Note.html">Note</a> is returned if any
+part of it overlaps that range; for example, a note starting at tick 80 with length 30 is returned because
+it ends at tick 110, within the range. A note ending before tick 100 or starting after tick 200 is not returned.
+</p>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -306,21 +314,21 @@ save them you need to use a manager appropriate for an object's type.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">objects</code> is <code>null</code>.</li><li>
-      <code class="paramref">time</code> is <code>null</code>.</li><li>
-      <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
+        <td>An argument is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><code class="paramref">endTime</code> is earlier than <code class="paramref">startTime</code>.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTime*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__System_Int64_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTime``1(System.Collections.Generic.IEnumerable{``0},System.Int64)">AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, long)</h4>
-  <div class="markdown level1 summary">Filters collection of <a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a> to return objects at the specified time.</div>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.AtTime``1(System.Collections.Generic.IEnumerable{``0},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap)">AtTime&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, TempoMap)</h4>
+  <div class="markdown level1 summary">Gets timed objects that occur at the specified time.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TObject&gt; AtTime&lt;TObject&gt;(this IEnumerable&lt;TObject&gt; objects, long time) where TObject : ITimedObject</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;TObject&gt; AtTime&lt;TObject&gt;(this IEnumerable&lt;TObject?&gt; timedObjects, ITimeSpan time, TempoMap tempoMap) where TObject : ITimedObject</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -334,13 +342,18 @@ save them you need to use a manager appropriate for an object's type.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TObject&gt;</td>
-        <td><span class="parametername">objects</span></td>
-        <td>A collection to filter.</td>
+        <td><span class="parametername">timedObjects</span></td>
+        <td>The collection of timed objects to search.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></td>
         <td><span class="parametername">time</span></td>
-        <td>Time to filter objects by.</td>
+        <td>The time at which to find objects.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMap.html">TempoMap</a></td>
+        <td><span class="parametername">tempoMap</span></td>
+        <td>The tempo map used to convert <code class="paramref">time</code> to MIDI ticks.</td>
       </tr>
     </tbody>
   </table>
@@ -355,7 +368,7 @@ save them you need to use a manager appropriate for an object's type.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;TObject&gt;</td>
-        <td>A collection that contains objects from the input sequence that are at the specified time.</td>
+        <td>The objects that occur at <code class="paramref">time</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -370,14 +383,16 @@ save them you need to use a manager appropriate for an object's type.</div>
     <tbody>
       <tr>
         <td><span class="parametername">TObject</span></td>
-        <td>The type of the elements of <code class="paramref">objects</code>.</td>
+        <td>The type of timed objects to return.</td>
       </tr>
     </tbody>
   </table>
-  <h5 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__System_Int64__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">Note that changes made on the objects returned by this method will not be saved to an underlying
-data source (events collection, track chunk, file). To change properties of timed objects and
-save them you need to use a manager appropriate for an object's type.</div>
+  <h5 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap__examples">Examples</h5>
+  <p>
+For <code>timedObjects.AtTime(new MidiTimeSpan(120), tempoMap)</code>, a timed event is returned if its
+<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html#Melanchall_DryWetMidi_Interaction_ITimedObject_Time">Time</a> is 120. A <a class="xref" href="Melanchall.DryWetMidi.Interaction.Note.html">Note</a> is returned if it spans tick 120; for
+example, a note starting at tick 100 with length 40 is returned because it ends at tick 140.
+</p>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -389,23 +404,19 @@ save them you need to use a manager appropriate for an object's type.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">objects</code> is <code>null</code>.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">time</code> is negative.</td>
+        <td>An argument is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(EventsCollection, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(EventsCollection, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each object contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>. Objects
 for processing will be selected by the specified object type. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this EventsCollection eventsCollection, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this EventsCollection eventsCollection, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -484,14 +495,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(EventsCollection, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(EventsCollection, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on objects contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>. Objects
 for processing will be selected by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this EventsCollection eventsCollection, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this EventsCollection eventsCollection, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -577,14 +588,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each object contained in <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. Objects
 for processing will be selected by the specified object type. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this MidiFile file, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this MidiFile file, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -663,14 +674,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on objects contained in <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. Objects
 for processing will be selected by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this MidiFile file, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this MidiFile file, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -756,14 +767,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(TrackChunk, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(TrackChunk, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each object contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects
 for processing will be selected by the specified object type. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this TrackChunk trackChunk, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this TrackChunk trackChunk, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -842,14 +853,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(TrackChunk, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(TrackChunk, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on objects contained in the <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects
 for processing will be selected by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this TrackChunk trackChunk, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this TrackChunk trackChunk, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -935,14 +946,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on each object contained in the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects
 for processing will be selected by the specified object type. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Action&lt;ITimedObject&gt; action, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1021,14 +1032,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ProcessObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Action{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,Melanchall.DryWetMidi.Interaction.ObjectProcessingHint)">ProcessObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</h4>
   <div class="markdown level1 summary">Performs the specified action on objects contained in the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects
 for processing will be selected by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Processing-objects.html#processobjects">Processing objects: ProcessObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int ProcessObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Action&lt;ITimedObject&gt; action, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null, ObjectProcessingHint hint = ObjectProcessingHint.Default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1114,13 +1125,13 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(EventsCollection, ObjectType, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(EventsCollection, ObjectType, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all objects of the specified type from <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this EventsCollection eventsCollection, ObjectType objectType, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this EventsCollection eventsCollection, ObjectType objectType, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1180,14 +1191,14 @@ always be faster and will consume less memory.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(EventsCollection, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_EventsCollection_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.EventsCollection,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(EventsCollection, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes objects from <a class="xref" href="Melanchall.DryWetMidi.Core.EventsCollection.html">EventsCollection</a>. Objects for removing will be selected by the specified
 object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this EventsCollection eventsCollection, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this EventsCollection eventsCollection, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1256,13 +1267,13 @@ object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(MidiFile, ObjectType, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(MidiFile, ObjectType, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all objects of the specified type from the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this MidiFile file, ObjectType objectType, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this MidiFile file, ObjectType objectType, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1322,14 +1333,14 @@ object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(MidiFile, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(MidiFile, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes objects from <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. Objects for removing will be selected
 by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this MidiFile file, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this MidiFile file, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1398,13 +1409,13 @@ by the specified object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(TrackChunk, ObjectType, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(TrackChunk, ObjectType, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all objects of the specified type from <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this TrackChunk trackChunk, ObjectType objectType, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this TrackChunk trackChunk, ObjectType objectType, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1464,14 +1475,14 @@ by the specified object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(TrackChunk, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(TrackChunk, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes objects from <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects for removing will be selected by the specified
 object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this TrackChunk trackChunk, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this TrackChunk trackChunk, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1540,13 +1551,13 @@ object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes all objects of the specified type from the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1606,14 +1617,14 @@ object type and matching predicate. More info in the
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.RemoveObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">RemoveObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Removes objects from the collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Objects for removing will be selected
 by the specified object type and matching predicate. More info in the
 <a class="xref" href="../articles/high-level-managing/Removing-objects.html#removeobjects">Removing objects: RemoveObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static int RemoveObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, Predicate&lt;ITimedObject&gt; match, ObjectDetectionSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1923,12 +1934,12 @@ specified time span type.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToFile_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToFile*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToFile_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToFile(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">ToFile(IEnumerable&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToFile_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToFile(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">ToFile(IEnumerable&lt;ITimedObject?&gt;)</h4>
   <div class="markdown level1 summary">Creates a MIDI file with the specified timed objects.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile ToFile(this IEnumerable&lt;ITimedObject&gt; timedObjects)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile ToFile(this IEnumerable&lt;ITimedObject?&gt; timedObjects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1982,12 +1993,12 @@ So instances of <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEve
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToTrackChunk_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToTrackChunk*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToTrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToTrackChunk(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">ToTrackChunk(IEnumerable&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToTrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.ToTrackChunk(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject})">ToTrackChunk(IEnumerable&lt;ITimedObject?&gt;)</h4>
   <div class="markdown level1 summary">Creates a track chunk with the specified objects.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TrackChunk ToTrackChunk(this IEnumerable&lt;ITimedObject&gt; timedObjects)</code></pre>
+    <pre><code class="lang-csharp hljs">public static TrackChunk ToTrackChunk(this IEnumerable&lt;ITimedObject?&gt; timedObjects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

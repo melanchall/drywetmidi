@@ -173,15 +173,14 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><p>One of the following errors occurred:</p>
-<ul><li>
-      <code class="paramref">type</code> is <code>null</code>.</li><li>
-      <code class="paramref">id</code> is <code>null</code>.</li></ul></td>
+        <td><code class="paramref">type</code> is <code>null</code>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td>Chunk type specified by <code class="paramref">type</code> and
-    <code class="paramref">id</code> already exists in the <a class="xref" href="Melanchall.DryWetMidi.Core.ChunksCollection.html">ChunksCollection</a>.</td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>Chunk type specified by <code class="paramref">type</code> and
+<code class="paramref">id</code> already exists in the <a class="xref" href="Melanchall.DryWetMidi.Core.ChunkTypesCollection.html">ChunkTypesCollection</a>.</li><li>
+      <code class="paramref">id</code> is <code>null</code> or contains white-spaces only.</li></ul></td>
       </tr>
     </tbody>
   </table>
@@ -205,101 +204,6 @@
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerator-1">IEnumerator</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.ChunkType.html">ChunkType</a>&gt;</td>
         <td>An enumerator that can be used to iterate through the collection.</td>
-      </tr>
-    </tbody>
-  </table>
-  <a id="Melanchall_DryWetMidi_Core_ChunkTypesCollection_TryGetId_" data-uid="Melanchall.DryWetMidi.Core.ChunkTypesCollection.TryGetId*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_ChunkTypesCollection_TryGetId_System_Type_System_String__" data-uid="Melanchall.DryWetMidi.Core.ChunkTypesCollection.TryGetId(System.Type,System.String@)">TryGetId(Type, out string)</h4>
-  <div class="markdown level1 summary">Gets the ID associated with the specified chunk type.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool TryGetId(Type type, out string id)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
-        <td><span class="parametername">type</span></td>
-        <td>Chunk type to get ID for.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">id</span></td>
-        <td>When this method returns, contains the ID associated with the specified
-    chunk type, if the type is found; otherwise, <code>null</code>. This parameter is passed uninitialized.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the <a class="xref" href="Melanchall.DryWetMidi.Core.ChunkTypesCollection.html">ChunkTypesCollection</a> contains an ID for the
-specified chunk type; otherwise, <code>false</code>.</td>
-      </tr>
-    </tbody>
-  </table>
-  <a id="Melanchall_DryWetMidi_Core_ChunkTypesCollection_TryGetType_" data-uid="Melanchall.DryWetMidi.Core.ChunkTypesCollection.TryGetType*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_ChunkTypesCollection_TryGetType_System_String_System_Type__" data-uid="Melanchall.DryWetMidi.Core.ChunkTypesCollection.TryGetType(System.String,System.Type@)">TryGetType(string, out Type)</h4>
-  <div class="markdown level1 summary">Gets the chunk type associated with the specified ID.</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="declaration">Declaration</h5>
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool TryGetType(string id, out Type type)</code></pre>
-  </div>
-  <h5 class="parameters">Parameters</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Name</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
-        <td><span class="parametername">id</span></td>
-        <td>ID of the chunk type to get.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.type">Type</a></td>
-        <td><span class="parametername">type</span></td>
-        <td>When this method returns, contains the chunk type associated with
-    the specified ID, if ID is found; otherwise, <code>null</code>. This parameter is passed
-    uninitialized.</td>
-      </tr>
-    </tbody>
-  </table>
-  <h5 class="returns">Returns</h5>
-  <table class="table table-bordered table-condensed">
-    <thead>
-      <tr>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the <a class="xref" href="Melanchall.DryWetMidi.Core.ChunkTypesCollection.html">ChunkTypesCollection</a> contains a chunk type with the
-specified ID; otherwise, <code>false</code>.</td>
       </tr>
     </tbody>
   </table>

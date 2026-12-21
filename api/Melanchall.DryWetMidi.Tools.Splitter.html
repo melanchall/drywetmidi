@@ -132,14 +132,14 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_CutPart_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.CutPart*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_CutPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.CutPart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">CutPart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_CutPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.CutPart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">CutPart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</h4>
   <div class="markdown level1 summary">Cuts a part of the specified length from a MIDI file (starting at the specified time within the file)
 and returns a new instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> which is the original one without the part. More info
 in the <a class="xref" href="../articles/tools/MIDI-file-splitting.html#cutpart">MIDI file splitting: CutPart</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile CutPart(this MidiFile midiFile, ITimeSpan partStart, ITimeSpan partLength, SliceMidiFileSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile CutPart(this MidiFile midiFile, ITimeSpan partStart, ITimeSpan partLength, SliceMidiFileSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -207,17 +207,26 @@ in the <a class="xref" href="../articles/tools/MIDI-file-splitting.html#cutpart"
       <code class="paramref">partStart</code> is <code>null</code>.</li><li>
       <code class="paramref">partLength</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>The calculated end of the part is
+    equal to or less than its start.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SkipPart_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SkipPart*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SkipPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SkipPart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">SkipPart(MidiFile, ITimeSpan, SliceMidiFileSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SkipPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SkipPart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">SkipPart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</h4>
   <div class="markdown level1 summary">Skips part of the specified length of MIDI file and returns remaining part as
 an instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#skippart">MIDI file splitting: SkipPart</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile SkipPart(this MidiFile midiFile, ITimeSpan partLength, SliceMidiFileSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile SkipPart(this MidiFile midiFile, ITimeSpan partLength, SliceMidiFileSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -278,16 +287,20 @@ an instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">M
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">partLength</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChannel*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChannel(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings)">SplitByChannel(MidiFile, SplitFileByChannelSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChannel(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings)">SplitByChannel(MidiFile, SplitFileByChannelSettings?)</h4>
   <div class="markdown level1 summary">Splits <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by channel. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#splitbychannel">MIDI file splitting: SplitByChannel</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByChannel(this MidiFile midiFile, SplitFileByChannelSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByChannel(this MidiFile midiFile, SplitFileByChannelSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -331,7 +344,7 @@ an instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">M
   <div class="markdown level1 remarks">All channel events (<a class="xref" href="Melanchall.DryWetMidi.Core.ChannelEvent.html">ChannelEvent</a>) will be grouped by channel and then events for each
 channel will be placed to separate files. So each new file will contain channel events for single channel.
 If <a class="xref" href="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.html#Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_CopyNonChannelEventsToEachFile">CopyNonChannelEventsToEachFile</a> of <code class="paramref">settings</code>
-set to <code>true</code> (default value), each new file will also contain all non-channel events from the original file.
+is set to <code>true</code> (default value), each new file will also contain all non-channel events from the original file.
 If an input file doesn't contain channel events, result file will be just a copy of the input one.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -349,12 +362,12 @@ If an input file doesn't contain channel events, result file will be just a copy
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChunks*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChunks(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings)">SplitByChunks(MidiFile, SplitFileByChunksSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByChunks(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings)">SplitByChunks(MidiFile, SplitFileByChunksSettings?)</h4>
   <div class="markdown level1 summary">Splits <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by chunks within it.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByChunks(this MidiFile midiFile, SplitFileByChunksSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByChunks(this MidiFile midiFile, SplitFileByChunksSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -407,16 +420,22 @@ If an input file doesn't contain channel events, result file will be just a copy
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code>
+is <code>null</code> and <a class="xref" href="Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings.html#Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_PreserveTempoMap">PreserveTempoMap</a> of <code class="paramref">settings</code>
+is set to <code>true</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByGrid*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByGrid(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">SplitByGrid(MidiFile, IGrid, SliceMidiFileSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByGrid(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">SplitByGrid(MidiFile, IGrid, SliceMidiFileSettings?)</h4>
   <div class="markdown level1 summary">Splits <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by the specified grid. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#splitbygrid">MIDI file splitting: SplitByGrid</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByGrid(this MidiFile midiFile, IGrid grid, SliceMidiFileSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByGrid(this MidiFile midiFile, IGrid grid, SliceMidiFileSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -478,16 +497,25 @@ If an input file doesn't contain channel events, result file will be just a copy
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">grid</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative,
+    equal to or less than the preceding grid time.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Tools.SplitByObjectsSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitByObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Tools.SplitByObjectsSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Splits <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by objects. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#splitbyobjects">MIDI file splitting: SplitByObjects</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByObjects(this MidiFile midiFile, ObjectType objectType, SplitByObjectsSettings settings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;MidiFile&gt; SplitByObjects(this MidiFile midiFile, ObjectType objectType, SplitByObjectsSettings? settings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -512,7 +540,7 @@ If an input file doesn't contain channel events, result file will be just a copy
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Tools.SplitByObjectsSettings.html">SplitByObjectsSettings</a></td>
         <td><span class="parametername">settings</span></td>
-        <td>Settings according to which notes should be detected and built.</td>
+        <td>Settings according to which <code class="paramref">midiFile</code> should be split.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html">ObjectDetectionSettings</a></td>
@@ -550,17 +578,21 @@ If an input file doesn't contain channel events, result file will be just a copy
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(MidiFile, ObjectType, ITimeSpan, LengthedObjectTarget, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(MidiFile, ObjectType, ITimeSpan, LengthedObjectTarget, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> at the specified distance from an object's start or end.
 More info in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this MidiFile midiFile, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this MidiFile midiFile, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -625,13 +657,17 @@ article.</div>
       <code class="paramref">distance</code> is <code>null</code>.</li></ul></td>
       </tr>
       <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
         <td><code class="paramref">from</code> specified an invalid value.</td>
       </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(MidiFile, ObjectType, double, TimeSpanType, LengthedObjectTarget, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(MidiFile, ObjectType, double, TimeSpanType, LengthedObjectTarget, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by the specified ratio of an object's length measuring
 it from the object's start or end. For example, 0.5 means splitting at the center of an object. More info
 in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
@@ -639,7 +675,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this MidiFile midiFile, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this MidiFile midiFile, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -707,7 +743,10 @@ article.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">ratio</code> is out of valid range.</td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
+      <code class="paramref">ratio</code> is not finite or is out of valid range.</li></ul></td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -719,14 +758,14 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(TrackChunk, ObjectType, ITimeSpan, LengthedObjectTarget, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(TrackChunk, ObjectType, ITimeSpan, LengthedObjectTarget, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> at the specified distance from an object's start or end.
 More info in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this TrackChunk trackChunk, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this TrackChunk trackChunk, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -803,7 +842,7 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(TrackChunk, ObjectType, double, TimeSpanType, LengthedObjectTarget, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(TrackChunk, ObjectType, double, TimeSpanType, LengthedObjectTarget, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified ratio of an object's length measuring
 it from the object's start or end. For example, 0.5 means splitting at the center of an object. More info
 in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
@@ -811,7 +850,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this TrackChunk trackChunk, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this TrackChunk trackChunk, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -887,7 +926,7 @@ article.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">ratio</code> is out of valid range.</td>
+        <td><code class="paramref">ratio</code> is not finite or is out of valid range.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -899,7 +938,7 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;TrackChunk&gt;, ObjectType, ITimeSpan, LengthedObjectTarget, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;TrackChunk?&gt;, ObjectType, ITimeSpan, LengthedObjectTarget, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> at the specified distance from an
 object's start or end. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
@@ -907,7 +946,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -984,7 +1023,7 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;TrackChunk&gt;, ObjectType, double, TimeSpanType, LengthedObjectTarget, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;TrackChunk?&gt;, ObjectType, double, TimeSpanType, LengthedObjectTarget, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified ratio of an object's
 length measuring it from the object's start or end. For example, 0.5 means splitting at the center of an object.
 More info in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
@@ -992,7 +1031,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsAtDistance(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1068,7 +1107,7 @@ article.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">ratio</code> is out of valid range.</td>
+        <td><code class="paramref">ratio</code> is not finite or is out of valid range.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -1080,14 +1119,14 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;ITimedObject&gt;, ITimeSpan, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;ITimedObject?&gt;, ITimeSpan, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects at the specified distance from an object's start or end. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; SplitObjectsAtDistance(this IEnumerable&lt;ITimedObject&gt; objects, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject?&gt; SplitObjectsAtDistance(this IEnumerable&lt;ITimedObject?&gt; objects, ITimeSpan distance, LengthedObjectTarget from, TempoMap tempoMap, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1169,7 +1208,7 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;ITimedObject&gt;, double, TimeSpanType, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsAtDistance(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Double,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Tools.LengthedObjectTarget,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsAtDistance(IEnumerable&lt;ITimedObject?&gt;, double, TimeSpanType, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects by the specified ratio of an object's length measuring it from
 the object's start or end. For example, 0.5 means splitting at the center of an object. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsatdistance">Objects splitting: SplitObjectsAtDistance</a>
@@ -1177,7 +1216,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; SplitObjectsAtDistance(this IEnumerable&lt;ITimedObject&gt; objects, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject?&gt; SplitObjectsAtDistance(this IEnumerable&lt;ITimedObject?&gt; objects, double ratio, TimeSpanType lengthType, LengthedObjectTarget from, TempoMap tempoMap, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1258,7 +1297,7 @@ article.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">ratio</code> is out of valid range.</td>
+        <td><code class="paramref">ratio</code> is not finite or is out of valid range.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -1270,13 +1309,13 @@ article.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(MidiFile, ObjectType, IGrid, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(MidiFile, ObjectType, IGrid, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by the specified grid. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbygrid">Objects splitting: SplitObjectsByGrid</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this MidiFile midiFile, ObjectType objectType, IGrid grid, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this MidiFile midiFile, ObjectType objectType, IGrid grid, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1337,16 +1376,25 @@ article.</div>
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">grid</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative,
+    equal to or less than the preceding grid time.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(TrackChunk, ObjectType, IGrid, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(TrackChunk, ObjectType, IGrid, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified grid. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbygrid">Objects splitting: SplitObjectsByGrid</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this TrackChunk trackChunk, ObjectType objectType, IGrid grid, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this TrackChunk trackChunk, ObjectType objectType, IGrid grid, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1413,16 +1461,21 @@ article.</div>
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative,
+    equal to or less than the preceding grid time.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(IEnumerable&lt;TrackChunk&gt;, ObjectType, IGrid, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(IEnumerable&lt;TrackChunk?&gt;, ObjectType, IGrid, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified grid. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbygrid">Objects splitting: SplitObjectsByGrid</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, IGrid grid, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByGrid(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, IGrid grid, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1489,16 +1542,21 @@ article.</div>
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative,
+    equal to or less than the preceding grid time.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(IEnumerable&lt;ITimedObject&gt;, IGrid, TempoMap, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByGrid(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.IGrid,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByGrid(IEnumerable&lt;ITimedObject?&gt;, IGrid, TempoMap, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects by the specified grid. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbygrid">Objects splitting: SplitObjectsByGrid</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; SplitObjectsByGrid(this IEnumerable&lt;ITimedObject&gt; objects, IGrid grid, TempoMap tempoMap, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject?&gt; SplitObjectsByGrid(this IEnumerable&lt;ITimedObject?&gt; objects, IGrid grid, TempoMap tempoMap, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1570,17 +1628,22 @@ article.</div>
       <code class="paramref">grid</code> is <code>null</code>.</li><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>An encountered grid time is negative,
+    equal to or less than the preceding grid time.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(MidiFile, ObjectType, int, TimeSpanType, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(MidiFile, ObjectType, int, TimeSpanType, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> into the specified number of parts of the equal length.
 More info in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbypartsnumber">Objects splitting: SplitObjectsByPartsNumber</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this MidiFile midiFile, ObjectType objectType, int partsNumber, TimeSpanType lengthType, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this MidiFile midiFile, ObjectType objectType, int partsNumber, TimeSpanType lengthType, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1646,7 +1709,10 @@ it will be split into the specified number of parts of zero length.</div>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
-        <td><code class="paramref">partsNumber</code> is zero or negative.</td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
+      <code class="paramref">partsNumber</code> is zero or negative.</li></ul></td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -1655,14 +1721,14 @@ it will be split into the specified number of parts of zero length.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(TrackChunk, ObjectType, int, TimeSpanType, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(TrackChunk, ObjectType, int, TimeSpanType, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> into the specified number of parts of the equal length.
 More info in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbypartsnumber">Objects splitting: SplitObjectsByPartsNumber</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this TrackChunk trackChunk, ObjectType objectType, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this TrackChunk trackChunk, ObjectType objectType, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1745,7 +1811,7 @@ it will be split into the specified number of parts of zero length.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(IEnumerable&lt;TrackChunk&gt;, ObjectType, int, TimeSpanType, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(IEnumerable&lt;TrackChunk?&gt;, ObjectType, int, TimeSpanType, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> into the specified number of parts of
 the equal length. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbypartsnumber">Objects splitting: SplitObjectsByPartsNumber</a>
@@ -1753,7 +1819,7 @@ article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByPartsNumber(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1836,14 +1902,14 @@ it will be split into the specified number of parts of zero length.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(IEnumerable&lt;ITimedObject&gt;, int, TimeSpanType, TempoMap, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByPartsNumber(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},System.Int32,Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByPartsNumber(IEnumerable&lt;ITimedObject?&gt;, int, TimeSpanType, TempoMap, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects into the specified number of parts of the equal length. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbypartsnumber">Objects splitting: SplitObjectsByPartsNumber</a>
 article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; SplitObjectsByPartsNumber(this IEnumerable&lt;ITimedObject&gt; objects, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject?&gt; SplitObjectsByPartsNumber(this IEnumerable&lt;ITimedObject?&gt; objects, int partsNumber, TimeSpanType lengthType, TempoMap tempoMap, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1931,14 +1997,14 @@ it will be split into the specified number of parts of zero length.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(MidiFile, ObjectType, ITimeSpan, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(MidiFile, ObjectType, ITimeSpan, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> by the specified step so every object will be split
 at points equally distanced from each other starting from the object's start time. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbystep">Objects splitting: SplitObjectsByStep</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this MidiFile midiFile, ObjectType objectType, ITimeSpan step, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this MidiFile midiFile, ObjectType objectType, ITimeSpan step, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2000,17 +2066,21 @@ will not be split and will be returned as clones of the input objects.</div>
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">step</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(TrackChunk, ObjectType, ITimeSpan, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(TrackChunk, ObjectType, ITimeSpan, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified step so every object will be split
 at points equally distanced from each other starting from the object's start time. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbystep">Objects splitting: SplitObjectsByStep</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this TrackChunk trackChunk, ObjectType objectType, ITimeSpan step, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this TrackChunk trackChunk, ObjectType objectType, ITimeSpan step, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2081,14 +2151,14 @@ will not be split and will be returned as clones of the input objects.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(IEnumerable&lt;TrackChunk&gt;, ObjectType, ITimeSpan, TempoMap, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(IEnumerable&lt;TrackChunk?&gt;, ObjectType, ITimeSpan, TempoMap, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects within a collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> by the specified step so every object
 will be split at points equally distanced from each other starting from the object's start time. More info
 in the <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbystep">Objects splitting: SplitObjectsByStep</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, ITimeSpan step, TempoMap tempoMap, ObjectDetectionSettings objectDetectionSettings = null, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void SplitObjectsByStep(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, ITimeSpan step, TempoMap tempoMap, ObjectDetectionSettings? objectDetectionSettings = null, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2159,14 +2229,14 @@ will not be split and will be returned as clones of the input objects.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(IEnumerable&lt;ITimedObject&gt;, ITimeSpan, TempoMap, Predicate&lt;ITimedObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Tools.Splitter.SplitObjectsByStep(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.TempoMap,System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">SplitObjectsByStep(IEnumerable&lt;ITimedObject?&gt;, ITimeSpan, TempoMap, Predicate&lt;ITimedObject&gt;?)</h4>
   <div class="markdown level1 summary">Splits objects by the specified step so every object will be split at points
 equally distanced from each other starting from the object's start time. More info in the
 <a class="xref" href="../articles/tools/Objects-splitting.html#splitobjectsbystep">Objects splitting: SplitObjectsByStep</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; SplitObjectsByStep(this IEnumerable&lt;ITimedObject&gt; objects, ITimeSpan step, TempoMap tempoMap, Predicate&lt;ITimedObject&gt; filter = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject?&gt; SplitObjectsByStep(this IEnumerable&lt;ITimedObject?&gt; objects, ITimeSpan step, TempoMap tempoMap, Predicate&lt;ITimedObject&gt;? filter = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2242,14 +2312,14 @@ will not be split and will be returned as clones of the input objects.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">TakePart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">TakePart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</h4>
   <div class="markdown level1 summary">Takes a part of the specified length of a MIDI file (starting at the specified time within the file)
 and returns it as an instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#takepart">MIDI file splitting: TakePart</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile TakePart(this MidiFile midiFile, ITimeSpan partStart, ITimeSpan partLength, SliceMidiFileSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile TakePart(this MidiFile midiFile, ITimeSpan partStart, ITimeSpan partLength, SliceMidiFileSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2316,17 +2386,26 @@ and returns it as an instance of <a class="xref" href="Melanchall.DryWetMidi.Cor
       <code class="paramref">partStart</code> is <code>null</code>.</li><li>
       <code class="paramref">partLength</code> is <code>null</code>.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>The calculated end of the part is
+    equal to or less than its start.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">TakePart(MidiFile, ITimeSpan, SliceMidiFileSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_" data-uid="Melanchall.DryWetMidi.Tools.Splitter.TakePart(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ITimeSpan,Melanchall.DryWetMidi.Tools.SliceMidiFileSettings)">TakePart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</h4>
   <div class="markdown level1 summary">Takes part of the specified length of a MIDI file (starting at the beginning of the file)
 and returns it as an instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>. More info in the
 <a class="xref" href="../articles/tools/MIDI-file-splitting.html#takepart">MIDI file splitting: TakePart</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile TakePart(this MidiFile midiFile, ITimeSpan partLength, SliceMidiFileSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile TakePart(this MidiFile midiFile, ITimeSpan partLength, SliceMidiFileSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -2386,6 +2465,10 @@ and returns it as an instance of <a class="xref" href="Melanchall.DryWetMidi.Cor
 <ul><li>
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">partLength</code> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>

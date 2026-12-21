@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="a_mt_chord">
 <h1 id="chord">Chord</h1>
 
-<p><a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> represents a musical chord as a collection of notes names. Some examples of usage:</p>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> represents a musical chord as a collection of note names. Some examples of usage:</p>
 <pre><code class="lang-csharp">// Create chord by root note name and intervals from root
 var chordByIntervals = new Chord(NoteName.A, Interval.FromHalfSteps(2), Interval.FromHalfSteps(5));
 
@@ -107,10 +107,11 @@ var cAug7Chord = Chord.Parse(&quot;Caug7&quot;);
 </code></pre>
 <p>Last chord will contain C, E, G# and A# notes as expected.</p>
 <p>Chords parsing uses the <a href="#chords-names-table">Chord Names Table (CNT)</a> so not all possible chords can be parsed since CNT contains a limited set of chords naming rules. If you notice that some known chord name is not parsed by DryWetMIDI, please <a href="https://github.com/melanchall/drywetmidi/issues/new">create an issue on GitHub</a> and CNT will be extended. See the following section for details.</p>
+<p>You can see chord names recognition in action in the <a class="xref" href="../../samples/Piano-roll.html#bottom-panel"><code>Melanchall.DryWetMidi.PianoRoll</code></a> sample app which shows the name of the chord formed by currently sounding notes.</p>
 <h2 id="parsing">Parsing</h2>
-<p>Following strings can be parsed to <code>Chord</code>:</p>
-<p><code>RootNote ChordCharacteristic</code>
-<code>RootNote ChordCharacteristic BassNote</code></p>
+<p>The following strings can be parsed to <code>Chord</code>:</p>
+<p><code>RootNote ChordCharacteristic</code><br>
+<code>RootNote ChordCharacteristic/BassNote</code></p>
 <p>where</p>
 <ul>
 <li><strong>RootNote</strong> is the root note of a chord, for example, <code>A</code> or <code>C#</code>.</li>
@@ -129,7 +130,7 @@ var cAug7Chord = Chord.Parse(&quot;Caug7&quot;);
 <code>F/G</code><br>
 <code>C7b5</code></p>
 <h2 id="chords-names-table">Chords names table</h2>
-<p>Following table shows what chords are currently supported for parsing from string and for retrieving names by chords notes. First column lists names and the second one shows intervals from root. For example, <code>0 1 5</code> for <code>C</code> give us following chord: <code>C C# E</code>.</p>
+<p>The following table shows which chords are currently supported for parsing from strings and for retrieving names from chord notes. The first column lists chord names, and the second one shows the intervals from the root. For example, intervals <code>0 1 5</code> for <code>C</code> give us the following chord: <code>C C# F</code>.</p>
 <table>
 <thead>
 <tr>
@@ -243,12 +244,16 @@ var cAug7Chord = Chord.Parse(&quot;Caug7&quot;);
 <td><code>0 4 6 10</code></td>
 </tr>
 <tr>
-<td><code>ø</code><br><code>ø7</code><br><code>m7b5</code><br><code>min7dim5</code><br><code>m7dim5</code><br><code>min7b5</code><br><code>m7b5</code></td>
+<td><code>ø</code><br><code>ø7</code><br><code>m7b5</code><br><code>min7dim5</code><br><code>m7dim5</code><br><code>min7b5</code></td>
 <td><code>0 3 6 10</code></td>
 </tr>
 <tr>
 <td><code>aug7</code><br><code>7#5</code><br><code>7+5</code></td>
 <td><code>0 4 8 10</code></td>
+</tr>
+<tr>
+<td><code>7#9</code><br><code>7+9</code></td>
+<td><code>0 4 7 10 15</code></td>
 </tr>
 <tr>
 <td><code>dim7</code></td>
@@ -275,10 +280,6 @@ var cAug7Chord = Chord.Parse(&quot;Caug7&quot;);
 <td><code>0 4 7 10 14</code></td>
 </tr>
 <tr>
-<td><code>9sus2</code></td>
-<td><code>0 2 7 10 14</code></td>
-</tr>
-<tr>
 <td><code>9sus4</code></td>
 <td><code>0 5 7 10 14</code></td>
 </tr>
@@ -297,6 +298,70 @@ var cAug7Chord = Chord.Parse(&quot;Caug7&quot;);
 <tr>
 <td><code>7#11</code><br><code>7+11</code><br><code>7(#11)</code><br><code>7aug11</code></td>
 <td><code>0 4 7 10 18</code></td>
+</tr>
+<tr>
+<td><code>maj7b5</code><br><code>M7b5</code></td>
+<td><code>0 4 6 11</code></td>
+</tr>
+<tr>
+<td><code>dimMaj7</code><br><code>dim(maj7)</code></td>
+<td><code>0 3 6 11</code></td>
+</tr>
+<tr>
+<td><code>m7#5</code><br><code>mAug7</code><br><code>min7#5</code></td>
+<td><code>0 3 8 10</code></td>
+</tr>
+<tr>
+<td><code>7b13</code><br><code>7(b13)</code></td>
+<td><code>0 4 7 10 20</code></td>
+</tr>
+<tr>
+<td><code>11no9</code><br><code>7add11</code></td>
+<td><code>0 4 7 10 17</code></td>
+</tr>
+<tr>
+<td><code>maj7add11</code><br><code>maj7(11)</code><br><code>M7add11</code><br><code>M7(11)</code></td>
+<td><code>0 4 7 11 17</code></td>
+</tr>
+<tr>
+<td><code>minAdd11</code><br><code>mAdd11</code></td>
+<td><code>0 3 7 17</code></td>
+</tr>
+<tr>
+<td><code>min13no9</code><br><code>m13no9</code></td>
+<td><code>0 3 7 10 21</code></td>
+</tr>
+<tr>
+<td><code>ø9</code><br><code>m9b5</code><br><code>min9b5</code></td>
+<td><code>0 3 6 10 14</code></td>
+</tr>
+<tr>
+<td><code>9#5</code><br><code>aug9</code><br><code>9+5</code></td>
+<td><code>0 4 8 10 14</code></td>
+</tr>
+<tr>
+<td><code>13</code><br><code>dom13</code></td>
+<td><code>0 4 7 10 14 21</code><br><code>0 4 7 10 14 17 21</code></td>
+</tr>
+<tr>
+<td><code>maj9(11)</code><br><code>maj7(9,11)</code><br><code>M7(9,11)</code></td>
+<td><code>0 4 7 11 14 17</code></td>
+</tr>
+<tr>
+<td><code>min13</code><br><code>m13</code></td>
+<td><code>0 3 7 10 14 21</code><br><code>0 3 7 10 14 17 21</code></td>
+</tr>
+<tr>
+<td><code>9b13</code><br><code>9(b13)</code></td>
+<td><code>0 4 7 10 14 20</code></td>
+</tr>
+<tr>
+<td><code>minMaj9(11)</code><br><code>mM7(9,11)</code></td>
+<td><code>0 3 7 11 14 17</code></td>
+</tr>
+<tr>
+<td><code>maj13</code><br><code>M13</code></td>
+<td><code>0 4 7 11 14 17 21</code></td>
 </tr>
 </tbody>
 </table>

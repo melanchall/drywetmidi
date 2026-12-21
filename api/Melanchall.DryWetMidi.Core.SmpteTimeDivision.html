@@ -242,12 +242,12 @@ specified format (frame rate) and resolution.</div>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html#Melanchall_DryWetMidi_Core_TimeDivision_Clone">TimeDivision.Clone()</a></div>
   <a id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_Equals_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -277,7 +277,7 @@ specified format (frame rate) and resolution.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -285,7 +285,7 @@ specified format (frame rate) and resolution.</div>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
   <a id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_GetHashCode_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.GetHashCode*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_GetHashCode" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.GetHashCode">GetHashCode()</h4>
-  <div class="markdown level1 summary">Returns the hash code for this instance.</div>
+  <div class="markdown level1 summary">Serves as the default hash function.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -302,7 +302,7 @@ specified format (frame rate) and resolution.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
-        <td>A 32-bit signed integer hash code.</td>
+        <td>A hash code for the current object.</td>
       </tr>
     </tbody>
   </table>
@@ -336,12 +336,12 @@ specified format (frame rate) and resolution.</div>
   <h3 id="operators">Operators
 </h3>
   <a id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Equality_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Equality_Melanchall_DryWetMidi_Core_SmpteTimeDivision_Melanchall_DryWetMidi_Core_SmpteTimeDivision_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Equality(Melanchall.DryWetMidi.Core.SmpteTimeDivision,Melanchall.DryWetMidi.Core.SmpteTimeDivision)">operator ==(SmpteTimeDivision, SmpteTimeDivision)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Equality_Melanchall_DryWetMidi_Core_SmpteTimeDivision_Melanchall_DryWetMidi_Core_SmpteTimeDivision_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Equality(Melanchall.DryWetMidi.Core.SmpteTimeDivision,Melanchall.DryWetMidi.Core.SmpteTimeDivision)">operator ==(SmpteTimeDivision?, SmpteTimeDivision?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Core.SmpteTimeDivision.html">SmpteTimeDivision</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(SmpteTimeDivision timeDivision1, SmpteTimeDivision timeDivision2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(SmpteTimeDivision? timeDivision1, SmpteTimeDivision? timeDivision2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -381,12 +381,12 @@ specified format (frame rate) and resolution.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Inequality_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Inequality_Melanchall_DryWetMidi_Core_SmpteTimeDivision_Melanchall_DryWetMidi_Core_SmpteTimeDivision_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Inequality(Melanchall.DryWetMidi.Core.SmpteTimeDivision,Melanchall.DryWetMidi.Core.SmpteTimeDivision)">operator !=(SmpteTimeDivision, SmpteTimeDivision)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_SmpteTimeDivision_op_Inequality_Melanchall_DryWetMidi_Core_SmpteTimeDivision_Melanchall_DryWetMidi_Core_SmpteTimeDivision_" data-uid="Melanchall.DryWetMidi.Core.SmpteTimeDivision.op_Inequality(Melanchall.DryWetMidi.Core.SmpteTimeDivision,Melanchall.DryWetMidi.Core.SmpteTimeDivision)">operator !=(SmpteTimeDivision?, SmpteTimeDivision?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Core.SmpteTimeDivision.html">SmpteTimeDivision</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(SmpteTimeDivision timeDivision1, SmpteTimeDivision timeDivision2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(SmpteTimeDivision? timeDivision1, SmpteTimeDivision? timeDivision2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

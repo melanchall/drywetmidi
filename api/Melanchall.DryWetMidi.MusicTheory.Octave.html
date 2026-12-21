@@ -690,12 +690,12 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Octave_Equals_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -725,7 +725,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -871,12 +871,12 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Octave_Parse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_Parse_System_String_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Parse(System.String)">Parse(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical octave to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Octave Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Octave Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -889,7 +889,7 @@
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing an octave to convert.</td>
       </tr>
@@ -906,7 +906,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a></td>
-        <td>A <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> equivalent to the musical note contained in <code class="paramref">input</code>.</td>
+        <td>An <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> equivalent to the musical octave contained in <code class="paramref">input</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -921,7 +921,7 @@
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -955,13 +955,13 @@
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
   <a id="Melanchall_DryWetMidi_MusicTheory_Octave_TryParse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_TryParse_System_String_Melanchall_DryWetMidi_MusicTheory_Octave__" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.TryParse(System.String,Melanchall.DryWetMidi.MusicTheory.Octave@)">TryParse(string, out Octave)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_MusicTheory_Octave__" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.MusicTheory.Octave@)">TryParse(ReadOnlySpan&lt;char&gt;, out Octave?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical octave to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> equivalent.
 A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out Octave octave)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out Octave? octave)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -974,7 +974,7 @@ A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing an octave to convert.</td>
       </tr>
@@ -1007,12 +1007,12 @@ A return value indicates whether the conversion succeeded.</div>
   <h3 id="operators">Operators
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Equality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Equality_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_MusicTheory_Octave_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Equality(Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.MusicTheory.Octave)">operator ==(Octave, Octave)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Equality_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_MusicTheory_Octave_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Equality(Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.MusicTheory.Octave)">operator ==(Octave?, Octave?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Octave octave1, Octave octave2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Octave? octave1, Octave? octave2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1052,12 +1052,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Inequality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_MusicTheory_Octave_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.MusicTheory.Octave)">operator !=(Octave, Octave)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Octave_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Octave_Melanchall_DryWetMidi_MusicTheory_Octave_" data-uid="Melanchall.DryWetMidi.MusicTheory.Octave.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Octave,Melanchall.DryWetMidi.MusicTheory.Octave)">operator !=(Octave?, Octave?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Octave.html">Octave</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Octave octave1, Octave octave2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Octave? octave1, Octave? octave2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

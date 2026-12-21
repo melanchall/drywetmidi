@@ -198,12 +198,12 @@ is read-only.</div>
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add_System_Collections_Generic_IEnumerable__0__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add(System.Collections.Generic.IEnumerable{`0})">Add(IEnumerable&lt;TObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add_System_Collections_Generic_IEnumerable__0__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add(System.Collections.Generic.IEnumerable{`0})">Add(IEnumerable&lt;TObject?&gt;)</h4>
   <div class="markdown level1 summary">Adds objects to this collection.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Add(IEnumerable&lt;TObject&gt; objects)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Add(IEnumerable&lt;TObject?&gt; objects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -278,12 +278,12 @@ is read-only.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add__0___" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add(`0[])">Add(params TObject[])</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Add__0___" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Add(`0[])">Add(params TObject?[])</h4>
   <div class="markdown level1 summary">Adds objects to this collection.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Add(params TObject[] objects)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Add(params TObject?[] objects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -444,12 +444,12 @@ the available space from the <code class="paramref">arrayIndex</code> to the end
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove_System_Collections_Generic_IEnumerable__0__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove(System.Collections.Generic.IEnumerable{`0})">Remove(IEnumerable&lt;TObject&gt;)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove_System_Collections_Generic_IEnumerable__0__" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove(System.Collections.Generic.IEnumerable{`0})">Remove(IEnumerable&lt;TObject?&gt;)</h4>
   <div class="markdown level1 summary">Removes objects from this collection.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool Remove(IEnumerable&lt;TObject&gt; objects)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool Remove(IEnumerable&lt;TObject?&gt; objects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -555,12 +555,12 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove_" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove__0___" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove(`0[])">Remove(params TObject[])</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_TimedObjectsCollection_1_Remove__0___" data-uid="Melanchall.DryWetMidi.Interaction.TimedObjectsCollection`1.Remove(`0[])">Remove(params TObject?[])</h4>
   <div class="markdown level1 summary">Removes objects from this collection.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool Remove(params TObject[] objects)</code></pre>
+    <pre><code class="lang-csharp hljs">public bool Remove(params TObject?[] objects)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -658,7 +658,7 @@ otherwise, <code>false</code>.</td>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event TimedObjectsCollectionChangedEventHandler&lt;TObject&gt; CollectionChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event TimedObjectsCollectionChangedEventHandler&lt;TObject&gt;? CollectionChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -687,10 +687,10 @@ otherwise, <code>false</code>.</td>
   </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, ITimeSpan, TempoMap)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTimeRange&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, ITimeSpan, TempoMap)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__System_Int64_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, long)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, TempoMap)</a>
   </div>
 
 </article>

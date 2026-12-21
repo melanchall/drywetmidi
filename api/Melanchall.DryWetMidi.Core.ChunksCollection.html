@@ -269,7 +269,7 @@
   <h5 id="Melanchall_DryWetMidi_Core_ChunksCollection_Add_Melanchall_DryWetMidi_Core_MidiChunk__remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that header chunks cannot be added into the collection since it may cause inconsistency in the file structure.
 Header chunk with appropriate information will be written to a file automatically on
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a>.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -287,7 +287,7 @@ Header chunk with appropriate information will be written to a file automaticall
   </table>
   <a id="Melanchall_DryWetMidi_Core_ChunksCollection_AddRange_" data-uid="Melanchall.DryWetMidi.Core.ChunksCollection.AddRange*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_ChunksCollection_AddRange_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__" data-uid="Melanchall.DryWetMidi.Core.ChunksCollection.AddRange(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiChunk})">AddRange(IEnumerable&lt;MidiChunk&gt;)</h4>
-  <div class="markdown level1 summary">Adds chunks the end of the collection.</div>
+  <div class="markdown level1 summary">Adds chunks to the end of the collection.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -313,7 +313,7 @@ Header chunk with appropriate information will be written to a file automaticall
   <h5 id="Melanchall_DryWetMidi_Core_ChunksCollection_AddRange_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk___remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that header chunks cannot be added into the collection since it may cause inconsistency in the file structure.
 Header chunk with appropriate information will be written to a file automatically on
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a>.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -548,7 +548,7 @@ occurrence within the entire <a class="xref" href="Melanchall.DryWetMidi.Core.Ch
   <h5 id="Melanchall_DryWetMidi_Core_ChunksCollection_Insert_System_Int32_Melanchall_DryWetMidi_Core_MidiChunk__remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that header chunks cannot be inserted into the collection since it may cause inconsistency in the file structure.
 Header chunk with appropriate information will be written to a file automatically on
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a>.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -592,19 +592,19 @@ Header chunk with appropriate information will be written to a file automaticall
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></td>
         <td><span class="parametername">index</span></td>
-        <td>The zero-based index at which the chunk should be inserted.</td>
+        <td>The zero-based index at which the chunks should be inserted.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a>&gt;</td>
         <td><span class="parametername">chunks</span></td>
-        <td>The chunk to insert.</td>
+        <td>The chunks to insert.</td>
       </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_ChunksCollection_InsertRange_System_Int32_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk___remarks">Remarks</h5>
   <div class="markdown level1 remarks">Note that header chunks cannot be inserted into the collection since it may cause inconsistency in the file structure.
 Header chunk with appropriate information will be written to a file automatically on
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a>.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -792,10 +792,16 @@ is equal to or greater than <a class="xref" href="Melanchall.DryWetMidi.Core.Chu
   </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;MidiChunk&gt;, Stream, TempoMap, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;MidiChunk?&gt;, Stream, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;MidiChunk&gt;, string, bool, TempoMap, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;MidiChunk?&gt;, string, bool, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(IEnumerable&lt;MidiChunk?&gt;, Stream, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiChunk__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(IEnumerable&lt;MidiChunk?&gt;, string, bool, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
   </div>
 
 </article>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8MRCH2SM36"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8MRCH2SM36');
+</script>
+
+    <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>check-api | DryWetMIDI </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="check-api | DryWetMIDI ">
+    
+    
+      <link rel="shortcut icon" href="../../images/favicon.png">
+      <link rel="stylesheet" href="../../styles/docfx.vendor.min.css">
+      <link rel="stylesheet" href="../../styles/docfx.css">
+      <link rel="stylesheet" href="../../styles/main.css">
+      <meta property="docfx:navrel" content="../../toc.html">
+      <meta property="docfx:tocrel" content="../toc.html">
+    
+    <meta property="docfx:rel" content="../../">
+    
+  </head>
+  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+
+              <a class="navbar-brand" href="../../index.html">
+                <img id="logo" class="svg" src="../../images/logo.png" alt="">
+              </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first=First data-prev=Previous data-next=Next data-last=Last></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="a_develop_utility_checkdwmapi">
+<h1 id="check-api">check-api</h1>
+
+<p><code>check-api</code> command of the <a href="Cli.html">DryWetMIDI CLI</a> tool is used to check basic functions of DryWetMIDI library taking special care about platform-specific features (devices, tick generators, playback and so on). You may be kindly asked to run it to help investigate issues with the library.</p>
+<div class="NOTE">
+<h5>Note</h5>
+<p>This command was previously shipped as a separate utility named <strong>CheckDwmApi</strong>.</p>
+</div>
+<p>If you have questions regarding the command, please feel free to create an <a href="https://github.com/melanchall/drywetmidi/issues/new">issue</a> or <a href="https://github.com/melanchall/drywetmidi/discussions/new/choose">discussion</a> on GitHub, or send an email.</p>
+<h2 id="getting-the-tool">Getting the tool</h2>
+<p>First of all, you need to get the tool. The simplest way is to install it as a .NET tool:</p>
+<pre><code class="lang-text">dotnet tool install --global Melanchall.DryWetMidi.Cli
+</code></pre>
+<p>or just run it without installation via <code>dnx</code>:</p>
+<pre><code class="lang-text">dnx Melanchall.DryWetMidi.Cli check-api
+</code></pre>
+<p>If you don't have .NET SDK installed, you can download a standalone bundle for your operating system and CPU architecture. Please read the <a href="Cli.html#installation">Installation</a> section of the DryWetMIDI CLI article to learn more.</p>
+<h2 id="running-the-command">Running the command</h2>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>If you're on Windows and the virtual-device API is unavailable, you need to have a virtual MIDI device installed to run the command. The tool will ask you for the name of a virtual MIDI device to use during the testing process, so you can specify any name and use any application to create a MIDI device (loopMIDI, loopBe1 and so on).</p>
+</div>
+<p>Open your command line shell in any folder you want and run:</p>
+<pre><code class="lang-text">drywetmidi check-api
+</code></pre>
+<p>(or <code>./drywetmidi check-api</code> if you're using a standalone bundle on macOS or Linux, and <code>.\drywetmidi check-api</code> on Windows).</p>
+<p>The tool will guide you through the testing process. You just need to follow the instructions shown in the console window.</p>
+<p>At the end of the testing process, the tool will generate a report file named <strong>DryWetMidiCheckApiReport.txt</strong> in the current folder (the folder where you've run the command). The file will be opened automatically after the testing process is finished (or you can open it manually). You can send the content of this file to the DryWetMIDI developer to help investigate issues with the library.</p>
+<p>The command has the following options:</p>
+<ul>
+<li><code>--non-interactive</code> – run without any user interaction: don't ask for input, don't open the report file and don't wait for a key press at the end;</li>
+<li><code>--fail-on-task-failure</code> – exit with a non-zero code if any of the checks failed.</li>
+</ul>
+<p>Run <code>drywetmidi check-api --help</code> to see the command syntax and description of options.</p>
+<p>Report will contain exactly what you will see in the console window during the testing process with elapsed time prefixes on each line. For example:</p>
+<pre><code class="lang-text">[00:00.008] ================================================================================
+[00:00.008] [1] Write system information
+[00:00.010] --------------------------------------------------------------------------------
+[00:00.010] Writes system information to the report.
+[00:00.010] ================================================================================
+[00:00.011] Retrieving system information...
+[00:00.011] - info providers obtained for the current OS
+[00:00.013] Retrieving CpuArchitecture...
+[00:00.018] Executing command: cmd /C echo %PROCESSOR_ARCHITECTURE%
+[00:00.036] - waiting process exited for 00:00:10...
+[00:00.051] - executed
+[00:00.052] - output received
+[00:00.052] - CPU arch: AMD64
+</code></pre>
+
+</article>
+          </div>
+
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In this article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+      2026 / Generated by <a href="https://dotnet.github.io/docfx">DocFX</a>
+      
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="text/javascript" src="../../styles/docfx.vendor.min.js"></script>
+    <script type="text/javascript" src="../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../styles/main.js"></script>
+  </body>
+</html>

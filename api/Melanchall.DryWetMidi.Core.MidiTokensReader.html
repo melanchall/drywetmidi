@@ -103,6 +103,7 @@ low memory consumption. See
   <div class="implements">
     <h5>Implements</h5>
     <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a></div>
+    <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a></div>
   </div>
   <div class="inheritedMembers">
     <h5>Inherited Members</h5>
@@ -129,7 +130,7 @@ low memory consumption. See
   <h6><strong>Assembly</strong>: Melanchall.DryWetMidi.dll</h6>
   <h5 id="Melanchall_DryWetMidi_Core_MidiTokensReader_syntax">Syntax</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class MidiTokensReader : IDisposable</code></pre>
+    <pre><code class="lang-csharp hljs">public sealed class MidiTokensReader : IDisposable, IAsyncDisposable</code></pre>
   </div>
   <h3 id="methods">Methods
 </h3>
@@ -141,13 +142,55 @@ low memory consumption. See
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">public void Dispose()</code></pre>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensReader_DisposeAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.DisposeAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensReader_DisposeAsync" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.DisposeAsync">DisposeAsync()</h4>
+  <div class="markdown level1 summary">Releases the reader and asynchronously disposes an owned stream.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ValueTask DisposeAsync()</code></pre>
+  </div>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></td>
+        <td>A task representing disposal.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another reader operation is in progress.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while disposing the owned stream.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiTokensReader_ReadToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.ReadToken*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiTokensReader_ReadToken" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.ReadToken">ReadToken()</h4>
   <div class="markdown level1 summary">Reads a next MIDI token from the underlying stream.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public MidiToken ReadToken()</code></pre>
+    <pre><code class="lang-csharp hljs">public MidiToken? ReadToken()</code></pre>
   </div>
   <h5 class="returns">Returns</h5>
   <table class="table table-bordered table-condensed">
@@ -246,18 +289,165 @@ low memory consumption. See
 is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a> set to
 <a class="xref" href="Melanchall.DryWetMidi.Core.BufferingPolicy.html#Melanchall_DryWetMidi_Core_BufferingPolicy_UseCustomBuffer">UseCustomBuffer</a>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiTokensReader_ReadTokenAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.ReadTokenAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiTokensReader_ReadTokenAsync_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiTokensReader.ReadTokenAsync(System.Threading.CancellationToken)">ReadTokenAsync(CancellationToken)</h4>
+  <div class="markdown level1 summary">Reads the next token using asynchronous stream I/O.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public Task&lt;MidiToken?&gt; ReadTokenAsync(CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiToken.html">MidiToken</a>&gt;</td>
+        <td>The next token, or <code>null</code> at the end.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiTokensReader_ReadTokenAsync_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Operations on one reader must not overlap. After a failed or canceled
+read the reader should be disposed; partial reading state cannot be rolled back.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while reading the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownFileFormatException.html">UnknownFileFormatException</a></td>
+        <td>The file header specifies an unknown format
+    and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownFileFormatPolicy">UnknownFileFormatPolicy</a> requires an error.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>A channel event parameter is
+    outside [0; 127] and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a>
+    requires an error.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>A meta event parameter is invalid
+    and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a> requires an error.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>An unknown channel event was encountered
+    and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> requires an error.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>The stream has insufficient data
+    and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a> requires an error.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html">UnexpectedRunningStatusException</a></td>
+        <td>Unexpected running status was encountered.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number
+    in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The reader or its underlying stream is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>Another operation is in progress, or a required
+    unknown-channel-event callback is missing.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></td>
+        <td>An event exceeds the configured memory limit.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
     </tbody>
   </table>
   <h3 id="implements">Implements</h3>
   <div>
       <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a>
   </div>
+  <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iasyncdisposable">IAsyncDisposable</a>
+  </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEvents_Melanchall_DryWetMidi_Core_MidiTokensReader_">MidiTokensReaderUtilities.EnumerateEvents(MidiTokensReader)</a>
   </div>
   <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEventsAsync_Melanchall_DryWetMidi_Core_MidiTokensReader_">MidiTokensReaderUtilities.EnumerateEventsAsync(MidiTokensReader)</a>
+  </div>
+  <div>
       <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateTokens_Melanchall_DryWetMidi_Core_MidiTokensReader_">MidiTokensReaderUtilities.EnumerateTokens(MidiTokensReader)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateTokensAsync_Melanchall_DryWetMidi_Core_MidiTokensReader_System_Threading_CancellationToken_">MidiTokensReaderUtilities.EnumerateTokensAsync(MidiTokensReader, CancellationToken)</a>
   </div>
   <h3 id="seealso">See Also</h3>
   <div class="seealso">

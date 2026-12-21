@@ -104,8 +104,10 @@ of times.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.BarBeatTicksTimeSpan.html">BarBeatTicksTimeSpan</a></h4>
       <section>Represents bar/beat time span which represents bars, beats and ticks. More info in the
 <a class="xref" href="../articles/high-level-managing/Time-and-length.html#bars-beats-and-ticks">Time and length: Representations: Bars, beats and ticks</a> article.</section>
-      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.BarBeatUtilities.html">BarBeatUtilities</a></h4>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.html">BarBeatTimeSpanUtilities</a></h4>
       <section>Utilities for working with bars and beats.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.BarBeatUtilities.html">BarBeatUtilities</a></h4>
+      <section>Replaced by <a class="xref" href="Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.html">BarBeatTimeSpanUtilities</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChangedTimedObject.html">ChangedTimedObject</a></h4>
       <section>Holds information about an object that has been changed within <a class="xref" href="Melanchall.DryWetMidi.Interaction.IObservableTimedObjectsCollection.html">IObservableTimedObjectsCollection</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChannelCoarseTuningParameter.html">ChannelCoarseTuningParameter</a></h4>
@@ -121,9 +123,9 @@ of times.</section>
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#settings-1">Getting objects: GetChords: Settings</a> article.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html">ChordsManagingUtilities</a></h4>
       <section>Extension methods for chords managing.</section>
-      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanSettings.html">DoubleToMusicalTimeSpanSettings</a></h4>
-      <section>Settings which control the process of conversion a double number to an instance
-of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html">MusicalTimeSpan</a>.</section>
+      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanParsingException.html">DoubleToMusicalTimeSpanParsingException</a></h4>
+      <section>The exception that is thrown by <a class="xref" href="Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html#Melanchall_DryWetMidi_Interaction_MusicalTimeSpan_FromDouble_System_Double_System_Double_">FromDouble(double, double)</a> when a number
+cannot be represented as a <a class="xref" href="Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html">MusicalTimeSpan</a> within the specified tolerance.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html">GetObjectsUtilities</a></h4>
       <section>Provides utilities to extract objects of different types at once. More info in the
 <a class="xref" href="../articles/high-level-managing/Getting-objects.html#getobjects">Getting objects: GetObjects</a> article.</section>
@@ -248,9 +250,9 @@ Interfaces
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.IMusicalObject.html">IMusicalObject</a></h4>
       <section>Musical objects that can be played.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.INotifyLengthChanged.html">INotifyLengthChanged</a></h4>
-      <section>Provides the event which fired when the length of an object has been changed.</section>
+      <section>Provides the event which is fired when the length of an object has been changed.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.INotifyTimeChanged.html">INotifyTimeChanged</a></h4>
-      <section>Provides the event which fired when the time of an object has been changed.</section>
+      <section>Provides the event which is fired when the time of an object has been changed.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.IObservableTimedObjectsCollection.html">IObservableTimedObjectsCollection</a></h4>
       <section>Represents a collection which can be observed for changes via <a class="xref" href="Melanchall.DryWetMidi.Interaction.IObservableTimedObjectsCollection.html#Melanchall_DryWetMidi_Interaction_IObservableTimedObjectsCollection_CollectionChanged">CollectionChanged</a> event.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimeSpan.html">ITimeSpan</a></h4>
@@ -263,8 +265,6 @@ Enums
 </h3>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordProcessingHint.html">ChordProcessingHint</a></h4>
       <section>Defines a hint which tells the chord processing algorithm how it can optimize its performance.</section>
-      <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.LengthedObjectPart.html">LengthedObjectPart</a></h4>
-      <section>Part of an <a class="xref" href="Melanchall.DryWetMidi.Interaction.ILengthedObject.html">ILengthedObject</a>.</section>
       <h4><a class="xref" href="Melanchall.DryWetMidi.Interaction.MathOperation.html">MathOperation</a></h4>
       <section>Represents a simple math operation used by the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>.
 The default is <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathOperation.html#Melanchall_DryWetMidi_Interaction_MathOperation_Add">Add</a>.</section>

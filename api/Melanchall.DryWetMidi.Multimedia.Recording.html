@@ -19,7 +19,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class Recording | DryWetMIDI ">
     
-    <meta name="description" content="Provides a way to record MIDI data received by an input MIDI device. More info in the Recording article.">
+    <meta name="description" content="Provides a way to record MIDI data received by an input MIDI endpoint. More info in the Recording article.">
       <link rel="shortcut icon" href="../images/favicon.png">
       <link rel="stylesheet" href="../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../styles/docfx.css">
@@ -91,7 +91,7 @@
 
 
   <h1 id="Melanchall_DryWetMidi_Multimedia_Recording" data-uid="Melanchall.DryWetMidi.Multimedia.Recording" class="text-break">Class Recording</h1>
-  <div class="markdown level0 summary">Provides a way to record MIDI data received by an input MIDI device. More info in the
+  <div class="markdown level0 summary">Provides a way to record MIDI data received by an input MIDI endpoint. More info in the
 <a class="xref" href="../articles/recording/Overview.html">Recording</a> article.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
@@ -133,13 +133,13 @@
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Multimedia_Recording__ctor_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.#ctor*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Recording__ctor_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_IInputDevice_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.#ctor(Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.IInputDevice)">Recording(TempoMap, IInputDevice)</h4>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Recording__ctor_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Multimedia_IInputEndpoint_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.#ctor(Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Multimedia.IInputEndpoint)">Recording(TempoMap, IInputEndpoint)</h4>
   <div class="markdown level1 summary">Initializes a new instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Recording.html">Recording</a> with the specified
-tempo map and input MIDI device to capture MIDI data from.</div>
+tempo map and input MIDI endpoint to capture MIDI data from.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Recording(TempoMap tempoMap, IInputDevice inputDevice)</code></pre>
+    <pre><code class="lang-csharp hljs">public Recording(TempoMap tempoMap, IInputEndpoint inputEndpoint)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -154,12 +154,12 @@ tempo map and input MIDI device to capture MIDI data from.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMap.html">TempoMap</a></td>
         <td><span class="parametername">tempoMap</span></td>
-        <td>Tempo map used to calculate events times.</td>
+        <td>Tempo map used to calculate the times of events.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IInputDevice.html">IInputDevice</a></td>
-        <td><span class="parametername">inputDevice</span></td>
-        <td>Input MIDI device to capture MIDI data from.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html">IInputEndpoint</a></td>
+        <td><span class="parametername">inputEndpoint</span></td>
+        <td>Input MIDI endpoint to capture MIDI data from.</td>
       </tr>
     </tbody>
   </table>
@@ -177,19 +177,19 @@ tempo map and input MIDI device to capture MIDI data from.</div>
         <td><p>One of the following errors occurred:</p>
 <ul><li>
       <code class="paramref">tempoMap</code> is <code>null</code>.</li><li>
-      <code class="paramref">inputDevice</code> is <code>null</code>.</li></ul></td>
+      <code class="paramref">inputEndpoint</code> is <code>null</code>.</li></ul></td>
       </tr>
     </tbody>
   </table>
   <h3 id="properties">Properties
 </h3>
-  <a id="Melanchall_DryWetMidi_Multimedia_Recording_InputDevice_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.InputDevice*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_Recording_InputDevice" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.InputDevice">InputDevice</h4>
-  <div class="markdown level1 summary">Gets the input MIDI device to record MIDI data from.</div>
+  <a id="Melanchall_DryWetMidi_Multimedia_Recording_InputEndpoint_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.InputEndpoint*"></a>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_Recording_InputEndpoint" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.InputEndpoint">InputEndpoint</h4>
+  <div class="markdown level1 summary">Gets the input MIDI endpoint to record MIDI data from.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IInputDevice InputDevice { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">public IInputEndpoint InputEndpoint { get; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -201,7 +201,7 @@ tempo map and input MIDI device to capture MIDI data from.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IInputDevice.html">IInputDevice</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html">IInputEndpoint</a></td>
         <td></td>
       </tr>
     </tbody>
@@ -231,7 +231,7 @@ tempo map and input MIDI device to capture MIDI data from.</div>
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_Recording_TempoMap_" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.TempoMap*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_Recording_TempoMap" data-uid="Melanchall.DryWetMidi.Multimedia.Recording.TempoMap">TempoMap</h4>
-  <div class="markdown level1 summary">Gets the tempo map used to calculate recorded events times.</div>
+  <div class="markdown level1 summary">Gets the tempo map used to calculate the times of recorded events.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -400,7 +400,7 @@ specified an invalid value.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
-        <td>Input device is not listening for MIDI events.</td>
+        <td>Input MIDI endpoint is not listening for MIDI events.</td>
       </tr>
     </tbody>
   </table>
@@ -420,7 +420,7 @@ call <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Recording.html#Melan
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;MidiEventRecordedEventArgs&gt; EventRecorded</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;MidiEventRecordedEventArgs&gt;? EventRecorded</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -442,7 +442,7 @@ call <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Recording.html#Melan
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Started</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Started</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -464,7 +464,7 @@ call <a class="xref" href="Melanchall.DryWetMidi.Multimedia.Recording.html#Melan
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler Stopped</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler? Stopped</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

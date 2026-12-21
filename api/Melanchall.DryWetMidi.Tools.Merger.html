@@ -131,12 +131,12 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(MidiFile, ObjectType, ObjectsMergingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(MidiFile, ObjectType, ObjectsMergingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Merges nearby objects within the specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void MergeObjects(this MidiFile midiFile, ObjectType objectType, ObjectsMergingSettings settings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void MergeObjects(this MidiFile midiFile, ObjectType objectType, ObjectsMergingSettings? settings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -183,15 +183,19 @@
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(TrackChunk, ObjectType, TempoMap, ObjectsMergingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_TrackChunk_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(Melanchall.DryWetMidi.Core.TrackChunk,Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(TrackChunk, ObjectType, TempoMap, ObjectsMergingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Merges nearby objects within the specified <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void MergeObjects(this TrackChunk trackChunk, ObjectType objectType, TempoMap tempoMap, ObjectsMergingSettings settings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void MergeObjects(this TrackChunk trackChunk, ObjectType objectType, TempoMap tempoMap, ObjectsMergingSettings? settings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -249,12 +253,12 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(IEnumerable&lt;TrackChunk&gt;, ObjectType, TempoMap, ObjectsMergingSettings, ObjectDetectionSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.ObjectType,Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings,Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings)">MergeObjects(IEnumerable&lt;TrackChunk?&gt;, ObjectType, TempoMap, ObjectsMergingSettings?, ObjectDetectionSettings?)</h4>
   <div class="markdown level1 summary">Merges nearby objects within the specified collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void MergeObjects(this IEnumerable&lt;TrackChunk&gt; trackChunks, ObjectType objectType, TempoMap tempoMap, ObjectsMergingSettings settings = null, ObjectDetectionSettings objectDetectionSettings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void MergeObjects(this IEnumerable&lt;TrackChunk?&gt; trackChunks, ObjectType objectType, TempoMap tempoMap, ObjectsMergingSettings? settings = null, ObjectDetectionSettings? objectDetectionSettings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -312,12 +316,12 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings)">MergeObjects(IEnumerable&lt;ITimedObject&gt;, TempoMap, ObjectsMergingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeObjects(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Interaction.ITimedObject},Melanchall.DryWetMidi.Interaction.TempoMap,Melanchall.DryWetMidi.Tools.ObjectsMergingSettings)">MergeObjects(IEnumerable&lt;ITimedObject?&gt;, TempoMap, ObjectsMergingSettings?)</h4>
   <div class="markdown level1 summary">Merges nearby objects.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; MergeObjects(this IEnumerable&lt;ITimedObject&gt; objects, TempoMap tempoMap, ObjectsMergingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static IEnumerable&lt;ITimedObject&gt; MergeObjects(this IEnumerable&lt;ITimedObject?&gt; objects, TempoMap tempoMap, ObjectsMergingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -380,13 +384,13 @@
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeSequentially_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSequentially*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeSequentially_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiFile__Melanchall_DryWetMidi_Tools_SequentialMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSequentially(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiFile},Melanchall.DryWetMidi.Tools.SequentialMergingSettings)">MergeSequentially(IEnumerable&lt;MidiFile&gt;, SequentialMergingSettings)</h4>
-  <div class="markdown level1 summary">Merges the specified MIDI files sequentially so they are placed one after other in the result file.
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeSequentially_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiFile__Melanchall_DryWetMidi_Tools_SequentialMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSequentially(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiFile},Melanchall.DryWetMidi.Tools.SequentialMergingSettings)">MergeSequentially(IEnumerable&lt;MidiFile&gt;, SequentialMergingSettings?)</h4>
+  <div class="markdown level1 summary">Merges the specified MIDI files sequentially so they are placed one after another in the result file.
 More info in the <a class="xref" href="../articles/tools/MIDI-files-merging.html#mergesequentially">MIDI files merging: MergeSequentially</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile MergeSequentially(this IEnumerable&lt;MidiFile&gt; midiFiles, SequentialMergingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile MergeSequentially(this IEnumerable&lt;MidiFile&gt; midiFiles, SequentialMergingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -444,7 +448,8 @@ More info in the <a class="xref" href="../articles/tools/MIDI-files-merging.html
         <td><p>One of the following errors occurred:</p>
 <ul><li>
       <code class="paramref">midiFiles</code> collection contains <code>null</code>.</li><li>
-      <code class="paramref">midiFiles</code> is an empty collection.</li></ul></td>
+      <code class="paramref">midiFiles</code> is an empty collection.</li><li>
+      <code class="paramref">midiFiles</code> collection contains a file with <code>null</code><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a>.</li></ul></td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
@@ -455,13 +460,13 @@ of the <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeD
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Tools_Merger_MergeSimultaneously_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSimultaneously*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeSimultaneously_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiFile__Melanchall_DryWetMidi_Tools_SimultaneousMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSimultaneously(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiFile},Melanchall.DryWetMidi.Tools.SimultaneousMergingSettings)">MergeSimultaneously(IEnumerable&lt;MidiFile&gt;, SimultaneousMergingSettings)</h4>
-  <div class="markdown level1 summary">Merges the specified MIDI files "simultaneously" so they are placed "one below other" in the result file.
+  <h4 id="Melanchall_DryWetMidi_Tools_Merger_MergeSimultaneously_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiFile__Melanchall_DryWetMidi_Tools_SimultaneousMergingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Merger.MergeSimultaneously(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.MidiFile},Melanchall.DryWetMidi.Tools.SimultaneousMergingSettings)">MergeSimultaneously(IEnumerable&lt;MidiFile&gt;, SimultaneousMergingSettings?)</h4>
+  <div class="markdown level1 summary">Merges the specified MIDI files "simultaneously" so they are placed "one below another" in the result file.
 More info in the <a class="xref" href="../articles/tools/MIDI-files-merging.html#mergesimultaneously">MIDI files merging: MergeSimultaneously</a> article.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile MergeSimultaneously(this IEnumerable&lt;MidiFile&gt; midiFiles, SimultaneousMergingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile MergeSimultaneously(this IEnumerable&lt;MidiFile&gt; midiFiles, SimultaneousMergingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -497,13 +502,13 @@ More info in the <a class="xref" href="../articles/tools/MIDI-files-merging.html
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a></td>
         <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> which represents <code class="paramref">midiFiles</code>
-    that are merged sequentially.</td>
+    that are merged simultaneously.</td>
       </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Tools_Merger_MergeSimultaneously_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_MidiFile__Melanchall_DryWetMidi_Tools_SimultaneousMergingSettings__remarks">Remarks</h5>
   <div class="markdown level1 remarks">The method has a limitation: it can process only the files which have the same tempo maps, i.e.
-the same changes of tempo and time signature,and the same time divisions. You can disable the
+the same changes of tempo and time signature, and the same time divisions. You can disable the
 exception throwing by setting <a class="xref" href="Melanchall.DryWetMidi.Tools.SimultaneousMergingSettings.html#Melanchall_DryWetMidi_Tools_SimultaneousMergingSettings_IgnoreDifferentTempoMaps">IgnoreDifferentTempoMaps</a> of
 the <code class="paramref">settings</code> to <code>true</code>, but proper structure (in terms of correct playing for example)
 of the result MIDI file is not guaranteed in this case.</div>
@@ -525,7 +530,8 @@ of the result MIDI file is not guaranteed in this case.</div>
         <td><p>One of the following errors occurred:</p>
 <ul><li>
       <code class="paramref">midiFiles</code> collection contains <code>null</code>.</li><li>
-      <code class="paramref">midiFiles</code> is an empty collection.</li></ul></td>
+      <code class="paramref">midiFiles</code> is an empty collection.</li><li>
+      <code class="paramref">midiFiles</code> collection contains a file with <code>null</code><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a>.</li></ul></td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>

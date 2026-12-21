@@ -108,9 +108,6 @@
       <a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ChunkId">MidiChunk.ChunkId</a>
     </div>
     <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_GetStandardChunkIds">MidiChunk.GetStandardChunkIds()</a>
-    </div>
-    <div>
       <a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_Equals_Melanchall_DryWetMidi_Core_MidiChunk_Melanchall_DryWetMidi_Core_MidiChunk_">MidiChunk.Equals(MidiChunk, MidiChunk)</a>
     </div>
     <div>
@@ -146,8 +143,8 @@
   </div>
   <h5 id="Melanchall_DryWetMidi_Core_UnknownChunk_remarks"><strong>Remarks</strong></h5>
   <div class="markdown level0 remarks"><p>
-Structure of MIDI file chunks allows custom chunks be implemented and written to a MIDI file.
-Chunks DryWetMIDI doesn't know about will be read as an instances of the <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>.
+The structure of MIDI file chunks allows custom chunks to be implemented and written to a MIDI file.
+Chunks DryWetMIDI doesn't know about will be read as instances of the <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>.
 </p>
 <p>
 See <a href="https://midi.org/standard-midi-files-specification">https://midi.org/standard-midi-files-specification</a> for detailed MIDI file specification.
@@ -160,7 +157,7 @@ See <a href="https://midi.org/standard-midi-files-specification">https://midi.or
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public byte[] Data { get; }</code></pre>
+    <pre><code class="lang-csharp hljs">public byte[]? Data { get; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -206,8 +203,8 @@ See <a href="https://midi.org/standard-midi-files-specification">https://midi.or
   <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_Clone">MidiChunk.Clone()</a></div>
   <a id="Melanchall_DryWetMidi_Core_UnknownChunk_GetContentSize_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.GetContentSize*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_UnknownChunk_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.GetContentSize(Melanchall.DryWetMidi.Core.WritingSettings)">GetContentSize(WritingSettings)</h4>
-  <div class="markdown level1 summary">Gets size of <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>'s content as number of bytes required to write it according
-to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a>.</div>
+  <div class="markdown level1 summary">Gets size of chunk's content as number of bytes required to write it according to specified
+<a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -241,7 +238,7 @@ to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSetting
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
-        <td>Number of bytes required to write <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>'s content.</td>
+        <td>Number of bytes required to write chunk's content.</td>
       </tr>
     </tbody>
   </table>
@@ -249,7 +246,7 @@ to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSetting
   <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_GetContentSize_Melanchall_DryWetMidi_Core_WritingSettings_">MidiChunk.GetContentSize(WritingSettings)</a></div>
   <a id="Melanchall_DryWetMidi_Core_UnknownChunk_ReadContent_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.ReadContent*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_UnknownChunk_ReadContent_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.ReadContent(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.UInt32)">ReadContent(MidiReader, ReadingSettings, uint)</h4>
-  <div class="markdown level1 summary">Reads content of a <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>.</div>
+  <div class="markdown level1 summary">Reads content of a chunk. Content is a part of chunk's data without its header (ID and size).</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -297,11 +294,103 @@ to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSetting
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
-        <td>Method was called after the reader's underlying stream was disposed.</td>
+        <td>Method was called after <code class="paramref">reader</code>
+    was disposed.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
-        <td>An I/O error occurred on the reader's underlying stream.</td>
+        <td>An I/O error occurred on the <code class="paramref">reader</code>'s
+    underlying stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>The reader's underlying stream doesn't have enough bytes
+    to read the chunk's data and <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a> is set to
+    <a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesPolicy.html#Melanchall_DryWetMidi_Core_NotEnoughBytesPolicy_Abort">Abort</a>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_UnknownChunk_ReadContentAsync_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.ReadContentAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_UnknownChunk_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.ReadContentAsync(Melanchall.DryWetMidi.Core.MidiReader,Melanchall.DryWetMidi.Core.ReadingSettings,System.UInt32,System.Threading.CancellationToken)">ReadContentAsync(MidiReader, ReadingSettings, uint, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously reads the chunk's content, excluding its ID and size.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task ReadContentAsync(MidiReader reader, ReadingSettings settings, uint size, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiReader.html">MidiReader</a></td>
+        <td><span class="parametername">reader</span></td>
+        <td>Reader to use. The reader and its underlying stream are left open.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the content must be read.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></td>
+        <td><span class="parametername">size</span></td>
+        <td>Expected content size from the chunk's header.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing reading the content.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_ReadContentAsync_Melanchall_DryWetMidi_Core_MidiReader_Melanchall_DryWetMidi_Core_ReadingSettings_System_UInt32_System_Threading_CancellationToken_">MidiChunk.ReadContentAsync(MidiReader, ReadingSettings, uint, CancellationToken)</a></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Reading was canceled.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The reader or its underlying stream was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChunkSizeException.html">InvalidChunkSizeException</a></td>
+        <td>The content size is invalid and the settings require aborting.</td>
       </tr>
     </tbody>
   </table>
@@ -332,7 +421,7 @@ to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSetting
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
   <a id="Melanchall_DryWetMidi_Core_UnknownChunk_WriteContent_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.WriteContent*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_UnknownChunk_WriteContent_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.WriteContent(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings)">WriteContent(MidiWriter, WritingSettings)</h4>
-  <div class="markdown level1 summary">Writes content of a <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunk.html">UnknownChunk</a>.</div>
+  <div class="markdown level1 summary">Writes content of a chunk. Content is a part of chunk's data without its header (ID and size).</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -375,20 +464,103 @@ to the specified <a class="xref" href="Melanchall.DryWetMidi.Core.WritingSetting
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
-        <td>Method was called after the writer's underlying stream was disposed.</td>
+        <td>Method was called after <code class="paramref">writer</code>
+    was disposed.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
-        <td>An I/O error occurred on the writer's underlying stream.</td>
+        <td>An I/O error occurred on the <code class="paramref">writer</code>'s
+    underlying stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_UnknownChunk_WriteContentAsync_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.WriteContentAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_UnknownChunk_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.UnknownChunk.WriteContentAsync(Melanchall.DryWetMidi.Core.MidiWriter,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)">WriteContentAsync(MidiWriter, WritingSettings, CancellationToken)</h4>
+  <div class="markdown level1 summary">Asynchronously writes the chunk's content, excluding its ID and size.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override Task WriteContentAsync(MidiWriter writer, WritingSettings settings, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiWriter.html">MidiWriter</a></td>
+        <td><span class="parametername">writer</span></td>
+        <td>Writer to use. The writer and its underlying stream are left open.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the content must be written.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing the content.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html#Melanchall_DryWetMidi_Core_MidiChunk_WriteContentAsync_Melanchall_DryWetMidi_Core_MidiWriter_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_">MidiChunk.WriteContentAsync(MidiWriter, WritingSettings, CancellationToken)</a></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td>Writing was canceled.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td>The writer or its underlying stream was disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred.</td>
       </tr>
     </tbody>
   </table>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiChunk_System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiChunk, Stream, TempoMap, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiChunk_System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiChunk, Stream, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiChunk_System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiChunk, string, bool, TempoMap, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiChunk_System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiChunk, string, bool, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_Melanchall_DryWetMidi_Core_MidiChunk_System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(MidiChunk, Stream, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_Melanchall_DryWetMidi_Core_MidiChunk_System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(MidiChunk, string, bool, TempoMap, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
   </div>
 
 </article>

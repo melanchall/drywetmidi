@@ -15,9 +15,9 @@
 
     <meta charset="utf-8">
       <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-      <title>Overview | DryWetMIDI </title>
+      <title>Devices – Overview | DryWetMIDI </title>
       <meta name="viewport" content="width=device-width">
-      <meta name="title" content="Overview | DryWetMIDI ">
+      <meta name="title" content="Devices – Overview | DryWetMIDI ">
     
     
       <link rel="shortcut icon" href="../../images/favicon.png">
@@ -87,25 +87,57 @@
         <div class="article row grid-right">
           <div class="col-md-10">
             <article class="content wrap" id="_content" data-uid="a_dev_overview">
-<h1 id="overview">Overview</h1>
+<h1 id="devices--overview">Devices – Overview</h1>
 
-<p>DryWetMIDI provides the ability to send MIDI data to or receive it from MIDI devices. For that purpose there are following types:</p>
+<p>DryWetMIDI provides the ability to send MIDI data to and receive it from MIDI devices. For that purpose there are following types:</p>
 <ul>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IInputDevice.html">IInputDevice</a> (see <a href="Input-device.html">Input device</a> article);</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IOutputDevice.html">IOutputDevice</a> (see <a href="Output-device.html">Output device</a> article);</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.DevicesConnector.html">DevicesConnector</a> (see <a href="Devices-connector.html">Devices connector</a> article).</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html"><code>IInputEndpoint</code></a> (see <a href="Input-endpoint.html">Input endpoint</a> article);</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html"><code>IOutputEndpoint</code></a> (see <a href="Output-endpoint.html">Output endpoint</a> article);</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html"><code>EndpointsConnector</code></a> (see <a href="Endpoints-connector.html">Endpoints connector</a> article).</li>
 </ul>
-<p>The library provides implementations for both <code>IInputDevice</code> and <code>IOutputDevice</code>: <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.InputDevice.html">InputDevice</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.OutputDevice.html">OutputDevice</a> correspondingly which represent MIDI devices visible by the operating system. Both classes implement <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable">IDisposable</a> interface so you should always dispose of them to free devices for use by other applications.</p>
+<p>Endpoints are &quot;sockets&quot; from the DryWetMIDI side to work with MIDI devices. An input endpoint is a &quot;socket&quot; to receive MIDI data from a MIDI device, an output endpoint is a &quot;socket&quot; to send MIDI data to a MIDI device. To understand what input and output endpoints are take a look at the following image:</p>
+<p><img src="images/Devices.png" alt="Devices"></p>
+<p>So, as you can see, although a MIDI port is <em>MIDI IN</em> for a MIDI device, it will be an <strong>output endpoint</strong> in DryWetMIDI because your application will <strong>send MIDI data to</strong> this port. <em>MIDI OUT</em> of MIDI device will be an <strong>input endpoint</strong> in DryWetMIDI because a program will <strong>receive MIDI data from</strong> the port. In some other libraries and frameworks you may see that input endpoints are named sources and output endpoints are named destinations.</p>
+<p>The library provides implementations for both <code>IInputEndpoint</code> and <code>IOutputEndpoint</code>: <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html"><code>InputEndpoint</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html"><code>OutputEndpoint</code></a> correspondingly which represent endpoints of MIDI devices visible by the operating system. Both classes implement <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.idisposable"><code>IDisposable</code></a> interface so you should always dispose them to free ports for use by other applications.</p>
+<p>DryWetMIDI supports MIDI 1.0 only. On Windows with WinMM, MIDI 1.0 endpoints are available immediately. Windows MIDI Services makes all Group Terminal Blocks of discovered endpoints available, regardless of MIDI protocol support or stream configuration.</p>
 <div class="WARNING">
 <h5>Warning</h5>
-<p>You can use <code>InputDevice</code> and <code>OutputDevice</code> built-in implementations of <code>IInputDevice</code> and <code>IOutputDevice</code> only on the systems listed in the <a class="xref" href="../dev/Supported-OS.html">Supported OS</a> article. Of course you can create your own implementations of <code>IInputDevice</code> and <code>IOutputDevice</code>.</p>
+<p><code>InputEndpoint</code> and <code>OutputEndpoint</code> can be used on macOS and Windows only. Attempt to use this API on other systems will result in an exception. Also please note that this API is not available in the <a class="xref" href="../dev/Nativeless-package.html">nativeless version</a> of the library. You may also want to see the <a class="xref" href="../dev/Supported-OS.html">Supported OS</a> article. Of course you can create your own implementations of <code>IInputEndpoint</code> and <code>IOutputEndpoint</code> (see below).</p>
 </div>
-<p>All classes that interact with devices work with interfaces mentioned above, so you can create custom implementations of your devices (see examples in <a href="Input-device.html">Input device</a> and <a href="Output-device.html">Output device</a> articles) and use it for playback or recording, for example.</p>
-<p>MIDI devices API classes are placed in the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.html">Melanchall.DryWetMidi.Multimedia</a> namespace.</p>
-<p>To understand what is an input and an output device in DryWetMIDI take a look at the following image:</p>
-<p><img src="images/Devices.png" alt="Devices"></p>
-<p>So, as you can see, although a MIDI port is <em>MIDI IN</em> for a MIDI device, it will be an <strong>output device</strong> in DryWetMIDI because your application will <strong>send MIDI data to</strong> this port. <em>MIDI OUT</em> of MIDI device will be an <strong>input device</strong> in DryWetMIDI because a program will <strong>receive MIDI data from</strong> the port.</p>
-<p>If some error occurred during sending or receiving a MIDI event, the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiDevice.html#Melanchall_DryWetMidi_Multimedia_MidiDevice_ErrorOccurred">ErrorOccurred</a> event will be fired holding an exception caused by the error.</p>
+<p>You may want to know information about a device an endpoint belongs to – just call <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html#Melanchall_DryWetMidi_Multimedia_MidiEndpoint_GetDeviceInformation"><code>GetDeviceInformation</code></a> on <code>InputEndpoint</code> or <code>OutputEndpoint</code>. You can use returned object to group endpoints by devices, for example:</p>
+<pre><code class="lang-csharp">var inputEndpoints = InputEndpoint.GetAll();
+var outputEndpoints = OutputEndpoint.GetAll();
+var devices = inputEndpoints
+    .Select(e =&gt; e.GetDeviceInformation())
+    .Concat(outputEndpoints.Select(e =&gt; e.GetDeviceInformation()))
+    .Distinct()
+    .Where(e =&gt; e != null)
+    .ToArray();
+
+void WriteDeviceEndpoints&lt;TEndpoint&gt;(DeviceInformation? device, IEnumerable&lt;TEndpoint&gt; endpoints, string prefix)
+        where TEndpoint : MidiEndpoint
+{
+    Console.WriteLine(string.Join(
+        Environment.NewLine,
+        endpoints
+            .Where(e =&gt; e.GetDeviceInformation()?.Equals(device) == true)
+            .Select(e =&gt; $&quot;    {prefix}: {e.Name}&quot;)));
+}
+
+foreach (var device in devices)
+{
+    Console.WriteLine($&quot;{device.Name}:&quot;);
+    WriteDeviceEndpoints(device, inputEndpoints, &quot;in&quot;);
+    WriteDeviceEndpoints(device, outputEndpoints, &quot;out&quot;);
+}
+
+Console.WriteLine(&quot;No device endpoints:&quot;);
+WriteDeviceEndpoints(null, inputEndpoints, &quot;in&quot;);
+WriteDeviceEndpoints(null, outputEndpoints, &quot;out&quot;);
+</code></pre>
+<p>All classes that interact with devices work with interfaces mentioned above, so you can create custom implementations of your devices (see examples in <a href="Input-endpoint.html">Input endpoint</a> and <a href="Output-endpoint.html">Output endpoint</a> articles) and use them for <a class="xref" href="../playback/Overview.html">playback</a> or <a class="xref" href="../recording/Overview.html">recording</a>, for example.</p>
+<p>MIDI devices API classes are placed in the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.html"><code>Melanchall.DryWetMidi.Multimedia</code></a> namespace.</p>
+<p>If some error occurred during sending or receiving a MIDI event, the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html#Melanchall_DryWetMidi_Multimedia_MidiEndpoint_ErrorOccurred"><code>ErrorOccurred</code></a> event will be fired holding an exception object.</p>
 
 </article>
           </div>

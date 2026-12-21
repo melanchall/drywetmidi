@@ -92,7 +92,7 @@
 
   <h1 id="Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings" class="text-break">Class SplitFileByChannelSettings</h1>
   <div class="markdown level0 summary">Defines how a MIDI file should be split by channel using
-<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">SplitByChannel(MidiFile, SplitFileByChannelSettings)</a> method.</div>
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">SplitByChannel(MidiFile, SplitFileByChannelSettings?)</a> method.</div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
     <h5>Inheritance</h5>
@@ -131,7 +131,7 @@
   <a id="Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_CopyNonChannelEventsToEachFile_" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.CopyNonChannelEventsToEachFile*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_CopyNonChannelEventsToEachFile" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.CopyNonChannelEventsToEachFile">CopyNonChannelEventsToEachFile</h4>
   <div class="markdown level1 summary">Gets or sets a value indicating whether to copy all meta and system exclusive events
-to all the new files or throw them away. The default value is <code>true</code>&gt;.</div>
+to all the new files or throw them away. The default value is <code>true</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -155,12 +155,12 @@ to all the new files or throw them away. The default value is <code>true</code>&
   <a id="Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_Filter_" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.Filter*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_Filter" data-uid="Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.Filter">Filter</h4>
   <div class="markdown level1 summary">Gets or sets a predicate to filter events out before processing. If predicate returns <code>true</code>,
-an event will be processed; if <code>false</code> - it won't. If the property set to <code>null</code>
+an event will be processed; if <code>false</code> – it won't. If the property is set to <code>null</code>
 (default value), all MIDI events will be processed.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Predicate&lt;TimedEvent&gt; Filter { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public Predicate&lt;TimedEvent&gt;? Filter { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

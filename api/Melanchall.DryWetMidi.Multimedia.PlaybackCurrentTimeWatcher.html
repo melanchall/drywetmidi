@@ -133,12 +133,12 @@
   <h3 id="constructors">Constructors
 </h3>
   <a id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher__ctor_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.#ctor*"></a>
-  <h4 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher__ctor_Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcherSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.#ctor(Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcherSettings)">PlaybackCurrentTimeWatcher(PlaybackCurrentTimeWatcherSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher__ctor_Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcherSettings_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.#ctor(Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcherSettings)">PlaybackCurrentTimeWatcher(PlaybackCurrentTimeWatcherSettings?)</h4>
   <div class="markdown level1 summary">Initializes a new instance of the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html">PlaybackCurrentTimeWatcher</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public PlaybackCurrentTimeWatcher(PlaybackCurrentTimeWatcherSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public PlaybackCurrentTimeWatcher(PlaybackCurrentTimeWatcherSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -184,7 +184,7 @@
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_IsWatching_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.IsWatching*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_IsWatching" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.IsWatching">IsWatching</h4>
-  <div class="markdown level1 summary">Gets a value indicating whether the watcher polls playbacks current times or not.</div>
+  <div class="markdown level1 summary">Gets a value indicating whether the watcher polls the current times of playbacks.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -230,7 +230,7 @@
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_PollingInterval_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.PollingInterval*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_PollingInterval" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.PollingInterval">PollingInterval</h4>
-  <div class="markdown level1 summary">Gets or sets the interval of playbacks current times polling.</div>
+  <div class="markdown level1 summary">Gets or sets the interval at which the current times of playbacks are polled.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -253,8 +253,8 @@
   </table>
   <a id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_TimeType_" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.TimeType*"></a>
   <h4 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_TimeType" data-uid="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.TimeType">TimeType</h4>
-  <div class="markdown level1 summary">Gets or sets the type of a playback's time to convert to in case of playback
-was added in the watcher via <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_AddPlayback_Melanchall_DryWetMidi_Multimedia_Playback_">AddPlayback(Playback)</a> method (without
+  <div class="markdown level1 summary">Gets or sets the time type to which a playback's time is converted if the playback
+was added to the watcher via the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_AddPlayback_Melanchall_DryWetMidi_Multimedia_Playback_">AddPlayback(Playback)</a> method (without
 specifying desired time type). The default value is <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimeSpanType.html#Melanchall_DryWetMidi_Interaction_TimeSpanType_Midi">Midi</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -278,7 +278,7 @@ specifying desired time type). The default value is <a class="xref" href="Melanc
   </table>
   <h5 id="Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_TimeType_remarks">Remarks</h5>
   <div class="markdown level1 remarks">The current time of a playback will be converted to this time type only if the playback
-was added in the watcher via <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_AddPlayback_Melanchall_DryWetMidi_Multimedia_Playback_">AddPlayback(Playback)</a> method. If
+was added to the watcher via <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_AddPlayback_Melanchall_DryWetMidi_Multimedia_Playback_">AddPlayback(Playback)</a> method. If
 <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_AddPlayback_Melanchall_DryWetMidi_Multimedia_Playback_Melanchall_DryWetMidi_Interaction_TimeSpanType_">AddPlayback(Playback, TimeSpanType)</a> method was used, its second parameter
 overrides the global type defined by the <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html#Melanchall_DryWetMidi_Multimedia_PlaybackCurrentTimeWatcher_TimeType">TimeType</a> property.</div>
   <h5 class="exceptions">Exceptions</h5>
@@ -613,7 +613,7 @@ in the specified type.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;PlaybackCurrentTimeChangedEventArgs&gt; CurrentTimeChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;PlaybackCurrentTimeChangedEventArgs&gt;? CurrentTimeChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">

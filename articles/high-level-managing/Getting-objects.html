@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="a_getting_objects">
 <h1 id="getting-objects">Getting objects</h1>
 
-<p>This article describes ways to get different objects (like <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEvent.html">timed events</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.Note.html">notes</a>) from MIDI files, track chunks and collections of another objects.</p>
+<p>This article describes ways to get different objects (like <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEvent.html">timed events</a> or <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.Note.html">notes</a>) from MIDI files, track chunks, and collections of other objects.</p>
 <h2 id="gettimedevents">GetTimedEvents</h2>
 <p><code>TimedEvent</code> is the basic MIDI object we will describe here. It's just a MIDI event along with its absolute time within a MIDI file or track chunk. To get all timed events in a MIDI file, you can just call <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_GetTimedEvents_">GetTimedEvents</a> method:</p>
 <pre><code class="lang-csharp">using System;
@@ -156,7 +156,7 @@ note {note} (note number = {note.NoteNumber})
     }
 }
 </code></pre>
-<p>Running the program, we'll see following output:</p>
+<p>Running the program, we'll see the following output:</p>
 <pre><code class="lang-text">Notes:
 
 note C-1 (note number = 0)
@@ -180,13 +180,13 @@ note A#4 (note number = 70)
 <p>To understand how this policy works let's take a look at the following events sequence:</p>
 <p><img src="images/Getting-objects-NoteStartDetectionPolicy-Initial.png" alt="NoteStartDetectionPolicy-Initial"></p>
 <p>where empty circle and filled one mean <em>Note On</em> and <em>Note Off</em> events correspondingly; cross means any other event. So we have two overlapped notes here (we assume all note events have the same note number and channel).</p>
-<p>If we set <code>NoteStartDetectionPolicy</code> to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.html#Melanchall_DryWetMidi_Interaction_NoteStartDetectionPolicy_FirstNoteOn">NoteStartDetectionPolicy.FirstNoteOn</a>, notes will be constructed in following way:</p>
+<p>If we set <code>NoteStartDetectionPolicy</code> to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.html#Melanchall_DryWetMidi_Interaction_NoteStartDetectionPolicy_FirstNoteOn"><code>NoteStartDetectionPolicy.FirstNoteOn</code></a>, notes will be constructed in the following way:</p>
 <p><img src="images/Getting-objects-NoteStartDetectionPolicy-FirstNoteOn.png" alt="NoteStartDetectionPolicy-FirstNoteOn"></p>
-<p>So every <em>Note Off</em> event will be combined with the <strong>first</strong> free <em>Note On</em> event into a note (events are processed one by one consecutively). But if set <code>NoteStartDetectionPolicy</code> to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.html#Melanchall_DryWetMidi_Interaction_NoteStartDetectionPolicy_LastNoteOn">NoteStartDetectionPolicy.LastNoteOn</a>, we'll get another picture:</p>
+<p>So every <em>Note Off</em> event will be combined with the <strong>first</strong> free <em>Note On</em> event into a note (events are processed one by one consecutively). But if you set <code>NoteStartDetectionPolicy</code> to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.html#Melanchall_DryWetMidi_Interaction_NoteStartDetectionPolicy_LastNoteOn">NoteStartDetectionPolicy.LastNoteOn</a>, we'll get another picture:</p>
 <p><img src="images/Getting-objects-NoteStartDetectionPolicy-LastNoteOn.png" alt="NoteStartDetectionPolicy-LastNoteOn"></p>
 <p>So <em>Note Off</em> events will be combined with the <strong>last</strong> free <em>Note On</em> event into a note.</p>
 <h2 id="getchords">GetChords</h2>
-<p>There is the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html">ChordsManagingUtilities</a> class which provides useful methods <code>GetChords</code> to get notes from a MIDI file or track chunk. For example, you can get chords a MIDI file contains with this code:</p>
+<p>There is the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html">ChordsManagingUtilities</a> class which provides useful methods <code>GetChords</code> to get chords from a MIDI file or track chunk. For example, you can get chords a MIDI file contains with this code:</p>
 <pre><code class="lang-csharp">using System;
 using Melanchall.DryWetMidi.Common;
 using Melanchall.DryWetMidi.Core;
@@ -249,7 +249,7 @@ chord
     }
 }
 </code></pre>
-<p>Running the program, we'll see following output:</p>
+<p>Running the program, we'll see the following output:</p>
 <pre><code class="lang-text">Chords:
 
 chord
@@ -316,7 +316,7 @@ chord
 <p><img src="images/Getting-objects-GetObjects-GetNotes.png" alt="GetObjects-GetNotes"></p>
 <p><code>GetChords</code> will return only chords (single one in this example):</p>
 <p><img src="images/Getting-objects-GetObjects-GetChords.png" alt="GetObjects-GetChords"></p>
-<p>So if we run following simple program:</p>
+<p>So if we run the following simple program:</p>
 <pre><code class="lang-csharp">using System;
 using System.Collections.Generic;
 using Melanchall.DryWetMidi.Core;
@@ -413,7 +413,7 @@ Getting chords...
 <pre><code class="lang-csharp">Console.WriteLine(&quot;Getting notes and timed events...&quot;);
 WriteTimedObjects(midiFile.GetObjects(ObjectType.Note | ObjectType.TimedEvent));
 </code></pre>
-<p>which will give us following output:</p>
+<p>which will give us the following output:</p>
 <pre><code class="lang-text">Getting notes and timed events...
 [TimedEvent] Event at 0: Text (1) (time = 0)
 [TimedEvent] Event at 0: Text (A) (time = 0)
@@ -448,7 +448,7 @@ WriteTimedObjects(midiFile.GetObjects(
         }
     }));
 </code></pre>
-<p>which will give us following output:</p>
+<p>which will give us the following output:</p>
 <pre><code class="lang-text">Getting chords, notes and timed events...
 [TimedEvent] Event at 0: Text (1) (time = 0)
 [TimedEvent] Event at 0: Text (A) (time = 0)
@@ -482,9 +482,9 @@ WriteTimedObjects(midiFile.GetObjects(
 <p>To build rests you need to use extension methods from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html">RestsUtilities</a> class.</p>
 <p>If you take a look into the class, you'll discover two methods – <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_">WithRests</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_">GetRests</a>. The first one adds rests to a collection of objects you've passed to the method. The second method returns rests only.</p>
 <p>It will be much easier to understand how rests building works with examples. So let's look at the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_">WithRests</a> (there is no great value to discuss <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_">GetRests</a> since it works in the same way but just returns rests only).</p>
-<p>Supposing we have following notes (with two different note numbers on two different channels):</p>
+<p>Supposing we have the following notes (with two different note numbers on two different channels):</p>
 <p><img src="images/Getting-objects-GetObjects-Rests-Initial.png" alt="GetObjects-Rests-Initial"></p>
-<p>Using following code:</p>
+<p>Using the following code:</p>
 <pre><code class="lang-csharp">var notesAndRests = notes
     .WithRests(new RestDetectionSettings
     {
@@ -499,7 +499,7 @@ WriteTimedObjects(midiFile.GetObjects(
 <pre><code class="lang-csharp">var notesAndRests = notes
     .WithRests(RestDetectionSettings.NoNotes);
 </code></pre>
-<p>Using following code:</p>
+<p>Using the following code:</p>
 <pre><code class="lang-csharp">var notesAndRests = notes
     .WithRests(new RestDetectionSettings
     {
@@ -542,7 +542,7 @@ WriteTimedObjects(midiFile.GetObjects(
 <pre><code class="lang-csharp">var notesAndRests = notes
     .WithRests(new RestDetectionSettings
     {
-        KeySelector = obj =&gt; ((obj as Note)?.NoteNumber, (obj as Note)?.NoteNumber)
+        KeySelector = obj =&gt; ((obj as Note)?.Channel, (obj as Note)?.NoteNumber)
     });
 </code></pre>
 <p>Now we'll get rests at every &quot;free&quot; space (since the key is a pair of channel and note's number):</p>

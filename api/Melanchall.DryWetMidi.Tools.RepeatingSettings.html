@@ -159,7 +159,7 @@ to <a class="xref" href="Melanchall.DryWetMidi.Tools.ShiftPolicy.html#Melanchall
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan Shift { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? Shift { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -261,7 +261,7 @@ is <a class="xref" href="Melanchall.DryWetMidi.Tools.ShiftPolicy.html#Melanchall
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public ITimeSpan ShiftRoundingStep { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public ITimeSpan? ShiftRoundingStep { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -278,6 +278,11 @@ is <a class="xref" href="Melanchall.DryWetMidi.Tools.ShiftPolicy.html#Melanchall
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Tools_RepeatingSettings_ShiftRoundingStep_remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>
+  <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a> is not supported as a rounding step. Repeating will throw
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a> if the step is an instance of the <a class="xref" href="Melanchall.DryWetMidi.Interaction.MathTimeSpan.html">MathTimeSpan</a>
+and shift should be rounded.</p></div>
 
 </article>
           </div>

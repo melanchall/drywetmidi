@@ -89,9 +89,10 @@
             <article class="content wrap" id="_content" data-uid="a_obj_merging">
 <h1 id="objects-merging">Objects merging</h1>
 
-<p>To merge nearby objects into one DryWetMIDI provides the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html">Merger</a> class. Quick example of merging in action:</p>
+<p>To merge nearby objects into one, DryWetMIDI provides the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html"><code>Merger</code></a> class. Quick example of merging in action:</p>
 <p><img src="images/Merger/MergeObjects/MergeObjects.png" alt="Objects merging"></p>
-<p>Process of merging can be adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.ObjectsMergingSettings.html">ObjectsMergingSettings</a>. By default two objects should have no gap between them to be merged. But you can specify any desired tolerance via settings:</p>
+<p>You can try out objects merging in the <a class="xref" href="../../samples/Piano-roll.html#merging-notes"><code>Melanchall.DryWetMidi.PianoRoll</code></a> sample app.</p>
+<p>Process of merging can be adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.ObjectsMergingSettings.html"><code>ObjectsMergingSettings</code></a>. By default two objects should have no gap between them to be merged. But you can specify any desired tolerance via settings:</p>
 <pre><code class="lang-csharp">var newObjects = objects.MergeObjects(
     TempoMap.Default,
     new ObjectsMergingSettings
@@ -101,7 +102,7 @@
 </code></pre>
 <p>Now objects will be merged if the distance between them is from <code>0</code> to <code>1</code> second. So tolerance is the maximum distance between two objects to consider them as nearby. Please take a look at how tolerance (<code>T</code>) affects process of merging:</p>
 <p><img src="images/Merger/MergeObjects/MergeObjects-Tolerance.png" alt="Objects merging tolerance"></p>
-<p>Of course merging is available not for objects collections only. You can use also <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_">MergeObjects</a> methods on <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>:</p>
+<p>Of course merging is available not for objects collections only. You can also use <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_"><code>MergeObjects</code></a> methods on <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.TrackChunk.html"><code>TrackChunk</code></a>:</p>
 <pre><code class="lang-csharp">midiFile.MergeObjects(
     ObjectType.Note | ObjectType.Chord,
     new ObjectsMergingSettings
@@ -121,7 +122,7 @@
 <p><img src="images/Merger/MergeObjects/MergeObjects-Chords.png" alt="Chords merging using default logic"></p>
 <p>Now let's change the logic: chords can be merged only if there are notes in them without gaps. Also notes in the result chord need to start at the same time and have the same length. Following image shows how chords will be merged:</p>
 <p><img src="images/Merger/MergeObjects/MergeObjects-Chords-Custom.png" alt="Chords merging using custom logic"></p>
-<p>We need to derive from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.ObjectsMerger.html">ObjectsMerger</a> class to implement these rules:</p>
+<p>We need to derive from the <a class="xref" href="../../api/Melanchall.DryWetMidi.Tools.ObjectsMerger.html"><code>ObjectsMerger</code></a> class to implement these rules:</p>
 <pre><code class="lang-csharp">private sealed class ChordsMerger : ObjectsMerger
 {
     public ChordsMerger(ILengthedObject obj)

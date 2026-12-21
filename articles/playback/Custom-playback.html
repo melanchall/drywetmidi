@@ -96,7 +96,7 @@
 </ul>
 <p>Let's see what each method is needed for.</p>
 <h2 id="tryplayevent">TryPlayEvent</h2>
-<p><code>TryPlayEvent</code> method called by playback each time an event should be played. Result value of the method tells playback whether the event was played or not. Default implementation of the method just sends a MIDI event to an <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_OutputDevice">output device</a> and returns <code>true</code>.</p>
+<p>The <code>TryPlayEvent</code> method is called by playback each time an event should be played. The result of the method tells playback whether the event was played or not. The default implementation of the method just sends a MIDI event to an <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_OutputEndpoint">output endpoint</a> and returns <code>true</code>.</p>
 <p>So you can implement your own logic of playing a MIDI event. Please pay attention to the second parameter of the method – <code>metadata</code>. If input objects of playback implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Common.IMetadata.html">IMetadata</a> interface, metadata will be passed via that parameter. For example, you can subclass from <code>TimedEvent</code> and implement <code>IMetadata</code> on a new class, and then create your own playback on instances of that class.</p>
 <p>Sample code below shows how to play a MIDI file filtering out events within first track chunk:</p>
 <pre><code class="lang-csharp">private sealed class TimedEventWithTrackChunkIndex : TimedEvent, IMetadata
@@ -119,10 +119,10 @@ private sealed class MyPlayback : Playback
 
     protected override bool TryPlayEvent(MidiEvent midiEvent, object metadata)
     {
-        if (metadata == 0)
+        if (metadata is int trackChunkIndex &amp;&amp; trackChunkIndex == 0)
             return false;
 
-        OutputDevice?.SendEvent(midiEvent);
+        OutputEndpoint?.SendEvent(midiEvent);
         return true;
     }
 }
@@ -138,7 +138,7 @@ var tempoMap = midiFile.GetTempoMap();
 var playback = new MyPlayback(timedEvents, tempoMap);
 </code></pre>
 <h2 id="gettimedevents">GetTimedEvents</h2>
-<p><code>Playback</code> internally transforms all input objects to instances of <code>TimedEvent</code>. So if some input objects implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a> but their type is unknown for DryWetMIDI, we need to override <code>GetTimedEvents</code> method to provide transformation of our custom timed object to collection of timed events. Of course those timed events can be subclasses of <code>TimedEvent</code> and implement <code>IMetadata</code> (see previous section) so metadata will correctly go between a playback's internals. By default the method returns an empty collection.</p>
+<p><code>Playback</code> internally transforms all input objects to instances of <code>TimedEvent</code>. So if some input objects implement <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.ITimedObject.html"><code>ITimedObject</code></a> but their type is unknown to DryWetMIDI, we need to override <code>GetTimedEvents</code> method to provide transformation of our custom timed object to collection of timed events. Of course those timed events can be subclasses of <code>TimedEvent</code> and implement <code>IMetadata</code> (see previous section) so metadata will correctly go between a playback's internals. By default the method returns an empty collection.</p>
 
 </article>
           </div>

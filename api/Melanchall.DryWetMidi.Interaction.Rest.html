@@ -283,12 +283,12 @@ get the time in different representations.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_Rest_Equals_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -318,7 +318,7 @@ get the time in different representations.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -471,7 +471,7 @@ Objects splitting</a> article.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;LengthChangedEventArgs&gt; LengthChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;LengthChangedEventArgs&gt;? LengthChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -493,7 +493,7 @@ Objects splitting</a> article.
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt; TimeChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;TimeChangedEventArgs&gt;? TimeChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -513,12 +513,12 @@ Objects splitting</a> article.
   <h3 id="operators">Operators
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_Rest_op_Equality_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_op_Equality_Melanchall_DryWetMidi_Interaction_Rest_Melanchall_DryWetMidi_Interaction_Rest_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Equality(Melanchall.DryWetMidi.Interaction.Rest,Melanchall.DryWetMidi.Interaction.Rest)">operator ==(Rest, Rest)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_op_Equality_Melanchall_DryWetMidi_Interaction_Rest_Melanchall_DryWetMidi_Interaction_Rest_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Equality(Melanchall.DryWetMidi.Interaction.Rest,Melanchall.DryWetMidi.Interaction.Rest)">operator ==(Rest?, Rest?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Interaction.Rest.html">Rest</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Rest rest1, Rest rest2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Rest? rest1, Rest? rest2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -558,12 +558,12 @@ Objects splitting</a> article.
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_Rest_op_Inequality_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_op_Inequality_Melanchall_DryWetMidi_Interaction_Rest_Melanchall_DryWetMidi_Interaction_Rest_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Inequality(Melanchall.DryWetMidi.Interaction.Rest,Melanchall.DryWetMidi.Interaction.Rest)">operator !=(Rest, Rest)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_Rest_op_Inequality_Melanchall_DryWetMidi_Interaction_Rest_Melanchall_DryWetMidi_Interaction_Rest_" data-uid="Melanchall.DryWetMidi.Interaction.Rest.op_Inequality(Melanchall.DryWetMidi.Interaction.Rest,Melanchall.DryWetMidi.Interaction.Rest)">operator !=(Rest?, Rest?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.Interaction.Rest.html">Rest</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Rest rest1, Rest rest2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Rest? rest1, Rest? rest2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

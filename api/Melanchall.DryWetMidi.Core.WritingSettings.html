@@ -136,7 +136,7 @@
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EventTypesCollection CustomMetaEventTypes { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public EventTypesCollection? CustomMetaEventTypes { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -305,7 +305,8 @@ can give some compression of MIDI data. The default value is <code>false</code>.
   <a id="Melanchall_DryWetMidi_Core_WritingSettings_TextEncoding_" data-uid="Melanchall.DryWetMidi.Core.WritingSettings.TextEncoding*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_WritingSettings_TextEncoding" data-uid="Melanchall.DryWetMidi.Core.WritingSettings.TextEncoding">TextEncoding</h4>
   <div class="markdown level1 summary">Gets or sets an <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding">Encoding</a> that will be used to write the text of a
-text-based meta event. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.</div>
+text-based meta event. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.
+If the property is set to <code>null</code>, the default value will be used.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -379,7 +380,8 @@ The default value is <code>true</code>.</div>
 such files.</div>
   <a id="Melanchall_DryWetMidi_Core_WritingSettings_WriterSettings_" data-uid="Melanchall.DryWetMidi.Core.WritingSettings.WriterSettings*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_WritingSettings_WriterSettings" data-uid="Melanchall.DryWetMidi.Core.WritingSettings.WriterSettings">WriterSettings</h4>
-  <div class="markdown level1 summary">Gets or sets settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiWriter.html">MidiWriter</a> should write MIDI data.</div>
+  <div class="markdown level1 summary">Gets or sets settings according to which <a class="xref" href="Melanchall.DryWetMidi.Core.MidiWriter.html">MidiWriter</a> should write MIDI data.
+If the property is set to <code>null</code>, the default value will be used.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -401,7 +403,7 @@ such files.</div>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_WritingSettings_WriterSettings_remarks">Remarks</h5>
-  <div class="markdown level1 remarks"><p>These settings specify reading binary data without knowledge about MIDI data structures.</p></div>
+  <div class="markdown level1 remarks"><p>These settings specify writing binary data without knowledge of MIDI data structures.</p></div>
 
 </article>
           </div>

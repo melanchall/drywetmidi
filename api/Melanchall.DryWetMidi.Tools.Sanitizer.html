@@ -132,13 +132,13 @@
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Tools_Sanitizer_Sanitize_" data-uid="Melanchall.DryWetMidi.Tools.Sanitizer.Sanitize*"></a>
-  <h4 id="Melanchall_DryWetMidi_Tools_Sanitizer_Sanitize_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SanitizingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Sanitizer.Sanitize(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SanitizingSettings)">Sanitize(MidiFile, SanitizingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Tools_Sanitizer_Sanitize_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SanitizingSettings_" data-uid="Melanchall.DryWetMidi.Tools.Sanitizer.Sanitize(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Tools.SanitizingSettings)">Sanitize(MidiFile, SanitizingSettings?)</h4>
   <div class="markdown level1 summary">Sanitizes a MIDI file according to the specified settings. Note that the input file will be
 transformed instead of returning a new one so be sure you've cloned it if needed.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static void Sanitize(this MidiFile midiFile, SanitizingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static void Sanitize(this MidiFile midiFile, SanitizingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -177,10 +177,8 @@ transformed instead of returning a new one so be sure you've cloned it if needed
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_NoteMaxLengthForOrphanedNoteOnEvent">NoteMaxLengthForOrphanedNoteOnEvent</a>
-is <code>null</code> while <a class="xref" href="Melanchall.DryWetMidi.Tools.SanitizingSettings.html#Melanchall_DryWetMidi_Tools_SanitizingSettings_OrphanedNoteOnEventsPolicy">OrphanedNoteOnEventsPolicy</a> is set to
-<a class="xref" href="Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html#Melanchall_DryWetMidi_Tools_OrphanedNoteOnEventsPolicy_CompleteNote">CompleteNote</a>.</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>

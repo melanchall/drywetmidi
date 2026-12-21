@@ -483,14 +483,14 @@ number of half steps away.</div>
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_CompareTo_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.CompareTo*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_CompareTo_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.CompareTo(Melanchall.DryWetMidi.MusicTheory.Interval)">CompareTo(Interval)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_CompareTo_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.CompareTo(Melanchall.DryWetMidi.MusicTheory.Interval)">CompareTo(Interval?)</h4>
   <div class="markdown level1 summary">Compares the current instance with another object of the same type and returns
 an integer that indicates whether the current instance precedes, follows, or
 occurs in the same position in the sort order as the other object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public int CompareTo(Interval other)</code></pre>
+    <pre><code class="lang-csharp hljs">public int CompareTo(Interval? other)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -550,12 +550,12 @@ return value has these meanings:</p>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_Equals_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -585,7 +585,7 @@ return value has these meanings:</p>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -1088,12 +1088,12 @@ invalid value.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_Parse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_Parse_System_String_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Parse(System.String)">Parse(string)</h4>
-  <div class="markdown level1 summary">Converts the string representation of a musical interval to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Scale.html">Scale</a> equivalent.</div>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
+  <div class="markdown level1 summary">Converts the string representation of a musical interval to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Interval Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Interval Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1106,7 +1106,7 @@ invalid value.</td>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing an interval to convert.</td>
       </tr>
@@ -1123,7 +1123,7 @@ invalid value.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a></td>
-        <td>A <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Scale.html">Scale</a> equivalent to the musical interval contained in <code class="paramref">input</code>.</td>
+        <td>An <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> equivalent to the musical interval contained in <code class="paramref">input</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -1138,7 +1138,7 @@ invalid value.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -1172,13 +1172,13 @@ invalid value.</td>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_TryParse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_TryParse_System_String_Melanchall_DryWetMidi_MusicTheory_Interval__" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.TryParse(System.String,Melanchall.DryWetMidi.MusicTheory.Interval@)">TryParse(string, out Interval)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_MusicTheory_Interval__" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.MusicTheory.Interval@)">TryParse(ReadOnlySpan&lt;char&gt;, out Interval?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical interval to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> equivalent.
 A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out Interval interval)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out Interval? interval)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1191,7 +1191,7 @@ A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing an interval to convert.</td>
       </tr>
@@ -1378,12 +1378,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Equality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Equality_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Equality(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.MusicTheory.Interval)">operator ==(Interval, Interval)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Equality_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Equality(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.MusicTheory.Interval)">operator ==(Interval?, Interval?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Interval interval1, Interval interval2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Interval? interval1, Interval? interval2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1424,7 +1424,7 @@ A return value indicates whether the conversion succeeded.</div>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Implicit_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Implicit*"></a>
   <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Implicit_Melanchall_DryWetMidi_Common_SevenBitNumber__Melanchall_DryWetMidi_MusicTheory_Interval" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Implicit(Melanchall.DryWetMidi.Common.SevenBitNumber)~Melanchall.DryWetMidi.MusicTheory.Interval">implicit operator Interval(SevenBitNumber)</h4>
-  <div class="markdown level1 summary">Converts the value of a <a class="xref" href="Melanchall.DryWetMidi.Common.SevenBitNumber.html">SevenBitNumber</a> to a <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a>.</div>
+  <div class="markdown level1 summary">Converts the value of a <a class="xref" href="Melanchall.DryWetMidi.Common.SevenBitNumber.html">SevenBitNumber</a> to an <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -1464,7 +1464,7 @@ A return value indicates whether the conversion succeeded.</div>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Implicit_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Implicit*"></a>
   <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Implicit_Melanchall_DryWetMidi_MusicTheory_Interval__System_Int32" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Implicit(Melanchall.DryWetMidi.MusicTheory.Interval)~System.Int32">implicit operator int(Interval)</h4>
-  <div class="markdown level1 summary">Converts the value of a <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> to a <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>.</div>
+  <div class="markdown level1 summary">Converts the value of an <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> to an <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -1503,12 +1503,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Inequality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.MusicTheory.Interval)">operator !=(Interval, Interval)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Interval_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Interval_Melanchall_DryWetMidi_MusicTheory_Interval_" data-uid="Melanchall.DryWetMidi.MusicTheory.Interval.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Interval,Melanchall.DryWetMidi.MusicTheory.Interval)">operator !=(Interval?, Interval?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Interval.html">Interval</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Interval interval1, Interval interval2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Interval? interval1, Interval? interval2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

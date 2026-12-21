@@ -121,6 +121,14 @@ rounded using different steps:
 </p>
 <p>
   <table><thead><tr><th class="term">Step</th><th class="term">Result</th></tr></thead><tbody><tr><td class="term">0:0:3</td><td class="term">0:0:9</td></tr><tr><td class="term">0:0:10</td><td class="term">0:0:10</td></tr><tr><td class="term">0:0:6</td><td class="term">0:0:6</td></tr><tr><td class="term">0:0:15</td><td class="term">0:0:0</td></tr></tbody></table>
+
+<p>
+  <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimeSpanRoundingPolicy.html#Melanchall_DryWetMidi_Interaction_TimeSpanRoundingPolicy_RoundToNearest">RoundToNearest</a> used to round a time span to the closest one that is a multiple of the step.
+If the time span is exactly halfway between two such time spans, it will be rounded up. Following table
+shows how time span <a class="xref" href="../articles/high-level-managing/Time-and-length.html#metric">0:0:10</a> will be rounded using different steps:
+</p>
+<p>
+  <table><thead><tr><th class="term">Step</th><th class="term">Result</th></tr></thead><tbody><tr><td class="term">0:0:3</td><td class="term">0:0:9</td></tr><tr><td class="term">0:0:4</td><td class="term">0:0:12</td></tr><tr><td class="term">0:0:10</td><td class="term">0:0:10</td></tr><tr><td class="term">0:0:15</td><td class="term">0:0:15</td></tr><tr><td class="term">0:0:25</td><td class="term">0:0:0</td></tr></tbody></table>
 </div>
   <h3 id="fields">Fields
 </h3>
@@ -139,6 +147,11 @@ rounded using different steps:
       <tr>
         <td id="Melanchall_DryWetMidi_Interaction_TimeSpanRoundingPolicy_RoundDown">RoundDown</td>
         <td>Round time span down (like, for example, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.math.floor#system-math-floor(system-double)">Floor(double)</a>).</td>
+      </tr>
+      <tr>
+        <td id="Melanchall_DryWetMidi_Interaction_TimeSpanRoundingPolicy_RoundToNearest">RoundToNearest</td>
+        <td>Round time span to the nearest multiple of the step. A time span that is exactly halfway
+between two multiples of the step is rounded up.</td>
       </tr>
       <tr>
         <td id="Melanchall_DryWetMidi_Interaction_TimeSpanRoundingPolicy_RoundUp">RoundUp</td>

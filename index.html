@@ -94,45 +94,45 @@
 <ul>
 <li>Read, write and create <a href="https://midi.org/standard-midi-files-specification">Standard MIDI Files (SMF)</a>. It is also possible to:
 <ul>
-<li>read <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000120.shtml">RMID</a> files where SMF wrapped to RIFF chunk;</li>
-<li>easily catch specific error when reading or writing a MIDI file since all possible errors in a file are presented as separate exception classes;</li>
+<li>read <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000120.shtml">RMID</a> files, where an SMF file is wrapped in a RIFF chunk;</li>
+<li>easily catch a specific error when reading or writing a MIDI file, since all possible errors in a file are presented as separate exception classes;</li>
 <li>finely adjust the process of reading and writing (it allows, for example, to read corrupted files and repair them, or build MIDI file validators);</li>
 <li>implement <a href="https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-meta-events.html">custom meta events</a> and <a href="https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-chunks.html">custom chunks</a> that can be written to and read from MIDI files.</li>
 </ul>
 </li>
-<li><a href="https://melanchall.github.io/drywetmidi/articles/devices/Output-device.html">Send</a> MIDI events to/<a href="https://melanchall.github.io/drywetmidi/articles/devices/Input-device.html">receive</a> them from MIDI devices.</li>
+<li><a href="https://melanchall.github.io/drywetmidi/articles/devices/Output-device.html">Send</a> MIDI events to MIDI devices and <a href="https://melanchall.github.io/drywetmidi/articles/devices/Input-device.html">receive</a> them from MIDI devices.</li>
 <li><a href="https://melanchall.github.io/drywetmidi/articles/playback/Overview.html">Play</a> MIDI data and <a href="https://melanchall.github.io/drywetmidi/articles/recording/Overview.html">record</a> it.</li>
 <li>Manage MIDI data either with low-level objects, like a MIDI event, or high-level ones, like a note, using different time and length representations (read the <strong>High-level data managing</strong> section of the <a href="https://melanchall.github.io/drywetmidi">library docs</a>).</li>
 <li>Build musical compositions (see <a href="https://melanchall.github.io/drywetmidi/articles/composing/Pattern.html">Pattern</a> page of the library docs) and use music theory API (see <a href="https://melanchall.github.io/drywetmidi/articles/music-theory/Overview.html">Music Theory - Overview</a> article).</li>
 <li>Perform complex tasks like quantizing, notes splitting or converting MIDI file to CSV representation (see <a href="https://melanchall.github.io/drywetmidi/articles/tools/Overview.html">Tools</a> page of the library docs).</li>
 </ul>
-<p>Please see <a href="#getting-started">Getting started</a> section below for quick jump into the library.</p>
+<p>Please see the <a href="#getting-started">Getting Started</a> section below for a quick introduction to the library. Or you can dive into the <a href="https://melanchall.github.io/drywetmidi">full documentation</a>.</p>
 <div class="WARNING">
 <h5>Warning</h5>
 <p>If you want to create an issue or a discussion, read this article first – <a href="https://melanchall.github.io/drywetmidi/articles/dev/Support.html">Support</a>.</p>
 </div>
 <h2 id="projects-using-drywetmidi">Projects using DryWetMIDI</h2>
-<p>Here the list of noticeable projects that use the library:</p>
+<p>Here is the list of notable projects that use the library:</p>
 <ul>
 <li><a href="https://5of12.co.uk/#playtonik">Playtonik</a><br>
-Playtonik is an app designed and developed by <a href="https://5of12.co.uk">5of12</a>. It uses physics-based interactions, immersive spatial audio and dynamic haptic feedback for a fun, relaxing experience. For the fidgeters, Playtonik comes with a selection of built in sounds and an on screen keyboard. Scale filters help keep you in tune, so you can focus on having fun! For the musicians, MIDI support lets you connect your favourite instrument. Playtonik can work as a note source or as a chaotic MIDI delay, great for adding texture to your sound.</li>
+Playtonik is an app designed and developed by <a href="https://5of12.co.uk">5of12</a>. It uses physics-based interactions, immersive spatial audio and dynamic haptic feedback for a fun, relaxing experience. For the fidgeters, Playtonik comes with a selection of built-in sounds and an on-screen keyboard. Scale filters help keep you in tune, so you can focus on having fun! For the musicians, MIDI support lets you connect your favourite instrument. Playtonik can work as a note source or as a chaotic MIDI delay, great for adding texture to your sound.</li>
 <li><a href="https://www.enttec.com/product/dmx-lighting-control-software/emu-sound-to-light-controller">EMU – Sound to Light Controller</a><br>
 EMU (DMXIS’s next generation) is a state-of-the-art, intuitive sound-to-light controller designed for professional live musicians and DJs. Easy to use software, EMU allows you to run automated or responsive DMX light shows, leaving you to focus on your show!</li>
 <li><a href="https://musicalbits.de">Musical Bits</a><br>
-Musical Bits creates software that helps you creating music. Our software uses latest technology, including AI, to model all layers of creativity of a human composer. These layers are implemented as reusable and combinable software components. Musical Bits software is available as co-pilot for producers and composers under the name KLANGMACHT and helps you create, drumsounds, beats, guitars, background choirs, lyrics and more. We even create and distribute full virtual bands, albums and songs. For example, check out the Frostbite Orckings.</li>
+Musical Bits creates software that helps you create music. Our software uses the latest technology, including AI, to model all layers of creativity of a human composer. These layers are implemented as reusable and combinable software components. Musical Bits software is available as a co-pilot for producers and composers under the name KLANGMACHT and helps you create drum sounds, beats, guitars, background choirs, lyrics and more. We even create and distribute full virtual bands, albums and songs. For example, check out the Frostbite Orckings.</li>
 <li><a href="https://coyotemidi.com">CoyoteMIDI</a><br>
 CoyoteMIDI extends the functionality of your MIDI devices to include keyboard and mouse input, including complex key combinations and multi-step macros.</li>
 <li><a href="https://clonehero.net">Clone Hero</a><br>
-Free rhythm game, which can be played with any 5 or 6 button guitar controller, game controllers, or just your standard computer keyboard. The game is a clone of Guitar Hero.</li>
+Clone Hero is a free rhythm game that can be played with any 5- or 6-button guitar controller, game controllers, or a standard computer keyboard. The game is a clone of Guitar Hero.</li>
 <li><a href="https://kaiclavier.itch.io/electrophonics">Electrophonics</a><br>
 A collection of virtual musical instruments that features real MIDI output.</li>
 <li><a href="https://store.steampowered.com/app/1222580/Rustissimo">Rustissimo</a><br>
-Using Rustissimo you can create a concert with your friends and play instruments with synchronization.</li>
+Using Rustissimo, you can create a concert with your friends and play instruments with synchronization.</li>
 </ul>
 <p>If you find that DryWetMIDI has been useful for your project, please put a link to the library in your project's <em>About</em> section or something like that.</p>
 <h2 id="getting-started">Getting Started</h2>
-<p>Let's see small examples of what you can do with the library.</p>
-<p>It's possible to <a href="https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-reading.html">read a MIDI file</a>, then <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Getting-objects.html">collect all notes</a> from it and print their time and length in the <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html">metric</a> (hours, minutes, second, ...) format:</p>
+<p>Let's see a few small examples of what you can do with the library. The full documentation is available <a href="https://melanchall.github.io/drywetmidi">here</a>.</p>
+<p>Simple task: <a href="https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-reading.html">read a MIDI file</a>, then <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Getting-objects.html">collect all notes</a> from it and print their times and lengths in the <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html">metric</a> (hours, minutes, seconds, ...) format:</p>
 <pre><code class="lang-csharp">var midiFile = MidiFile.Read(&quot;MyFile.mid&quot;);
 var tempoMap = midiFile.GetTempoMap();
  
@@ -143,7 +143,7 @@ foreach (var note in midiFile.GetNotes())
     Console.WriteLine($&quot;{note} at {time} with length of {length}&quot;);
 }
 </code></pre>
-<p>Or maybe you want to <a href="https://melanchall.github.io/drywetmidi/articles/recording/Overview.html">record data</a> from a <a href="https://melanchall.github.io/drywetmidi/articles/devices/Overview.html">MIDI device</a>, then <a href="https://melanchall.github.io/drywetmidi/articles/tools/Overview.html">quantize</a> recorded events by the grid with step of 1/8, and <a href="https://melanchall.github.io/drywetmidi/articles/playback/Overview.html">play</a> the data via the default Windows synth:</p>
+<p>Or maybe you want to <a href="https://melanchall.github.io/drywetmidi/articles/recording/Overview.html">record data</a> from a <a href="https://melanchall.github.io/drywetmidi/articles/devices/Overview.html">MIDI device</a>, then <a href="https://melanchall.github.io/drywetmidi/articles/tools/Quantizer.html">quantize</a> (see all <a href="https://melanchall.github.io/drywetmidi/articles/tools/Overview.html">tools</a>) recorded events by the grid with a step of 1/8, and <a href="https://melanchall.github.io/drywetmidi/articles/playback/Overview.html">play</a> the data via the default Windows synth:</p>
 <pre><code class="lang-csharp">var inputDevice = InputDevice.GetByName(&quot;MyMidiKeyboard&quot;);
 inputDevice.StartEventsListening();
 
@@ -202,7 +202,80 @@ outputDevice.Dispose();
 var midiFile = pattern.ToFile(TempoMap.Create(Tempo.FromBeatsPerMinute(240)));
 midiFile.Write(&quot;DrumPattern.mid&quot;);
 </code></pre>
-<p>Also you can check out sample applications from <a href="https://github.com/CIRCE-EYES">CIRCE-EYES</a> (see the profile, VB.NET is used)</p>
+<p>A slightly crazier example:</p>
+<ol>
+<li>create 100 <a href="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Note.html">notes</a>, each preceded by a text <a href="https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEvent.html">event</a> containing its note number (each note starts at the <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html#bars-beats-and-ticks">beginning of a new bar</a> and has a length of <a href="https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html#bars-beats-and-fraction">1.5 beats</a>);</li>
+<li><a href="https://melanchall.github.io/drywetmidi/articles/tools/Splitter.html">split</a> all created objects into four parts;</li>
+<li><a href="https://melanchall.github.io/drywetmidi/articles/tools/Repeater.html">repeat</a> (see all <a href="https://melanchall.github.io/drywetmidi/articles/tools/Overview.html">tools</a>) the resulting objects nine times, starting each part at the beginning of the nearest bar after the previous part;</li>
+<li><a href="https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-writing.html">write</a> the resulting objects to a MIDI file.</li>
+</ol>
+<p>Here is how it can be done:</p>
+<pre><code class="lang-csharp">var tempoMap = TempoMap.Default;
+var noteLength = new BarBeatFractionTimeSpan(0, 1.5);
+ 
+var objects = Enumerable
+    .Range(0, 100)
+    .SelectMany(i =&gt;
+    {
+        var time = new BarBeatTicksTimeSpan(i);
+        return new ITimedObject[]
+        {
+            new TimedEvent(new TextEvent(i.ToString()))
+                .SetTime(time, tempoMap),
+            new Melanchall.DryWetMidi.Interaction.Note((SevenBitNumber)i)
+                .SetTime(time, tempoMap)
+                .SetLength(noteLength, tempoMap),
+        };
+    });
+ 
+var manyObjects = objects
+    .SplitObjectsByPartsNumber(4, TimeSpanType.BarBeatTicks, tempoMap)
+    .Repeat(9, tempoMap, new RepeatingSettings
+    {
+        ShiftRoundingPolicy = TimeSpanRoundingPolicy.RoundUp,
+        ShiftRoundingStep = new BarBeatTicksTimeSpan(1)
+    });
+ 
+var midiFile = objects.ToFile();
+midiFile.Write(&quot;ManyObjects.mid&quot;);
+</code></pre>
+<p>If you are a user of macOS, you can use the API to manage <a href="https://melanchall.github.io/drywetmidi/articles/devices/Virtual-device.html">virtual MIDI devices</a> and to watch <a href="https://melanchall.github.io/drywetmidi/articles/devices/Devices-watcher.html">devices being plugged in and unplugged</a>:</p>
+<pre><code class="lang-csharp">DevicesWatcher.Instance.DeviceAdded += OnDeviceAdded;
+DevicesWatcher.Instance.DeviceRemoved += OnDeviceRemoved;
+ 
+// Virtual device creation will cause DevicesWatcher.Instance.DeviceAdded
+// to be fired since one input device and one output device
+// will be created
+var virtualDevice = VirtualDevice.Create(&quot;My Virtual Device&quot;);
+ 
+virtualDevice.InputDevice.EventReceived += OnEventReceived;
+virtualDevice.InputDevice.StartEventsListening();
+ 
+// Since virtual device is a loopback device in DryWetMIDI,
+// this event will be received on virtualDevice.InputDevice
+virtualDevice.OutputDevice.SendEvent(new PitchBendEvent(2000));
+
+// Dispose the virtual device when you don't need it anymore
+virtualDevice.Dispose();
+
+// Events handlers
+
+private static void OnDeviceAdded(object? sender, DeviceAddedRemovedEventArgs e)
+{
+    // ...
+}
+ 
+private static void OnDeviceRemoved(object? sender, DeviceAddedRemovedEventArgs e)
+{
+    // ...
+}
+ 
+private static void OnEventReceived(object sender, MidiEventReceivedEventArgs e)
+{
+    // ...
+}
+</code></pre>
+<p>Also you can check out sample applications from <a href="https://github.com/CIRCE-EYES">CIRCE-EYES</a> (see the profile, VB.NET is used).</p>
 
 </article>
           </div>

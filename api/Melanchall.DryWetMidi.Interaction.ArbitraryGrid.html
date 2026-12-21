@@ -251,7 +251,7 @@ collection of times.</div>
 </h3>
   <a id="Melanchall_DryWetMidi_Interaction_ArbitraryGrid_GetTimes_" data-uid="Melanchall.DryWetMidi.Interaction.ArbitraryGrid.GetTimes*"></a>
   <h4 id="Melanchall_DryWetMidi_Interaction_ArbitraryGrid_GetTimes_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.ArbitraryGrid.GetTimes(Melanchall.DryWetMidi.Interaction.TempoMap)">GetTimes(TempoMap)</h4>
-  <div class="markdown level1 summary">Gets points in time of the current grid.</div>
+  <div class="markdown level1 summary">Gets times produced by the current grid.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -285,10 +285,13 @@ collection of times.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int64">long</a>&gt;</td>
-        <td>Collection of points in time of the current grid.</td>
+        <td>Collection of times (in MIDI ticks) of the current grid.</td>
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Interaction_ArbitraryGrid_GetTimes_Melanchall_DryWetMidi_Interaction_TempoMap__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Times must be nonnegative and in ascending order without duplication.
+Each subsequent time must advance after conversion to MIDI ticks.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>

@@ -447,7 +447,7 @@ the specified objects.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td></td>
+        <td><code>true</code> if one or more objects were removed; otherwise, <code>false</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -506,7 +506,7 @@ the specified objects.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td></td>
+        <td><code>true</code> if one or more objects were removed; otherwise, <code>false</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -529,6 +529,65 @@ the specified objects.</div>
       </tr>
     </tbody>
   </table>
+  <a id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_Remove_" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.Remove*"></a>
+  <h4 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_Remove_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.Remove(System.Predicate{Melanchall.DryWetMidi.Interaction.ITimedObject})">Remove(Predicate&lt;ITimedObject&gt;)</h4>
+  <div class="markdown level1 summary">Removes all objects that match the specified predicate from the current collection.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Remove(Predicate&lt;ITimedObject&gt; match)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.predicate-1">Predicate</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Interaction.ITimedObject.html">ITimedObject</a>&gt;</td>
+        <td><span class="parametername">match</span></td>
+        <td>A predicate that determines which objects to remove.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><code>true</code> if one or more objects were removed; otherwise, <code>false</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_Remove_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject___remarks">Remarks</h5>
+  <div class="markdown level1 remarks">If the method is executed within the <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.html#Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_ChangeCollection_System_Action_">ChangeCollection(Action)</a>,
+    the <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.html#Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_CollectionChanged">CollectionChanged</a> event will be fired when you're done with
+    the <a class="xref" href="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.html#Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_ChangeCollection_System_Action_">ChangeCollection(Action)</a> method.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">match</code> is <code>null</code>.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="events">Events
 </h3>
   <h4 id="Melanchall_DryWetMidi_Interaction_ObservableTimedObjectsCollection_CollectionChanged" data-uid="Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.CollectionChanged">CollectionChanged</h4>
@@ -536,7 +595,7 @@ the specified objects.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public event EventHandler&lt;ObservableTimedObjectsCollectionChangedEventArgs&gt; CollectionChanged</code></pre>
+    <pre><code class="lang-csharp hljs">public event EventHandler&lt;ObservableTimedObjectsCollectionChangedEventArgs&gt;? CollectionChanged</code></pre>
   </div>
   <h5 class="eventType">Event Type</h5>
   <table class="table table-bordered table-condensed">
@@ -565,58 +624,64 @@ the specified objects.</div>
   </div>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_GetObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">GetObjectsUtilities.GetObjects(IEnumerable&lt;ITimedObject&gt;, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_GetObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">GetObjectsUtilities.GetObjects(IEnumerable&lt;ITimedObject?&gt;, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_">RestsUtilities.GetRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_GetRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_">RestsUtilities.GetRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_">RestsUtilities.WithRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.RestsUtilities.html#Melanchall_DryWetMidi_Interaction_RestsUtilities_WithRests_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_RestDetectionSettings_">RestsUtilities.WithRests(IEnumerable&lt;ITimedObject&gt;, RestDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, ITimeSpan, TempoMap)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTimeRange__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTimeRange&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, ITimeSpan, TempoMap)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__System_Int64_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject&gt;, long)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_AtTime__1_System_Collections_Generic_IEnumerable___0__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_">TimedObjectUtilities.AtTime&lt;TObject&gt;(IEnumerable&lt;TObject?&gt;, ITimeSpan, TempoMap)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToFile_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__">TimedObjectUtilities.ToFile(IEnumerable&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToFile_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__">TimedObjectUtilities.ToFile(IEnumerable&lt;ITimedObject?&gt;)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToTrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__">TimedObjectUtilities.ToTrackChunk(IEnumerable&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ToTrackChunk_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__">TimedObjectUtilities.ToTrackChunk(IEnumerable&lt;ITimedObject?&gt;)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;ITimedObject&gt;, Stream, TempoMap, CsvSerializationSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;ITimedObject?&gt;, Stream, TempoMap, CsvSerializationSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;ITimedObject&gt;, string, bool, TempoMap, CsvSerializationSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_">CsvSerializer.SerializeToCsv(IEnumerable&lt;ITimedObject?&gt;, string, bool, TempoMap, CsvSerializationSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_">Merger.MergeObjects(IEnumerable&lt;ITimedObject&gt;, TempoMap, ObjectsMergingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_IO_Stream_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(IEnumerable&lt;ITimedObject?&gt;, Stream, TempoMap, CsvSerializationSettings?, CancellationToken)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.RepeaterUtilities.html#Melanchall_DryWetMidi_Tools_RepeaterUtilities_Repeat_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_RepeatingSettings_">RepeaterUtilities.Repeat(IEnumerable&lt;ITimedObject&gt;, int, TempoMap, RepeatingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_String_System_Boolean_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(IEnumerable&lt;ITimedObject?&gt;, string, bool, TempoMap, CsvSerializationSettings?, CancellationToken)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_ResizeObjectsGroup_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsGroupResizingSettings_">Resizer.ResizeObjectsGroup(IEnumerable&lt;ITimedObject&gt;, ITimeSpan, TempoMap, ObjectsGroupResizingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_">Merger.MergeObjects(IEnumerable&lt;ITimedObject?&gt;, TempoMap, ObjectsMergingSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_ResizeObjectsGroup_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsGroupResizingSettings_">Resizer.ResizeObjectsGroup(IEnumerable&lt;ITimedObject&gt;, double, TempoMap, ObjectsGroupResizingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.RepeaterUtilities.html#Melanchall_DryWetMidi_Tools_RepeaterUtilities_Repeat_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_RepeatingSettings_">RepeaterUtilities.Repeat(IEnumerable&lt;ITimedObject?&gt;, int, TempoMap, RepeatingSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(IEnumerable&lt;ITimedObject&gt;, ITimeSpan, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_ResizeObjectsGroup_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsGroupResizingSettings_">Resizer.ResizeObjectsGroup(IEnumerable&lt;ITimedObject?&gt;, ITimeSpan, TempoMap, ObjectsGroupResizingSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(IEnumerable&lt;ITimedObject&gt;, double, TimeSpanType, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_ResizeObjectsGroup_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TempoMap_Melanchall_DryWetMidi_Tools_ObjectsGroupResizingSettings_">Resizer.ResizeObjectsGroup(IEnumerable&lt;ITimedObject?&gt;, double, TempoMap, ObjectsGroupResizingSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByGrid(IEnumerable&lt;ITimedObject&gt;, IGrid, TempoMap, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(IEnumerable&lt;ITimedObject?&gt;, ITimeSpan, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByPartsNumber(IEnumerable&lt;ITimedObject&gt;, int, TimeSpanType, TempoMap, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(IEnumerable&lt;ITimedObject?&gt;, double, TimeSpanType, LengthedObjectTarget, TempoMap, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByStep(IEnumerable&lt;ITimedObject&gt;, ITimeSpan, TempoMap, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByGrid(IEnumerable&lt;ITimedObject?&gt;, IGrid, TempoMap, Predicate&lt;ITimedObject&gt;?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByPartsNumber(IEnumerable&lt;ITimedObject?&gt;, int, TimeSpanType, TempoMap, Predicate&lt;ITimedObject&gt;?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_TempoMap_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByStep(IEnumerable&lt;ITimedObject?&gt;, ITimeSpan, TempoMap, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <h3 id="seealso">See Also</h3>
   <div class="seealso">

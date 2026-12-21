@@ -366,12 +366,12 @@ intervals from root one.</div>
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_Equals_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Equals(System.Object)">Equals(object)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_Equals_System_Object_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Equals(System.Object)">Equals(object?)</h4>
   <div class="markdown level1 summary">Determines whether the specified object is equal to the current object.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public override bool Equals(object obj)</code></pre>
+    <pre><code class="lang-csharp hljs">public override bool Equals(object? obj)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -401,7 +401,7 @@ intervals from root one.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
-        <td><code>true</code> if the specified object is equal to the current object; otherwise, <code>false</code>.</td>
+        <td><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if the specified object  is equal to the current object; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</td>
       </tr>
     </tbody>
   </table>
@@ -409,7 +409,7 @@ intervals from root one.</div>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a></div>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_GetByTriad_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.GetByTriad*"></a>
   <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_GetByTriad_Melanchall_DryWetMidi_MusicTheory_NoteName_Melanchall_DryWetMidi_MusicTheory_ChordQuality_Melanchall_DryWetMidi_MusicTheory_Interval___" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.GetByTriad(Melanchall.DryWetMidi.MusicTheory.NoteName,Melanchall.DryWetMidi.MusicTheory.ChordQuality,Melanchall.DryWetMidi.MusicTheory.Interval[])">GetByTriad(NoteName, ChordQuality, params Interval[])</h4>
-  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> as triad with possible addition of another notes by intervals
+  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> as triad with possible addition of other notes by intervals
 from the root one.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
@@ -529,12 +529,12 @@ from the root one.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_Parse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Parse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_Parse_System_String_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Parse(System.String)">Parse(string)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_Parse_System_ReadOnlySpan_System_Char__" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.Parse(System.ReadOnlySpan{System.Char})">Parse(ReadOnlySpan&lt;char&gt;)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical chord to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> equivalent.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static Chord Parse(string input)</code></pre>
+    <pre><code class="lang-csharp hljs">public static Chord Parse(ReadOnlySpan&lt;char&gt; input)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -547,7 +547,7 @@ from the root one.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a chord to convert.</td>
       </tr>
@@ -579,7 +579,7 @@ from the root one.</div>
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">input</code> is <code>null</code> or contains white-spaces only.</td>
+        <td><code class="paramref">input</code> is empty or contains white-spaces only.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.formatexception">FormatException</a></td>
@@ -613,13 +613,13 @@ from the root one.</div>
   <h5 class="overrides">Overrides</h5>
   <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a></div>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_TryParse_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.TryParse*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_TryParse_System_String_Melanchall_DryWetMidi_MusicTheory_Chord__" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.TryParse(System.String,Melanchall.DryWetMidi.MusicTheory.Chord@)">TryParse(string, out Chord)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_TryParse_System_ReadOnlySpan_System_Char__Melanchall_DryWetMidi_MusicTheory_Chord__" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.TryParse(System.ReadOnlySpan{System.Char},Melanchall.DryWetMidi.MusicTheory.Chord@)">TryParse(ReadOnlySpan&lt;char&gt;, out Chord?)</h4>
   <div class="markdown level1 summary">Converts the string representation of a musical chord to its <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> equivalent.
 A return value indicates whether the conversion succeeded.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool TryParse(string input, out Chord chord)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool TryParse(ReadOnlySpan&lt;char&gt; input, out Chord? chord)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -632,7 +632,7 @@ A return value indicates whether the conversion succeeded.</div>
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.readonlyspan-1">ReadOnlySpan</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.char">char</a>&gt;</td>
         <td><span class="parametername">input</span></td>
         <td>A string containing a chord to convert.</td>
       </tr>
@@ -665,12 +665,12 @@ A return value indicates whether the conversion succeeded.</div>
   <h3 id="operators">Operators
 </h3>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Equality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Equality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Equality_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Equality(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Chord)">operator ==(Chord, Chord)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Equality_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Equality(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Chord)">operator ==(Chord?, Chord?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> objects are equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator ==(Chord chord1, Chord chord2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator ==(Chord? chord1, Chord? chord2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -710,12 +710,12 @@ A return value indicates whether the conversion succeeded.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Inequality_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Inequality*"></a>
-  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Chord)">operator !=(Chord, Chord)</h4>
+  <h4 id="Melanchall_DryWetMidi_MusicTheory_Chord_op_Inequality_Melanchall_DryWetMidi_MusicTheory_Chord_Melanchall_DryWetMidi_MusicTheory_Chord_" data-uid="Melanchall.DryWetMidi.MusicTheory.Chord.op_Inequality(Melanchall.DryWetMidi.MusicTheory.Chord,Melanchall.DryWetMidi.MusicTheory.Chord)">operator !=(Chord?, Chord?)</h4>
   <div class="markdown level1 summary">Determines if two <a class="xref" href="Melanchall.DryWetMidi.MusicTheory.Chord.html">Chord</a> objects are not equal.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool operator !=(Chord chord1, Chord chord2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool operator !=(Chord? chord1, Chord? chord2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">

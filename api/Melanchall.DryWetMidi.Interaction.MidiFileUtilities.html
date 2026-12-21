@@ -191,6 +191,10 @@ defined by the time of last MIDI event of the file.</div>
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
       <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
         <td><code class="paramref">durationType</code> specified an invalid value.</td>
       </tr>
@@ -271,13 +275,13 @@ defined by the time of last MIDI event of the track chunk.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap)">GetDuration(IEnumerable&lt;TrackChunk&gt;, TimeSpanType, TempoMap)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.TimeSpanType,Melanchall.DryWetMidi.Interaction.TempoMap)">GetDuration(IEnumerable&lt;TrackChunk?&gt;, TimeSpanType, TempoMap)</h4>
   <div class="markdown level1 summary">Gets the duration of the specified collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Duration is
 defined by the time of last MIDI event of the track chunks.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static ITimeSpan GetDuration(this IEnumerable&lt;TrackChunk&gt; trackChunks, TimeSpanType durationType, TempoMap tempoMap)</code></pre>
+    <pre><code class="lang-csharp hljs">public static ITimeSpan GetDuration(this IEnumerable&lt;TrackChunk?&gt; trackChunks, TimeSpanType durationType, TempoMap tempoMap)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -292,7 +296,7 @@ defined by the time of last MIDI event of the track chunks.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>&gt;</td>
         <td><span class="parametername">trackChunks</span></td>
-        <td>Collection <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> to get duration of.</td>
+        <td>Collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> to get duration of.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Interaction.TimeSpanType.html">TimeSpanType</a></td>
@@ -415,6 +419,10 @@ defined by the time of last MIDI event of the file.</div>
         <td><code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
       <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
         <td><code class="typeparamref">TTimeSpan</code> is not supported.</td>
       </tr>
@@ -505,13 +513,13 @@ defined by the time of last MIDI event of the track chunk.</div>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration*"></a>
-  <h4 id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration__1_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration``1(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.TempoMap)">GetDuration&lt;TTimeSpan&gt;(IEnumerable&lt;TrackChunk&gt;, TempoMap)</h4>
+  <h4 id="Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration__1_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Interaction_TempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.GetDuration``1(System.Collections.Generic.IEnumerable{Melanchall.DryWetMidi.Core.TrackChunk},Melanchall.DryWetMidi.Interaction.TempoMap)">GetDuration&lt;TTimeSpan&gt;(IEnumerable&lt;TrackChunk?&gt;, TempoMap)</h4>
   <div class="markdown level1 summary">Gets the duration of the specified collection of <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>. Duration is
 defined by the time of last MIDI event of the track chunks.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static TTimeSpan GetDuration&lt;TTimeSpan&gt;(this IEnumerable&lt;TrackChunk&gt; trackChunks, TempoMap tempoMap) where TTimeSpan : class, ITimeSpan</code></pre>
+    <pre><code class="lang-csharp hljs">public static TTimeSpan GetDuration&lt;TTimeSpan&gt;(this IEnumerable&lt;TrackChunk?&gt; trackChunks, TempoMap tempoMap) where TTimeSpan : class, ITimeSpan</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -689,6 +697,10 @@ is empty when it doesn't contain MIDI events.</div>
 <ul><li>
       <code class="paramref">midiFile</code> is <code>null</code>.</li><li>
       <code class="paramref">distance</code> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">midiFile</code> is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>

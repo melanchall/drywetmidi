@@ -226,7 +226,7 @@ initial capacity of internal buffer.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public EventTypesCollection CustomMetaEventTypes { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public EventTypesCollection? CustomMetaEventTypes { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -254,7 +254,7 @@ meta event's text. The default is <code>null</code>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public DecodeTextCallback DecodeTextCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public DecodeTextCallback? DecodeTextCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -299,7 +299,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidChannelEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>Valid values are 0-127 so, for example, 128 is the invalid one
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidChannelEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidChannelEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a> will be thrown if
 event's parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -343,7 +343,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>For example, 255 is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.KeySignatureEvent.html#Melanchall_DryWetMidi_Core_KeySignatureEvent_Scale">Scale</a>
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidMetaEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a> will be thrown if event's
 parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -387,7 +387,7 @@ parameter value. The default is <a class="xref" href="Melanchall.DryWetMidi.Core
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>For example, 255 is the invalid value for the <a class="xref" href="Melanchall.DryWetMidi.Core.SongSelectEvent.html#Melanchall_DryWetMidi_Core_SongSelectEvent_Number">Number</a>
-and will be processed according with this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>
+and will be processed according to this policy. If <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html#Melanchall_DryWetMidi_Core_InvalidSystemCommonEventParameterValuePolicy_Abort">Abort</a>
 is used, an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a> will be thrown if event's
 parameter value just read is invalid.</p></div>
   <h5 class="exceptions">Exceptions</h5>
@@ -518,7 +518,7 @@ this behavior off to get original event.</p></div>
   <a id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_TextEncoding_" data-uid="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.TextEncoding*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_TextEncoding" data-uid="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.TextEncoding">TextEncoding</h4>
   <div class="markdown level1 summary">Gets or sets an <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding">Encoding</a> that will be used to read the text of a
-text-based meta events. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.</div>
+text-based meta event. The default is <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.text.encoding.ascii">ASCII</a>.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -548,7 +548,7 @@ set to <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolic
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public UnknownChannelEventCallback UnknownChannelEventCallback { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public UnknownChannelEventCallback? UnknownChannelEventCallback { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -674,7 +674,7 @@ The default is <a class="xref" href="Melanchall.DryWetMidi.Core.ZeroLengthDataPo
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.byte">byte</a>[]</td>
         <td><span class="parametername">dataBytes</span></td>
-        <td>Data bytes of MIDI event (bytes except status byte). Can be <code>null</code>
+        <td>Data bytes of MIDI event (bytes except status byte). Can be an empty array
     if MIDI event has no data bytes.</td>
       </tr>
     </tbody>
@@ -691,6 +691,68 @@ The default is <a class="xref" href="Melanchall.DryWetMidi.Core.ZeroLengthDataPo
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a></td>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiEvent.html">MidiEvent</a> read from <code class="paramref">statusByte</code> and <code class="paramref">dataBytes</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">dataBytes</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>Value of a channel event's parameter
+    just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>Value of a meta event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a></td>
+        <td>Value of a system common event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy">InvalidSystemCommonEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html">InvalidMidiTimeCodeComponentException</a></td>
+        <td>MIDI time code component of a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html">MidiTimeCodeEvent</a>
+    just read is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>A channel event has unknown status byte and that should be
+    treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>A channel event with unknown status byte is skipped according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a>
+or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>, so there is no MIDI event to return.</li><li>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> is <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html#Melanchall_DryWetMidi_Core_UnknownChannelEventPolicy_UseCallback">UseCallback</a>,
+a channel event with unknown status byte is encountered and <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>There are not enough bytes to read a MIDI event. The exception is
+    thrown regardless of the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a> if an event cannot be read at all;
+    <a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesPolicy.html#Melanchall_DryWetMidi_Core_NotEnoughBytesPolicy_Ignore">Ignore</a> only allows to read incomplete data of events like text-based
+    meta events or system exclusive events.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
       </tr>
     </tbody>
   </table>
@@ -754,6 +816,53 @@ multiple events.</div>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
         <td><code class="paramref">bytes</code> is an empty array.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>Value of a channel event's parameter
+    just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>Value of a meta event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a></td>
+        <td>Value of a system common event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy">InvalidSystemCommonEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html">InvalidMidiTimeCodeComponentException</a></td>
+        <td>MIDI time code component of a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html">MidiTimeCodeEvent</a>
+    just read is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>A channel event has unknown status byte and that should be
+    treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>A channel event with unknown status byte is skipped according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a>
+or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>, so there is no MIDI event to return.</li><li>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> is <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html#Melanchall_DryWetMidi_Core_UnknownChannelEventPolicy_UseCallback">UseCallback</a>,
+a channel event with unknown status byte is encountered and <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>There are not enough bytes to read a MIDI event. The exception is
+    thrown regardless of the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a> if an event cannot be read at all;
+    <a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesPolicy.html#Melanchall_DryWetMidi_Core_NotEnoughBytesPolicy_Ignore">Ignore</a> only allows to read incomplete data of events like text-based
+    meta events or system exclusive events.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
       </tr>
     </tbody>
   </table>
@@ -837,6 +946,53 @@ multiple events.</div>
       <code class="paramref">offset</code> is out of range.</li><li>
       <code class="paramref">length</code> is out of range.</li></ul></td>
       </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>Value of a channel event's parameter
+    just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>Value of a meta event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a></td>
+        <td>Value of a system common event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy">InvalidSystemCommonEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html">InvalidMidiTimeCodeComponentException</a></td>
+        <td>MIDI time code component of a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html">MidiTimeCodeEvent</a>
+    just read is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>A channel event has unknown status byte and that should be
+    treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><p>One of the following errors occurred:</p>
+<ul><li>A channel event with unknown status byte is skipped according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a>
+or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>, so there is no MIDI event to return.</li><li>
+      <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> is <a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html#Melanchall_DryWetMidi_Core_UnknownChannelEventPolicy_UseCallback">UseCallback</a>,
+a channel event with unknown status byte is encountered and <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a> is <code>null</code>.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>There are not enough bytes to read a MIDI event. The exception is
+    thrown regardless of the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a> if an event cannot be read at all;
+    <a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesPolicy.html#Melanchall_DryWetMidi_Core_NotEnoughBytesPolicy_Ignore">Ignore</a> only allows to read incomplete data of events like text-based
+    meta events or system exclusive events.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_ConvertMultiple_" data-uid="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.ConvertMultiple*"></a>
@@ -909,6 +1065,28 @@ multiple events.</div>
     <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a>.</td>
       </tr>
       <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a></td>
+        <td>Value of a system common event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy">InvalidSystemCommonEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html">InvalidMidiTimeCodeComponentException</a></td>
+        <td>MIDI time code component of a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html">MidiTimeCodeEvent</a>
+    just read is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>A channel event has unknown status byte and that should be
+    treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> is
+<a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html#Melanchall_DryWetMidi_Core_UnknownChannelEventPolicy_UseCallback">UseCallback</a>, a channel event with unknown status byte is encountered and
+<a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a> is <code>null</code>.</td>
+      </tr>
+      <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
         <td>MIDI events data cannot be read since the sub-array <code class="paramref">bytes</code>
     doesn't have enough bytes and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a>.</td>
@@ -916,6 +1094,10 @@ multiple events.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html">UnexpectedRunningStatusException</a></td>
         <td>Unexpected running status is encountered.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
       </tr>
     </tbody>
   </table>
@@ -1007,6 +1189,28 @@ multiple events.</div>
     <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a>.</td>
       </tr>
       <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html">InvalidSystemCommonEventParameterValueException</a></td>
+        <td>Value of a system common event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_InvalidSystemCommonEventParameterValuePolicy">InvalidSystemCommonEventParameterValuePolicy</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html">InvalidMidiTimeCodeComponentException</a></td>
+        <td>MIDI time code component of a <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html">MidiTimeCodeEvent</a>
+    just read is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>A channel event has unknown status byte and that should be
+    treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> or the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> is
+<a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html#Melanchall_DryWetMidi_Core_UnknownChannelEventPolicy_UseCallback">UseCallback</a>, a channel event with unknown status byte is encountered and
+<a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_UnknownChannelEventCallback">UnknownChannelEventCallback</a> is <code>null</code>.</td>
+      </tr>
+      <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
         <td>MIDI events data cannot be read since the sub-array <code class="paramref">bytes</code>
     doesn't have enough bytes and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html#Melanchall_DryWetMidi_Core_BytesToMidiEventConverter_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a>.</td>
@@ -1014,6 +1218,10 @@ multiple events.</div>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html">UnexpectedRunningStatusException</a></td>
         <td>Unexpected running status is encountered.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
       </tr>
     </tbody>
   </table>

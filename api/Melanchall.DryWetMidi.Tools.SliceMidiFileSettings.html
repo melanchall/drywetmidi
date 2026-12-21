@@ -134,7 +134,7 @@ to mark parts of split file.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public SliceMidiFileMarkers Markers { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public SliceMidiFileMarkers? Markers { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -151,6 +151,10 @@ to mark parts of split file.</div>
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_Markers_remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Applies to <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">SplitByGrid(MidiFile, IGrid, SliceMidiFileSettings?)</a>, <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">TakePart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</a>,
+<a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">TakePart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</a>
+and <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SkipPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">SkipPart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</a>. Does not apply to <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_CutPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">CutPart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</a>.</div>
   <a id="Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_NoteDetectionSettings_" data-uid="Melanchall.DryWetMidi.Tools.SliceMidiFileSettings.NoteDetectionSettings*"></a>
   <h4 id="Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_NoteDetectionSettings" data-uid="Melanchall.DryWetMidi.Tools.SliceMidiFileSettings.NoteDetectionSettings">NoteDetectionSettings</h4>
   <div class="markdown level1 summary">Gets or sets settings which define how notes should be detected and built. You can set it to
@@ -158,7 +162,7 @@ to mark parts of split file.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public NoteDetectionSettings NoteDetectionSettings { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public NoteDetectionSettings? NoteDetectionSettings { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">

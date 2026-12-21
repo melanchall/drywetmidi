@@ -90,12 +90,12 @@
 <h1 id="tick-generator">Tick generator</h1>
 
 <p>Playback uses a timer under the hood. In DryWetMIDI this timer is called <strong>tick generator</strong>. On every tick of the timer playback looks at what objects should be played by the current time, plays them and advances position within the objects list waiting for the next tick.</p>
-<p>To make playback smooth and correct, the precision of the timer should be ~1ms. So tick will be generated every one millisecond. By default, DryWetMIDI uses <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator.html">HighPrecisionTickGenerator</a> which is the best option in terms of CPU usage, memory usage and precision.</p>
+<p>To make playback smooth and correct, the precision of the timer should be ~1ms. So tick will be generated every one millisecond. By default, DryWetMIDI uses <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator.html"><code>HighPrecisionTickGenerator</code></a> which is the best option in terms of CPU usage, memory usage and precision.</p>
 <div class="WARNING">
 <h5>Warning</h5>
-<p><code>HighPrecisionTickGenerator</code> is supported for Windows and macOS only at the moment.</p>
+<p><code>HighPrecisionTickGenerator</code> can be used on macOS and Windows only. Attempt to use this API on other systems will result in an exception. Also please note that this API is not available in the <a class="xref" href="../dev/Nativeless-package.html">nativeless version</a> of the library. You may also want to see the <a class="xref" href="../dev/Supported-OS.html">Supported OS</a> article.</p>
 </div>
-<p>You can also use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator.html">RegularPrecisionTickGenerator</a> which uses standard <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timers.timer">Timer</a> and thus provides precision about 16ms on Windows. But this tick generator is cross-platform.</p>
+<p>You can also use <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator.html"><code>RegularPrecisionTickGenerator</code></a> which uses standard <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timers.timer"><code>Timer</code></a> and thus provides precision about 16ms on Windows. But this tick generator is cross-platform.</p>
 <p>Tick generator can be specified via <code>playbackSettings</code> parameter of <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a>'s constructors or <code>GetPlayback</code> extension methods within <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html">PlaybackUtilities</a>:</p>
 <pre><code class="lang-csharp">var playback = midiFile.GetPlayback(new PlaybackSettings
 {
@@ -110,24 +110,20 @@
 <p>As an example we create a simple loop tick generator working in a separate thread. The code is:</p>
 <pre><code class="lang-csharp">private sealed class ThreadTickGenerator : TickGenerator
 {
-    private Thread _thread;
-    private bool _isRunning;
+    private CancellationTokenSource _cancellationTokenSource;
     private bool _disposed;
 
     protected override void Start(TimeSpan interval)
     {
-        if (_thread != null)
-            return;
+        _cancellationTokenSource = new CancellationTokenSource();
+        var cancellationToken = _cancellationTokenSource.Token;
 
-        _thread = new Thread(() =&gt;
+        var thread = new Thread(() =&gt;
         {
-            var stopwatch = new Stopwatch();
+            var stopwatch = Stopwatch.StartNew();
             var lastMs = 0L;
 
-            stopwatch.Start();
-            _isRunning = true;
-
-            while (_isRunning)
+            while (!cancellationToken.IsCancellationRequested)
             {
                 var elapsedMs = stopwatch.ElapsedMilliseconds;
                 if (elapsedMs - lastMs &gt;= interval.TotalMilliseconds)
@@ -138,7 +134,14 @@
             }
         });
 
-        _thread.Start();
+        thread.Start();
+    }
+
+    protected override void Stop()
+    {
+        _cancellationTokenSource?.Cancel();
+        _cancellationTokenSource?.Dispose();
+        _cancellationTokenSource = null;
     }
 
     protected override void Dispose(bool disposing)
@@ -147,9 +150,7 @@
             return;
 
         if (disposing)
-        {
-            _isRunning = false;
-        }
+            Stop();
 
         _disposed = true;
     }

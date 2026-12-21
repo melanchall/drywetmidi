@@ -183,6 +183,10 @@
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
         <td><code class="paramref">file</code> is <code>null</code>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">file</code> is <code>null</code>.</td>
+      </tr>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_GetTempoMap_" data-uid="Melanchall.DryWetMidi.Interaction.TempoMapManagingUtilities.GetTempoMap*"></a>
@@ -294,7 +298,7 @@ events collections of the specified MIDI file. More info in the <a class="xref" 
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_ManageTempoMap_Melanchall_DryWetMidi_Core_MidiFile__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">If <parameter name="file"></parameter> doesn't contain any track chunks, a new one will be added to it.
+  <div class="markdown level1 remarks">If <code class="paramref">file</code> doesn't contain any track chunks, a new one will be added to it.
  Tempo map events will be added to this new track chunk.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -308,6 +312,10 @@ events collections of the specified MIDI file. More info in the <a class="xref" 
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
         <td><code class="paramref">file</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_TimeDivision">TimeDivision</a> of <code class="paramref">file</code> is <code>null</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -433,7 +441,7 @@ specified time division and events collections of the specified track chunks. Mo
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_ManageTempoMap_System_Collections_Generic_IEnumerable_Melanchall_DryWetMidi_Core_TrackChunk__Melanchall_DryWetMidi_Core_TimeDivision__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">If <parameter name="trackChunks"></parameter> is an empty collection and implements <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>,
+  <div class="markdown level1 remarks">If <code class="paramref">trackChunks</code> is an empty collection and implements <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.icollection-1">ICollection&lt;T&gt;</a>,
 a new <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a> will be added to it. Tempo map events will be added to this new track chunk.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
@@ -488,7 +496,7 @@ a new <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChu
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_ReplaceTempoMap_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_TempoMap__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">If <parameter name="file"></parameter> doesn't contain any track chunks, a new one will be added to it. This
+  <div class="markdown level1 remarks">If <code class="paramref">file</code> doesn't contain any track chunks, a new one will be added to it. This
 track chunk will contain all tempo map events from the <code class="paramref">tempoMap</code>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">

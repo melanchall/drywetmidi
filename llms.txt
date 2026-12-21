@@ -1,0 +1,115 @@
+# DryWetMIDI
+
+> DryWetMIDI is a .NET library to work with MIDI data and MIDI devices. It allows to read, write and create Standard MIDI Files, send and receive MIDI events via MIDI endpoints, play and record MIDI data, manage MIDI data using high-level objects like notes and chords with different time representations, and use music theory API.
+
+Important notes for generating code:
+
+- This documentation describes the latest version of the library (9.x). Version 9.0.0 contains breaking changes compared to 8.x, so code written for older versions may not compile.
+- MIDI devices API has been replaced with MIDI endpoints one: use `InputEndpoint`, `OutputEndpoint`, `MidiEndpoint`, `IInputEndpoint`, `IOutputEndpoint`, `EndpointsWatcher` and `EndpointsConnector` instead of `InputDevice`, `OutputDevice`, `MidiDevice`, `IInputDevice`, `IOutputDevice`, `DevicesWatcher` and `DevicesConnector`.
+- Information about the device an endpoint belongs to is retrieved via `MidiEndpoint.GetDeviceInformation()`.
+- Windows-specific settings are set via `LibraryConfiguration.WindowsConfiguration` (`Melanchall.DryWetMidi.Configuration` namespace).
+- See [Migration to 9.0.0](https://melanchall.github.io/drywetmidi/articles/dev/Migration-to-9.html) for the full list of changes.
+
+Full content of all the articles is available in [llms-full.txt](https://melanchall.github.io/drywetmidi/llms-full.txt).
+
+## Project
+
+- [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html)
+- [Project health](https://melanchall.github.io/drywetmidi/articles/dev/Project-health.html)
+- [Supported OS](https://melanchall.github.io/drywetmidi/articles/dev/Supported-OS.html)
+- [Manual build](https://melanchall.github.io/drywetmidi/articles/dev/Manual-build.html)
+- [Using in Unity](https://melanchall.github.io/drywetmidi/articles/dev/Using-in-Unity.html)
+- [Nativeless package](https://melanchall.github.io/drywetmidi/articles/dev/Nativeless-package.html)
+- [Migration to 9.0.0](https://melanchall.github.io/drywetmidi/articles/dev/Migration-to-9.html)
+- [DryWetMIDI CLI](https://melanchall.github.io/drywetmidi/articles/dev/Cli.html)
+- [check-api](https://melanchall.github.io/drywetmidi/articles/dev/Cli-check-api.html)
+
+## MIDI file reading/writing
+
+- [MIDI file reading](https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-reading.html)
+- [MIDI file writing](https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-writing.html)
+- [Lazy reading/writing](https://melanchall.github.io/drywetmidi/articles/file-reading-writing/Lazy-reading-writing.html)
+
+## Custom data structures
+
+- [Custom chunks](https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-chunks.html)
+- [Custom meta events](https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-meta-events.html)
+
+## High-level data managing
+
+- [Objects managers](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Objects-managers.html)
+- [Tempo map](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Tempo-map.html)
+- [Time and length](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html)
+- [Getting objects](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Getting-objects.html)
+- [Processing objects](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Processing-objects.html)
+- [Removing objects](https://melanchall.github.io/drywetmidi/articles/high-level-managing/Removing-objects.html)
+
+## Tools
+
+- [Overview](https://melanchall.github.io/drywetmidi/articles/tools/Overview.html)
+- [Splitter](https://melanchall.github.io/drywetmidi/articles/tools/Splitter.html)
+- [Objects splitting](https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html)
+- [MIDI file splitting](https://melanchall.github.io/drywetmidi/articles/tools/MIDI-file-splitting.html)
+- [Quantizer](https://melanchall.github.io/drywetmidi/articles/tools/Quantizer.html)
+- [Merger](https://melanchall.github.io/drywetmidi/articles/tools/Merger.html)
+- [Objects merging](https://melanchall.github.io/drywetmidi/articles/tools/Objects-merging.html)
+- [MIDI files merging](https://melanchall.github.io/drywetmidi/articles/tools/MIDI-files-merging.html)
+- [Resizer](https://melanchall.github.io/drywetmidi/articles/tools/Resizer.html)
+- [Repeater](https://melanchall.github.io/drywetmidi/articles/tools/Repeater.html)
+- [Sanitizer](https://melanchall.github.io/drywetmidi/articles/tools/Sanitizer.html)
+- [CSV serializer](https://melanchall.github.io/drywetmidi/articles/tools/CSV-serializer.html)
+
+## Composing
+
+- [Pattern](https://melanchall.github.io/drywetmidi/articles/composing/Pattern.html)
+
+## Music theory
+
+- [Overview](https://melanchall.github.io/drywetmidi/articles/music-theory/Overview.html)
+- [Octave](https://melanchall.github.io/drywetmidi/articles/music-theory/Octave.html)
+- [Interval](https://melanchall.github.io/drywetmidi/articles/music-theory/Interval.html)
+- [Note](https://melanchall.github.io/drywetmidi/articles/music-theory/Note.html)
+- [Chord](https://melanchall.github.io/drywetmidi/articles/music-theory/Chord.html)
+- [Chord progression](https://melanchall.github.io/drywetmidi/articles/music-theory/Chord-progression.html)
+- [Scale](https://melanchall.github.io/drywetmidi/articles/music-theory/Scale.html)
+
+## MIDI devices
+
+- [Overview](https://melanchall.github.io/drywetmidi/articles/devices/Overview.html)
+- [Input endpoint](https://melanchall.github.io/drywetmidi/articles/devices/Input-endpoint.html)
+- [Output endpoint](https://melanchall.github.io/drywetmidi/articles/devices/Output-endpoint.html)
+- [Endpoints connector](https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-connector.html)
+- [Virtual device](https://melanchall.github.io/drywetmidi/articles/devices/Virtual-device.html)
+- [Endpoints watcher](https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-watcher.html)
+- [Common problems](https://melanchall.github.io/drywetmidi/articles/devices/Common-problems.html)
+
+## Playback
+
+- [Overview](https://melanchall.github.io/drywetmidi/articles/playback/Overview.html)
+- [Dynamic changes](https://melanchall.github.io/drywetmidi/articles/playback/Dynamic-changes.html)
+- [Tick generator](https://melanchall.github.io/drywetmidi/articles/playback/Tick-generator.html)
+- [Current time watching](https://melanchall.github.io/drywetmidi/articles/playback/Current-time-watching.html)
+- [Data tracking](https://melanchall.github.io/drywetmidi/articles/playback/Data-tracking.html)
+- [Custom playback](https://melanchall.github.io/drywetmidi/articles/playback/Custom-playback.html)
+- [Common problems](https://melanchall.github.io/drywetmidi/articles/playback/Common-problems.html)
+
+## Recording
+
+- [Overview](https://melanchall.github.io/drywetmidi/articles/recording/Overview.html)
+
+## API reference
+
+- [Melanchall.DryWetMidi.Common](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.html)
+- [Melanchall.DryWetMidi.Composing](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.html)
+- [Melanchall.DryWetMidi.Configuration](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.html)
+- [Melanchall.DryWetMidi.Core](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.html)
+- [Melanchall.DryWetMidi.Interaction](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.html)
+- [Melanchall.DryWetMidi.Multimedia](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.html)
+- [Melanchall.DryWetMidi.MusicTheory](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.html)
+- [Melanchall.DryWetMidi.Standards](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.html)
+- [Melanchall.DryWetMidi.Tools](https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.html)
+
+## Optional
+
+- [Obsolete API](https://melanchall.github.io/drywetmidi/obsolete/obsolete.html): Obsolete and removed API with replacements.
+- [GitHub repository](https://github.com/melanchall/drywetmidi): Source code, issues and discussions.

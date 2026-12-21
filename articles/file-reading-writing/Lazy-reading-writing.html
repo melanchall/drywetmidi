@@ -90,8 +90,8 @@
 <h1 id="lazy-readingwriting">Lazy reading/writing</h1>
 
 <h2 id="reading">Reading</h2>
-<p>When you call the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_">MidiFile.Read</a> method, the entire structure of a MIDI file will be put to memory as an object of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> type. It means that a more or less big MIDI file will span a significant number of bytes in the memory. Although it's much easier to work with such fully initialized objects, memory consumption can be a critical parameter for your application.</p>
-<p>To solve the problem DryWetMIDI provides <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_">MidiFile.ReadLazy</a> methods which return an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a> class that can read a MIDI file sequentially token by token:</p>
+<p>When you call the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_"><code>MidiFile.Read</code></a> method, the entire structure of a MIDI file will be put into memory as an object of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a> type. It means that a more or less big MIDI file will span a significant number of bytes in the memory. Although it's much easier to work with such fully initialized objects, memory consumption can be a critical parameter for your application.</p>
+<p>To solve the problem DryWetMIDI provides <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_"><code>MidiFile.ReadLazy</code></a> methods which return an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html"><code>MidiTokensReader</code></a> class that can read a MIDI file sequentially token by token:</p>
 <pre><code class="lang-csharp">using (var tokensReader = MidiFile.ReadLazy(&quot;test.mid&quot;))
 {
     for (MidiToken token; (token = tokensReader.ReadToken()) != null;)
@@ -114,8 +114,8 @@
     }
 }
 </code></pre>
-<p>With this approach each call of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html#Melanchall_DryWetMidi_Core_MidiTokensReader_ReadToken">ReadToken</a> method will read next portion of data from a MIDI file (in fact, the internal reader in DryWetMIDI uses the buffer of <code>4096</code> bytes by default, the size of this buffer can be adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferSize">BufferSize</a> property of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_ReaderSettings">ReadingSettings.ReaderSettings</a>). So, the memory consumption will be almost always constant (despite a MIDI file size) and low. But of course, there's the price – slower reading and much more difficult implementation of some logic and algorithms needed for your application. Also, many high level tools provided by DryWetMIDI will be unavailable.</p>
-<p>Some useful methods can be found in the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html">MidiTokensReaderUtilities</a> class. Following example shows how you can calculate count of all <em>A#</em> notes for each track chunk (<a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_EnumerateObjects_">EnumerateObjects</a> method also used):</p>
+<p>With this approach each call of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html#Melanchall_DryWetMidi_Core_MidiTokensReader_ReadToken"><code>ReadToken</code></a> method will read the next portion of data from a MIDI file (in fact, the internal reader in DryWetMIDI uses the buffer of <code>4096</code> bytes by default, the size of this buffer can be adjusted via <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferSize"><code>BufferSize</code></a> property of <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_ReaderSettings"><code>ReadingSettings.ReaderSettings</code></a>). So, the memory consumption will be almost always constant (regardless of a MIDI file size) and low. But of course, there's the price – slower reading and much more difficult implementation of some logic and algorithms needed for your application. Also, many high level tools provided by DryWetMIDI will be unavailable.</p>
+<p>Some useful methods can be found in the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html"><code>MidiTokensReaderUtilities</code></a> class. The following example shows how you can calculate the count of all <em>A#</em> notes for each track chunk (the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_EnumerateObjects_"><code>EnumerateObjects</code></a> method is also used):</p>
 <pre><code class="lang-csharp">bool IsTrackChunkHeaderToken(MidiToken token) =&gt;
     token is ChunkHeaderToken chunkHeaderToken &amp;&amp;
     chunkHeaderToken.ChunkId == TrackChunk.Id;
@@ -154,7 +154,7 @@ using (var tokensReader = MidiFile.ReadLazy(&quot;test.mid&quot;))
     }
 }
 </code></pre>
-<p>In comparison, standard approach takes much less lines of code (but takes much more memory of course):</p>
+<p>In comparison, the standard approach takes far fewer lines of code (but takes much more memory, of course):</p>
 <pre><code class="lang-csharp">var midiFile = MidiFile.Read(&quot;test.mid&quot;);
 var i = 0;
 
@@ -168,8 +168,8 @@ foreach (var trackChunk in midiFile.GetTrackChunks())
 }
 </code></pre>
 <h2 id="writing">Writing</h2>
-<p>The same applied to the process of writing a MIDI file. <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_">MidiFile.Write</a> requires an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> obviously which can occupy a lot of memory for big files.</p>
-<p>Here an example of how to write MIDI data in a lazy way using <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>:</p>
+<p>The same applies to the process of writing a MIDI file. <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_"><code>MidiFile.Write</code></a> requires an instance of the <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a>, which can obviously occupy a lot of memory for big files.</p>
+<p>Here is an example of how to write MIDI data in a lazy way using <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html"><code>MidiTokensWriter</code></a>:</p>
 <pre><code class="lang-csharp">using (var tokensWriter = MidiFile.WriteLazy(&quot;test.mid&quot;, true))
 {
     tokensWriter.StartTrackChunk();
@@ -185,7 +185,7 @@ foreach (var trackChunk in midiFile.GetTrackChunks())
     tokensWriter.EndTrackChunk();
 }
 </code></pre>
-<p>DryWetMIDI also provides the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html">TimedObjectsWriter</a> class which simplifies writing of complex objects with <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>:</p>
+<p>DryWetMIDI also provides the <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html"><code>TimedObjectsWriter</code></a> class which simplifies writing of complex objects with <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html"><code>MidiTokensWriter</code></a>:</p>
 <pre><code class="lang-csharp">IEnumerable&lt;ITimedObject&gt; GetObjects() =&gt; Enumerable
     .Range(0, 1_000_000)
     .Select((_, i) =&gt; new Note((SevenBitNumber)(i % SevenBitNumber.MaxValue), 2 * i, i));
@@ -196,7 +196,165 @@ using (var objectsWriter = new TimedObjectsWriter(tokensWriter))
     objectsWriter.WriteObjects(GetObjects());
 }
 </code></pre>
-<p>The code above writes one million notes to a MIDI file. Of course, you can combine <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_EnumerateObjects_">EnumerateObjects</a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html">TimedObjectsWriter</a> to process MIDI objects transforming a MIDI file into another one.</p>
+<p>The code above writes one million notes to a MIDI file. Of course, you can combine <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html"><code>MidiTokensReader</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_EnumerateObjects_"><code>EnumerateObjects</code></a>, <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html"><code>MidiTokensWriter</code></a> and <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html"><code>TimedObjectsWriter</code></a> to process MIDI objects transforming a MIDI file into another one.</p>
+<h2 id="asynchronous-reading">Asynchronous reading</h2>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_"><code>MidiFile.ReadLazyAsync</code></a> creates a token reader using the same initialization steps as <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_"><code>MidiFile.ReadLazy</code></a>, awaiting stream reads where needed. Subsequent tokens are requested with <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReader.html#Melanchall_DryWetMidi_Core_MidiTokensReader_ReadTokenAsync_"><code>MidiTokensReader.ReadTokenAsync</code></a>. Unlike the complete-file APIs described in <a class="xref" href="MIDI-file-reading.html">MIDI file reading</a>, this does not first construct a complete <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html"><code>MidiFile</code></a>:</p>
+<pre><code class="lang-csharp">await using (var tokensReader = await MidiFile.ReadLazyAsync(&quot;input.mid&quot;))
+{
+    MidiToken token;
+
+    while ((token = await tokensReader.ReadTokenAsync()) != null)
+    {
+        Console.WriteLine(token);
+    }
+}
+</code></pre>
+<p>Tokens are read as requested, rather than collected into a complete file. Collecting tokens or applying detection algorithms can still require additional memory.</p>
+<h3 id="consecutive-events-and-object-detection">Consecutive events and object detection</h3>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEventsAsync_Melanchall_DryWetMidi_Core_MidiTokensReader_"><code>EnumerateEventsAsync</code></a> returns an <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.EnumerateEventsAsyncResult.html"><code>EnumerateEventsAsyncResult</code></a> without reading ahead. Its <code>Events</code> property is a single-use <code>IAsyncEnumerable&lt;MidiEvent&gt;</code> that reads consecutive events until a non-event token or EOF is encountered. After normal completion, <code>IsCompleted</code> is <code>true</code> and <code>NextToken</code> contains the already-consumed boundary token, or <code>null</code> at EOF. Process <code>NextToken</code> before requesting another token from the reader.</p>
+<p>Early disposal does not drain the events or dispose the reader, and leaves <code>IsCompleted</code> as <code>false</code>. Cancellation and failures also leave it <code>false</code>; dispose the reader after a failed or canceled read. Do not interleave other reader operations with event enumeration. The synchronous <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html#Melanchall_DryWetMidi_Core_MidiTokensReaderUtilities_EnumerateEvents_Melanchall_DryWetMidi_Core_MidiTokensReader_"><code>EnumerateEvents</code></a> result also exposes <code>IsCompleted</code>, which becomes <code>true</code> only when enumeration observes a boundary or EOF.</p>
+<p>Feed the event sequence into <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_EnumerateObjectsAsync_"><code>EnumerateObjectsAsync</code></a> to detect timed events, notes, and chords without constructing a complete track. The detector awaits its source; detection itself is synchronous CPU work. Create a separate detection sequence for each track so that delta-time accumulation and pending notes do not cross track boundaries. The following example counts notes per track:</p>
+<pre><code class="lang-csharp">await using var reader = await MidiFile.ReadLazyAsync(
+    &quot;input.mid&quot;,
+    cancellationToken: cancellationToken);
+
+MidiToken currentToken = await reader.ReadTokenAsync(cancellationToken);
+var trackIndex = 0;
+
+while (currentToken != null)
+{
+    if (currentToken is ChunkHeaderToken chunkHeader &amp;&amp;
+        chunkHeader.ChunkId == TrackChunk.Id)
+    {
+        var result = reader.EnumerateEventsAsync();
+        var notesCount = 0;
+
+        await foreach (var timedObject in result.Events.EnumerateObjectsAsync(
+            ObjectType.Note,
+            cancellationToken: cancellationToken))
+        {
+            if (timedObject is Note)
+                notesCount++;
+        }
+
+        Console.WriteLine($&quot;Track {trackIndex}: {notesCount} notes&quot;);
+        currentToken = result.NextToken;
+        trackIndex++;
+    }
+    else
+    {
+        currentToken = await reader.ReadTokenAsync(cancellationToken);
+    }
+}
+</code></pre>
+<p>Object detection can retain pending notes, chords, and later objects to preserve output order. A long or unmatched note can delay output until the end of the track; lazy enumeration does not guarantee constant memory. Cancellation or source failure is not treated as normal EOF and does not flush pending objects. Track-local sequences do not merge different tracks into global chronological order.</p>
+<p>The resulting <code>IAsyncEnumerable&lt;ITimedObject&gt;</code> can also be passed directly to <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html#Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_"><code>TimedObjectsWriter.WriteObjectsAsync</code></a>. The following example writes detected notes and other timed events to a new file, processing each track separately:</p>
+<pre><code class="lang-csharp">await using var reader = await MidiFile.ReadLazyAsync(
+    &quot;input.mid&quot;,
+    cancellationToken: cancellationToken);
+await using var writer = await MidiFile.WriteLazyAsync(
+    &quot;output.mid&quot;,
+    overwriteFile: true,
+    cancellationToken: cancellationToken);
+
+MidiToken currentToken = await reader.ReadTokenAsync(cancellationToken);
+
+while (currentToken != null)
+{
+    if (currentToken is ChunkHeaderToken chunkHeader &amp;&amp;
+        chunkHeader.ChunkId == TrackChunk.Id)
+    {
+        await writer.StartTrackChunkAsync(cancellationToken);
+        var result = reader.EnumerateEventsAsync();
+
+        await using (var objectsWriter = new TimedObjectsWriter(writer))
+        {
+            await objectsWriter.WriteObjectsAsync(
+                result.Events.EnumerateObjectsAsync(
+                    ObjectType.Note | ObjectType.TimedEvent,
+                    cancellationToken: cancellationToken),
+                cancellationToken);
+        }
+
+        await writer.EndTrackChunkAsync(cancellationToken);
+        currentToken = result.NextToken;
+    }
+    else
+    {
+        currentToken = await reader.ReadTokenAsync(cancellationToken);
+    }
+}
+</code></pre>
+<p>The objects writer is asynchronously disposed before ending each output track so deferred events are flushed. This example skips non-track chunks and uses the default output time division; use the input <code>FileHeaderToken.TimeDivision</code> when the output must retain the input timing.</p>
+<h2 id="asynchronous-writing">Asynchronous writing</h2>
+<p><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteLazyAsync_"><code>MidiFile.WriteLazyAsync</code></a> creates a <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html"><code>MidiTokensWriter</code></a> whose track and event operations can be awaited. <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html#Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_WriteObjectsAsync_"><code>TimedObjectsWriter.WriteObjectsAsync</code></a> accepts either <code>IEnumerable&lt;ITimedObject&gt;</code> or <code>IAsyncEnumerable&lt;ITimedObject&gt;</code>. Supply objects in non-descending time order:</p>
+<pre><code class="lang-csharp">var notes = new[]
+{
+    new Note((SevenBitNumber)60, length: 120, time: 0),
+    new Note((SevenBitNumber)64, length: 120, time: 120)
+};
+
+await using (var tokensWriter = await MidiFile.WriteLazyAsync(
+    &quot;output.mid&quot;,
+    overwriteFile: true))
+{
+    await tokensWriter.StartTrackChunkAsync();
+
+    await using (var objectsWriter = new TimedObjectsWriter(tokensWriter))
+    {
+        await objectsWriter.WriteObjectsAsync(notes);
+    }
+
+    await tokensWriter.EndTrackChunkAsync();
+}
+</code></pre>
+<p>Await <a class="xref" href="../../api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html#Melanchall_DryWetMidi_Interaction_TimedObjectsWriter_DisposeAsync"><code>TimedObjectsWriter.DisposeAsync</code></a> before ending the track: it emits deferred note-offs into the open track without disposing the caller-owned token writer. Subsequently await <a class="xref" href="../../api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html#Melanchall_DryWetMidi_Core_MidiTokensWriter_DisposeAsync"><code>MidiTokensWriter.DisposeAsync</code></a> to finish writing and finalize MIDI headers. The nested scopes above enforce this order.</p>
+<h3 id="sequential-operations-and-disposal">Sequential operations and disposal</h3>
+<p>Do not overlap operations on the same reader or writer, including synchronous operations while an asynchronous operation is outstanding. These objects retain mutable state and are not made thread-safe by asynchronous I/O.</p>
+<p><strong>Wrong:</strong> the synchronous read can race with the pending asynchronous read:</p>
+<pre><code class="lang-csharp">var pendingRead = tokensReader.ReadTokenAsync();
+var nextToken = tokensReader.ReadToken();
+
+await pendingRead;
+</code></pre>
+<p><strong>Correct:</strong> await each operation before starting the next:</p>
+<pre><code class="lang-csharp">var firstToken = await tokensReader.ReadTokenAsync();
+var nextToken = await tokensReader.ReadTokenAsync();
+</code></pre>
+<p>Disposal must also wait for pending work.</p>
+<p><strong>Wrong:</strong> disposal can race with output:</p>
+<pre><code class="lang-csharp">var pendingWrite = tokensWriter.WriteEventAsync(new TextEvent(&quot;Hello&quot;));
+await tokensWriter.DisposeAsync();
+
+await pendingWrite;
+</code></pre>
+<p><strong>Correct:</strong> finish writing before leaving the asynchronous disposal scope:</p>
+<pre><code class="lang-csharp">await using (var tokensWriter = await MidiFile.WriteLazyAsync(
+    &quot;output.mid&quot;,
+    overwriteFile: true))
+{
+    await tokensWriter.StartTrackChunkAsync();
+    await tokensWriter.WriteEventAsync(new TextEvent(&quot;Hello&quot;));
+    await tokensWriter.EndTrackChunkAsync();
+}
+</code></pre>
+<h3 id="ownership-cancellation-and-failures">Ownership, cancellation, and failures</h3>
+<p>File-path operations own their streams. Stream overloads leave supplied streams open when the token reader or writer is disposed; the caller must dispose them. Asynchronous output still requires a seekable stream to patch track lengths and track counts during finalization.</p>
+<p>Custom meta events use their mandatory async content overrides during async event reading and writing. These receive the original reader or writer without an intermediate payload reader or writer. See <a class="xref" href="../custom-data-structures/Custom-meta-events.html">Custom meta events</a> for implementations and ownership and cancellation guidance.</p>
+<p>Pass cancellation tokens to both initialization and subsequent operations. For example, using a <code>CancellationToken</code> named <code>cancellationToken</code>:</p>
+<pre><code class="lang-csharp">await using (var tokensReader = await MidiFile.ReadLazyAsync(
+    &quot;input.mid&quot;,
+    cancellationToken: cancellationToken))
+{
+    MidiToken token;
+
+    while ((token = await tokensReader.ReadTokenAsync(cancellationToken)) != null)
+    {
+        Console.WriteLine(token);
+    }
+}
+</code></pre>
+<p>Cancellation is cooperative and raises <code>OperationCanceledException</code>; it cannot interrupt arbitrary synchronous custom chunk or event code. After a canceled or failed token read, dispose the reader instead of resuming partially updated parsing state. Cancellation or failure during writing can leave partial output; neither rollback nor atomic replacement is implied.</p>
 
 </article>
           </div>

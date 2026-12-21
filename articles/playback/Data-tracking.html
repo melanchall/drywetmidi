@@ -92,7 +92,7 @@
 <p><a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html">Playback</a> provides a way to track some MIDI data to correctly handle jumps in time and get properly sounding data. There are two main groups of data to track:</p>
 <ul>
 <li><a href="#notes-tracking">notes</a></li>
-<li><a href="#midi-parameters-values-tracking">MIDI parameters</a> (pitch bend, program, control value)</li>
+<li><a href="#midi-parameters-values-tracking">MIDI parameters</a> (program, pitch bend, control value, channel aftertouch, note aftertouch)</li>
 </ul>
 <h2 id="notes-tracking">Notes tracking</h2>
 <p>Let's take a look at the following events sequence to play:</p>
@@ -101,11 +101,11 @@
 <p><img src="images/NotesTrack-Note.png" alt="Note"></p>
 <p>Now let's imagine a playback's time is at some point and we want to jump to a new one (with <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_MoveToTime_Melanchall_DryWetMidi_Interaction_ITimeSpan_">MoveToTime</a> for example):</p>
 <p><img src="images/NotesTrack-ToNote-False.png" alt="Move to note with TrackNotes set to false"></p>
-<p>If we now jump to a new time that falls in the middle of the note, behavior of the playback will be different depending on <code>TrackNotes</code> property value. In case of the property value is <code>false</code> nothing special will happen, just the current time of the playback will be changed. But if we set <code>TrackNotes</code> to <code>true</code>, new <em>Note On</em> event will be generated and played when we jump to the new time:</p>
+<p>If we now jump to a new time that falls in the middle of the note, the behavior of the playback will be different depending on the <code>TrackNotes</code> property value. If the property value is <code>false</code>, nothing special will happen; just the current time of the playback will be changed. But if we set <code>TrackNotes</code> to <code>true</code>, a new <em>Note On</em> event will be generated and played when we jump to the new time:</p>
 <p><img src="images/NotesTrack-ToNote-True.png" alt="Move to note with TrackNotes set to true"></p>
 <p>The same situation with opposite case:</p>
 <p><img src="images/NotesTrack-FromNote-True.png" alt="Move from note with TrackNotes set to true"></p>
-<p>So we want to jump from the middle of a note to the time after the note. As in the previous example, if <code>TrackNotes</code> is <code>false</code>, just the current time of the playback will be changed. But if in case of <code>true</code>, a new <em>Note Off</em> event will be generated and played when we jump to the new time.</p>
+<p>So we want to jump from the middle of a note to the time after the note. As in the previous example, if <code>TrackNotes</code> is <code>false</code>, just the current time of the playback will be changed. But if it is <code>true</code>, a new <em>Note Off</em> event will be generated and played when we jump to the new time.</p>
 <p>So <code>TrackNotes = true</code> tells playback to track time jumps when the current time pointer of the playback either leaves a note or enters one to finish or start the note correspondingly.</p>
 <p>Of course in cases like this:</p>
 <p><img src="images/NotesTrack-FromNoteToNote.png" alt="Move from note to note with TrackNotes set to true"></p>
@@ -117,19 +117,21 @@
 <p><img src="images/ProgTrack-AfterB.png" alt="Move after B program"></p>
 <p>So by the current time <code>A</code> event is played and the current program corresponds to <code>A</code>. If the playback just changes the current time, the note will be played using program <code>A</code> which may be wrong since the note is actually under <code>B</code> program influence.</p>
 <p>To track a program, <code>Playback</code> class has the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackProgram">TrackProgram</a> property. If it's set to <code>false</code>, nothing will happen except changing the current time. All following notes can sound incorrectly due to possibly skipped program changes.</p>
-<p>But if we set <code>TrackProgram</code> to <code>true</code>, playback will play the required <em>Program Change</em> event immediately after time changed. So in our example <code>B</code> will be played and then playback continues from new time:</p>
+<p>But if we set <code>TrackProgram</code> to <code>true</code>, playback will play the required <em>Program Change</em> event immediately after the time is changed. So in our example <code>B</code> will be played and then playback continues from the new time:</p>
 <p><img src="images/ProgTrack-AfterB-2.png" alt="Move after B program with TrackProgram set to true"></p>
 <p>Program tracking works in opposite direction too of course:</p>
 <p><img src="images/ProgTrack-AfterA.png" alt="Move after A program with TrackProgram set to true"></p>
 <p>We have program <code>B</code> active at the current time. But when we jump to a new time (before <code>B</code> but after <code>A</code>), <code>A</code> event will be played.</p>
-<p><code>Playback</code> can track at now three MIDI parameters:</p>
+<p><code>Playback</code> can currently track five MIDI parameters:</p>
 <ul>
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ProgramChangeEvent.html">program</a>;</li>
 <li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.PitchBendEvent.html">pitch bend</a>;</li>
-<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ControlChangeEvent.html">control value</a>.</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ControlChangeEvent.html">control value</a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.ChannelAftertouchEvent.html">channel aftertouch</a>;</li>
+<li><a class="xref" href="../../api/Melanchall.DryWetMidi.Core.NoteAftertouchEvent.html">note aftertouch</a>.</li>
 </ul>
-<p>We have discussed program tracking above. But tracking the remaining two parameters is absolutely the same. To track pitch bend value there is <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackPitchValue">TrackPitchValue</a> property. To track control value there is <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackControlValue">TrackControlValue</a> property.</p>
-<p>Of course all these parameters are tracked separately for each MIDI channel and in addition to this control value tracked separately for each control number.</p>
+<p>We have discussed program tracking above. Tracking the other parameters works similarly. Use the <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackPitchValue">TrackPitchValue</a> property to track pitch bend values, <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackControlValue">TrackControlValue</a> to track control values, <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackChannelAftertouch">TrackChannelAftertouch</a> to track channel aftertouch, and <a class="xref" href="../../api/Melanchall.DryWetMidi.Multimedia.Playback.html#Melanchall_DryWetMidi_Multimedia_Playback_TrackNoteAftertouch">TrackNoteAftertouch</a> to track note aftertouch.</p>
+<p>Program, pitch bend, and channel aftertouch are tracked separately for each MIDI channel. Control values are tracked separately for each MIDI channel and control number, and note aftertouch values are tracked separately for each MIDI channel and note number.</p>
 
 </article>
           </div>

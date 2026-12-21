@@ -127,9 +127,9 @@
   </div>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_remarks"><strong>Remarks</strong></h5>
   <div class="markdown level0 remarks"><p>An instance of <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> can be obtained via one of <code>Read</code>
-(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(string, ReadingSettings)</a> or <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings)</a>)
+(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(string, ReadingSettings?)</a> or <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a>)
 static methods or via constructor which allows to create a MIDI file from scratch.</p>
-<p>Content of MIDI file available via <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks">Chunks</a> property which contains instances of
+<p>Content of a MIDI file is available via the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Chunks">Chunks</a> property, which contains instances of
 following chunk classes (derived from <a class="xref" href="Melanchall.DryWetMidi.Core.MidiChunk.html">MidiChunk</a>):</p>
 <ul><li>
       <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>
@@ -138,8 +138,8 @@ following chunk classes (derived from <a class="xref" href="Melanchall.DryWetMid
     </li><li>Any of the types specified by <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_CustomChunkTypes">CustomChunkTypes</a> property of the
 <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a> that was used to read the file</li></ul>
 <p>To save MIDI data to file on disk or to stream use appropriate <code>Write</code> method
-(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a> or
-<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(Stream, MidiFileFormat, WritingSettings)</a>).</p>
+(<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a> or
+<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(Stream, MidiFileFormat, WritingSettings?)</a>).</p>
 <p>
 See <a href="https://midi.org/standard-midi-files-specification">https://midi.org/standard-midi-files-specification</a> for detailed MIDI file specification.
 </p></div>
@@ -280,8 +280,7 @@ of the following types:</p>
 library on reading unknown chunk (neither track chunk nor custom one).</p></div>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_OriginalFormat_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.OriginalFormat*"></a>
   <h4 id="Melanchall_DryWetMidi_Core_MidiFile_OriginalFormat" data-uid="Melanchall.DryWetMidi.Core.MidiFile.OriginalFormat">OriginalFormat</h4>
-  <div class="markdown level1 summary">Gets original format of the file that was read or <code>null</code> if the current <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>
-was created by constructor.</div>
+  <div class="markdown level1 summary">Gets original format of the file that was read.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
@@ -328,7 +327,7 @@ was created by constructor.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public TimeDivision TimeDivision { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">public TimeDivision? TimeDivision { get; set; }</code></pre>
   </div>
   <h5 class="propertyValue">Property Value</h5>
   <table class="table table-bordered table-condensed">
@@ -347,9 +346,27 @@ was created by constructor.</div>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_TimeDivision_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>Time division specifies the meaning of the delta-times of MIDI events within <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunk.html">TrackChunk</a>.
-There are two types of the time division: ticks per quarter note and SMPTE. The first type represented by
-<a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html">TicksPerQuarterNoteTimeDivision</a> class and the second one represented by
-<a class="xref" href="Melanchall.DryWetMidi.Core.SmpteTimeDivision.html">SmpteTimeDivision</a> class.</p></div>
+There are two types of the time division: ticks per quarter note and SMPTE. The first type is represented by
+the <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html">TicksPerQuarterNoteTimeDivision</a> class and the second one is represented by
+<a class="xref" href="Melanchall.DryWetMidi.Core.SmpteTimeDivision.html">SmpteTimeDivision</a> class.</p>
+<p>The property can't be set to <code>null</code>. But it can return <code>null</code> if the file was read
+without a header chunk (see <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NoHeaderChunkPolicy">NoHeaderChunkPolicy</a>). Many operations
+require a time division, so set the property to a valid value before processing such a file.</p></div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">value</code> is <code>null</code>.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="methods">Methods
 </h3>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Clone_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Clone*"></a>
@@ -376,12 +393,12 @@ There are two types of the time division: ticks per quarter note and SMPTE. The 
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Equals_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile)">Equals(MidiFile, MidiFile)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile)">Equals(MidiFile?, MidiFile?)</h4>
   <div class="markdown level1 summary">Determines whether two specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects have the same content.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile midiFile1, MidiFile midiFile2)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile? midiFile1, MidiFile? midiFile2)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -422,12 +439,12 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Equals_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings)">Equals(MidiFile, MidiFile, MidiFileEqualityCheckSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings)">Equals(MidiFile?, MidiFile?, MidiFileEqualityCheckSettings?)</h4>
   <div class="markdown level1 summary">Determines whether two specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects have the same content.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile midiFile1, MidiFile midiFile2, MidiFileEqualityCheckSettings settings)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile? midiFile1, MidiFile? midiFile2, MidiFileEqualityCheckSettings? settings)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -473,13 +490,13 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Equals_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_System_String__" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings,System.String@)">Equals(MidiFile, MidiFile, MidiFileEqualityCheckSettings, out string)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFileEqualityCheckSettings_System_String__" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings,System.String@)">Equals(MidiFile?, MidiFile?, MidiFileEqualityCheckSettings?, out string?)</h4>
   <div class="markdown level1 summary">Determines whether two specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects have the same content using
 the specified comparison settings.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile midiFile1, MidiFile midiFile2, MidiFileEqualityCheckSettings settings, out string message)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile? midiFile1, MidiFile? midiFile2, MidiFileEqualityCheckSettings? settings, out string? message)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -531,12 +548,12 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Equals_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_System_String__" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,System.String@)">Equals(MidiFile, MidiFile, out string)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Equals_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Core_MidiFile_System_String__" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Equals(Melanchall.DryWetMidi.Core.MidiFile,Melanchall.DryWetMidi.Core.MidiFile,System.String@)">Equals(MidiFile?, MidiFile?, out string?)</h4>
   <div class="markdown level1 summary">Determines whether two specified <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> objects have the same content.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile midiFile1, MidiFile midiFile2, out string message)</code></pre>
+    <pre><code class="lang-csharp hljs">public static bool Equals(MidiFile? midiFile1, MidiFile? midiFile2, out string? message)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -583,12 +600,12 @@ otherwise, <code>false</code>.</td>
     </tbody>
   </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Read_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings)">Read(Stream, ReadingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings)">Read(Stream, ReadingSettings?)</h4>
   <div class="markdown level1 summary">Reads a MIDI file from the specified stream.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile Read(Stream stream, ReadingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile Read(Stream stream, ReadingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -624,13 +641,14 @@ otherwise, <code>false</code>.</td>
     <tbody>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a></td>
-        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> representing a MIDI file was read from the stream.</td>
+        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> representing a MIDI file that was read from the stream.</td>
       </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">Stream must be readable, seekable and be able to provide its position and length via <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.position">Position</a>
-and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.length">Length</a> properties.</div>
+  <div class="markdown level1 remarks">The stream must be readable. Non-seekable streams use a bounded replay buffer for look-ahead.
+Seekable streams must provide their position and length via <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.position">Position</a>
+and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.length">Length</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -731,19 +749,51 @@ and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.strea
 is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a> set to
 <a class="xref" href="Melanchall.DryWetMidi.Core.BufferingPolicy.html#Melanchall_DryWetMidi_Core_BufferingPolicy_UseCustomBuffer">UseCustomBuffer</a>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></td>
+        <td>Estimated size of the file in memory exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a></td>
+        <td>Count of events in a track chunk exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a></td>
+        <td>Count of events in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a></td>
+        <td>Count of chunks in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount">MaxChunksCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">ReadLazy(Stream, ReadingSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">ReadLazy(Stream, ReadingSettings?)</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Read_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read(System.String,Melanchall.DryWetMidi.Core.ReadingSettings)">Read(string, ReadingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Read(System.String,Melanchall.DryWetMidi.Core.ReadingSettings)">Read(string, ReadingSettings?)</h4>
   <div class="markdown level1 summary">Reads a MIDI file specified by its full path.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiFile Read(string filePath, ReadingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiFile Read(string filePath, ReadingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -794,13 +844,8 @@ is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">filePath</code> is a zero-length string,
-contains only white space, or contains one or more invalid characters as defined by
-<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">filePath</code> is <code>null</code>.</td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></td>
@@ -895,21 +940,440 @@ contains only white space, or contains one or more invalid characters as defined
 is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a> set to
 <a class="xref" href="Melanchall.DryWetMidi.Core.BufferingPolicy.html#Melanchall_DryWetMidi_Core_BufferingPolicy_UseCustomBuffer">UseCustomBuffer</a>.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></td>
+        <td>Estimated size of the file in memory exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a></td>
+        <td>Count of events in a track chunk exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a></td>
+        <td>Count of events in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a></td>
+        <td>Count of chunks in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount">MaxChunksCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">ReadLazy(string, ReadingSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">ReadLazy(string, ReadingSettings?)</a></div>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadAsync(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings,System.Threading.CancellationToken)">ReadAsync(Stream, ReadingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Reads a MIDI file using asynchronous stream I/O.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiFile&gt; ReadAsync(Stream stream, ReadingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
+        <td><span class="parametername">stream</span></td>
+        <td>Readable stream, left open on completion or failure.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Reading settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>&gt;</td>
+        <td>The MIDI file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Stream reads are awaited. Chunks and events read their content using asynchronous
+reader methods. Whole-file buffering is used only when requested
+by <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a>.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">stream</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td>One of the following errors occurred:
+<ul><li><code class="paramref">stream</code> doesn't support reading.</li><li><code class="paramref">stream</code> is already read.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while reading the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td><code class="paramref">stream</code> is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></td>
+        <td>One of the following errors occurred:
+<ul><li>This operation is not supported on the current platform.</li><li>The caller does not have the required permission.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NoHeaderChunkException.html">NoHeaderChunkException</a></td>
+        <td>There is no header chunk in a file and that should be treated as error
+    according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NoHeaderChunkPolicy">NoHeaderChunkPolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChunkSizeException.html">InvalidChunkSizeException</a></td>
+        <td>Actual header or track chunk's size differs from the one declared
+    in its header and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChunkSizePolicy">InvalidChunkSizePolicy</a>
+    of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunkException.html">UnknownChunkException</a></td>
+        <td>Chunk to be read has unknown ID and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChunkIdPolicy">UnknownChunkIdPolicy</a> of the
+    <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountException.html">UnexpectedTrackChunksCountException</a></td>
+        <td>Actual track chunks
+    count differs from the expected one (declared in the file header) and that should be treated as error according to
+    the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnexpectedTrackChunksCountPolicy">UnexpectedTrackChunksCountPolicy</a> of the specified <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownFileFormatException.html">UnknownFileFormatException</a></td>
+        <td>The header chunk of the file specifies unknown file format and
+    that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownFileFormatPolicy">UnknownFileFormatPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>Value of a channel event's parameter
+    just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>Value of a meta event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>Reader has encountered an unknown channel event and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>MIDI file data cannot be read since the reader's underlying stream doesn't
+    have enough bytes and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a>
+    of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html">UnexpectedRunningStatusException</a></td>
+        <td>Unexpected running status is encountered.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MissedEndOfTrackEventException.html">MissedEndOfTrackEventException</a></td>
+        <td>Track chunk doesn't end with <code>End Of Track</code> event and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MissedEndOfTrackPolicy">MissedEndOfTrackPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_Buffer">Buffer</a> of <code class="paramref">settings</code>
+is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a> set to
+<a class="xref" href="Melanchall.DryWetMidi.Core.BufferingPolicy.html#Melanchall_DryWetMidi_Core_BufferingPolicy_UseCustomBuffer">UseCustomBuffer</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></td>
+        <td>Estimated size of the file in memory exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a></td>
+        <td>Count of events in a track chunk exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a></td>
+        <td>Count of events in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a></td>
+        <td>Count of chunks in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount">MaxChunksCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadAsync_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadAsync(System.String,Melanchall.DryWetMidi.Core.ReadingSettings,System.Threading.CancellationToken)">ReadAsync(string, ReadingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Reads a MIDI file from disk using asynchronous I/O.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiFile&gt; ReadAsync(string filePath, ReadingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">filePath</span></td>
+        <td>Path of the MIDI file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Reading settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel reading.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a>&gt;</td>
+        <td>The MIDI file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></td>
+        <td>The specified path, file name, or both exceed the system-defined
+    maximum length. For example, on Windows-based platforms, paths must be less than 248 characters,
+    and file names must be less than 260 characters.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception">DirectoryNotFoundException</a></td>
+        <td>The specified path is invalid (for example,
+    it is on an unmapped drive).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while reading the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
+        <td><code class="paramref">filePath</code> is in an invalid format.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></td>
+        <td>One of the following errors occurred:
+<ul><li>This operation is not supported on the current platform.</li><li><code class="paramref">filePath</code> specified a directory.</li><li>The caller does not have the required permission.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NoHeaderChunkException.html">NoHeaderChunkException</a></td>
+        <td>There is no header chunk in a file and that should be treated as error
+    according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NoHeaderChunkPolicy">NoHeaderChunkPolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChunkSizeException.html">InvalidChunkSizeException</a></td>
+        <td>Actual header or track chunk's size differs from the one declared
+    in its header and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChunkSizePolicy">InvalidChunkSizePolicy</a>
+    of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChunkException.html">UnknownChunkException</a></td>
+        <td>Chunk to be read has unknown ID and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChunkIdPolicy">UnknownChunkIdPolicy</a> of the
+    <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountException.html">UnexpectedTrackChunksCountException</a></td>
+        <td>Actual track chunks
+    count differs from the expected one (declared in the file header) and that should be treated as error according to
+    the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnexpectedTrackChunksCountPolicy">UnexpectedTrackChunksCountPolicy</a> of the specified <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownFileFormatException.html">UnknownFileFormatException</a></td>
+        <td>The header chunk of the file specifies unknown file format and
+    that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownFileFormatPolicy">UnknownFileFormatPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html">InvalidChannelEventParameterValueException</a></td>
+        <td>Value of a channel event's parameter
+    just read is invalid (is out of [0; 127] range) and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidChannelEventParameterValuePolicy">InvalidChannelEventParameterValuePolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html">InvalidMetaEventParameterValueException</a></td>
+        <td>Value of a meta event's parameter
+    just read is invalid and that should be treated as error according to the
+    <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_InvalidMetaEventParameterValuePolicy">InvalidMetaEventParameterValuePolicy</a> of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnknownChannelEventException.html">UnknownChannelEventException</a></td>
+        <td>Reader has encountered an unknown channel event and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_UnknownChannelEventPolicy">UnknownChannelEventPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.NotEnoughBytesException.html">NotEnoughBytesException</a></td>
+        <td>MIDI file data cannot be read since the reader's underlying stream doesn't
+    have enough bytes and that should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_NotEnoughBytesPolicy">NotEnoughBytesPolicy</a>
+    of the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html">UnexpectedRunningStatusException</a></td>
+        <td>Unexpected running status is encountered.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MissedEndOfTrackEventException.html">MissedEndOfTrackEventException</a></td>
+        <td>Track chunk doesn't end with <code>End Of Track</code> event and that
+    should be treated as error according to the <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MissedEndOfTrackPolicy">MissedEndOfTrackPolicy</a> of
+    the <code class="paramref">settings</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_Buffer">Buffer</a> of <code class="paramref">settings</code>
+is <code>null</code> in case of <a class="xref" href="Melanchall.DryWetMidi.Core.ReaderSettings.html#Melanchall_DryWetMidi_Core_ReaderSettings_BufferingPolicy">BufferingPolicy</a> set to
+<a class="xref" href="Melanchall.DryWetMidi.Core.BufferingPolicy.html#Melanchall_DryWetMidi_Core_BufferingPolicy_UseCustomBuffer">UseCustomBuffer</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html">VlqNumberOverflowException</a></td>
+        <td>A variable-length quantity (VLQ) number in the file is too large.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html">MidiFileTooLargeException</a></td>
+        <td>Estimated size of the file in memory exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxMemorySize">MaxMemorySize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html">TooManyEventsInTrackChunkException</a></td>
+        <td>Count of events in a track chunk exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCountPerTrackChunk">MaxEventsCountPerTrackChunk</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyEventsException.html">TooManyEventsException</a></td>
+        <td>Count of events in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventsCount">MaxEventsCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyChunksException.html">TooManyChunksException</a></td>
+        <td>Count of chunks in the file exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxChunksCount">MaxChunksCount</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html">TooManyBytesToReadException</a></td>
+        <td>Count of bytes to read exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxBytesToRead">MaxBytesToRead</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.EventDataTooLargeException.html">EventDataTooLargeException</a></td>
+        <td>Size of the data of a system exclusive or meta event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxEventDataSize">MaxEventDataSize</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html">DeltaTimeTooLargeException</a></td>
+        <td>Delta-time of an event exceeds <a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html#Melanchall_DryWetMidi_Core_ReadingSettings_MaxDeltaTime">MaxDeltaTime</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings)">ReadLazy(Stream, ReadingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings)">ReadLazy(Stream, ReadingSettings?)</h4>
   <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a> allowing to read a MIDI file
 from the specified stream sequentially token by token keeping low memory consumption. See
 <a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiTokensReader ReadLazy(Stream stream, ReadingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiTokensReader ReadLazy(Stream stream, ReadingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -950,8 +1414,9 @@ from the specified stream sequentially token by token keeping low memory consump
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings__remarks">Remarks</h5>
-  <div class="markdown level1 remarks">Stream must be readable, seekable and be able to provide its position and length via <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.position">Position</a>
-and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.length">Length</a> properties.</div>
+  <div class="markdown level1 remarks">The stream must be readable. Non-seekable streams use a bounded replay buffer for look-ahead.
+Seekable streams must provide their position and length via <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.position">Position</a>
+and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.length">Length</a>.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -987,17 +1452,17 @@ and <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.strea
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(Stream, ReadingSettings?)</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy(System.String,Melanchall.DryWetMidi.Core.ReadingSettings)">ReadLazy(string, ReadingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazy(System.String,Melanchall.DryWetMidi.Core.ReadingSettings)">ReadLazy(string, ReadingSettings?)</h4>
   <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a> allowing to read a MIDI file sequentially
 token by token keeping low memory consumption. See
 <a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiTokensReader ReadLazy(string filePath, ReadingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public static MidiTokensReader ReadLazy(string filePath, ReadingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1048,13 +1513,8 @@ token by token keeping low memory consumption. See
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">filePath</code> is a zero-length string,
-contains only white space, or contains one or more invalid characters as defined by
-<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">filePath</code> is <code>null</code>.</td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></td>
@@ -1084,15 +1544,190 @@ contains only white space, or contains one or more invalid characters as defined
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazy_System_String_Melanchall_DryWetMidi_Core_ReadingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(string, ReadingSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Read_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_">Read(string, ReadingSettings?)</a></div>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazyAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazyAsync(System.IO.Stream,Melanchall.DryWetMidi.Core.ReadingSettings,System.Threading.CancellationToken)">ReadLazyAsync(Stream, ReadingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Creates a lazy reader without synchronous stream reads, including on non-seekable streams.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiTokensReader&gt; ReadLazyAsync(Stream stream, ReadingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
+        <td><span class="parametername">stream</span></td>
+        <td>Readable stream, left open when the reader is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Reading settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel initialization.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a>&gt;</td>
+        <td>A lazy MIDI token reader.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">MIDI format validation is deferred until tokens are read.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A custom buffer was requested but not supplied.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazyAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.ReadLazyAsync(System.String,Melanchall.DryWetMidi.Core.ReadingSettings,System.Threading.CancellationToken)">ReadLazyAsync(string, ReadingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Opens a MIDI file for lazy asynchronous reading.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiTokensReader&gt; ReadLazyAsync(string filePath, ReadingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">filePath</span></td>
+        <td>Path of the MIDI file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.ReadingSettings.html">ReadingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Reading settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel initialization.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensReader.html">MidiTokensReader</a>&gt;</td>
+        <td>A token reader that owns the opened stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_ReadLazyAsync_System_String_Melanchall_DryWetMidi_Core_ReadingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">MIDI format validation is deferred until tokens are read.</div>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></td>
+        <td>The specified path, file name, or both exceed the system-defined
+    maximum length. For example, on Windows-based platforms, paths must be less than 248 characters,
+    and file names must be less than 260 characters.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception">DirectoryNotFoundException</a></td>
+        <td>The specified path is invalid (for example,
+    it is on an unmapped drive).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while reading the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
+        <td><code class="paramref">filePath</code> is in an invalid format.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></td>
+        <td>One of the following errors occurred:
+<ul><li>This operation is not supported on the current platform.</li><li><code class="paramref">filePath</code> specified a directory.</li><li>The caller does not have the required permission.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td>The file is empty.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.invalidoperationexception">InvalidOperationException</a></td>
+        <td>A custom buffer was requested but not supplied.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Write_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write(System.IO.Stream,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings)">Write(Stream, MidiFileFormat, WritingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write(System.IO.Stream,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings)">Write(Stream, MidiFileFormat, WritingSettings?)</h4>
   <div class="markdown level1 summary">Writes current <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html">MidiFile</a> to the stream.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Write(Stream stream, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Write(Stream stream, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1164,15 +1799,15 @@ contains only white space, or contains one or more invalid characters as defined
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision_">WriteLazy(Stream, WritingSettings, MidiFileFormat, TimeDivision)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision_">WriteLazy(Stream, WritingSettings?, MidiFileFormat, TimeDivision?)</a></div>
   </div>
   <a id="Melanchall_DryWetMidi_Core_MidiFile_Write_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings)">Write(string, bool, MidiFileFormat, WritingSettings)</h4>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.Write(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings)">Write(string, bool, MidiFileFormat, WritingSettings?)</h4>
   <div class="markdown level1 summary">Writes the MIDI file to location specified by full path.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public void Write(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings settings = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public void Write(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1193,7 +1828,7 @@ contains only white space, or contains one or more invalid characters as defined
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><span class="parametername">overwriteFile</span></td>
         <td>If <code>true</code> and file specified by <code class="paramref">filePath</code> already
-    exists it will be overwritten; if <code>false</code> and the file exists exception will be thrown.</td>
+    exists it will be overwritten; if <code>false</code> and the file exists, an exception will be thrown.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
@@ -1219,13 +1854,8 @@ contains only white space, or contains one or more invalid characters as defined
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">filePath</code> is a zero-length string,
-contains only white space, or contains one or more invalid characters as defined by
-<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">filePath</code> is <code>null</code>.</td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -1268,17 +1898,15 @@ contains only white space, or contains one or more invalid characters as defined
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision_">WriteLazy(string, bool, MidiFileFormat, WritingSettings, TimeDivision)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision_">WriteLazy(string, bool, MidiFileFormat, WritingSettings?, TimeDivision?)</a></div>
   </div>
-  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy(System.IO.Stream,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.TimeDivision)">WriteLazy(Stream, WritingSettings, MidiFileFormat, TimeDivision)</h4>
-  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> allowing to write data to the
-specified stream sequentially token by token keeping low memory consumption. See
-<a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteAsync(System.IO.Stream,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)">WriteAsync(Stream, MidiFileFormat, WritingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes this MIDI file using asynchronous stream I/O.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiTokensWriter WriteLazy(Stream stream, WritingSettings settings = null, MidiFileFormat format = MidiFileFormat.MultiTrack, TimeDivision timeDivision = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public Task WriteAsync(Stream stream, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1293,25 +1921,22 @@ specified stream sequentially token by token keeping low memory consumption. See
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
         <td><span class="parametername">stream</span></td>
-        <td>Stream to write file's data to.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
-        <td><span class="parametername">settings</span></td>
-        <td>Settings according to which the file must be written. Specify <code>null</code> to use
-    default settings.</td>
+        <td>Writable stream, left open on completion or failure.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
         <td><span class="parametername">format</span></td>
-        <td>Format of the file to be written.</td>
+        <td>Output MIDI file format.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
-        <td><span class="parametername">timeDivision</span></td>
-        <td>The time division to write to a file. Specify <code>null</code>
-    (default value) to use the default one - <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html#Melanchall_DryWetMidi_Core_TicksPerQuarterNoteTimeDivision_DefaultTicksPerQuarterNote">DefaultTicksPerQuarterNote</a>
-    ticks per quarter note.</td>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Writing settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
       </tr>
     </tbody>
   </table>
@@ -1325,11 +1950,15 @@ specified stream sequentially token by token keeping low memory consumption. See
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a></td>
-        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> wrapped around the <code class="paramref">stream</code>.</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Chunks and events write their content using asynchronous writer methods.
+Stream writes and flushing are awaited. Cancellation or failure can
+leave partially written data in the stream.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -1339,6 +1968,10 @@ specified stream sequentially token by token keeping low memory consumption. See
       </tr>
     </thead>
     <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">stream</code> is <code>null</code>.</td>
+      </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
         <td><code class="paramref">stream</code> doesn't support writing.</td>
@@ -1365,25 +1998,18 @@ specified stream sequentially token by token keeping low memory consumption. See
     exceeds maximum value allowed for MIDI file.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></td>
-        <td>One of the following errors occurred:
-<ul><li><code class="paramref">stream</code> doesn't support writing (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.canwrite">CanWrite</a> is <code>false</code>).</li><li><code class="paramref">stream</code> doesn't support seeking (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.canseek">CanSeek</a> is <code>false</code>).</li></ul></td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
       </tr>
     </tbody>
   </table>
-  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision__seealso">See Also</h5>
-  <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(Stream, MidiFileFormat, WritingSettings)</a></div>
-  </div>
-  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy*"></a>
-  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.TimeDivision)">WriteLazy(string, bool, MidiFileFormat, WritingSettings, TimeDivision)</h4>
-  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> allowing to write data to a
-MIDI file sequentially token by token keeping low memory consumption. See
-<a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteAsync(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings,System.Threading.CancellationToken)">WriteAsync(string, bool, MidiFileFormat, WritingSettings?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Writes this MIDI file to disk using asynchronous I/O.</div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static MidiTokensWriter WriteLazy(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings settings = null, TimeDivision timeDivision = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public Task WriteAsync(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null, CancellationToken cancellationToken = default)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -1398,31 +2024,27 @@ MIDI file sequentially token by token keeping low memory consumption. See
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
         <td><span class="parametername">filePath</span></td>
-        <td>Full path of the file to write to.</td>
+        <td>Output file path.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
         <td><span class="parametername">overwriteFile</span></td>
-        <td>If <code>true</code> and file specified by <code class="paramref">filePath</code> already
-    exists it will be overwritten; if <code>false</code> and the file exists exception will be thrown.</td>
+        <td>Whether an existing file may be overwritten.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
         <td><span class="parametername">format</span></td>
-        <td>Format of a MIDI file (default value is <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html#Melanchall_DryWetMidi_Core_MidiFileFormat_MultiTrack">MultiTrack</a>).</td>
+        <td>Output MIDI file format.</td>
       </tr>
       <tr>
         <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
         <td><span class="parametername">settings</span></td>
-        <td>Settings according to which the file must be written. Specify <code>null</code>
-    (default value) to use default settings.</td>
+        <td>Writing settings, or <code>null</code> for defaults.</td>
       </tr>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
-        <td><span class="parametername">timeDivision</span></td>
-        <td>The time division to write to a file. Specify <code>null</code>
-    (default value) to use the default one - <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html#Melanchall_DryWetMidi_Core_TicksPerQuarterNoteTimeDivision_DefaultTicksPerQuarterNote">DefaultTicksPerQuarterNote</a>
-    ticks per quarter note.</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel writing.</td>
       </tr>
     </tbody>
   </table>
@@ -1436,11 +2058,13 @@ MIDI file sequentially token by token keeping low memory consumption. See
     </thead>
     <tbody>
       <tr>
-        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a></td>
-        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> wrapped around the specified file.</td>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></td>
+        <td>A task representing writing.</td>
       </tr>
     </tbody>
   </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_WriteAsync_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_System_Threading_CancellationToken__remarks">Remarks</h5>
+  <div class="markdown level1 remarks">Cancellation or failure can leave a partially written output file.</div>
   <h5 class="exceptions">Exceptions</h5>
   <table class="table table-bordered table-condensed">
     <thead>
@@ -1452,13 +2076,8 @@ MIDI file sequentially token by token keeping low memory consumption. See
     <tbody>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
-        <td><code class="paramref">filePath</code> is a zero-length string,
-contains only white space, or contains one or more invalid characters as defined by
-<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
-      </tr>
-      <tr>
-        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
-        <td><code class="paramref">filePath</code> is <code>null</code>.</td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
       </tr>
       <tr>
         <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
@@ -1497,12 +2116,403 @@ contains only white space, or contains one or more invalid characters as defined
         <td>Count of track chunks presented in the file
     exceeds maximum value allowed for MIDI file.</td>
       </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy(System.IO.Stream,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.TimeDivision)">WriteLazy(Stream, WritingSettings?, MidiFileFormat, TimeDivision?)</h4>
+  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> allowing to write data to the
+specified stream sequentially token by token keeping low memory consumption. See
+<a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MidiTokensWriter WriteLazy(Stream stream, WritingSettings? settings = null, MidiFileFormat format = MidiFileFormat.MultiTrack, TimeDivision? timeDivision = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
+        <td><span class="parametername">stream</span></td>
+        <td>Stream to write file's data to.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the file must be written. Specify <code>null</code> to use
+    default settings.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
+        <td><span class="parametername">format</span></td>
+        <td>Format of the file to be written.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
+        <td><span class="parametername">timeDivision</span></td>
+        <td>The time division to write to a file. Specify <code>null</code>
+    (default value) to use the default one – <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html#Melanchall_DryWetMidi_Core_TicksPerQuarterNoteTimeDivision_DefaultTicksPerQuarterNote">DefaultTicksPerQuarterNote</a>
+    ticks per quarter note.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a></td>
+        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> wrapped around the <code class="paramref">stream</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td>One of the following errors occurred:
+<ul><li><code class="paramref">stream</code> doesn't support writing (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.canwrite">CanWrite</a> is <code>false</code>).</li><li><code class="paramref">stream</code> doesn't support seeking (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream.canseek">CanSeek</a> is <code>false</code>).</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
+        <td><code class="paramref">format</code> specified an invalid value.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing to the stream.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td><code class="paramref">stream</code> is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyTrackChunksException.html">TooManyTrackChunksException</a></td>
+        <td>Count of track chunks presented in the file
+    exceeds maximum value allowed for MIDI file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision__seealso">See Also</h5>
+  <div class="seealso">
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_IO_Stream_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(Stream, MidiFileFormat, WritingSettings?)</a></div>
+  </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazy(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.TimeDivision)">WriteLazy(string, bool, MidiFileFormat, WritingSettings?, TimeDivision?)</h4>
+  <div class="markdown level1 summary">Creates an instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> allowing to write data to a
+MIDI file sequentially token by token keeping low memory consumption. See
+<a class="xref" href="../articles/file-reading-writing/Lazy-reading-writing.html">Lazy reading/writing</a> article to learn more.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MidiTokensWriter WriteLazy(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null, TimeDivision? timeDivision = null)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">filePath</span></td>
+        <td>Full path of the file to write to.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">overwriteFile</span></td>
+        <td>If <code>true</code> and file specified by <code class="paramref">filePath</code> already
+    exists it will be overwritten; if <code>false</code> and the file exists, an exception will be thrown.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
+        <td><span class="parametername">format</span></td>
+        <td>Format of a MIDI file (default value is <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html#Melanchall_DryWetMidi_Core_MidiFileFormat_MultiTrack">MultiTrack</a>).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Settings according to which the file must be written. Specify <code>null</code>
+    (default value) to use default settings.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
+        <td><span class="parametername">timeDivision</span></td>
+        <td>The time division to write to a file. Specify <code>null</code>
+    (default value) to use the default one – <a class="xref" href="Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html#Melanchall_DryWetMidi_Core_TicksPerQuarterNoteTimeDivision_DefaultTicksPerQuarterNote">DefaultTicksPerQuarterNote</a>
+    ticks per quarter note.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a></td>
+        <td>An instance of the <a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a> wrapped around the specified file.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><code class="paramref">filePath</code> is <code>null</code> or contains white-spaces only
+or contains one or more invalid characters as defined by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.path.invalidpathchars">InvalidPathChars</a>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
+        <td><code class="paramref">format</code> specified an invalid value.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.pathtoolongexception">PathTooLongException</a></td>
+        <td>The specified path, file name, or both exceed the system-defined
+    maximum length. For example, on Windows-based platforms, paths must be less than 248 characters,
+    and file names must be less than 260 characters.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.directorynotfoundexception">DirectoryNotFoundException</a></td>
+        <td>The specified path is invalid (for example,
+    it is on an unmapped drive).</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the file.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.notsupportedexception">NotSupportedException</a></td>
+        <td><code class="paramref">filePath</code> is in an invalid format.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.unauthorizedaccessexception">UnauthorizedAccessException</a></td>
+        <td>One of the following errors occurred:
+<ul><li>This operation is not supported on the current platform.</li><li><code class="paramref">filePath</code> specified a directory.</li><li>The caller does not have the required permission.</li></ul></td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TooManyTrackChunksException.html">TooManyTrackChunksException</a></td>
+        <td>Count of track chunks presented in the file
+    exceeds maximum value allowed for MIDI file.</td>
+      </tr>
     </tbody>
   </table>
   <h5 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazy_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision__seealso">See Also</h5>
   <div class="seealso">
-      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings)</a></div>
+      <div><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFile.html#Melanchall_DryWetMidi_Core_MidiFile_Write_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_">Write(string, bool, MidiFileFormat, WritingSettings?)</a></div>
   </div>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazyAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazyAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazyAsync_System_IO_Stream_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_TimeDivision_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazyAsync(System.IO.Stream,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.TimeDivision,System.Threading.CancellationToken)">WriteLazyAsync(Stream, WritingSettings?, MidiFileFormat, TimeDivision?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Creates a lazy writer and asynchronously writes its file header.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiTokensWriter&gt; WriteLazyAsync(Stream stream, WritingSettings? settings = null, MidiFileFormat format = MidiFileFormat.MultiTrack, TimeDivision? timeDivision = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.stream">Stream</a></td>
+        <td><span class="parametername">stream</span></td>
+        <td>Seekable writable stream, left open when the writer is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Writing settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
+        <td><span class="parametername">format</span></td>
+        <td>Output MIDI file format.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
+        <td><span class="parametername">timeDivision</span></td>
+        <td>Time division, or <code>null</code> for the default.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel initialization.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>&gt;</td>
+        <td>A lazy MIDI token writer.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></td>
+        <td><code class="paramref">stream</code> is <code>null</code>.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></td>
+        <td><code class="paramref">stream</code> cannot be written or sought.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.componentmodel.invalidenumargumentexception">InvalidEnumArgumentException</a></td>
+        <td><code class="paramref">format</code> is invalid.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.objectdisposedexception">ObjectDisposedException</a></td>
+        <td><code class="paramref">stream</code> is disposed.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.io.ioexception">IOException</a></td>
+        <td>An I/O error occurred while writing the header.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
+  <a id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazyAsync_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazyAsync*"></a>
+  <h4 id="Melanchall_DryWetMidi_Core_MidiFile_WriteLazyAsync_System_String_System_Boolean_Melanchall_DryWetMidi_Core_MidiFileFormat_Melanchall_DryWetMidi_Core_WritingSettings_Melanchall_DryWetMidi_Core_TimeDivision_System_Threading_CancellationToken_" data-uid="Melanchall.DryWetMidi.Core.MidiFile.WriteLazyAsync(System.String,System.Boolean,Melanchall.DryWetMidi.Core.MidiFileFormat,Melanchall.DryWetMidi.Core.WritingSettings,Melanchall.DryWetMidi.Core.TimeDivision,System.Threading.CancellationToken)">WriteLazyAsync(string, bool, MidiFileFormat, WritingSettings?, TimeDivision?, CancellationToken)</h4>
+  <div class="markdown level1 summary">Opens a file for lazy asynchronous writing and writes its header.</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static Task&lt;MidiTokensWriter&gt; WriteLazyAsync(string filePath, bool overwriteFile = false, MidiFileFormat format = MidiFileFormat.MultiTrack, WritingSettings? settings = null, TimeDivision? timeDivision = null, CancellationToken cancellationToken = default)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">filePath</span></td>
+        <td>Output file path.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></td>
+        <td><span class="parametername">overwriteFile</span></td>
+        <td>Whether an existing file may be overwritten.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileFormat.html">MidiFileFormat</a></td>
+        <td><span class="parametername">format</span></td>
+        <td>Output MIDI file format.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.WritingSettings.html">WritingSettings</a></td>
+        <td><span class="parametername">settings</span></td>
+        <td>Writing settings, or <code>null</code> for defaults.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="Melanchall.DryWetMidi.Core.TimeDivision.html">TimeDivision</a></td>
+        <td><span class="parametername">timeDivision</span></td>
+        <td>Time division, or <code>null</code> for the default.</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.cancellationtoken">CancellationToken</a></td>
+        <td><span class="parametername">cancellationToken</span></td>
+        <td>Token used to cancel initialization.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;<a class="xref" href="Melanchall.DryWetMidi.Core.MidiTokensWriter.html">MidiTokensWriter</a>&gt;</td>
+        <td>A token writer that owns the opened stream.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="exceptions">Exceptions</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Condition</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.operationcanceledexception">OperationCanceledException</a></td>
+        <td><code class="paramref">cancellationToken</code> was canceled.</td>
+      </tr>
+    </tbody>
+  </table>
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Core.MidiFileUtilities.html#Melanchall_DryWetMidi_Core_MidiFileUtilities_GetChannels_Melanchall_DryWetMidi_Core_MidiFile_">MidiFileUtilities.GetChannels(MidiFile)</a>
@@ -1511,22 +2521,22 @@ contains only white space, or contains one or more invalid characters as defined
       <a class="xref" href="Melanchall.DryWetMidi.Core.TrackChunkUtilities.html#Melanchall_DryWetMidi_Core_TrackChunkUtilities_GetTrackChunks_Melanchall_DryWetMidi_Core_MidiFile_">TrackChunkUtilities.GetTrackChunks(MidiFile)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.GetChords(MidiFile, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_GetChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.GetChords(MidiFile, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ChordsManagingUtilities.ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ChordsManagingUtilities.ProcessChords(MidiFile, Action&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ChordsManagingUtilities.ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings, ChordProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_ProcessChords_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Chord__System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_ChordProcessingHint_">ChordsManagingUtilities.ProcessChords(MidiFile, Action&lt;Chord&gt;, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?, ChordProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.RemoveChords(MidiFile, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.RemoveChords(MidiFile, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_ChordsManagingUtilities_RemoveChords_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Chord__Melanchall_DryWetMidi_Interaction_ChordDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">ChordsManagingUtilities.RemoveChords(MidiFile, Predicate&lt;Chord&gt;, ChordDetectionSettings?, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_GetObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">GetObjectsUtilities.GetObjects(MidiFile, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html#Melanchall_DryWetMidi_Interaction_GetObjectsUtilities_GetObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">GetObjectsUtilities.GetObjects(MidiFile, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.html#Melanchall_DryWetMidi_Interaction_MidiFileUtilities_GetDuration_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_TimeSpanType_">MidiFileUtilities.GetDuration(MidiFile, TimeSpanType)</a>
@@ -1541,19 +2551,19 @@ contains only white space, or contains one or more invalid characters as defined
       <a class="xref" href="Melanchall.DryWetMidi.Interaction.MidiFileUtilities.html#Melanchall_DryWetMidi_Interaction_MidiFileUtilities_ShiftEvents_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_">MidiFileUtilities.ShiftEvents(MidiFile, ITimeSpan)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_GetNotes_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.GetNotes(MidiFile, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_GetNotes_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.GetNotes(MidiFile, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_ProcessNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteProcessingHint_">NotesManagingUtilities.ProcessNotes(MidiFile, Action&lt;Note&gt;, NoteDetectionSettings, TimedEventDetectionSettings, NoteProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_ProcessNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteProcessingHint_">NotesManagingUtilities.ProcessNotes(MidiFile, Action&lt;Note&gt;, NoteDetectionSettings?, TimedEventDetectionSettings?, NoteProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_ProcessNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Note__System_Predicate_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteProcessingHint_">NotesManagingUtilities.ProcessNotes(MidiFile, Action&lt;Note&gt;, Predicate&lt;Note&gt;, NoteDetectionSettings, TimedEventDetectionSettings, NoteProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_ProcessNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_Note__System_Predicate_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_NoteProcessingHint_">NotesManagingUtilities.ProcessNotes(MidiFile, Action&lt;Note&gt;, Predicate&lt;Note&gt;, NoteDetectionSettings?, TimedEventDetectionSettings?, NoteProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_RemoveNotes_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.RemoveNotes(MidiFile, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_RemoveNotes_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.RemoveNotes(MidiFile, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_RemoveNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.RemoveNotes(MidiFile, Predicate&lt;Note&gt;, NoteDetectionSettings, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html#Melanchall_DryWetMidi_Interaction_NotesManagingUtilities_RemoveNotes_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_Note__Melanchall_DryWetMidi_Interaction_NoteDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">NotesManagingUtilities.RemoveNotes(MidiFile, Predicate&lt;Note&gt;, NoteDetectionSettings?, TimedEventDetectionSettings?)</a>
   </div>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMapManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_GetTempoMap_Melanchall_DryWetMidi_Core_MidiFile_">TempoMapManagingUtilities.GetTempoMap(MidiFile)</a>
@@ -1565,55 +2575,61 @@ contains only white space, or contains one or more invalid characters as defined
       <a class="xref" href="Melanchall.DryWetMidi.Interaction.TempoMapManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TempoMapManagingUtilities_ReplaceTempoMap_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_TempoMap_">TempoMapManagingUtilities.ReplaceTempoMap(MidiFile, TempoMap)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_GetTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">TimedEventsManagingUtilities.GetTimedEvents(MidiFile, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_GetTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">TimedEventsManagingUtilities.GetTimedEvents(MidiFile, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_ProcessTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventProcessingHint_">TimedEventsManagingUtilities.ProcessTimedEvents(MidiFile, Action&lt;TimedEvent&gt;, TimedEventDetectionSettings, TimedEventProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_ProcessTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventProcessingHint_">TimedEventsManagingUtilities.ProcessTimedEvents(MidiFile, Action&lt;TimedEvent&gt;, TimedEventDetectionSettings?, TimedEventProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_ProcessTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_TimedEvent__System_Predicate_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventProcessingHint_">TimedEventsManagingUtilities.ProcessTimedEvents(MidiFile, Action&lt;TimedEvent&gt;, Predicate&lt;TimedEvent&gt;, TimedEventDetectionSettings, TimedEventProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_ProcessTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Action_Melanchall_DryWetMidi_Interaction_TimedEvent__System_Predicate_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_Melanchall_DryWetMidi_Interaction_TimedEventProcessingHint_">TimedEventsManagingUtilities.ProcessTimedEvents(MidiFile, Action&lt;TimedEvent&gt;, Predicate&lt;TimedEvent&gt;, TimedEventDetectionSettings?, TimedEventProcessingHint)</a>
   </div>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_RemoveTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_">TimedEventsManagingUtilities.RemoveTimedEvents(MidiFile)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_RemoveTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">TimedEventsManagingUtilities.RemoveTimedEvents(MidiFile, Predicate&lt;TimedEvent&gt;, TimedEventDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html#Melanchall_DryWetMidi_Interaction_TimedEventsManagingUtilities_RemoveTimedEvents_Melanchall_DryWetMidi_Core_MidiFile_System_Predicate_Melanchall_DryWetMidi_Interaction_TimedEvent__Melanchall_DryWetMidi_Interaction_TimedEventDetectionSettings_">TimedEventsManagingUtilities.RemoveTimedEvents(MidiFile, Predicate&lt;TimedEvent&gt;, TimedEventDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">TimedObjectUtilities.ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">TimedObjectUtilities.ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">TimedObjectUtilities.ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings, ObjectProcessingHint)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_ProcessObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Action_Melanchall_DryWetMidi_Interaction_ITimedObject__System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_Melanchall_DryWetMidi_Interaction_ObjectProcessingHint_">TimedObjectUtilities.ProcessObjects(MidiFile, ObjectType, Action&lt;ITimedObject&gt;, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?, ObjectProcessingHint)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">TimedObjectUtilities.RemoveObjects(MidiFile, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">TimedObjectUtilities.RemoveObjects(MidiFile, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">TimedObjectUtilities.RemoveObjects(MidiFile, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html#Melanchall_DryWetMidi_Interaction_TimedObjectUtilities_RemoveObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">TimedObjectUtilities.RemoveObjects(MidiFile, ObjectType, Predicate&lt;ITimedObject&gt;, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html#Melanchall_DryWetMidi_Multimedia_PlaybackUtilities_GetPlayback_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Multimedia_IOutputDevice_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_">PlaybackUtilities.GetPlayback(MidiFile, IOutputDevice, PlaybackSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html#Melanchall_DryWetMidi_Multimedia_PlaybackUtilities_GetPlayback_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Multimedia_IOutputEndpoint_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_">PlaybackUtilities.GetPlayback(MidiFile, IOutputEndpoint, PlaybackSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html#Melanchall_DryWetMidi_Multimedia_PlaybackUtilities_GetPlayback_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_">PlaybackUtilities.GetPlayback(MidiFile, PlaybackSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html#Melanchall_DryWetMidi_Multimedia_PlaybackUtilities_GetPlayback_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Multimedia_PlaybackSettings_">PlaybackUtilities.GetPlayback(MidiFile, PlaybackSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiFile_System_IO_Stream_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiFile, Stream, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiFile_System_IO_Stream_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiFile, Stream, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiFile_System_String_System_Boolean_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiFile, string, bool, CsvSerializationSettings, ObjectType, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsv_Melanchall_DryWetMidi_Core_MidiFile_System_String_System_Boolean_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">CsvSerializer.SerializeToCsv(MidiFile, string, bool, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">Merger.MergeObjects(MidiFile, ObjectType, ObjectsMergingSettings, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_Melanchall_DryWetMidi_Core_MidiFile_System_IO_Stream_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(MidiFile, Stream, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizerUtilities.html#Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">QuantizerUtilities.QuantizeObjects(MidiFile, ObjectType, IGrid, QuantizingSettings, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.CsvSerializer.html#Melanchall_DryWetMidi_Tools_CsvSerializer_SerializeToCsvAsync_Melanchall_DryWetMidi_Core_MidiFile_System_String_System_Boolean_Melanchall_DryWetMidi_Tools_CsvSerializationSettings_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Threading_CancellationToken_">CsvSerializer.SerializeToCsvAsync(MidiFile, string, bool, CsvSerializationSettings?, ObjectType, ObjectDetectionSettings?, CancellationToken)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizerUtilities.html#Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">QuantizerUtilities.QuantizeObjects(MidiFile, Quantizer, ObjectType, IGrid, QuantizingSettings, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Merger.html#Melanchall_DryWetMidi_Tools_Merger_MergeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_ObjectsMergingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">Merger.MergeObjects(MidiFile, ObjectType, ObjectsMergingSettings?, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.RepeaterUtilities.html#Melanchall_DryWetMidi_Tools_RepeaterUtilities_Repeat_Melanchall_DryWetMidi_Core_MidiFile_System_Int32_Melanchall_DryWetMidi_Tools_RepeatingSettings_">RepeaterUtilities.Repeat(MidiFile, int, RepeatingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizerUtilities.html#Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">QuantizerUtilities.QuantizeObjects(MidiFile, ObjectType, IGrid, QuantizingSettings?, ObjectDetectionSettings?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.QuantizerUtilities.html#Melanchall_DryWetMidi_Tools_QuantizerUtilities_QuantizeObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_Quantizer_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_QuantizingSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">QuantizerUtilities.QuantizeObjects(MidiFile, Quantizer, ObjectType, IGrid, QuantizingSettings?, ObjectDetectionSettings?)</a>
+  </div>
+  <div>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.RepeaterUtilities.html#Melanchall_DryWetMidi_Tools_RepeaterUtilities_Repeat_Melanchall_DryWetMidi_Core_MidiFile_System_Int32_Melanchall_DryWetMidi_Tools_RepeatingSettings_">RepeaterUtilities.Repeat(MidiFile, int, RepeatingSettings?)</a>
   </div>
   <div>
       <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_Resize_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_">Resizer.Resize(MidiFile, ITimeSpan)</a>
@@ -1622,46 +2638,46 @@ contains only white space, or contains one or more invalid characters as defined
       <a class="xref" href="Melanchall.DryWetMidi.Tools.Resizer.html#Melanchall_DryWetMidi_Tools_Resizer_Resize_Melanchall_DryWetMidi_Core_MidiFile_System_Double_">Resizer.Resize(MidiFile, double)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Sanitizer.html#Melanchall_DryWetMidi_Tools_Sanitizer_Sanitize_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SanitizingSettings_">Sanitizer.Sanitize(MidiFile, SanitizingSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Sanitizer.html#Melanchall_DryWetMidi_Tools_Sanitizer_Sanitize_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SanitizingSettings_">Sanitizer.Sanitize(MidiFile, SanitizingSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_CutPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.CutPart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_CutPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.CutPart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SkipPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.SkipPart(MidiFile, ITimeSpan, SliceMidiFileSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SkipPart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.SkipPart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">Splitter.SplitByChannel(MidiFile, SplitFileByChannelSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChannel_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChannelSettings_">Splitter.SplitByChannel(MidiFile, SplitFileByChannelSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">Splitter.SplitByChunks(MidiFile, SplitFileByChunksSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByChunks_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Tools_SplitFileByChunksSettings_">Splitter.SplitByChunks(MidiFile, SplitFileByChunksSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.SplitByGrid(MidiFile, IGrid, SliceMidiFileSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.SplitByGrid(MidiFile, IGrid, SliceMidiFileSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">Splitter.SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings, ObjectDetectionSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitByObjects_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Tools_SplitByObjectsSettings_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_">Splitter.SplitByObjects(MidiFile, ObjectType, SplitByObjectsSettings?, ObjectDetectionSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(MidiFile, ObjectType, ITimeSpan, LengthedObjectTarget, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(MidiFile, ObjectType, ITimeSpan, LengthedObjectTarget, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(MidiFile, ObjectType, double, TimeSpanType, LengthedObjectTarget, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsAtDistance_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Double_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Tools_LengthedObjectTarget_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsAtDistance(MidiFile, ObjectType, double, TimeSpanType, LengthedObjectTarget, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByGrid(MidiFile, ObjectType, IGrid, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByGrid_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_IGrid_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByGrid(MidiFile, ObjectType, IGrid, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByPartsNumber(MidiFile, ObjectType, int, TimeSpanType, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByPartsNumber_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_System_Int32_Melanchall_DryWetMidi_Interaction_TimeSpanType_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByPartsNumber(MidiFile, ObjectType, int, TimeSpanType, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByStep(MidiFile, ObjectType, ITimeSpan, ObjectDetectionSettings, Predicate&lt;ITimedObject&gt;)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_SplitObjectsByStep_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ObjectType_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ObjectDetectionSettings_System_Predicate_Melanchall_DryWetMidi_Interaction_ITimedObject__">Splitter.SplitObjectsByStep(MidiFile, ObjectType, ITimeSpan, ObjectDetectionSettings?, Predicate&lt;ITimedObject&gt;?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.TakePart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.TakePart(MidiFile, ITimeSpan, ITimeSpan, SliceMidiFileSettings?)</a>
   </div>
   <div>
-      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.TakePart(MidiFile, ITimeSpan, SliceMidiFileSettings)</a>
+      <a class="xref" href="Melanchall.DryWetMidi.Tools.Splitter.html#Melanchall_DryWetMidi_Tools_Splitter_TakePart_Melanchall_DryWetMidi_Core_MidiFile_Melanchall_DryWetMidi_Interaction_ITimeSpan_Melanchall_DryWetMidi_Tools_SliceMidiFileSettings_">Splitter.TakePart(MidiFile, ITimeSpan, SliceMidiFileSettings?)</a>
   </div>
   <h3 id="seealso">See Also</h3>
   <div class="seealso">
