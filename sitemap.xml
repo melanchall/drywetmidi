@@ -2,2725 +2,2725 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.ControlName.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.FeatureNotAvailableException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.FourBitNumber.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.FourBitNumberJsonConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.IMetadata.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.MidiException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.NativeApiException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.SevenBitNumber.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.SevenBitNumberJsonConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.SmpteFormat.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Common.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.ChordDescriptor.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.ChordSelection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.ChordTransformation.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.NoteDescriptor.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.NoteSelection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.NoteTransformation.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.Pattern.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PatternActionState.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PatternBuilder.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PatternUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PianoRollAction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PianoRollActionContext.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.PianoRollSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.RepeatSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Composing.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.ApiType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.LibraryActivityMessageReceivedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.LibraryConfiguration.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.WindowsConfiguration.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.WindowsMidiServicesStatus.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Configuration.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ActiveSensingEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.BaseTextEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.BufferingPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.BytesFormat.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.BytesPacketToken.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.BytesToMidiEventConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChannelAftertouchEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChannelEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChannelPrefixEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChunkHeaderToken.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChunkType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChunkTypesCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ChunksCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ContinueEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ControlChangeEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ControlUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.CopyrightNoticeEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.CuePointEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.DecodeTextCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.DeltaTimeTooLargeException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.DeviceNameEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EndOfTrackEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EndOfTrackStoringPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EnumerateEventsAsyncResult.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EnumerateEventsResult.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EscapeSysExEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EventDataTooLargeException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EventType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EventTypesCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.EventsCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ExtraTrackChunkPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.FileHeaderToken.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InstrumentNameEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValueException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidChannelEventParameterValuePolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidChunkSizeException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidChunkSizePolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValueException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidMetaEventParameterValuePolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidMidiTimeCodeComponentException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValueException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.InvalidSystemCommonEventParameterValuePolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.KeySignatureEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.LyricEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MarkerEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MetaEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiChunk.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiChunkEqualityCheckSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiEventEqualityCheckSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiEventToBytesConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiEventToken.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiEventType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiFile.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiFileEqualityCheckSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiFileFormat.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiFileTooLargeException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiFileUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiReader.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTimeCodeComponent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTimeCodeEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTimeCodeType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiToken.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTokenType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTokensReader.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTokensReaderUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiTokensWriter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MidiWriter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MissedEndOfTrackEventException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.MissedEndOfTrackPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoHeaderChunkException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoHeaderChunkPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NormalSysExEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NotEnoughBytesException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NotEnoughBytesPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoteAftertouchEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoteEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoteEventUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoteOffEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.NoteOnEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.PitchBendEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.PortPrefixEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ProgramChangeEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ProgramNameEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ReaderSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ReadingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ResetEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SequenceNumberEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SequenceTrackNameEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SequencerSpecificEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SetTempoEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SilentNoteOnPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SmfConstants.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SmpteOffsetEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SmpteTimeDivision.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SongPositionPointerEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SongSelectEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.StartEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.StopEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SysExEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SystemCommonEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.SystemRealTimeEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TextEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TicksPerQuarterNoteTimeDivision.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TimeDivision.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TimeSignatureEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TimingClockEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TooManyBytesToReadException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TooManyChunksException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TooManyEventsException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TooManyEventsInTrackChunkException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TooManyTrackChunksException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TrackChunk.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TrackChunkUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.TuneRequestEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnexpectedRunningStatusException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnexpectedTrackChunksCountPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChannelEventAction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChannelEventCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChannelEventException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChannelEventInstruction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChannelEventPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChunk.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChunkException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownChunkIdPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownFileFormatException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownFileFormatPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.UnknownMetaEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.VlqNumberOverflowException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.WriterSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.WritingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.ZeroLengthDataPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Core.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ArbitraryGrid.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.BarBeatFractionTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.BarBeatTicksTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.BarBeatTimeSpanUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.BarBeatUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChangedTimedObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChannelCoarseTuningParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChannelFineTuningParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Chord.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChordData.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChordDetectionSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChordProcessingHint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ChordsManagingUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.DoubleToMusicalTimeSpanParsingException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.GetObjectsUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.IGrid.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ILengthedObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.IMusicalObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.INotifyLengthChanged.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.INotifyTimeChanged.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.IObservableTimedObjectsCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ITimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ITimedObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.LengthChangedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.LengthConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.LengthedObjectUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MathOperation.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MathTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MetricTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MidiFileUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MidiTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ModulationDepthRangeParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.MusicalTimeSpan.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Note.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.NoteData.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.NoteDetectionSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.NoteProcessingHint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.NoteStartDetectionPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.NotesManagingUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ObjectDetectionSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ObjectProcessingHint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ObjectType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ObservableTimedObjectsCollectionChangedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Parameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ParameterValueType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.PitchBendSensitivityParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.RegisteredParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.RegisteredParameterType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Rest.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.RestDetectionSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.RestsUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.SplitLengthedObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.SteppedGrid.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.Tempo.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TempoMap.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TempoMapManager.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TempoMapManagingUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeChangedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeConverter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSignature.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSpanComparer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSpanMode.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSpanRoundingPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSpanType.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimeSpanUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEvent.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEventData.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEventDetectionSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEventProcessingHint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedEventsManagingUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsCollection-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsCollectionChangedEventArgs-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsCollectionChangedEventHandler-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsComparer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsManager-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsManager.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TimedObjectsWriter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TrackChunkUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TuningBankSelectParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.TuningProgramChangeParameter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.ValueChange-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Interaction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DeviceAddedRemovedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DeviceInformation.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DevicesConnector.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DevicesConnectorEventCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DevicesConnectorUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.DevicesWatcher.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EndpointAddedRemovedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnector.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorEventCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EndpointsConnectorUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EndpointsWatcher.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.ErrorOccurredEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.EventCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.IClockDrivenObject.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.IInputDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.IInputEndpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.IOutputDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.IOutputEndpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.InputDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.InputEndpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiClock.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiClockSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiEndpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiEventPlayedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiEventReceivedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiEventRecordedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiEventSentEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.MidiTimeCodeReceivedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.NoteCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.NotePlaybackData.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.NotesEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.OutputDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.OutputEndpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.Playback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTime.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeChangedEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcher.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackCurrentTimeWatcherSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackErrorOccurredEventArgs.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackErrorSite.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackEventCallback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.PlaybackUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.Recording.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.RecordingUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.SnapPoint-1.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.SnapPoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.SnapPointsGroup.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.TickGenerator.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.TickGeneratorException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.VirtualDevice.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Multimedia.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Chord.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ChordProgression.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ChordQuality.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ChordUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Interval.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.IntervalDefinition.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.IntervalDirection.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.IntervalQuality.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Note.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.NoteName.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.NoteUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Notes.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Octave.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.Scale.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ScaleDegree.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ScaleIntervals.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.ScaleUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.MusicTheory.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2AnalogPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2BrushPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2ElectronicPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2JazzPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2OrchestraPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2PercussionSet.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2PowerPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2Program.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2RoomPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2SfxPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2StandardPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidi2Utilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidiPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidiProgram.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralMidiUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundBrushPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundCm6432LPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundElectronicPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundJazzPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundOrchestraPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundPercussionSet.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundPowerPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundRoomPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundSfxPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundStandardPercussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundTr808Percussion.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.GeneralSoundUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Standards.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ConstantBounds.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvBytesArrayFormat.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvDeserializationSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvException.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvNoteFormat.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvSerializationSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.CsvSerializer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.IBounds.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.LengthedObjectTarget.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Merger.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ObjectsGroupResizingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ObjectsMerger.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ObjectsMergingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.OrphanedNoteOnEventsPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.PartProcessingContext.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizedTime.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Quantizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizerTarget.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizerUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingBeyondFixedEndPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingBeyondZeroPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.QuantizingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.RandomizingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Repeater.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.RepeaterUtilities.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.RepeatingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Resizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ResultTrackChunksCreationPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Sanitizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SanitizingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SequentialMergingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.ShiftPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SimultaneousMergingSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SliceMidiFileMarkers.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SliceMidiFileSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SplitByObjectsSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SplitFileByChannelSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.SplitFileByChunksSettings.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.Splitter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.TimeProcessingAction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.TimeProcessingInstruction.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.UnknownRecordPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.VelocityMergingPolicy.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/api/Melanchall.DryWetMidi.Tools.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/composing/Pattern.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-chunks.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/custom-data-structures/Custom-meta-events.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Cli-check-api.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Cli.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Manual-build.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Migration-to-9.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Nativeless-package.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Project-health.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Support.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Supported-OS.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/dev/Using-in-Unity.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Common-problems.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-connector.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-watcher.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Input-endpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Output-endpoint.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Overview.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/devices/Virtual-device.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/file-reading-writing/Lazy-reading-writing.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-reading.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/file-reading-writing/MIDI-file-writing.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Getting-objects.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Objects-managers.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Processing-objects.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Removing-objects.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Tempo-map.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/high-level-managing/Time-and-length.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Chord-progression.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Chord.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Interval.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Note.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Octave.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Overview.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/music-theory/Scale.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Common-problems.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Current-time-watching.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Custom-playback.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Data-tracking.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Dynamic-changes.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Overview.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/playback/Tick-generator.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/recording/Overview.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/CSV-serializer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/MIDI-file-splitting.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/MIDI-files-merging.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Merger.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Objects-merging.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Objects-splitting.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Overview.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Quantizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Repeater.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Resizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Sanitizer.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/articles/tools/Splitter.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/index.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/obsolete/obsolete.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
     <loc>https://melanchall.github.io/drywetmidi/samples/Piano-roll.html</loc>
-    <lastmod>2026-12-18T07:12:34+00:00</lastmod>
+    <lastmod>2026-12-21T05:12:23+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.1</priority>
   </url>
