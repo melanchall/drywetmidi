@@ -11,6 +11,7 @@ on:
     paths:
       - 'DryWetMidi/**'
       - 'Docs/**'
+      - 'README.md'
       - 'Resources/Scripts/**'
       - 'Resources/CI/CITools/**'
       - '.github/workflows/build-library-nativeless.yml'

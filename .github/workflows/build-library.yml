@@ -11,6 +11,7 @@ on:
     paths:
       - 'DryWetMidi/**'
       - 'Docs/**'
+      - 'README.md'
       - 'Resources/Native/**'
       - 'Resources/Scripts/**'
       - 'Resources/CI/CITools/**'

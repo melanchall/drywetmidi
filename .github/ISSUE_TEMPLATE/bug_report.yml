@@ -68,7 +68,6 @@ body:
       options:
         - x64
         - Arm64
-        - x86
         - Other
     validations:
       required: true
