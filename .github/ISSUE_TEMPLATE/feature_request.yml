@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest a new feature or an improvement of the DryWetMIDI library.
+labels:
+  - needs_triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion! Please read the [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html) article first and check that the feature isn't already available (see the [documentation](https://melanchall.github.io/drywetmidi/)) or requested in existing issues.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: What problem do you want to solve? Describe your goal and why the current API isn't enough.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-api
+    attributes:
+      label: Proposed API
+      description: How would you like to use the new API? Provide a code sample showing desired usage.
+      render: csharp
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workarounds or other approaches have you tried or considered?
+    validations:
+      required: false

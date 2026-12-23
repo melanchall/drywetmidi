@@ -1,0 +1,105 @@
+name: Bug report
+description: Report a problem with the DryWetMIDI library.
+labels:
+  - needs_triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem! Please read the [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html) article first and provide as many details as possible. Incomplete reports take much longer to resolve.
+
+        If you want to ask how to do something with the library, please use the [Q&A Discussions](https://github.com/melanchall/drywetmidi/discussions/categories/q-a) instead.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues (both open and closed) and discussions.
+          required: true
+        - label: I read the [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html) article.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: DryWetMIDI version
+      description: Exact version of the library you use. "latest" is not a version.
+      placeholder: 9.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      description: Which DryWetMIDI package do you use?
+      options:
+        - Full (Melanchall.DryWetMidi NuGet package)
+        - Nativeless (Melanchall.DryWetMidi.Nativeless NuGet package)
+        - Unity asset (DryWetMIDI)
+        - Unity asset (DryWetMIDI.Nativeless)
+        - Built from sources
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: .NET runtime / target framework
+      description: Target framework of your project and the runtime it's executed on.
+      placeholder: net8.0, .NET Framework 4.7.2, Unity Mono, Unity IL2CPP
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Architecture
+      description: CPU architecture of the process using the library.
+      options:
+        - x64
+        - Arm64
+        - x86
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: unity-version
+    attributes:
+      label: Unity version
+      description: Fill in only if you use the library in Unity.
+      placeholder: 6000.0.23f1
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: |
+        Describe the problem in detail:
+
+        * what you want to achieve (your goal, not only your attempt);
+        * a minimal code sample reproducing the problem, as text in a code block (```csharp ... ```), not as a screenshot;
+        * expected and actual behavior;
+        * full exception text with the stack trace, if any;
+        * what you have already tried.
+
+        For problems with devices, playback or native libraries, please also attach the output of the `drywetmidi check-api` command (see the [check-api](https://melanchall.github.io/drywetmidi/articles/dev/Cli-check-api.html) article).
+    validations:
+      required: true
+  - type: textarea
+    id: midi-files
+    attributes:
+      label: MIDI files
+      description: Attach MIDI files the problem is related to (put them into a ZIP archive if GitHub refuses to attach them as is). Drag and drop files here.
+    validations:
+      required: false
