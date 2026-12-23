@@ -36,21 +36,25 @@ function getIssueAction(issue, timelineEvents, now) {
         return { action: IssueAction.None };
 
     const requestedAt = lastHumanComment ? new Date(lastHumanComment.created_at) : labeledAt;
-    const remindersCount = commentEvents.filter(event =>
-        isBot(event.user) &&
-        new Date(event.created_at) > requestedAt &&
-        (event.body ?? '').includes(REMINDER_COMMENT_MARKER)).length;
     const elapsedDays = (now - requestedAt) / MILLISECONDS_PER_DAY;
 
-    if (remindersCount < REMINDER_DAYS.length) {
-        return elapsedDays >= REMINDER_DAYS[remindersCount]
-            ? { action: IssueAction.Remind, daysLeft: CLOSE_DAYS - REMINDER_DAYS[remindersCount] }
-            : { action: IssueAction.None };
-    }
+    if (elapsedDays >= CLOSE_DAYS)
+        return { action: IssueAction.Close };
 
-    return elapsedDays >= CLOSE_DAYS
-        ? { action: IssueAction.Close }
-        : { action: IssueAction.None };
+    const reachedReminderDays = REMINDER_DAYS.filter(days => elapsedDays >= days);
+    if (reachedReminderDays.length === 0)
+        return { action: IssueAction.None };
+
+    const lastReminderDays = reachedReminderDays[reachedReminderDays.length - 1];
+    const lastReminderDueAt = new Date(requestedAt.getTime() + lastReminderDays * MILLISECONDS_PER_DAY);
+    const isReminderPosted = commentEvents.some(event =>
+        isBot(event.user) &&
+        new Date(event.created_at) >= lastReminderDueAt &&
+        (event.body ?? '').includes(REMINDER_COMMENT_MARKER));
+
+    return isReminderPosted
+        ? { action: IssueAction.None }
+        : { action: IssueAction.Remind, daysLeft: Math.ceil(CLOSE_DAYS - elapsedDays) };
 }
 
 function buildReminderComment(issue, daysLeft) {

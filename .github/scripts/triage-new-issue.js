@@ -17,7 +17,7 @@ const QUESTION_SECTION = 'Acknowledgement';
 
 const MAINTAINER_ASSOCIATIONS = ['OWNER', 'MEMBER', 'COLLABORATOR'];
 
-const VERSION_REGEX = /(^|[^\w.])v?\d+\.\d+(\.\d+)?/;
+const VERSION_REGEX = /(^|[^\w.])v?\d+\.\d+(\.\d+)?(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?(?=$|[\s,;:!?)\]'"`]|\.(\s|$))/;
 const CODE_BLOCK_REGEX = /```|~~~/;
 const ATTACHED_FILE_REGEX = /github\.com\/(user-attachments\/files|[^/\s]+\/[^/\s]+\/files)\/|https?:\/\/\S+\.(mid|midi|kar|rmi|smf|zip|7z|rar)\b/i;
 
