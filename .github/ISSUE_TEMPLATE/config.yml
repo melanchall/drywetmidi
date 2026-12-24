@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/melanchall/drywetmidi/discussions/categories/q-a
+    about: Questions like "How do I...?" are answered in the Q&A category of Discussions, not in issues.
+  - name: Support article
+    url: https://melanchall.github.io/drywetmidi/articles/dev/Support.html
+    about: Please read how to create a good issue or discussion before submitting one.
+  - name: Documentation
+    url: https://melanchall.github.io/drywetmidi/
+    about: Articles and API reference of the DryWetMIDI library.

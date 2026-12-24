@@ -1,0 +1,19 @@
+name: Question
+description: Questions are answered in Discussions, not in issues. Please don't use this template.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > **Please don't ask questions via issues.** Issues are for bug reports and feature requests only.
+        >
+        > Ask your question in the [**Q&A Discussions**](https://github.com/melanchall/drywetmidi/discussions/categories/q-a) instead. There it can be marked as answered and found by other users later.
+
+        Before asking, please read the [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html) article and search [existing discussions](https://github.com/melanchall/drywetmidi/discussions) and [issues](https://github.com/melanchall/drywetmidi/issues?q=is%3Aissue).
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand that questions should be asked in the Q&A Discussions, not in issues.
+          required: true

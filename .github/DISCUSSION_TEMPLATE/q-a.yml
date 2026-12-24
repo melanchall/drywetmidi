@@ -1,0 +1,34 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the [Support](https://melanchall.github.io/drywetmidi/articles/dev/Support.html) article first and search [existing discussions](https://github.com/melanchall/drywetmidi/discussions) for a similar question.
+  - type: input
+    id: version
+    attributes:
+      label: DryWetMIDI version
+      description: Exact version of the library you use.
+      placeholder: 9.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+        - iOS
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: |
+        Describe what you want to achieve (your goal, not only your attempt), what you have tried and what doesn't work as expected. Put code as text in a code block (```csharp ... ```), not as a screenshot. Attach MIDI files if your question is related to them.
+    validations:
+      required: true
