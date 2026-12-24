@@ -26,6 +26,8 @@ tools:
     # integrity floor on public repositories. The agent is read-only and can only add one comment.
     min-integrity: none
 safe-outputs:
+  allowed-domains: [melanchall.github.io]
+  report-issues: false
   add-comment:
     max: 1
 ---
@@ -66,7 +68,8 @@ Do not build the project or run tests.
 - **Feature request**: check whether the feature (or a way to achieve it) already exists and
   explain how to use it. Otherwise, briefly summarize the request and mention related APIs.
 - **Possible duplicate**: link the existing issue(s) or discussion(s) and explain the relation.
-- **Spam or empty issue**: do not post a comment; finish without output.
+- **Spam or empty issue**: do not post a comment; call the `noop` safe output with a brief
+  reason for skipping instead of `add_comment`.
 
 ## Write the reply
 
