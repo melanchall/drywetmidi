@@ -18,6 +18,8 @@ timeout-minutes: 20
 tools:
   # Read-only shell commands for exploring the checked-out sources and docs.
   bash: ["cat", "grep", "ls", "head", "tail", "wc"]
+  # The agent only reads the sources, so file editing is disabled.
+  edit: false
   cli-proxy: false
   github:
     toolsets: [repos, issues, pull_requests, discussions]
@@ -28,6 +30,9 @@ tools:
 safe-outputs:
   allowed-domains: [melanchall.github.io]
   report-issues: false
+  # Do not publish the reply if threat detection fails.
+  threat-detection:
+    continue-on-error: false
   add-comment:
     max: 1
 ---
