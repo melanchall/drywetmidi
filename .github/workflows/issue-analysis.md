@@ -13,6 +13,7 @@ permissions:
   pull-requests: read
   discussions: read
 engine: copilot
+model: router/balanced
 timeout-minutes: 20
 tools:
   # Read-only shell commands for exploring the checked-out sources and docs.
