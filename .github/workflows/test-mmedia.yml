@@ -17,6 +17,7 @@ on:
       - '.github/actions/**'
       - 'Resources/Utilities/CreateLoopbackPort_Windows/**'
       - 'Resources/Utilities/CreateLoopbackPort_macOS/**'
+      - 'Resources/Utilities/CreateLoopbackPort_Linux/**'
       - 'Resources/Scripts/Setup MIDI ports.ps1'
       - 'Resources/Native/**'
   
@@ -32,6 +33,7 @@ on:
       - '.github/actions/**'
       - 'Resources/Utilities/CreateLoopbackPort_Windows/**'
       - 'Resources/Utilities/CreateLoopbackPort_macOS/**'
+      - 'Resources/Utilities/CreateLoopbackPort_Linux/**'
       - 'Resources/Scripts/Setup MIDI ports.ps1'
       - 'Resources/Native/**'
 
@@ -69,6 +71,12 @@ jobs:
             framework:  Net
           - os: macos-26-intel
             framework:  Net
+          # GitHub-hosted Ubuntu runners don't provide the ALSA sequencer (snd-seq kernel module),
+          # so Linux entries are disabled; uncomment them for runners with ALSA available
+          # - os: ubuntu-latest
+          #   framework: Net
+          # - os: ubuntu-24.04-arm
+          #   framework: Net
     
     steps:
       - name:  Checkout
@@ -132,6 +140,12 @@ jobs:
       - name: Create MIDI ports (macOS)
         if: runner.os == 'macOS'
         uses: ./.github/actions/create-ports-macos
+        with: 
+          enabled: 'true'
+
+      - name: Create MIDI ports (Linux)
+        if: runner.os == 'Linux'
+        uses: ./.github/actions/create-ports-linux
         with: 
           enabled: 'true'
 

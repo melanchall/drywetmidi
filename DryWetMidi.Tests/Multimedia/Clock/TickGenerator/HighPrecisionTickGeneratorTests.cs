@@ -193,7 +193,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                     var closeResult = TickGeneratorSessionApi.Api_CloseSession(sessionHandle, out errorCode);
                     sessionClosed = true;
 
-                    var expectedCloseResult = CommonApi.Api_GetOsType() == CommonApi.OsType.MacOS
+                    var expectedCloseResult = CommonApi.Api_GetOsType() != CommonApi.OsType.Windows
                         ? TickGeneratorSessionApi.TGSESSION_CLOSERESULT.TGSESSION_CLOSERESULT_THREADEXITTIMEOUT
                         : TickGeneratorSessionApi.TGSESSION_CLOSERESULT.TGSESSION_CLOSERESULT_OK;
                     ClassicAssert.AreEqual(
@@ -362,6 +362,19 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
 
             TickGeneratorApi.TimerCallback_Mac macCallback = () => callback();
             callbackTickGeneratorRun.MacCallback = macCallback;
+
+            if (CommonApi.Api_GetOsType() == CommonApi.OsType.Linux)
+            {
+                var linuxResult = TickGeneratorApi.Api_StartHighPrecisionTickGenerator_Lin(
+                    intervalInMs,
+                    sessionHandle,
+                    macCallback,
+                    out var linuxTickGeneratorInfo,
+                    out errorCode);
+
+                callbackTickGeneratorRun.TickGeneratorInfo = linuxTickGeneratorInfo;
+                return linuxResult;
+            }
 
             var macResult = TickGeneratorApi.Api_StartHighPrecisionTickGenerator_Mac(
                 intervalInMs,

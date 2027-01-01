@@ -142,7 +142,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 
         [TimingCritical]
-        [MacOnly]
+        [MacOrLinuxOnly]
         [Test]
         public void SendEvent_SysEx_NotTerminated()
         {

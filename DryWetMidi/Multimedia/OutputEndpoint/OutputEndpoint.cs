@@ -299,6 +299,12 @@ namespace Melanchall.DryWetMidi.Multimedia
                         NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
                     }
                     break;
+                case CommonApi.OsType.Linux:
+                    {
+                        var result = OutputEndpointApi.Api_OpenEndpoint_Lin(Handle.DangerousGetHandle(), sessionHandle, out rawHandle, out errorCode);
+                        NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+                    }
+                    break;
                 default:
                     throw new NotSupportedException($"{_osType} API is not supported.");
             }
@@ -323,6 +329,9 @@ namespace Melanchall.DryWetMidi.Multimedia
                     break;
                 case CommonApi.OsType.MacOS:
                     SendSysExEventData_Mac(data);
+                    break;
+                case CommonApi.OsType.Linux:
+                    SendSysExEventData_Lin(data);
                     break;
                 default:
                     throw new NotSupportedException($"{_osType} API is not supported.");
@@ -362,6 +371,25 @@ namespace Melanchall.DryWetMidi.Multimedia
             if (data == null || data.Length == 0)
                 return;
 
+            var buffer = GetSysExEventBuffer(data);
+
+            var result = OutputEndpointApi.Api_SendSysExEvent_Mac(Handle.OpenedEndpointHandle, buffer, (uint)buffer.Length, out var errorCode);
+            NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+        }
+
+        private void SendSysExEventData_Lin(byte[] data)
+        {
+            if (data == null || data.Length == 0)
+                return;
+
+            var buffer = GetSysExEventBuffer(data);
+
+            var result = OutputEndpointApi.Api_SendSysExEvent_Lin(Handle.OpenedEndpointHandle, buffer, (uint)buffer.Length, out var errorCode);
+            NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+        }
+
+        private static byte[] GetSysExEventBuffer(byte[] data)
+        {
             var hasStartByte = data[0] == EventStatusBytes.Global.NormalSysEx;
 
             var buffer = new byte[hasStartByte ? data.Length : data.Length + 1];
@@ -375,8 +403,7 @@ namespace Melanchall.DryWetMidi.Multimedia
                 hasStartByte ? 0 : 1,
                 data.Length);
 
-            var result = OutputEndpointApi.Api_SendSysExEvent_Mac(Handle.OpenedEndpointHandle, buffer, (uint)buffer.Length, out var errorCode);
-            NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+            return buffer;
         }
 
         private int PackShortEvent(MidiEvent midiEvent)

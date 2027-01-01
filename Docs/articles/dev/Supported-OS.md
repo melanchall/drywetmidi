@@ -14,7 +14,7 @@ Can be used on any platform .NET supports. You can find the list of the supporte
 
 ## Multimedia API
 
-Can be used currently on Windows and macOS only. Here is the list of the key classes:
+Can be used currently on Windows, macOS and Linux. Here is the list of the key classes:
 
 * [InputEndpoint](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint);
 * [OutputEndpoint](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint);
@@ -30,6 +30,8 @@ The API is backed by native libraries shipped with the NuGet package for the fol
 | Windows | ARM64 | Windows 11 | WinMM, [Windows MIDI Services](https://microsoft.github.io/MIDI/) |
 | macOS | x64 (Intel) | macOS 10.15 | Core MIDI |
 | macOS | ARM64 (Apple Silicon) | macOS 11 | Core MIDI |
+| Linux | x64 | glibc 2.35 (for example, Ubuntu 22.04) | ALSA sequencer |
+| Linux | ARM64 | glibc 2.35 (for example, Ubuntu 22.04) | ALSA sequencer |
 
 Please note that the versions above are requirements of the native libraries only. The .NET runtime your application runs on can require a newer version of the OS (see the [Core API](#core-api) section).
 
@@ -95,3 +97,28 @@ DryWetMIDI uses Core MIDI on macOS. All the Multimedia API is available on all s
 | [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | <span style="color: green;">&#10004;</span> |
 | [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | <span style="color: green;">&#10004;</span> |
 | Access to an endpoint by multiple clients | <span style="color: green;">&#10004;</span> |
+
+### Linux
+
+DryWetMIDI uses the ALSA sequencer on Linux. The native library requires:
+
+* the ALSA library (`libasound.so.2`, usually provided by the `libasound2` or `libasound2t64` package);
+* the ALSA sequencer kernel module (`snd-seq`) to be loaded, so the `/dev/snd/seq` device exists;
+* read and write access to `/dev/snd/seq` for the user running your application (usually it's enough for the user to be a member of the `audio` group).
+
+You can check that the ALSA sequencer is available with the `aconnect -l` command from the `alsa-utils` package.
+
+If the native library can't be loaded (for example, the ALSA library is not installed, or the system is based on musl or runs on 32-bit ARM), DryWetMIDI treats Linux as an unsupported system for the Multimedia API as it did before: the API throws [`FeatureNotAvailableException`](xref:Melanchall.DryWetMidi.Common.FeatureNotAvailableException), and [`Playback`](xref:Melanchall.DryWetMidi.Multimedia.Playback) uses [`RegularPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator) by default.
+
+All the Multimedia API is available on Linux:
+
+| API | Linux with the ALSA sequencer |
+| --- | :---: |
+| [`InputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.InputEndpoint) | <span style="color: green;">&#10004;</span> |
+| [`OutputEndpoint`](xref:Melanchall.DryWetMidi.Multimedia.OutputEndpoint) | <span style="color: green;">&#10004;</span> |
+| [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice) | <span style="color: green;">&#10004;</span> |
+| [`EndpointsWatcher`](xref:Melanchall.DryWetMidi.Multimedia.EndpointsWatcher) | <span style="color: green;">&#10004;</span> |
+| [`HighPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.HighPrecisionTickGenerator) | <span style="color: green;">&#10004;</span> |
+| Access to an endpoint by multiple clients | <span style="color: green;">&#10004;</span> |
+
+Each ALSA sequencer port is represented by a separate endpoint and the name of the endpoint is the name of the port. [`GetDeviceInformation`](xref:Melanchall.DryWetMidi.Multimedia.MidiEndpoint.GetDeviceInformation) returns information about the ALSA sequencer client owning the port (manufacturer, model and driver version are not provided by ALSA, so they are `null`). Please note that the ALSA sequencer can't transmit undefined system common and real-time messages (`0xF4`, `0xF5`, `0xF9` and `0xFD` status bytes), so an attempt to send such a message throws an exception.

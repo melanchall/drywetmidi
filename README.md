@@ -173,7 +173,7 @@ var midiFile = manyObjects.ToFile();
 midiFile.Write("ManyObjects.mid");
 ```
 
-If you are a user of macOS or Windows with Windows MIDI Services, you can use the API to manage [virtual MIDI devices](https://melanchall.github.io/drywetmidi/articles/devices/Virtual-device.html) and to watch [MIDI endpoints being added and removed](https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-watcher.html):
+If you are a user of macOS, Linux or Windows with Windows MIDI Services, you can use the API to manage [virtual MIDI devices](https://melanchall.github.io/drywetmidi/articles/devices/Virtual-device.html) and to watch [MIDI endpoints being added and removed](https://melanchall.github.io/drywetmidi/articles/devices/Endpoints-watcher.html):
 
 ```csharp
 EndpointsWatcher.Instance.EndpointAdded += OnEndpointAdded;

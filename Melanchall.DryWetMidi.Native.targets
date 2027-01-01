@@ -9,6 +9,12 @@
         '$(RuntimeIdentifier)' == '' and '$(DryWetMidiNativeIsWindowsArm64)' == 'true')">true</DryWetMidiMidi2IsWindowsArm64>
     <DryWetMidiMidi2IsWindowsX64 Condition="'$(RuntimeIdentifier)' == 'win-x64' or (
         '$(RuntimeIdentifier)' == '' and '$(DryWetMidiNativeIsWindowsArm64)' != 'true')">true</DryWetMidiMidi2IsWindowsX64>
+    <DryWetMidiNativeIsLinuxArm64 Condition="'$(RuntimeIdentifier)' == 'linux-arm64' or (
+        '$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Linux')) and
+        '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64')">true</DryWetMidiNativeIsLinuxArm64>
+    <DryWetMidiNativeIsLinuxX64 Condition="'$(RuntimeIdentifier)' == 'linux-x64' or (
+        '$(RuntimeIdentifier)' == '' and $([MSBuild]::IsOSPlatform('Linux')) and
+        '$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'X64')">true</DryWetMidiNativeIsLinuxX64>
   </PropertyGroup>
   <ItemGroup Label="Native">
     <None Include="$(SolutionDir)Native\win_x64\Melanchall_DryWetMidi_Native.dll"
@@ -43,6 +49,18 @@
     </None>
     <None Include="$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.pri"
           Condition="'$(OS)' == 'Windows_NT' and '$(DryWetMidiMidi2IsWindowsArm64)' == 'true' and Exists('$(SolutionDir)Native\win_arm64\Windows.Devices.Midi2.pri')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\linux_x64\Melanchall_DryWetMidi_Native.so"
+          Condition="'$(DryWetMidiNativeIsLinuxX64)' == 'true' and Exists('$(SolutionDir)Native\linux_x64\Melanchall_DryWetMidi_Native.so')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>
+    </None>
+    <None Include="$(SolutionDir)Native\linux_arm64\Melanchall_DryWetMidi_Native.so"
+          Condition="'$(DryWetMidiNativeIsLinuxArm64)' == 'true' and Exists('$(SolutionDir)Native\linux_arm64\Melanchall_DryWetMidi_Native.so')">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <ExcludeFromSingleFile Condition="'$(IncludeNativeLibrariesForSelfExtract)' != 'true' and '$(IncludeAllContentForSelfExtract)' != 'true'">true</ExcludeFromSingleFile>

@@ -92,6 +92,7 @@ namespace Melanchall.DryWetMidi.Common
                 case CommonApi.OsType.Windows:
                     return Marshal.PtrToStringUni(stringPointer) ?? string.Empty;
                 case CommonApi.OsType.MacOS:
+                case CommonApi.OsType.Linux:
                     return Marshal.PtrToStringAnsi(stringPointer) ?? string.Empty;
             }
 

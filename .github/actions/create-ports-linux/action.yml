@@ -1,0 +1,46 @@
+name: 'Create MIDI Ports (Linux)'
+description: 'Creates virtual MIDI loopback ports on Linux using the ALSA sequencer'
+
+inputs:
+  enabled:
+    description: 'Whether to run this action'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install ALSA packages (Linux)
+      if: inputs.enabled == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libasound2-dev alsa-utils
+
+    - name: Enable ALSA sequencer (Linux)
+      if: inputs.enabled == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo modprobe snd-seq || echo "Failed to load snd-seq kernel module"
+        if [ ! -e /dev/snd/seq ]; then
+          echo "::error::ALSA sequencer device (/dev/snd/seq) is not available on this runner."
+          exit 1
+        fi
+        sudo chmod a+rw /dev/snd/seq
+
+    - name: Build LoopbackDevice app (Linux)
+      if: inputs.enabled == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        cd Resources/Utilities/CreateLoopbackPort_Linux
+        gcc -O2 -Wall -o LoopbackDevice LoopbackDevice.c -lasound
+
+    - name: Create virtual MIDI ports (Linux)
+      if: inputs.enabled == 'true' && runner.os == 'Linux'
+      shell: bash
+      run: |
+        cd Resources/Utilities/CreateLoopbackPort_Linux
+        nohup ./LoopbackDevice "MIDI A" "MIDI B" "MIDI C" > LoopbackDevice.log 2>&1 &
+        sleep 2
+        cat LoopbackDevice.log
+        aconnect -l

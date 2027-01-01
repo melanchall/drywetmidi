@@ -62,7 +62,9 @@ namespace Melanchall.DryWetMidi.Multimedia
             VIRTUAL_OPENRESULT_CREATEDESTINATION_WRONGTHREAD = 107,
             VIRTUAL_OPENRESULT_CREATEDESTINATION_UNKNOWNERROR = 108,
             VIRTUAL_OPENRESULT_CREATESOURCE_FAILEDPROCESSNAME = 109,
-            VIRTUAL_OPENRESULT_CREATEDESTINATION_FAILEDPROCESSNAME = 110
+            VIRTUAL_OPENRESULT_CREATEDESTINATION_FAILEDPROCESSNAME = 110,
+
+            VIRTUAL_OPENRESULT_FAILEDCREATEPORT = 201
         }
 
         public enum VIRTUAL_CLOSERESULT
@@ -79,7 +81,9 @@ namespace Melanchall.DryWetMidi.Multimedia
             VIRTUAL_CLOSERESULT_DISPOSEDESTINATION_UNKNOWNENDPOINT = 104,
             [NativeApi.NativeErrorType(NativeApi.NativeErrorType.NotPermitted)]
             VIRTUAL_CLOSERESULT_DISPOSEDESTINATION_NOTPERMITTED = 105,
-            VIRTUAL_CLOSERESULT_DISPOSEDESTINATION_UNKNOWNERROR = 106
+            VIRTUAL_CLOSERESULT_DISPOSEDESTINATION_UNKNOWNERROR = 106,
+
+            VIRTUAL_CLOSERESULT_FAILEDDELETEPORT = 201
         }
 
         public enum VIRTUAL_SENDBACKRESULT
@@ -133,6 +137,10 @@ namespace Melanchall.DryWetMidi.Multimedia
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial VIRTUAL_OPENRESULT OpenVirtualDevice_Win(string name, MidiConfigurationHandle configuration, MidiDevicesSessionHandle sessionHandle, out IntPtr info, out int errorCode);
 
+        [LibraryImport(NativeApi.LibraryName, StringMarshalling = StringMarshalling.Utf8)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial VIRTUAL_OPENRESULT OpenVirtualDevice_Lin(string name, MidiConfigurationHandle configuration, MidiDevicesSessionHandle sessionHandle, out IntPtr info, out int errorCode);
+
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial VIRTUAL_CLOSERESULT CloseVirtualDevice(IntPtr info, out int errorCode);
@@ -166,6 +174,9 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
         private static extern VIRTUAL_OPENRESULT OpenVirtualDevice_Win(string name, MidiConfigurationHandle configuration, MidiDevicesSessionHandle sessionHandle, out IntPtr info, out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+        private static extern VIRTUAL_OPENRESULT OpenVirtualDevice_Lin(string name, MidiConfigurationHandle configuration, MidiDevicesSessionHandle sessionHandle, out IntPtr info, out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern VIRTUAL_CLOSERESULT CloseVirtualDevice(IntPtr info, out int errorCode);
@@ -218,6 +229,20 @@ namespace Melanchall.DryWetMidi.Multimedia
             info = infoLocal;
             errorCode = errorCodeLocal;
             
+            return result;
+        }
+
+        public static VIRTUAL_OPENRESULT Api_OpenDevice_Lin(string name, MidiConfigurationHandle configuration, MidiDevicesSessionHandle sessionHandle, out IntPtr info, out int errorCode)
+        {
+            var infoLocal = IntPtr.Zero;
+            var errorCodeLocal = 0;
+
+            var result = MidiOperationsExecutor.Instance.ExecuteOperation(() =>
+                OpenVirtualDevice_Lin(name, configuration, sessionHandle, out infoLocal, out errorCodeLocal));
+
+            info = infoLocal;
+            errorCode = errorCodeLocal;
+
             return result;
         }
 

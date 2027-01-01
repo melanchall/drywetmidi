@@ -1,0 +1,1747 @@
+#include <alsa/asoundlib.h>
+#include <pthread.h>
+#include <sched.h>
+#include <poll.h>
+#include <unistd.h>
+#include <time.h>
+#include <sys/epoll.h>
+#include <sys/eventfd.h>
+#include <sys/timerfd.h>
+#include <atomic>
+#include <algorithm>
+#include <vector>
+#include <map>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <mutex>
+#include <new>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <cerrno>
+
+#include "../Common/NativeApi-Constants.h"
+
+#define API_EXPORT extern "C" __attribute__((visibility("default")))
+
+/* ================================
+   Common
+================================ */
+
+API_EXPORT OS_TYPE GetOsType()
+{
+    return OS_TYPE_LINUX;
+}
+
+API_EXPORT void FreeBuffer(const char* buffer)
+{
+    delete[] buffer;
+}
+
+const char* CloneCString(const char* value)
+{
+    if (value == nullptr)
+        return nullptr;
+
+    auto length = std::strlen(value);
+    char* copy = new char[length + 1];
+    std::memcpy(copy, value, length + 1);
+    return copy;
+}
+
+uint64_t GetCurrentTimestampInNanoseconds()
+{
+    struct timespec time;
+    clock_gettime(CLOCK_MONOTONIC, &time);
+
+    return static_cast<uint64_t>(time.tv_sec) * 1000000000ULL + static_cast<uint64_t>(time.tv_nsec);
+}
+
+void SleepMilliseconds(int milliseconds)
+{
+    struct timespec time = { 0, milliseconds * 1000000L };
+    nanosleep(&time, nullptr);
+}
+
+void WakeUp(int descriptor)
+{
+    uint64_t value = 1;
+    ssize_t bytesWritten = write(descriptor, &value, sizeof(value));
+    (void)bytesWritten;
+}
+
+void ResetWakeUp(int descriptor)
+{
+    uint64_t value;
+    ssize_t bytesRead = read(descriptor, &value, sizeof(value));
+    (void)bytesRead;
+}
+
+void TrySetRealtimePriority()
+{
+    // Realtime scheduling usually requires privileges (CAP_SYS_NICE or RLIMIT_RTPRIO),
+    // so a failure is ignored and the thread keeps the default priority
+    struct sched_param schedulingParameters {};
+    schedulingParameters.sched_priority = sched_get_priority_max(SCHED_FIFO);
+    pthread_setschedparam(pthread_self(), SCHED_FIFO, &schedulingParameters);
+}
+
+/* ================================
+   Configuration
+================================ */
+
+typedef void (*NativeApiActivityCallback)(const char* record);
+
+struct Configuration
+{
+    NativeApiActivityCallback activityCallback;
+};
+
+API_EXPORT CONFIGURATION_GETRESULT GetConfiguration_Lin(
+    NativeApiActivityCallback activityCallback,
+    Configuration** configuration,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    Configuration* config = new Configuration();
+
+    config->activityCallback = activityCallback;
+
+    *configuration = config;
+    config->activityCallback("Configuration initialized for Linux");
+
+    return CONFIGURATION_GETRESULT_OK;
+}
+
+API_EXPORT CONFIGURATION_CLEANUPRESULT CleanupConfiguration(Configuration* configuration)
+{
+    delete configuration;
+
+    return CONFIGURATION_CLEANUPRESULT_OK;
+}
+
+API_EXPORT CONFIGURATION_API_TYPE GetApiType(Configuration* configuration)
+{
+    return CONFIGURATION_API_TYPE_ALSA;
+}
+
+API_EXPORT bool IsVirtualDeviceApiAvailable(Configuration* configuration)
+{
+    return true;
+}
+
+API_EXPORT bool IsDevicesCachingRequired(Configuration* configuration)
+{
+    return false;
+}
+
+API_EXPORT bool IsDevicesWatcherApiAvailable(Configuration* configuration)
+{
+    return true;
+}
+
+API_EXPORT void CheckNativeApiActivityCallback(Configuration* configuration)
+{
+    configuration->activityCallback("Native API activity callback works!");
+}
+
+/* ================================
+   High-precision tick generator
+================================ */
+
+struct TickGeneratorInfo;
+
+struct TickGeneratorSessionHandle
+{
+    pthread_t thread;
+    // The opener and the worker each own one reference; every started tick generator owns one more.
+    std::atomic<int> references{2};
+    std::atomic<bool> sessionClosed{false};
+    std::atomic<bool> threadExited{false};
+    int epollDescriptor = -1;
+    int wakeupDescriptor = -1;
+
+    std::mutex lock;
+    bool threadLoopExited = false;
+    std::vector<TickGeneratorInfo*> registeredInfos;
+    std::vector<TickGeneratorInfo*> pendingRemovals;
+};
+
+struct TickGeneratorInfo
+{
+    // The owner (managed side) and the session registration each own one reference.
+    std::atomic<int> references{2};
+    std::atomic<bool> stopped{false};
+    void (*callback)(void*);
+    void (*releaseCallback)(void*) = nullptr;
+    void* callbackContext;
+    int timerDescriptor = -1;
+    TickGeneratorSessionHandle* sessionHandle = nullptr;
+};
+
+void ReleaseTickGeneratorSession(TickGeneratorSessionHandle* sessionHandle)
+{
+    if (sessionHandle->references.fetch_sub(1) != 1)
+        return;
+
+    if (sessionHandle->wakeupDescriptor >= 0)
+        close(sessionHandle->wakeupDescriptor);
+
+    if (sessionHandle->epollDescriptor >= 0)
+        close(sessionHandle->epollDescriptor);
+
+    delete sessionHandle;
+}
+
+void ReleaseTickGeneratorInfo(TickGeneratorInfo* tickGeneratorInfo)
+{
+    if (tickGeneratorInfo->references.fetch_sub(1) != 1)
+        return;
+
+    if (tickGeneratorInfo->timerDescriptor >= 0)
+        close(tickGeneratorInfo->timerDescriptor);
+
+    if (tickGeneratorInfo->releaseCallback != nullptr)
+        tickGeneratorInfo->releaseCallback(tickGeneratorInfo->callbackContext);
+
+    TickGeneratorSessionHandle* sessionHandle = tickGeneratorInfo->sessionHandle;
+    delete tickGeneratorInfo;
+
+    if (sessionHandle != nullptr)
+        ReleaseTickGeneratorSession(sessionHandle);
+}
+
+void UnregisterTickGeneratorInfos(TickGeneratorSessionHandle* sessionHandle, const std::vector<TickGeneratorInfo*>& infos)
+{
+    for (TickGeneratorInfo* tickGeneratorInfo : infos)
+    {
+        epoll_ctl(sessionHandle->epollDescriptor, EPOLL_CTL_DEL, tickGeneratorInfo->timerDescriptor, nullptr);
+        ReleaseTickGeneratorInfo(tickGeneratorInfo);
+    }
+}
+
+void ProcessPendingTickGeneratorRemovals(TickGeneratorSessionHandle* sessionHandle)
+{
+    std::vector<TickGeneratorInfo*> pendingRemovals;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->lock);
+
+        if (sessionHandle->pendingRemovals.empty())
+            return;
+
+        pendingRemovals.swap(sessionHandle->pendingRemovals);
+
+        auto& registeredInfos = sessionHandle->registeredInfos;
+
+        for (TickGeneratorInfo* tickGeneratorInfo : pendingRemovals)
+        {
+            registeredInfos.erase(std::remove(registeredInfos.begin(), registeredInfos.end(), tickGeneratorInfo), registeredInfos.end());
+        }
+    }
+
+    // Release callbacks call managed code, so they are invoked outside of the lock
+    UnregisterTickGeneratorInfos(sessionHandle, pendingRemovals);
+}
+
+void* TickGeneratorSessionThreadRoutine(void* data)
+{
+    TickGeneratorSessionHandle* sessionHandle = static_cast<TickGeneratorSessionHandle*>(data);
+
+    TrySetRealtimePriority();
+
+    const int maxEventsCount = 16;
+    struct epoll_event events[maxEventsCount];
+
+    bool running = true;
+
+    while (running)
+    {
+        int eventsCount = epoll_wait(sessionHandle->epollDescriptor, events, maxEventsCount, -1);
+        if (eventsCount < 0)
+        {
+            if (errno != EINTR)
+                SleepMilliseconds(1);
+
+            continue;
+        }
+
+        for (int i = 0; i < eventsCount; i++)
+        {
+            if (events[i].data.ptr == nullptr)
+            {
+                ResetWakeUp(sessionHandle->wakeupDescriptor);
+
+                if (sessionHandle->sessionClosed.load())
+                    running = false;
+
+                continue;
+            }
+
+            TickGeneratorInfo* tickGeneratorInfo = static_cast<TickGeneratorInfo*>(events[i].data.ptr);
+
+            uint64_t expirationsCount;
+            ssize_t bytesRead = read(tickGeneratorInfo->timerDescriptor, &expirationsCount, sizeof(expirationsCount));
+            if (bytesRead != sizeof(expirationsCount))
+                continue;
+
+            if (!tickGeneratorInfo->stopped.load())
+                tickGeneratorInfo->callback(tickGeneratorInfo->callbackContext);
+        }
+
+        // Tick generators are unregistered only here, so infos referenced by
+        // the events batch above stay valid while the batch is processed
+        ProcessPendingTickGeneratorRemovals(sessionHandle);
+    }
+
+    std::vector<TickGeneratorInfo*> registeredInfos;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->lock);
+
+        sessionHandle->threadLoopExited = true;
+        registeredInfos.swap(sessionHandle->registeredInfos);
+        sessionHandle->pendingRemovals.clear();
+    }
+
+    UnregisterTickGeneratorInfos(sessionHandle, registeredInfos);
+
+    sessionHandle->threadExited.store(true);
+    ReleaseTickGeneratorSession(sessionHandle);
+
+    return nullptr;
+}
+
+API_EXPORT TGSESSION_OPENRESULT OpenTickGeneratorSession(void** handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    TickGeneratorSessionHandle* sessionHandle = new TickGeneratorSessionHandle();
+
+    sessionHandle->epollDescriptor = epoll_create1(EPOLL_CLOEXEC);
+    if (sessionHandle->epollDescriptor < 0)
+    {
+        *errorCode = errno;
+        delete sessionHandle;
+        return TGSESSION_OPENRESULT_FAILEDCREATEEPOLL;
+    }
+
+    sessionHandle->wakeupDescriptor = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+    if (sessionHandle->wakeupDescriptor < 0)
+    {
+        *errorCode = errno;
+        close(sessionHandle->epollDescriptor);
+        delete sessionHandle;
+        return TGSESSION_OPENRESULT_FAILEDCREATEWAKEUPEVENT;
+    }
+
+    struct epoll_event wakeupEvent {};
+    wakeupEvent.events = EPOLLIN;
+    wakeupEvent.data.ptr = nullptr;
+
+    if (epoll_ctl(sessionHandle->epollDescriptor, EPOLL_CTL_ADD, sessionHandle->wakeupDescriptor, &wakeupEvent) != 0)
+    {
+        *errorCode = errno;
+        close(sessionHandle->wakeupDescriptor);
+        close(sessionHandle->epollDescriptor);
+        delete sessionHandle;
+        return TGSESSION_OPENRESULT_FAILEDREGISTERWAKEUPEVENT;
+    }
+
+    int pthreadCreateResult = pthread_create(&sessionHandle->thread, nullptr, TickGeneratorSessionThreadRoutine, sessionHandle);
+    if (pthreadCreateResult != 0)
+    {
+        *errorCode = pthreadCreateResult;
+        close(sessionHandle->wakeupDescriptor);
+        close(sessionHandle->epollDescriptor);
+        delete sessionHandle;
+        return TGSESSION_OPENRESULT_FAILEDSTARTTHREAD;
+    }
+
+    *handle = sessionHandle;
+
+    return TGSESSION_OPENRESULT_OK;
+}
+
+API_EXPORT TGSESSION_CLOSERESULT CloseTickGeneratorSession(void* handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    TickGeneratorSessionHandle* sessionHandle = static_cast<TickGeneratorSessionHandle*>(handle);
+
+    if (sessionHandle->sessionClosed.exchange(true) == true)
+        return TGSESSION_CLOSERESULT_OK;
+
+    WakeUp(sessionHandle->wakeupDescriptor);
+
+    if (pthread_equal(pthread_self(), sessionHandle->thread) != 0)
+    {
+        pthread_detach(sessionHandle->thread);
+        ReleaseTickGeneratorSession(sessionHandle);
+        return TGSESSION_CLOSERESULT_THREADEXITTIMEOUT;
+    }
+
+    const int maxWaitMs = 500;
+    const int pollIntervalMs = 10;
+    int waitedMs = 0;
+
+    while (sessionHandle->threadExited.load() == false && waitedMs < maxWaitMs)
+    {
+        SleepMilliseconds(pollIntervalMs);
+        waitedMs += pollIntervalMs;
+    }
+
+    TGSESSION_CLOSERESULT result;
+
+    if (sessionHandle->threadExited.load())
+    {
+        int joinResult = pthread_join(sessionHandle->thread, nullptr);
+        if (joinResult == 0)
+            result = TGSESSION_CLOSERESULT_OK;
+        else
+        {
+            *errorCode = joinResult;
+            pthread_detach(sessionHandle->thread);
+            result = TGSESSION_CLOSERESULT_THREADEXITTIMEOUT;
+        }
+    }
+    else
+    {
+        pthread_detach(sessionHandle->thread);
+        result = TGSESSION_CLOSERESULT_THREADEXITTIMEOUT;
+    }
+
+    ReleaseTickGeneratorSession(sessionHandle);
+
+    return result;
+}
+
+API_EXPORT TG_STARTRESULT StartHighPrecisionTickGenerator_Lin(
+    int interval,
+    void* sessionHandle,
+    void (*callback)(void*),
+    void (*releaseCallback)(void*),
+    void* callbackContext,
+    TickGeneratorInfo** info,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    TickGeneratorSessionHandle* pSessionHandle = static_cast<TickGeneratorSessionHandle*>(sessionHandle);
+
+    int timerDescriptor = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);
+    if (timerDescriptor < 0)
+    {
+        *errorCode = errno;
+        return TG_STARTRESULT_FAILEDCREATETIMER;
+    }
+
+    struct itimerspec timerSpecification {};
+    timerSpecification.it_interval.tv_sec = interval / 1000;
+    timerSpecification.it_interval.tv_nsec = static_cast<long>(interval % 1000) * 1000000L;
+    timerSpecification.it_value = timerSpecification.it_interval;
+
+    TickGeneratorInfo* tickGeneratorInfo = new TickGeneratorInfo();
+    tickGeneratorInfo->callback = callback;
+    tickGeneratorInfo->callbackContext = callbackContext;
+    tickGeneratorInfo->timerDescriptor = timerDescriptor;
+
+    struct epoll_event timerEvent {};
+    timerEvent.events = EPOLLIN;
+    timerEvent.data.ptr = tickGeneratorInfo;
+
+    {
+        std::lock_guard<std::mutex> lock(pSessionHandle->lock);
+
+        if (pSessionHandle->sessionClosed.load() || pSessionHandle->threadLoopExited)
+        {
+            close(timerDescriptor);
+            delete tickGeneratorInfo;
+            return TG_STARTRESULT_SESSIONCLOSED;
+        }
+
+        if (timerfd_settime(timerDescriptor, 0, &timerSpecification, nullptr) != 0)
+        {
+            *errorCode = errno;
+            close(timerDescriptor);
+            delete tickGeneratorInfo;
+            return TG_STARTRESULT_FAILEDSETTIMER;
+        }
+
+        if (epoll_ctl(pSessionHandle->epollDescriptor, EPOLL_CTL_ADD, timerDescriptor, &timerEvent) != 0)
+        {
+            *errorCode = errno;
+            close(timerDescriptor);
+            delete tickGeneratorInfo;
+            return TG_STARTRESULT_FAILEDREGISTERTIMER;
+        }
+
+        pSessionHandle->references.fetch_add(1);
+        tickGeneratorInfo->sessionHandle = pSessionHandle;
+        tickGeneratorInfo->releaseCallback = releaseCallback;
+        pSessionHandle->registeredInfos.push_back(tickGeneratorInfo);
+    }
+
+    *info = tickGeneratorInfo;
+
+    return TG_STARTRESULT_OK;
+}
+
+API_EXPORT TG_STOPRESULT StopHighPrecisionTickGenerator(void* sessionHandle, TickGeneratorInfo* tickGeneratorInfo, int* errorCode)
+{
+    *errorCode = 0;
+
+    tickGeneratorInfo->stopped.store(true);
+
+    TickGeneratorSessionHandle* pSessionHandle = tickGeneratorInfo->sessionHandle;
+    bool removalQueued = false;
+
+    {
+        std::lock_guard<std::mutex> lock(pSessionHandle->lock);
+
+        // After the session thread has exited, the registration reference is already released
+        if (!pSessionHandle->threadLoopExited)
+        {
+            pSessionHandle->pendingRemovals.push_back(tickGeneratorInfo);
+            removalQueued = true;
+        }
+    }
+
+    if (removalQueued)
+        WakeUp(pSessionHandle->wakeupDescriptor);
+
+    ReleaseTickGeneratorInfo(tickGeneratorInfo);
+
+    return TG_STOPRESULT_OK;
+}
+
+/* ================================
+   Devices common
+================================ */
+
+struct EndpointInfoBase
+{
+    int client = 0;
+    int port = 0;
+
+    const char* name = nullptr;
+    const char* id = nullptr;
+
+    const char* deviceId = nullptr;
+    const char* deviceName = nullptr;
+};
+
+void InitializeEndpointInfo(EndpointInfoBase* info, int client, int port, const char* name, const char* clientName)
+{
+    info->client = client;
+    info->port = port;
+    info->name = CloneCString(name != nullptr ? name : "");
+
+    char idBuffer[32];
+    snprintf(idBuffer, sizeof(idBuffer), "%d:%d", client, port);
+    info->id = CloneCString(idBuffer);
+
+    char deviceIdBuffer[16];
+    snprintf(deviceIdBuffer, sizeof(deviceIdBuffer), "%d", client);
+    info->deviceId = CloneCString(deviceIdBuffer);
+    info->deviceName = CloneCString(clientName != nullptr ? clientName : "");
+}
+
+void CopyEndpointInfo(const EndpointInfoBase* source, EndpointInfoBase* destination)
+{
+    destination->client = source->client;
+    destination->port = source->port;
+    destination->name = CloneCString(source->name);
+    destination->id = CloneCString(source->id);
+    destination->deviceId = CloneCString(source->deviceId);
+    destination->deviceName = CloneCString(source->deviceName);
+}
+
+void FreeEndpointInfoStrings(EndpointInfoBase* info)
+{
+    delete[] info->name;
+    delete[] info->id;
+    delete[] info->deviceId;
+    delete[] info->deviceName;
+
+    info->name = nullptr;
+    info->id = nullptr;
+    info->deviceId = nullptr;
+    info->deviceName = nullptr;
+}
+
+struct InputEndpointInfo : EndpointInfoBase
+{};
+
+API_EXPORT void CloneInputEndpointInfo(InputEndpointInfo* source, InputEndpointInfo** info)
+{
+    InputEndpointInfo* result = new InputEndpointInfo();
+    CopyEndpointInfo(source, result);
+
+    *info = result;
+}
+
+API_EXPORT void DeleteInputEndpointInfo(InputEndpointInfo* info)
+{
+    if (info == nullptr)
+        return;
+
+    FreeEndpointInfoStrings(info);
+    delete info;
+}
+
+struct OutputEndpointInfo : EndpointInfoBase
+{};
+
+API_EXPORT void CloneOutputEndpointInfo(OutputEndpointInfo* source, OutputEndpointInfo** info)
+{
+    OutputEndpointInfo* result = new OutputEndpointInfo();
+    CopyEndpointInfo(source, result);
+
+    *info = result;
+}
+
+API_EXPORT void DeleteOutputEndpointInfo(OutputEndpointInfo* info)
+{
+    if (info == nullptr)
+        return;
+
+    FreeEndpointInfoStrings(info);
+    delete info;
+}
+
+API_EXPORT DEVICE_GETDEVICEINFORESULT GetDeviceInformation(
+    EndpointInfoBase* deviceInfo,
+    Configuration* configuration,
+    const char** id,
+    const char** name,
+    const char** manufacturer,
+    const char** model,
+    const char** driverVersion,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    // A sequencer client represents the device; manufacturer, model and
+    // driver version are not provided by the ALSA sequencer API
+    *id = deviceInfo->deviceId;
+    *name = deviceInfo->deviceName;
+    *manufacturer = nullptr;
+    *model = nullptr;
+    *driverVersion = nullptr;
+
+    return DEVICE_GETDEVICEINFORESULT_OK;
+}
+
+/* ================================
+   Session
+================================ */
+
+typedef void (*InputEndpointCallback)(void* info, SESSION_CALLBACKOPERATION operation);
+typedef void (*OutputEndpointCallback)(void* info, SESSION_CALLBACKOPERATION operation);
+typedef void (*BytesReceivedCallback)(const unsigned char* bytes, int size, int64_t timestamp);
+
+typedef std::pair<int, int> EndpointAddress;
+
+struct EndpointSnapshot
+{
+    std::string name;
+    std::string clientName;
+};
+
+typedef std::map<EndpointAddress, EndpointSnapshot> EndpointsSnapshots;
+
+struct InputEndpointHandle;
+struct VirtualDeviceInfo;
+
+struct SessionHandle
+{
+    Configuration* configuration = nullptr;
+    snd_seq_t* sequencer = nullptr;
+    int clientId = -1;
+    int announcePort = -1;
+    int wakeupDescriptor = -1;
+    snd_midi_event_t* decoder = nullptr;
+    pthread_t thread;
+    std::atomic<bool> sessionClosed{false};
+
+    InputEndpointCallback inputEndpointCallback = nullptr;
+    OutputEndpointCallback outputEndpointCallback = nullptr;
+
+    // Guards all sequencer calls except reading of incoming events (done by the worker only);
+    // must never be held while acquiring dispatchLock
+    std::mutex sequencerLock;
+    bool sequencerClosed = false;
+
+    // Guards the handles maps; held while incoming data is dispatched,
+    // so closing a handle waits for in-flight callbacks
+    std::recursive_mutex dispatchLock;
+    std::unordered_map<int, InputEndpointHandle*> inputEndpointsHandles;
+    std::unordered_map<int, VirtualDeviceInfo*> virtualDevices;
+
+    // Used by the worker only once the session is opened
+    EndpointsSnapshots inputEndpoints;
+    EndpointsSnapshots outputEndpoints;
+
+    SessionHandle* nextRetainedSession = nullptr;
+};
+
+struct InputEndpointHandle
+{
+    SessionHandle* sessionHandle;
+    int sourceClient;
+    int sourcePort;
+    int port;
+    bool connected = false;
+    BytesReceivedCallback callback;
+};
+
+struct OutputEndpointHandle
+{
+    SessionHandle* sessionHandle;
+    int port;
+    snd_midi_event_t* encoder;
+};
+
+struct VirtualDeviceInfo
+{
+    SessionHandle* sessionHandle;
+    int port;
+    InputEndpointInfo* inputEndpointInfo = nullptr;
+    OutputEndpointInfo* outputEndpointInfo = nullptr;
+    std::atomic<bool> isMuted{false};
+};
+
+static SessionHandle* retainedSessionHandles = nullptr;
+static std::mutex retainedSessionHandlesLock;
+
+void RetainSessionHandle(SessionHandle* sessionHandle)
+{
+    // Endpoints handles refer to the session, so it's kept alive until process termination
+    std::lock_guard<std::mutex> lock(retainedSessionHandlesLock);
+    sessionHandle->nextRetainedSession = retainedSessionHandles;
+    retainedSessionHandles = sessionHandle;
+}
+
+const unsigned int InputEndpointCapabilities = SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ;
+const unsigned int OutputEndpointCapabilities = SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE;
+
+const int MaxSendAttemptsCount = 2000;
+const int MaxSendBackAttemptsCount = 100;
+const int SysExChunkSize = 256;
+const int DecoderBufferSize = 256;
+const int ShortEventEncoderBufferSize = 16;
+const int InputBufferSize = 64 * 1024;
+const int InputPoolSize = 1000;
+
+void QueryEndpoints(snd_seq_t* sequencer, unsigned int requiredCapabilities, EndpointsSnapshots& endpoints)
+{
+    snd_seq_client_info_t* clientInfo;
+    snd_seq_port_info_t* portInfo;
+
+    snd_seq_client_info_alloca(&clientInfo);
+    snd_seq_port_info_alloca(&portInfo);
+
+    snd_seq_client_info_set_client(clientInfo, -1);
+
+    while (snd_seq_query_next_client(sequencer, clientInfo) >= 0)
+    {
+        int client = snd_seq_client_info_get_client(clientInfo);
+        if (client == SND_SEQ_CLIENT_SYSTEM)
+            continue;
+
+        const char* clientName = snd_seq_client_info_get_name(clientInfo);
+
+        snd_seq_port_info_set_client(portInfo, client);
+        snd_seq_port_info_set_port(portInfo, -1);
+
+        while (snd_seq_query_next_port(sequencer, portInfo) >= 0)
+        {
+            unsigned int capabilities = snd_seq_port_info_get_capability(portInfo);
+            if ((capabilities & SND_SEQ_PORT_CAP_NO_EXPORT) != 0)
+                continue;
+
+            if ((capabilities & requiredCapabilities) != requiredCapabilities)
+                continue;
+
+            EndpointSnapshot snapshot;
+            snapshot.name = snd_seq_port_info_get_name(portInfo);
+            snapshot.clientName = clientName != nullptr ? clientName : "";
+
+            endpoints[EndpointAddress(client, snd_seq_port_info_get_port(portInfo))] = snapshot;
+        }
+    }
+}
+
+// The sequencer lock is acquired per attempt only, so the session worker can
+// proceed (and free the memory pool of a receiver) between attempts
+int SendEvent(SessionHandle* sessionHandle, snd_seq_event_t* event, int maxAttemptsCount)
+{
+    int result = 0;
+
+    for (int i = 0; i < maxAttemptsCount; i++)
+    {
+        {
+            std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+            if (sessionHandle->sequencerClosed)
+                return -ENODEV;
+
+            result = snd_seq_event_output_direct(sessionHandle->sequencer, event);
+        }
+
+        if (result >= 0)
+            return 0;
+
+        if (result != -EAGAIN && result != -ENOMEM)
+            return result;
+
+        SleepMilliseconds(1);
+    }
+
+    return result;
+}
+
+template<typename TInfo>
+TInfo* CreateEndpointInfo(const EndpointAddress& address, const EndpointSnapshot& snapshot)
+{
+    TInfo* info = new TInfo();
+    InitializeEndpointInfo(info, address.first, address.second, snapshot.name.c_str(), snapshot.clientName.c_str());
+    return info;
+}
+
+bool AreSnapshotsEqual(const EndpointSnapshot& snapshot1, const EndpointSnapshot& snapshot2)
+{
+    return snapshot1.name == snapshot2.name && snapshot1.clientName == snapshot2.clientName;
+}
+
+template<typename TInfo>
+void ReconcileEndpoints(
+    SessionHandle* sessionHandle,
+    EndpointsSnapshots& cachedEndpoints,
+    const EndpointsSnapshots& currentEndpoints,
+    void (*callback)(void*, SESSION_CALLBACKOPERATION))
+{
+    std::vector<std::pair<EndpointAddress, EndpointSnapshot>> removedEndpoints;
+    std::vector<std::pair<EndpointAddress, EndpointSnapshot>> addedEndpoints;
+
+    for (const auto& cachedEndpoint : cachedEndpoints)
+    {
+        auto currentEndpoint = currentEndpoints.find(cachedEndpoint.first);
+        if (currentEndpoint == currentEndpoints.end() || !AreSnapshotsEqual(currentEndpoint->second, cachedEndpoint.second))
+            removedEndpoints.push_back(cachedEndpoint);
+    }
+
+    for (const auto& currentEndpoint : currentEndpoints)
+    {
+        auto cachedEndpoint = cachedEndpoints.find(currentEndpoint.first);
+        if (cachedEndpoint == cachedEndpoints.end() || !AreSnapshotsEqual(cachedEndpoint->second, currentEndpoint.second))
+            addedEndpoints.push_back(currentEndpoint);
+    }
+
+    cachedEndpoints = currentEndpoints;
+
+    if (callback == nullptr)
+        return;
+
+    for (const auto& removedEndpoint : removedEndpoints)
+    {
+        if (sessionHandle->sessionClosed.load())
+            return;
+
+        callback(CreateEndpointInfo<TInfo>(removedEndpoint.first, removedEndpoint.second), SESSION_CALLBACKOPERATION_ENDPOINTREMOVED);
+    }
+
+    for (const auto& addedEndpoint : addedEndpoints)
+    {
+        if (sessionHandle->sessionClosed.load())
+            return;
+
+        callback(CreateEndpointInfo<TInfo>(addedEndpoint.first, addedEndpoint.second), SESSION_CALLBACKOPERATION_ENDPOINTADDED);
+    }
+}
+
+void ReconcileSessionEndpoints(SessionHandle* sessionHandle)
+{
+    EndpointsSnapshots currentInputEndpoints;
+    EndpointsSnapshots currentOutputEndpoints;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (sessionHandle->sequencerClosed)
+            return;
+
+        QueryEndpoints(sessionHandle->sequencer, InputEndpointCapabilities, currentInputEndpoints);
+        QueryEndpoints(sessionHandle->sequencer, OutputEndpointCapabilities, currentOutputEndpoints);
+    }
+
+    ReconcileEndpoints<InputEndpointInfo>(sessionHandle, sessionHandle->inputEndpoints, currentInputEndpoints, sessionHandle->inputEndpointCallback);
+    ReconcileEndpoints<OutputEndpointInfo>(sessionHandle, sessionHandle->outputEndpoints, currentOutputEndpoints, sessionHandle->outputEndpointCallback);
+}
+
+void HandleAnnounceEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
+{
+    switch (event->type)
+    {
+    case SND_SEQ_EVENT_CLIENT_START:
+    case SND_SEQ_EVENT_CLIENT_EXIT:
+    case SND_SEQ_EVENT_CLIENT_CHANGE:
+    case SND_SEQ_EVENT_PORT_START:
+    case SND_SEQ_EVENT_PORT_EXIT:
+    case SND_SEQ_EVENT_PORT_CHANGE:
+        ReconcileSessionEndpoints(sessionHandle);
+        break;
+    }
+}
+
+void SendEventBackFromVirtualDevice(SessionHandle* sessionHandle, VirtualDeviceInfo* virtualDeviceInfo, snd_seq_event_t* event)
+{
+    if (virtualDeviceInfo->isMuted.load())
+        return;
+
+    if (event->type >= SND_SEQ_EVENT_CLIENT_START && event->type <= SND_SEQ_EVENT_PORT_UNSUBSCRIBED)
+        return;
+
+    snd_seq_event_t outputEvent = *event;
+    snd_seq_ev_set_source(&outputEvent, virtualDeviceInfo->port);
+    snd_seq_ev_set_subs(&outputEvent);
+    snd_seq_ev_set_direct(&outputEvent);
+
+    // The worker is the only reader of incoming events, so it can't wait long for
+    // free space in receivers pools (including its own one)
+    int result = SendEvent(sessionHandle, &outputEvent, MaxSendBackAttemptsCount);
+    if (result < 0 && result != -ENODEV)
+    {
+        char buffer[256];
+        snprintf(buffer, sizeof(buffer), "Failed to send data back from virtual device (%d)", result);
+        sessionHandle->configuration->activityCallback(buffer);
+    }
+}
+
+void HandleInputEndpointEvent(SessionHandle* sessionHandle, InputEndpointHandle* inputEndpointHandle, snd_seq_event_t* event)
+{
+    int64_t timestamp = static_cast<int64_t>(GetCurrentTimestampInNanoseconds());
+
+    if (event->type == SND_SEQ_EVENT_SYSEX)
+    {
+        if (event->data.ext.len == 0 || event->data.ext.ptr == nullptr)
+            return;
+
+        inputEndpointHandle->callback(static_cast<const unsigned char*>(event->data.ext.ptr), static_cast<int>(event->data.ext.len), timestamp);
+        return;
+    }
+
+    unsigned char buffer[DecoderBufferSize];
+
+    snd_midi_event_reset_decode(sessionHandle->decoder);
+    long bytesCount = snd_midi_event_decode(sessionHandle->decoder, buffer, sizeof(buffer), event);
+    if (bytesCount <= 0)
+        return;
+
+    inputEndpointHandle->callback(buffer, static_cast<int>(bytesCount), timestamp);
+}
+
+void HandleEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
+{
+    int port = event->dest.port;
+
+    if (port == sessionHandle->announcePort)
+    {
+        HandleAnnounceEvent(sessionHandle, event);
+        return;
+    }
+
+    std::lock_guard<std::recursive_mutex> lock(sessionHandle->dispatchLock);
+
+    if (sessionHandle->sessionClosed.load())
+        return;
+
+    auto virtualDevice = sessionHandle->virtualDevices.find(port);
+    if (virtualDevice != sessionHandle->virtualDevices.end())
+    {
+        SendEventBackFromVirtualDevice(sessionHandle, virtualDevice->second, event);
+        return;
+    }
+
+    auto inputEndpointHandle = sessionHandle->inputEndpointsHandles.find(port);
+    if (inputEndpointHandle != sessionHandle->inputEndpointsHandles.end())
+        HandleInputEndpointEvent(sessionHandle, inputEndpointHandle->second, event);
+}
+
+void* SessionThreadRoutine(void* data)
+{
+    SessionHandle* sessionHandle = static_cast<SessionHandle*>(data);
+
+    int sequencerDescriptorsCount = snd_seq_poll_descriptors_count(sessionHandle->sequencer, POLLIN);
+    std::vector<struct pollfd> descriptors(static_cast<size_t>(sequencerDescriptorsCount) + 1);
+
+    snd_seq_poll_descriptors(sessionHandle->sequencer, descriptors.data(), sequencerDescriptorsCount, POLLIN);
+
+    struct pollfd& wakeupDescriptor = descriptors[sequencerDescriptorsCount];
+    wakeupDescriptor.fd = sessionHandle->wakeupDescriptor;
+    wakeupDescriptor.events = POLLIN;
+
+    while (!sessionHandle->sessionClosed.load())
+    {
+        int pollResult = poll(descriptors.data(), descriptors.size(), -1);
+        if (pollResult < 0)
+        {
+            if (errno != EINTR)
+                SleepMilliseconds(1);
+
+            continue;
+        }
+
+        if ((wakeupDescriptor.revents & POLLIN) != 0)
+            ResetWakeUp(sessionHandle->wakeupDescriptor);
+
+        while (!sessionHandle->sessionClosed.load())
+        {
+            snd_seq_event_t* event = nullptr;
+
+            int inputResult = snd_seq_event_input(sessionHandle->sequencer, &event);
+            if (inputResult == -ENOSPC)
+            {
+                sessionHandle->configuration->activityCallback("Sequencer input buffer overrun");
+                continue;
+            }
+
+            if (inputResult < 0 || event == nullptr)
+                break;
+
+            HandleEvent(sessionHandle, event);
+        }
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        snd_seq_close(sessionHandle->sequencer);
+        sessionHandle->sequencer = nullptr;
+        sessionHandle->sequencerClosed = true;
+    }
+
+    snd_midi_event_free(sessionHandle->decoder);
+    sessionHandle->decoder = nullptr;
+
+    return nullptr;
+}
+
+void DestroyPartiallyOpenedSession(SessionHandle* sessionHandle)
+{
+    if (sessionHandle->decoder != nullptr)
+        snd_midi_event_free(sessionHandle->decoder);
+
+    if (sessionHandle->wakeupDescriptor >= 0)
+        close(sessionHandle->wakeupDescriptor);
+
+    if (sessionHandle->sequencer != nullptr)
+        snd_seq_close(sessionHandle->sequencer);
+
+    delete sessionHandle;
+}
+
+API_EXPORT SESSION_OPENRESULT OpenSession_Lin(
+    const char* name,
+    Configuration* configuration,
+    InputEndpointCallback inputEndpointCallback,
+    OutputEndpointCallback outputEndpointCallback,
+    SessionHandle** handle,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    SessionHandle* sessionHandle = new SessionHandle();
+
+    sessionHandle->configuration = configuration;
+    sessionHandle->inputEndpointCallback = inputEndpointCallback;
+    sessionHandle->outputEndpointCallback = outputEndpointCallback;
+
+    int result = snd_seq_open(&sessionHandle->sequencer, "default", SND_SEQ_OPEN_DUPLEX, SND_SEQ_NONBLOCK);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        sessionHandle->sequencer = nullptr;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDOPENSEQUENCER;
+    }
+
+    result = snd_seq_set_client_name(sessionHandle->sequencer, name);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDSETCLIENTNAME;
+    }
+
+    // Failures are not critical here since default sizes are used then
+    snd_seq_set_input_buffer_size(sessionHandle->sequencer, InputBufferSize);
+    snd_seq_set_client_pool_input(sessionHandle->sequencer, InputPoolSize);
+
+    sessionHandle->clientId = snd_seq_client_id(sessionHandle->sequencer);
+
+    sessionHandle->announcePort = snd_seq_create_simple_port(
+        sessionHandle->sequencer,
+        "DryWetMIDI announcements",
+        SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_NO_EXPORT,
+        SND_SEQ_PORT_TYPE_APPLICATION);
+    if (sessionHandle->announcePort < 0)
+    {
+        *errorCode = -sessionHandle->announcePort;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDCREATEANNOUNCEPORT;
+    }
+
+    result = snd_seq_connect_from(sessionHandle->sequencer, sessionHandle->announcePort, SND_SEQ_CLIENT_SYSTEM, SND_SEQ_PORT_SYSTEM_ANNOUNCE);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDSUBSCRIBEANNOUNCE;
+    }
+
+    sessionHandle->wakeupDescriptor = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+    if (sessionHandle->wakeupDescriptor < 0)
+    {
+        *errorCode = errno;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDCREATEWAKEUPEVENT;
+    }
+
+    result = snd_midi_event_new(DecoderBufferSize, &sessionHandle->decoder);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        sessionHandle->decoder = nullptr;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDCREATEDECODER;
+    }
+
+    snd_midi_event_no_status(sessionHandle->decoder, 1);
+
+    // Announcements are handled by the worker thread only, so the initial endpoints
+    // are cached before any announcement can be handled
+    QueryEndpoints(sessionHandle->sequencer, InputEndpointCapabilities, sessionHandle->inputEndpoints);
+    QueryEndpoints(sessionHandle->sequencer, OutputEndpointCapabilities, sessionHandle->outputEndpoints);
+
+    result = pthread_create(&sessionHandle->thread, nullptr, SessionThreadRoutine, sessionHandle);
+    if (result != 0)
+    {
+        *errorCode = result;
+        DestroyPartiallyOpenedSession(sessionHandle);
+        return SESSION_OPENRESULT_FAILEDSTARTTHREAD;
+    }
+
+    *handle = sessionHandle;
+
+    return SESSION_OPENRESULT_OK;
+}
+
+API_EXPORT SESSION_CLOSERESULT CloseSession(SessionHandle* sessionHandle)
+{
+    if (sessionHandle->sessionClosed.exchange(true) == true)
+        return SESSION_CLOSERESULT_OK;
+
+    WakeUp(sessionHandle->wakeupDescriptor);
+
+    if (pthread_equal(pthread_self(), sessionHandle->thread) != 0)
+    {
+        // The worker closes the sequencer on exit; the wakeup descriptor stays
+        // open since the session handle is retained anyway
+        pthread_detach(sessionHandle->thread);
+        RetainSessionHandle(sessionHandle);
+        return SESSION_CLOSERESULT_OK;
+    }
+
+    pthread_join(sessionHandle->thread, nullptr);
+
+    close(sessionHandle->wakeupDescriptor);
+    sessionHandle->wakeupDescriptor = -1;
+
+    RetainSessionHandle(sessionHandle);
+
+    return SESSION_CLOSERESULT_OK;
+}
+
+/* ================================
+   Input device
+================================ */
+
+API_EXPORT IN_GETALLINFORESULT GetInputEndpointsInfo(
+    Configuration* configuration,
+    SessionHandle* sessionHandle,
+    InputEndpointInfo*** devicesInfo,
+    int* devicesCount,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    EndpointsSnapshots endpoints;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (sessionHandle->sequencerClosed)
+        {
+            *errorCode = ENODEV;
+            return IN_GETALLINFORESULT_FAILEDQUERYSEQUENCER;
+        }
+
+        QueryEndpoints(sessionHandle->sequencer, InputEndpointCapabilities, endpoints);
+    }
+
+    *devicesCount = static_cast<int>(endpoints.size());
+
+    InputEndpointInfo** result = new InputEndpointInfo*[endpoints.size()];
+    int i = 0;
+
+    for (const auto& endpoint : endpoints)
+    {
+        result[i++] = CreateEndpointInfo<InputEndpointInfo>(endpoint.first, endpoint.second);
+    }
+
+    *devicesInfo = result;
+
+    return IN_GETALLINFORESULT_OK;
+}
+
+API_EXPORT void FreeInputEndpointsInfo(InputEndpointInfo** devicesInfo, int devicesCount)
+{
+    delete[] devicesInfo;
+}
+
+API_EXPORT IN_GETPROPERTYRESULT GetInputEndpointName(InputEndpointInfo* info, const char** value, int* errorCode)
+{
+    *errorCode = 0;
+    *value = info->name;
+
+    return IN_GETPROPERTYRESULT_OK;
+}
+
+API_EXPORT IN_GETPROPERTYRESULT GetInputEndpointId_Lin(InputEndpointInfo* info, const char** value, int* errorCode)
+{
+    *errorCode = 0;
+    *value = info->id;
+
+    return IN_GETPROPERTYRESULT_OK;
+}
+
+API_EXPORT IN_OPENRESULT OpenInputEndpoint_Lin(
+    InputEndpointInfo* info,
+    SessionHandle* sessionHandle,
+    BytesReceivedCallback callback,
+    void** handle,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    std::lock_guard<std::recursive_mutex> dispatchLock(sessionHandle->dispatchLock);
+
+    int port;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (sessionHandle->sequencerClosed)
+        {
+            *errorCode = ENODEV;
+            return IN_OPENRESULT_FAILEDCREATEPORT;
+        }
+
+        port = snd_seq_create_simple_port(
+            sessionHandle->sequencer,
+            "DryWetMIDI input",
+            SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE | SND_SEQ_PORT_CAP_NO_EXPORT,
+            SND_SEQ_PORT_TYPE_APPLICATION);
+    }
+
+    if (port < 0)
+    {
+        *errorCode = -port;
+        return IN_OPENRESULT_FAILEDCREATEPORT;
+    }
+
+    InputEndpointHandle* inputEndpointHandle = new InputEndpointHandle();
+    inputEndpointHandle->sessionHandle = sessionHandle;
+    inputEndpointHandle->sourceClient = info->client;
+    inputEndpointHandle->sourcePort = info->port;
+    inputEndpointHandle->port = port;
+    inputEndpointHandle->callback = callback;
+
+    sessionHandle->inputEndpointsHandles[port] = inputEndpointHandle;
+
+    *handle = inputEndpointHandle;
+
+    return IN_OPENRESULT_OK;
+}
+
+API_EXPORT IN_CLOSERESULT CloseInputEndpoint(void* handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    InputEndpointHandle* inputEndpointHandle = static_cast<InputEndpointHandle*>(handle);
+    SessionHandle* sessionHandle = inputEndpointHandle->sessionHandle;
+
+    IN_CLOSERESULT result = IN_CLOSERESULT_OK;
+
+    {
+        std::lock_guard<std::recursive_mutex> dispatchLock(sessionHandle->dispatchLock);
+
+        sessionHandle->inputEndpointsHandles.erase(inputEndpointHandle->port);
+
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (!sessionHandle->sequencerClosed)
+        {
+            int deleteResult = snd_seq_delete_simple_port(sessionHandle->sequencer, inputEndpointHandle->port);
+            if (deleteResult < 0)
+            {
+                *errorCode = -deleteResult;
+                result = IN_CLOSERESULT_FAILEDDELETEPORT;
+            }
+        }
+    }
+
+    delete inputEndpointHandle;
+
+    return result;
+}
+
+API_EXPORT IN_GETCURRENTTIMESTAMP GetCurrentTimestamp(SessionHandle* sessionHandle, int64_t* timestamp)
+{
+    *timestamp = static_cast<int64_t>(GetCurrentTimestampInNanoseconds());
+    return IN_GETCURRENTTIMESTAMP_OK;
+}
+
+API_EXPORT IN_CONNECTRESULT ConnectToInputEndpoint(void* handle, SessionHandle* sessionHandle, int* errorCode)
+{
+    *errorCode = 0;
+
+    InputEndpointHandle* inputEndpointHandle = static_cast<InputEndpointHandle*>(handle);
+    SessionHandle* pSessionHandle = inputEndpointHandle->sessionHandle;
+
+    std::lock_guard<std::mutex> lock(pSessionHandle->sequencerLock);
+
+    if (inputEndpointHandle->connected)
+        return IN_CONNECTRESULT_OK;
+
+    if (pSessionHandle->sequencerClosed)
+    {
+        *errorCode = ENODEV;
+        return IN_CONNECTRESULT_FAILEDSUBSCRIBE;
+    }
+
+    int result = snd_seq_connect_from(
+        pSessionHandle->sequencer,
+        inputEndpointHandle->port,
+        inputEndpointHandle->sourceClient,
+        inputEndpointHandle->sourcePort);
+    if (result < 0 && result != -EBUSY)
+    {
+        *errorCode = -result;
+        return IN_CONNECTRESULT_FAILEDSUBSCRIBE;
+    }
+
+    inputEndpointHandle->connected = true;
+
+    return IN_CONNECTRESULT_OK;
+}
+
+API_EXPORT IN_DISCONNECTRESULT DisconnectFromInputEndpoint(void* handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    InputEndpointHandle* inputEndpointHandle = static_cast<InputEndpointHandle*>(handle);
+    SessionHandle* sessionHandle = inputEndpointHandle->sessionHandle;
+
+    std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+    if (!inputEndpointHandle->connected)
+        return IN_DISCONNECTRESULT_OK;
+
+    inputEndpointHandle->connected = false;
+
+    if (sessionHandle->sequencerClosed)
+        return IN_DISCONNECTRESULT_OK;
+
+    int result = snd_seq_disconnect_from(
+        sessionHandle->sequencer,
+        inputEndpointHandle->port,
+        inputEndpointHandle->sourceClient,
+        inputEndpointHandle->sourcePort);
+
+    // The source port can be removed already, so its subscription doesn't exist anymore
+    if (result < 0 && result != -ENOENT && result != -ENXIO && result != -EINVAL)
+    {
+        *errorCode = -result;
+        return IN_DISCONNECTRESULT_FAILEDUNSUBSCRIBE;
+    }
+
+    return IN_DISCONNECTRESULT_OK;
+}
+
+/* ================================
+   Output device
+================================ */
+
+API_EXPORT OUT_GETALLINFORESULT GetOutputEndpointsInfo_Lin(
+    Configuration* configuration,
+    SessionHandle* sessionHandle,
+    OutputEndpointInfo*** devicesInfo,
+    int* devicesCount,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    EndpointsSnapshots endpoints;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (sessionHandle->sequencerClosed)
+        {
+            *errorCode = ENODEV;
+            return OUT_GETALLINFORESULT_FAILEDQUERYSEQUENCER;
+        }
+
+        QueryEndpoints(sessionHandle->sequencer, OutputEndpointCapabilities, endpoints);
+    }
+
+    *devicesCount = static_cast<int>(endpoints.size());
+
+    OutputEndpointInfo** result = new OutputEndpointInfo*[endpoints.size()];
+    int i = 0;
+
+    for (const auto& endpoint : endpoints)
+    {
+        result[i++] = CreateEndpointInfo<OutputEndpointInfo>(endpoint.first, endpoint.second);
+    }
+
+    *devicesInfo = result;
+
+    return OUT_GETALLINFORESULT_OK;
+}
+
+API_EXPORT void FreeOutputEndpointsInfo(OutputEndpointInfo** devicesInfo, int devicesCount)
+{
+    delete[] devicesInfo;
+}
+
+API_EXPORT OUT_GETPROPERTYRESULT GetOutputEndpointName(OutputEndpointInfo* info, const char** value, int* errorCode)
+{
+    *errorCode = 0;
+    *value = info->name;
+
+    return OUT_GETPROPERTYRESULT_OK;
+}
+
+API_EXPORT OUT_GETPROPERTYRESULT GetOutputEndpointId_Lin(OutputEndpointInfo* info, const char** value, int* errorCode)
+{
+    *errorCode = 0;
+    *value = info->id;
+
+    return OUT_GETPROPERTYRESULT_OK;
+}
+
+API_EXPORT OUT_OPENRESULT OpenOutputEndpoint_Lin(OutputEndpointInfo* info, SessionHandle* sessionHandle, void** handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    snd_midi_event_t* encoder = nullptr;
+
+    int result = snd_midi_event_new(ShortEventEncoderBufferSize, &encoder);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        return OUT_OPENRESULT_FAILEDCREATEENCODER;
+    }
+
+    std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+    if (sessionHandle->sequencerClosed)
+    {
+        snd_midi_event_free(encoder);
+        *errorCode = ENODEV;
+        return OUT_OPENRESULT_FAILEDCREATEPORT;
+    }
+
+    int port = snd_seq_create_simple_port(
+        sessionHandle->sequencer,
+        "DryWetMIDI output",
+        SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ | SND_SEQ_PORT_CAP_NO_EXPORT,
+        SND_SEQ_PORT_TYPE_APPLICATION);
+    if (port < 0)
+    {
+        snd_midi_event_free(encoder);
+        *errorCode = -port;
+        return OUT_OPENRESULT_FAILEDCREATEPORT;
+    }
+
+    // Hardware ports open the underlying device on subscription only,
+    // so the output port is connected to the destination right away
+    result = snd_seq_connect_to(sessionHandle->sequencer, port, info->client, info->port);
+    if (result < 0)
+    {
+        snd_seq_delete_simple_port(sessionHandle->sequencer, port);
+        snd_midi_event_free(encoder);
+        *errorCode = -result;
+        return OUT_OPENRESULT_FAILEDSUBSCRIBE;
+    }
+
+    OutputEndpointHandle* outputEndpointHandle = new OutputEndpointHandle();
+    outputEndpointHandle->sessionHandle = sessionHandle;
+    outputEndpointHandle->port = port;
+    outputEndpointHandle->encoder = encoder;
+
+    *handle = outputEndpointHandle;
+
+    return OUT_OPENRESULT_OK;
+}
+
+API_EXPORT OUT_CLOSERESULT CloseOutputEndpoint(void* handle, int* errorCode)
+{
+    *errorCode = 0;
+
+    OutputEndpointHandle* outputEndpointHandle = static_cast<OutputEndpointHandle*>(handle);
+    SessionHandle* sessionHandle = outputEndpointHandle->sessionHandle;
+
+    OUT_CLOSERESULT result = OUT_CLOSERESULT_OK;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (!sessionHandle->sequencerClosed)
+        {
+            int deleteResult = snd_seq_delete_simple_port(sessionHandle->sequencer, outputEndpointHandle->port);
+            if (deleteResult < 0)
+            {
+                *errorCode = -deleteResult;
+                result = OUT_CLOSERESULT_FAILEDDELETEPORT;
+            }
+        }
+    }
+
+    snd_midi_event_free(outputEndpointHandle->encoder);
+    delete outputEndpointHandle;
+
+    return result;
+}
+
+int GetShortEventSize(unsigned char statusByte)
+{
+    if (statusByte < 0xF0)
+    {
+        unsigned char messageType = statusByte & 0xF0;
+        return messageType == 0xC0 || messageType == 0xD0 ? 2 : 3;
+    }
+
+    switch (statusByte)
+    {
+    case 0xF1:
+    case 0xF3:
+        return 2;
+    case 0xF2:
+        return 3;
+    }
+
+    return 1;
+}
+
+API_EXPORT OUT_SENDSHORTRESULT SendShortEventToOutputEndpoint(void* handle, SessionHandle* sessionHandle, int message, int* errorCode)
+{
+    *errorCode = 0;
+
+    OutputEndpointHandle* outputEndpointHandle = static_cast<OutputEndpointHandle*>(handle);
+    SessionHandle* pSessionHandle = outputEndpointHandle->sessionHandle;
+
+    unsigned char data[3];
+    data[0] = static_cast<unsigned char>(message & 0xFF);
+    data[1] = static_cast<unsigned char>((message >> 8) & 0xFF);
+    data[2] = static_cast<unsigned char>((message >> 16) & 0xFF);
+
+    int dataSize = GetShortEventSize(data[0]);
+
+    snd_seq_event_t event;
+    snd_seq_ev_clear(&event);
+
+    {
+        std::lock_guard<std::mutex> lock(pSessionHandle->sequencerLock);
+
+        snd_midi_event_reset_encode(outputEndpointHandle->encoder);
+        long encodedBytesCount = snd_midi_event_encode(outputEndpointHandle->encoder, data, dataSize, &event);
+        if (encodedBytesCount < 0 || event.type == SND_SEQ_EVENT_NONE)
+        {
+            *errorCode = encodedBytesCount < 0 ? static_cast<int>(-encodedBytesCount) : 0;
+            return OUT_SENDSHORTRESULT_FAILEDENCODE;
+        }
+    }
+
+    snd_seq_ev_set_source(&event, outputEndpointHandle->port);
+    snd_seq_ev_set_subs(&event);
+    snd_seq_ev_set_direct(&event);
+
+    int result = SendEvent(pSessionHandle, &event, MaxSendAttemptsCount);
+    if (result < 0)
+    {
+        *errorCode = -result;
+        return OUT_SENDSHORTRESULT_FAILEDSEND;
+    }
+
+    return OUT_SENDSHORTRESULT_OK;
+}
+
+API_EXPORT OUT_SENDSYSEXRESULT SendSysExEventToOutputEndpoint_Lin(void* handle, unsigned char* data, uint32_t dataSize, int* errorCode)
+{
+    *errorCode = 0;
+
+    if (data == nullptr || dataSize == 0)
+        return OUT_SENDSYSEXRESULT_INVALIDSYSEXDATA;
+
+    OutputEndpointHandle* outputEndpointHandle = static_cast<OutputEndpointHandle*>(handle);
+    SessionHandle* sessionHandle = outputEndpointHandle->sessionHandle;
+
+    // Large messages are split into chunks to fit into sequencer memory pools;
+    // receivers get the first chunk starting with 0xF0 and the last one ending with 0xF7
+    for (uint32_t offset = 0; offset < dataSize; offset += SysExChunkSize)
+    {
+        uint32_t chunkSize = std::min<uint32_t>(SysExChunkSize, dataSize - offset);
+
+        snd_seq_event_t event;
+        snd_seq_ev_clear(&event);
+        snd_seq_ev_set_sysex(&event, chunkSize, data + offset);
+        snd_seq_ev_set_source(&event, outputEndpointHandle->port);
+        snd_seq_ev_set_subs(&event);
+        snd_seq_ev_set_direct(&event);
+
+        int result = SendEvent(sessionHandle, &event, MaxSendAttemptsCount);
+        if (result < 0)
+        {
+            *errorCode = -result;
+            return OUT_SENDSYSEXRESULT_FAILEDSEND;
+        }
+    }
+
+    return OUT_SENDSYSEXRESULT_OK;
+}
+
+/* ================================
+   Virtual device
+================================ */
+
+API_EXPORT VIRTUAL_OPENRESULT OpenVirtualDevice_Lin(
+    const char* name,
+    Configuration* configuration,
+    SessionHandle* sessionHandle,
+    VirtualDeviceInfo** info,
+    int* errorCode)
+{
+    *errorCode = 0;
+
+    std::lock_guard<std::recursive_mutex> dispatchLock(sessionHandle->dispatchLock);
+
+    int port;
+    std::string clientName;
+
+    {
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (sessionHandle->sequencerClosed)
+        {
+            *errorCode = ENODEV;
+            return VIRTUAL_OPENRESULT_FAILEDCREATEPORT;
+        }
+
+        port = snd_seq_create_simple_port(
+            sessionHandle->sequencer,
+            name,
+            SND_SEQ_PORT_CAP_READ | SND_SEQ_PORT_CAP_SUBS_READ | SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE | SND_SEQ_PORT_CAP_DUPLEX,
+            SND_SEQ_PORT_TYPE_MIDI_GENERIC | SND_SEQ_PORT_TYPE_APPLICATION);
+        if (port < 0)
+        {
+            *errorCode = -port;
+            return VIRTUAL_OPENRESULT_FAILEDCREATEPORT;
+        }
+
+        snd_seq_client_info_t* clientInfo;
+        snd_seq_client_info_alloca(&clientInfo);
+
+        if (snd_seq_get_client_info(sessionHandle->sequencer, clientInfo) >= 0)
+            clientName = snd_seq_client_info_get_name(clientInfo);
+    }
+
+    VirtualDeviceInfo* virtualDeviceInfo = new VirtualDeviceInfo();
+    virtualDeviceInfo->sessionHandle = sessionHandle;
+    virtualDeviceInfo->port = port;
+
+    virtualDeviceInfo->inputEndpointInfo = new InputEndpointInfo();
+    InitializeEndpointInfo(virtualDeviceInfo->inputEndpointInfo, sessionHandle->clientId, port, name, clientName.c_str());
+
+    virtualDeviceInfo->outputEndpointInfo = new OutputEndpointInfo();
+    InitializeEndpointInfo(virtualDeviceInfo->outputEndpointInfo, sessionHandle->clientId, port, name, clientName.c_str());
+
+    sessionHandle->virtualDevices[port] = virtualDeviceInfo;
+
+    *info = virtualDeviceInfo;
+
+    return VIRTUAL_OPENRESULT_OK;
+}
+
+API_EXPORT VIRTUAL_CLOSERESULT CloseVirtualDevice(VirtualDeviceInfo* info, int* errorCode)
+{
+    *errorCode = 0;
+
+    SessionHandle* sessionHandle = info->sessionHandle;
+
+    {
+        std::lock_guard<std::recursive_mutex> dispatchLock(sessionHandle->dispatchLock);
+        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+        if (!sessionHandle->sequencerClosed)
+        {
+            int deleteResult = snd_seq_delete_simple_port(sessionHandle->sequencer, info->port);
+            if (deleteResult < 0)
+            {
+                *errorCode = -deleteResult;
+                return VIRTUAL_CLOSERESULT_FAILEDDELETEPORT;
+            }
+        }
+
+        sessionHandle->virtualDevices.erase(info->port);
+    }
+
+    // Endpoints infos are owned by the endpoints of the virtual device
+    delete info;
+
+    return VIRTUAL_CLOSERESULT_OK;
+}
+
+API_EXPORT InputEndpointInfo* GetInputEndpointInfoFromVirtualDevice(VirtualDeviceInfo* info)
+{
+    return info->inputEndpointInfo;
+}
+
+API_EXPORT OutputEndpointInfo* GetOutputEndpointInfoFromVirtualDevice(VirtualDeviceInfo* info)
+{
+    return info->outputEndpointInfo;
+}
+
+API_EXPORT VIRTUAL_MUTERESULT MuteVirtualDevice(
+    VirtualDeviceInfo* info,
+    Configuration* configuration)
+{
+    info->isMuted.store(true);
+
+    return VIRTUAL_MUTERESULT_OK;
+}
+
+API_EXPORT VIRTUAL_UNMUTERESULT UnmuteVirtualDevice(
+    VirtualDeviceInfo* info,
+    Configuration* configuration)
+{
+    info->isMuted.store(false);
+
+    return VIRTUAL_UNMUTERESULT_OK;
+}

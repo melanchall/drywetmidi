@@ -21,7 +21,12 @@ namespace Melanchall.DryWetMidi.Multimedia
 
             TG_STARTRESULT_NORESOURCES = 101,
             TG_STARTRESULT_BADTHREADATTRIBUTE = 102,
-            TG_STARTRESULT_UNKNOWNERROR = 199
+            TG_STARTRESULT_UNKNOWNERROR = 199,
+
+            TG_STARTRESULT_FAILEDCREATETIMER = 201,
+            TG_STARTRESULT_FAILEDSETTIMER = 202,
+            TG_STARTRESULT_FAILEDREGISTERTIMER = 203,
+            TG_STARTRESULT_SESSIONCLOSED = 204
         }
 
         public enum TG_STOPRESULT
@@ -47,6 +52,15 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate void ReleaseTimerCallbackContext_Mac(IntPtr context);
+
+        private delegate TG_STARTRESULT StartTickGeneratorWithContext(
+            int interval,
+            IntPtr sessionHandle,
+            TimerCallbackWithContext_Mac callback,
+            ReleaseTimerCallbackContext_Mac releaseCallback,
+            IntPtr callbackContext,
+            out IntPtr info,
+            out int errorCode);
 
         #endregion
 
@@ -77,6 +91,17 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial TG_STARTRESULT StartHighPrecisionTickGenerator_Lin(
+            int interval,
+            IntPtr sessionHandle,
+            TimerCallbackWithContext_Mac callback,
+            ReleaseTimerCallbackContext_Mac releaseCallback,
+            IntPtr callbackContext,
+            out IntPtr info,
+            out int errorCode);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial TG_STOPRESULT StopHighPrecisionTickGenerator(IntPtr sessionHandle, IntPtr info, out int errorCode);
 #else
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
@@ -84,6 +109,16 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern TG_STARTRESULT StartHighPrecisionTickGenerator_Mac(
+            int interval,
+            IntPtr sessionHandle,
+            TimerCallbackWithContext_Mac callback,
+            ReleaseTimerCallbackContext_Mac releaseCallback,
+            IntPtr callbackContext,
+            out IntPtr info,
+            out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern TG_STARTRESULT StartHighPrecisionTickGenerator_Lin(
             int interval,
             IntPtr sessionHandle,
             TimerCallbackWithContext_Mac callback,
@@ -107,12 +142,45 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         public static TG_STARTRESULT Api_StartHighPrecisionTickGenerator_Mac(int interval, IntPtr sessionHandle, TimerCallback_Mac callback, out IntPtr info, out int errorCode)
         {
+            return StartHighPrecisionTickGeneratorWithContext(
+                StartHighPrecisionTickGenerator_Mac,
+                interval,
+                sessionHandle,
+                callback,
+                out info,
+                out errorCode);
+        }
+
+        public static TG_STARTRESULT Api_StartHighPrecisionTickGenerator_Lin(int interval, IntPtr sessionHandle, TimerCallback_Mac callback, out IntPtr info, out int errorCode)
+        {
+            return StartHighPrecisionTickGeneratorWithContext(
+                StartHighPrecisionTickGenerator_Lin,
+                interval,
+                sessionHandle,
+                callback,
+                out info,
+                out errorCode);
+        }
+
+        public static TG_STOPRESULT Api_StopHighPrecisionTickGenerator(IntPtr sessionHandle, IntPtr info, out int errorCode)
+        {
+            return StopHighPrecisionTickGenerator(sessionHandle, info, out errorCode);
+        }
+
+        private static TG_STARTRESULT StartHighPrecisionTickGeneratorWithContext(
+            StartTickGeneratorWithContext startTickGenerator,
+            int interval,
+            IntPtr sessionHandle,
+            TimerCallback_Mac callback,
+            out IntPtr info,
+            out int errorCode)
+        {
             // The weak handle keeps the native context valid without preventing generator finalization.
             var callbackHandle = GCHandle.Alloc(callback, GCHandleType.Weak);
 
             try
             {
-                var result = StartHighPrecisionTickGenerator_Mac(
+                var result = startTickGenerator(
                     interval,
                     sessionHandle,
                     CallbackWithContextMac,
@@ -131,11 +199,6 @@ namespace Melanchall.DryWetMidi.Multimedia
                 callbackHandle.Free();
                 throw;
             }
-        }
-
-        public static TG_STOPRESULT Api_StopHighPrecisionTickGenerator(IntPtr sessionHandle, IntPtr info, out int errorCode)
-        {
-            return StopHighPrecisionTickGenerator(sessionHandle, info, out errorCode);
         }
 
         private static void InvokeTimerCallbackMac(IntPtr context)

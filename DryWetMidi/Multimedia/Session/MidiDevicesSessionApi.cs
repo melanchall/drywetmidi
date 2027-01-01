@@ -42,6 +42,14 @@ namespace Melanchall.DryWetMidi.Multimedia
             SESSION_OPENRESULT_UNKNOWNERROR = 104,
             SESSION_OPENRESULT_THREADSTARTERROR = 105,
             SESSION_OPENRESULT_CLIENTCREATIONTIMEOUT = 106,
+
+            SESSION_OPENRESULT_FAILEDOPENSEQUENCER = 201,
+            SESSION_OPENRESULT_FAILEDSETCLIENTNAME = 202,
+            SESSION_OPENRESULT_FAILEDCREATEANNOUNCEPORT = 203,
+            SESSION_OPENRESULT_FAILEDSUBSCRIBEANNOUNCE = 204,
+            SESSION_OPENRESULT_FAILEDCREATEWAKEUPEVENT = 205,
+            SESSION_OPENRESULT_FAILEDCREATEDECODER = 206,
+            SESSION_OPENRESULT_FAILEDSTARTTHREAD = 207,
         }
 
         public enum SESSION_CLOSERESULT
@@ -92,6 +100,16 @@ namespace Melanchall.DryWetMidi.Multimedia
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial SESSION_OPENRESULT OpenSession_Mac(string name, MidiConfigurationHandle configuration, InputEndpointCallback inputEndpointCallback, OutputEndpointCallback outputEndpointCallback, out IntPtr handle, out int errorCode);
 
+        [LibraryImport(NativeApi.LibraryName, StringMarshalling = StringMarshalling.Utf8)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial SESSION_OPENRESULT OpenSession_Lin(
+            string name,
+            MidiConfigurationHandle configuration,
+            InputEndpointCallback inputEndpointCallback,
+            OutputEndpointCallback outputEndpointCallback,
+            out IntPtr handle,
+            out int errorCode);
+
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial SESSION_CLOSERESULT CloseSession(IntPtr handle);
@@ -126,6 +144,15 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
         private static extern SESSION_OPENRESULT OpenSession_Mac(string name, MidiConfigurationHandle configuration, InputEndpointCallback inputEndpointCallback, OutputEndpointCallback outputEndpointCallback, out IntPtr handle, out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+        private static extern SESSION_OPENRESULT OpenSession_Lin(
+            string name,
+            MidiConfigurationHandle configuration,
+            InputEndpointCallback inputEndpointCallback,
+            OutputEndpointCallback outputEndpointCallback,
+            out IntPtr handle,
+            out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern SESSION_CLOSERESULT CloseSession(IntPtr handle);
@@ -174,6 +201,14 @@ namespace Melanchall.DryWetMidi.Multimedia
                             out errorCodeLocal);
                     case CommonApi.OsType.MacOS:
                         return OpenSession_Mac(
+                            name,
+                            configuration,
+                            inputEndpointCallback,
+                            outputEndpointCallback,
+                            out handleLocal,
+                            out errorCodeLocal);
+                    case CommonApi.OsType.Linux:
+                        return OpenSession_Lin(
                             name,
                             configuration,
                             inputEndpointCallback,

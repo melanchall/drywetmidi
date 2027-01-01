@@ -92,6 +92,10 @@ namespace Melanchall.DryWetMidi.Multimedia
                     result = StartHighPrecisionTickGenerator_Mac(intervalInMilliseconds, out _tickGeneratorInfo, out errorCode);
                     TickGeneratorUtilities.HandleTickGeneratorNativeApiResult(result, errorCode);
                     break;
+                case CommonApi.OsType.Linux:
+                    result = StartHighPrecisionTickGenerator_Lin(intervalInMilliseconds, out _tickGeneratorInfo, out errorCode);
+                    TickGeneratorUtilities.HandleTickGeneratorNativeApiResult(result, errorCode);
+                    break;
             }
         }
 
@@ -159,6 +163,18 @@ namespace Melanchall.DryWetMidi.Multimedia
         {
             _tickCallback_Mac = OnTick_Mac;
             return TickGeneratorApi.Api_StartHighPrecisionTickGenerator_Mac(
+                intervalInMilliseconds,
+                TickGeneratorSession.GetSessionHandle().DangerousGetHandle(),
+                _tickCallback_Mac,
+                out tickGeneratorInfo,
+                out errorCode);
+        }
+
+        private TickGeneratorApi.TG_STARTRESULT StartHighPrecisionTickGenerator_Lin(int intervalInMilliseconds, out IntPtr tickGeneratorInfo, out int errorCode)
+        {
+            // Linux native API uses the same callback contract as the macOS one
+            _tickCallback_Mac = OnTick_Mac;
+            return TickGeneratorApi.Api_StartHighPrecisionTickGenerator_Lin(
                 intervalInMilliseconds,
                 TickGeneratorSession.GetSessionHandle().DangerousGetHandle(),
                 _tickCallback_Mac,

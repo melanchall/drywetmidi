@@ -200,7 +200,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 
         [TimingCritical]
-        [MacOnly]
+        [MacOrLinuxOnly]
         [Test]
         public void SendEventToVirtualDevice_SysEx_NotTerminated()
         {

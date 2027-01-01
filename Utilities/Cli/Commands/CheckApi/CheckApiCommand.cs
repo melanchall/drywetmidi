@@ -73,7 +73,7 @@ It will take just several minutes or even less to run all tests guiding you thro
             }
 
             tasks.Add(new RunRegularPrecisionTickGeneratorTask());
-            tasks.Add(new CheckPlaybackTask(midiFile, OperatingSystem.IsLinux()));
+            tasks.Add(new CheckPlaybackTask(midiFile, !NativeApiUtilities.IsOsSupported()));
 
             //
 
