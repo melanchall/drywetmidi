@@ -108,6 +108,8 @@ DryWetMIDI uses the ALSA sequencer on Linux. The native library requires:
 
 You can check that the ALSA sequencer is available with the `aconnect -l` command from the `alsa-utils` package.
 
+The [`Id`](xref:Melanchall.DryWetMidi.Multimedia.MidiEndpoint.Id) of an endpoint on Linux is the ALSA sequencer address in the `client:port` form. ALSA ports can be both readable and writable (for example, ports of a [`VirtualDevice`](xref:Melanchall.DryWetMidi.Multimedia.VirtualDevice)), so the input and output endpoints of the same port have the same ID.
+
 If the native library can't be loaded (for example, the ALSA library is not installed, or the system is based on musl or runs on 32-bit ARM), DryWetMIDI treats Linux as an unsupported system for the Multimedia API as it did before: the API throws [`FeatureNotAvailableException`](xref:Melanchall.DryWetMidi.Common.FeatureNotAvailableException), and [`Playback`](xref:Melanchall.DryWetMidi.Multimedia.Playback) uses [`RegularPrecisionTickGenerator`](xref:Melanchall.DryWetMidi.Multimedia.RegularPrecisionTickGenerator) by default.
 
 The same happens if your application runs on .NET installed as a snap package (for example, with `snap install dotnet`). The snap .NET runtime uses the C library of its snap base (for example, glibc 2.35 of `core22`) instead of the system one, so it can't load the system ALSA library or native libraries built on a newer system. Install .NET with a package manager (for example, `apt`) or the `dotnet-install` script instead.
