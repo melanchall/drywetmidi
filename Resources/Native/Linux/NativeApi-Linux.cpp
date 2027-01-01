@@ -713,7 +713,8 @@ struct InputEndpointHandle
     int sourceClient;
     int sourcePort;
     int port;
-    bool connected = false;
+    // Set under sequencerLock and read by the worker to estimate how many cells an echo takes
+    std::atomic<bool> connected{false};
     BytesReceivedCallback callback;
     // Called once the last reference is released, so the context stays valid for in-flight dispatches
     ReleaseBytesReceivedCallbackContext releaseCallback;
@@ -725,6 +726,8 @@ struct OutputEndpointHandle
     SessionHandle* sessionHandle;
     int port;
     snd_midi_event_t* encoder;
+    // Events sent to a virtual device of the same session take cells of the session's input pool
+    bool isSessionDestination = false;
 };
 
 struct VirtualDeviceInfo
@@ -759,6 +762,8 @@ const int DecoderBufferSize = 256;
 const int ShortEventEncoderBufferSize = 16;
 const int InputBufferSize = 64 * 1024;
 const int InputPoolSize = 1000;
+// Part of the input pool kept free for events of other clients while the session sends to itself
+const int InputPoolReservedCellsDivisor = 10;
 
 // Port is AnyPort to address all ports of the client
 struct EndpointsScope
@@ -862,9 +867,44 @@ void ReleaseInputEndpointHandle(InputEndpointHandle* inputEndpointHandle)
     delete inputEndpointHandle;
 }
 
+// Returns the number of cells the event takes in a memory pool of a receiver
+int GetEventCellsCount(const snd_seq_event_t* event)
+{
+    int cellsCount = 1;
+
+    if ((event->flags & SND_SEQ_EVENT_LENGTH_MASK) == SND_SEQ_EVENT_LENGTH_VARIABLE)
+        cellsCount += static_cast<int>((event->data.ext.len + sizeof(snd_seq_event_t) - 1) / sizeof(snd_seq_event_t));
+
+    return cellsCount;
+}
+
+// Must be called with sequencerLock held. If an event can't be put into the input pool of a client,
+// the kernel marks its input FIFO as overflowed and drops all the events in the FIFO on the next read.
+// So events to the session itself are sent only if there is enough room, leaving the reserve for
+// events of other clients
+bool HasInputPoolRoom(SessionHandle* sessionHandle, int requiredCellsCount)
+{
+    if (requiredCellsCount <= 0)
+        return true;
+
+    snd_seq_client_pool_t* pool;
+    snd_seq_client_pool_alloca(&pool);
+
+    // The room can't be checked then, so the event is sent as is
+    if (snd_seq_get_client_pool(sessionHandle->sequencer, pool) < 0)
+        return true;
+
+    int poolSize = static_cast<int>(snd_seq_client_pool_get_input_pool(pool));
+    int freeCellsCount = static_cast<int>(snd_seq_client_pool_get_input_free(pool));
+    int reservedCellsCount = poolSize / InputPoolReservedCellsDivisor;
+
+    return freeCellsCount >= std::min(requiredCellsCount + reservedCellsCount, poolSize);
+}
+
 // The sequencer lock is acquired per attempt only, so the session worker can
-// proceed (and free the memory pool of a receiver) between attempts
-int SendEvent(SessionHandle* sessionHandle, snd_seq_event_t* event, int maxAttemptsCount)
+// proceed (and free the memory pool of a receiver) between attempts; requiredInputCellsCount
+// is the number of cells the event takes in the session's own input pool
+int SendEvent(SessionHandle* sessionHandle, snd_seq_event_t* event, int maxAttemptsCount, int requiredInputCellsCount)
 {
     int result = 0;
 
@@ -876,7 +916,9 @@ int SendEvent(SessionHandle* sessionHandle, snd_seq_event_t* event, int maxAttem
             if (sessionHandle->sequencerClosed)
                 return -ENODEV;
 
-            result = snd_seq_event_output_direct(sessionHandle->sequencer, event);
+            result = HasInputPoolRoom(sessionHandle, requiredInputCellsCount)
+                ? snd_seq_event_output_direct(sessionHandle->sequencer, event)
+                : -EAGAIN;
         }
 
         if (result >= 0)
@@ -1062,6 +1104,26 @@ bool IsVirtualDeviceActive(SessionHandle* sessionHandle, int port, VirtualDevice
         !virtualDeviceInfo->isMuted.load();
 }
 
+// Must be called with dispatchLock held; returns the number of the session's input endpoints
+// an echo of the virtual device is delivered to
+int GetSessionSubscribersCount(SessionHandle* sessionHandle, int virtualDevicePort)
+{
+    int subscribersCount = 0;
+
+    for (const auto& inputEndpoint : sessionHandle->inputEndpointsHandles)
+    {
+        InputEndpointHandle* inputEndpointHandle = inputEndpoint.second;
+        if (inputEndpointHandle->connected.load() &&
+            inputEndpointHandle->sourceClient == sessionHandle->clientId &&
+            inputEndpointHandle->sourcePort == virtualDevicePort)
+        {
+            subscribersCount++;
+        }
+    }
+
+    return subscribersCount;
+}
+
 // Must be called by the worker with dispatchLock held; a single attempt is made only,
 // since the worker must keep draining its own input to free memory pools
 int SendPendingEvent(SessionHandle* sessionHandle, PendingEvent& pendingEvent)
@@ -1072,7 +1134,14 @@ int SendPendingEvent(SessionHandle* sessionHandle, PendingEvent& pendingEvent)
         pendingEvent.event.data.ext.len = static_cast<unsigned int>(pendingEvent.data.size());
     }
 
-    return SendEvent(sessionHandle, &pendingEvent.event, 1);
+    int requiredInputCellsCount = 0;
+
+    if (pendingEvent.virtualDeviceInfo != nullptr)
+        requiredInputCellsCount = GetEventCellsCount(&pendingEvent.event) * GetSessionSubscribersCount(sessionHandle, pendingEvent.virtualDeviceInfo->port);
+    else if (pendingEvent.outputEndpointHandle->isSessionDestination)
+        requiredInputCellsCount = GetEventCellsCount(&pendingEvent.event);
+
+    return SendEvent(sessionHandle, &pendingEvent.event, 1, requiredInputCellsCount);
 }
 
 bool IsPendingEventSourceActive(SessionHandle* sessionHandle, const PendingEvent& pendingEvent)
@@ -1818,6 +1887,7 @@ API_EXPORT OUT_OPENRESULT OpenOutputEndpoint_Lin(OutputEndpointInfo* info, Sessi
     outputEndpointHandle->sessionHandle = sessionHandle;
     outputEndpointHandle->port = port;
     outputEndpointHandle->encoder = encoder;
+    outputEndpointHandle->isSessionDestination = info->client == sessionHandle->clientId;
 
     *handle = outputEndpointHandle;
 
@@ -1889,14 +1959,16 @@ int GetShortEventSize(unsigned char statusByte)
 // be sent right away are queued then to be sent in order by the worker once input is drained
 int SendEventFromOutputEndpoint(SessionHandle* sessionHandle, OutputEndpointHandle* outputEndpointHandle, snd_seq_event_t* event)
 {
+    int requiredInputCellsCount = outputEndpointHandle->isSessionDestination ? GetEventCellsCount(event) : 0;
+
     if (pthread_equal(pthread_self(), sessionHandle->thread) == 0)
-        return SendEvent(sessionHandle, event, MaxSendAttemptsCount);
+        return SendEvent(sessionHandle, event, MaxSendAttemptsCount, requiredInputCellsCount);
 
     std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
 
     if (sessionHandle->pendingEvents.empty())
     {
-        int result = SendEvent(sessionHandle, event, 1);
+        int result = SendEvent(sessionHandle, event, 1, requiredInputCellsCount);
         if (!IsSendRetryable(result))
             return result;
     }
