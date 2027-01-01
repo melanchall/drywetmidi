@@ -642,7 +642,8 @@ API_EXPORT DEVICE_GETDEVICEINFORESULT GetDeviceInformation(
 
 typedef void (*InputEndpointCallback)(void* info, SESSION_CALLBACKOPERATION operation);
 typedef void (*OutputEndpointCallback)(void* info, SESSION_CALLBACKOPERATION operation);
-typedef void (*BytesReceivedCallback)(const unsigned char* bytes, int size, int64_t timestamp);
+typedef void (*BytesReceivedCallback)(void* context, const unsigned char* bytes, int size, int64_t timestamp);
+typedef void (*ReleaseBytesReceivedCallbackContext)(void* context);
 
 typedef std::pair<int, int> EndpointAddress;
 
@@ -669,7 +670,8 @@ struct PendingEcho
 
 struct SessionHandle
 {
-    Configuration* configuration = nullptr;
+    // The configuration can be cleaned up before the session, so the callback is stored directly
+    NativeApiActivityCallback activityCallback = nullptr;
     snd_seq_t* sequencer = nullptr;
     int clientId = -1;
     int announcePort = -1;
@@ -710,6 +712,9 @@ struct InputEndpointHandle
     int port;
     bool connected = false;
     BytesReceivedCallback callback;
+    // Called once the last reference is released, so the context stays valid for in-flight dispatches
+    ReleaseBytesReceivedCallbackContext releaseCallback;
+    void* callbackContext;
 };
 
 struct OutputEndpointHandle
@@ -752,43 +757,90 @@ const int ShortEventEncoderBufferSize = 16;
 const int InputBufferSize = 64 * 1024;
 const int InputPoolSize = 1000;
 
+// Port is AnyPort to address all ports of the client
+struct EndpointsScope
+{
+    int client;
+    int port;
+};
+
+const int AnyPort = -1;
+
+bool IsInScope(const EndpointAddress& address, const EndpointsScope& scope)
+{
+    return address.first == scope.client && (scope.port == AnyPort || address.second == scope.port);
+}
+
+void AddEndpointSnapshot(snd_seq_port_info_t* portInfo, const char* clientName, unsigned int requiredCapabilities, EndpointsSnapshots& endpoints)
+{
+    unsigned int capabilities = snd_seq_port_info_get_capability(portInfo);
+    if ((capabilities & SND_SEQ_PORT_CAP_NO_EXPORT) != 0)
+        return;
+
+    if ((capabilities & requiredCapabilities) != requiredCapabilities)
+        return;
+
+    EndpointSnapshot snapshot;
+    snapshot.name = snd_seq_port_info_get_name(portInfo);
+    snapshot.clientName = clientName != nullptr ? clientName : "";
+
+    EndpointAddress address(snd_seq_port_info_get_client(portInfo), snd_seq_port_info_get_port(portInfo));
+    endpoints[address] = snapshot;
+}
+
+void QueryClientEndpoints(snd_seq_t* sequencer, snd_seq_client_info_t* clientInfo, int port, unsigned int requiredCapabilities, EndpointsSnapshots& endpoints)
+{
+    int client = snd_seq_client_info_get_client(clientInfo);
+    const char* clientName = snd_seq_client_info_get_name(clientInfo);
+
+    snd_seq_port_info_t* portInfo;
+    snd_seq_port_info_alloca(&portInfo);
+
+    if (port != AnyPort)
+    {
+        if (snd_seq_get_any_port_info(sequencer, client, port, portInfo) >= 0)
+            AddEndpointSnapshot(portInfo, clientName, requiredCapabilities, endpoints);
+
+        return;
+    }
+
+    snd_seq_port_info_set_client(portInfo, client);
+    snd_seq_port_info_set_port(portInfo, -1);
+
+    while (snd_seq_query_next_port(sequencer, portInfo) >= 0)
+    {
+        AddEndpointSnapshot(portInfo, clientName, requiredCapabilities, endpoints);
+    }
+}
+
 void QueryEndpoints(snd_seq_t* sequencer, unsigned int requiredCapabilities, EndpointsSnapshots& endpoints)
 {
     snd_seq_client_info_t* clientInfo;
-    snd_seq_port_info_t* portInfo;
-
     snd_seq_client_info_alloca(&clientInfo);
-    snd_seq_port_info_alloca(&portInfo);
 
     snd_seq_client_info_set_client(clientInfo, -1);
 
     while (snd_seq_query_next_client(sequencer, clientInfo) >= 0)
     {
-        int client = snd_seq_client_info_get_client(clientInfo);
-        if (client == SND_SEQ_CLIENT_SYSTEM)
+        if (snd_seq_client_info_get_client(clientInfo) == SND_SEQ_CLIENT_SYSTEM)
             continue;
 
-        const char* clientName = snd_seq_client_info_get_name(clientInfo);
-
-        snd_seq_port_info_set_client(portInfo, client);
-        snd_seq_port_info_set_port(portInfo, -1);
-
-        while (snd_seq_query_next_port(sequencer, portInfo) >= 0)
-        {
-            unsigned int capabilities = snd_seq_port_info_get_capability(portInfo);
-            if ((capabilities & SND_SEQ_PORT_CAP_NO_EXPORT) != 0)
-                continue;
-
-            if ((capabilities & requiredCapabilities) != requiredCapabilities)
-                continue;
-
-            EndpointSnapshot snapshot;
-            snapshot.name = snd_seq_port_info_get_name(portInfo);
-            snapshot.clientName = clientName != nullptr ? clientName : "";
-
-            endpoints[EndpointAddress(client, snd_seq_port_info_get_port(portInfo))] = snapshot;
-        }
+        QueryClientEndpoints(sequencer, clientInfo, AnyPort, requiredCapabilities, endpoints);
     }
+}
+
+void QueryEndpoints(snd_seq_t* sequencer, unsigned int requiredCapabilities, const EndpointsScope& scope, EndpointsSnapshots& endpoints)
+{
+    if (scope.client == SND_SEQ_CLIENT_SYSTEM)
+        return;
+
+    snd_seq_client_info_t* clientInfo;
+    snd_seq_client_info_alloca(&clientInfo);
+
+    if (snd_seq_get_any_client_info(sequencer, scope.client, clientInfo) < 0)
+        return;
+
+    QueryClientEndpoints(sequencer, clientInfo, scope.port, requiredCapabilities, endpoints);
 }
 
 bool IsSendRetryable(int result)
@@ -798,8 +850,13 @@ bool IsSendRetryable(int result)
 
 void ReleaseInputEndpointHandle(InputEndpointHandle* inputEndpointHandle)
 {
-    if (inputEndpointHandle->references.fetch_sub(1) == 1)
-        delete inputEndpointHandle;
+    if (inputEndpointHandle->references.fetch_sub(1) != 1)
+        return;
+
+    if (inputEndpointHandle->releaseCallback != nullptr)
+        inputEndpointHandle->releaseCallback(inputEndpointHandle->callbackContext);
+
+    delete inputEndpointHandle;
 }
 
 // The sequencer lock is acquired per attempt only, so the session worker can
@@ -845,32 +902,70 @@ bool AreSnapshotsEqual(const EndpointSnapshot& snapshot1, const EndpointSnapshot
     return snapshot1.name == snapshot2.name && snapshot1.clientName == snapshot2.clientName;
 }
 
-template<typename TInfo>
-void ReconcileEndpoints(
-    SessionHandle* sessionHandle,
+typedef std::vector<std::pair<EndpointAddress, EndpointSnapshot>> EndpointsChanges;
+
+void RemoveCachedEndpoints(EndpointsSnapshots& cachedEndpoints, const EndpointsScope& scope, EndpointsChanges& removedEndpoints)
+{
+    for (auto cachedEndpoint = cachedEndpoints.begin(); cachedEndpoint != cachedEndpoints.end();)
+    {
+        if (IsInScope(cachedEndpoint->first, scope))
+        {
+            removedEndpoints.push_back(*cachedEndpoint);
+            cachedEndpoint = cachedEndpoints.erase(cachedEndpoint);
+        }
+        else
+        {
+            ++cachedEndpoint;
+        }
+    }
+}
+
+// Only endpoints within the scope are compared, so endpoints of other clients or
+// ports are not affected by changes which haven't been announced yet
+void UpdateCachedEndpoints(
     EndpointsSnapshots& cachedEndpoints,
     const EndpointsSnapshots& currentEndpoints,
-    void (*callback)(void*, SESSION_CALLBACKOPERATION))
+    const EndpointsScope& scope,
+    EndpointsChanges& removedEndpoints,
+    EndpointsChanges& addedEndpoints)
 {
-    std::vector<std::pair<EndpointAddress, EndpointSnapshot>> removedEndpoints;
-    std::vector<std::pair<EndpointAddress, EndpointSnapshot>> addedEndpoints;
-
-    for (const auto& cachedEndpoint : cachedEndpoints)
+    for (auto cachedEndpoint = cachedEndpoints.begin(); cachedEndpoint != cachedEndpoints.end();)
     {
-        auto currentEndpoint = currentEndpoints.find(cachedEndpoint.first);
-        if (currentEndpoint == currentEndpoints.end() || !AreSnapshotsEqual(currentEndpoint->second, cachedEndpoint.second))
-            removedEndpoints.push_back(cachedEndpoint);
+        if (!IsInScope(cachedEndpoint->first, scope))
+        {
+            ++cachedEndpoint;
+            continue;
+        }
+
+        auto currentEndpoint = currentEndpoints.find(cachedEndpoint->first);
+        if (currentEndpoint == currentEndpoints.end() || !AreSnapshotsEqual(currentEndpoint->second, cachedEndpoint->second))
+        {
+            removedEndpoints.push_back(*cachedEndpoint);
+            cachedEndpoint = cachedEndpoints.erase(cachedEndpoint);
+        }
+        else
+        {
+            ++cachedEndpoint;
+        }
     }
 
     for (const auto& currentEndpoint : currentEndpoints)
     {
-        auto cachedEndpoint = cachedEndpoints.find(currentEndpoint.first);
-        if (cachedEndpoint == cachedEndpoints.end() || !AreSnapshotsEqual(cachedEndpoint->second, currentEndpoint.second))
-            addedEndpoints.push_back(currentEndpoint);
+        if (cachedEndpoints.find(currentEndpoint.first) != cachedEndpoints.end())
+            continue;
+
+        addedEndpoints.push_back(currentEndpoint);
+        cachedEndpoints.insert(currentEndpoint);
     }
+}
 
-    cachedEndpoints = currentEndpoints;
-
+template<typename TInfo>
+void ReportEndpointsChanges(
+    SessionHandle* sessionHandle,
+    const EndpointsChanges& removedEndpoints,
+    const EndpointsChanges& addedEndpoints,
+    void (*callback)(void*, SESSION_CALLBACKOPERATION))
+{
     if (callback == nullptr)
         return;
 
@@ -891,38 +986,69 @@ void ReconcileEndpoints(
     }
 }
 
-void ReconcileSessionEndpoints(SessionHandle* sessionHandle)
-{
-    EndpointsSnapshots currentInputEndpoints;
-    EndpointsSnapshots currentOutputEndpoints;
-
-    {
-        std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
-
-        if (sessionHandle->sequencerClosed)
-            return;
-
-        QueryEndpoints(sessionHandle->sequencer, InputEndpointCapabilities, currentInputEndpoints);
-        QueryEndpoints(sessionHandle->sequencer, OutputEndpointCapabilities, currentOutputEndpoints);
-    }
-
-    ReconcileEndpoints<InputEndpointInfo>(sessionHandle, sessionHandle->inputEndpoints, currentInputEndpoints, sessionHandle->inputEndpointCallback);
-    ReconcileEndpoints<OutputEndpointInfo>(sessionHandle, sessionHandle->outputEndpoints, currentOutputEndpoints, sessionHandle->outputEndpointCallback);
-}
-
+// Announcements are processed by the address they refer to, so the cached endpoints follow
+// the lifetime of every port even if its address and name are reused by a new port before
+// the announcements are handled
 void HandleAnnounceEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
 {
+    EndpointsScope scope;
+    scope.client = event->data.addr.client;
+    scope.port = AnyPort;
+
+    bool isExitAnnouncement = false;
+
     switch (event->type)
     {
     case SND_SEQ_EVENT_CLIENT_START:
-    case SND_SEQ_EVENT_CLIENT_EXIT:
     case SND_SEQ_EVENT_CLIENT_CHANGE:
-    case SND_SEQ_EVENT_PORT_START:
-    case SND_SEQ_EVENT_PORT_EXIT:
-    case SND_SEQ_EVENT_PORT_CHANGE:
-        ReconcileSessionEndpoints(sessionHandle);
         break;
+    case SND_SEQ_EVENT_CLIENT_EXIT:
+        isExitAnnouncement = true;
+        break;
+    case SND_SEQ_EVENT_PORT_START:
+    case SND_SEQ_EVENT_PORT_CHANGE:
+        scope.port = event->data.addr.port;
+        break;
+    case SND_SEQ_EVENT_PORT_EXIT:
+        scope.port = event->data.addr.port;
+        isExitAnnouncement = true;
+        break;
+    default:
+        return;
     }
+
+    EndpointsChanges removedInputEndpoints;
+    EndpointsChanges addedInputEndpoints;
+    EndpointsChanges removedOutputEndpoints;
+    EndpointsChanges addedOutputEndpoints;
+
+    if (isExitAnnouncement)
+    {
+        // A port at the address now (if any) is a new one which is announced separately
+        RemoveCachedEndpoints(sessionHandle->inputEndpoints, scope, removedInputEndpoints);
+        RemoveCachedEndpoints(sessionHandle->outputEndpoints, scope, removedOutputEndpoints);
+    }
+    else
+    {
+        EndpointsSnapshots currentInputEndpoints;
+        EndpointsSnapshots currentOutputEndpoints;
+
+        {
+            std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
+
+            if (sessionHandle->sequencerClosed)
+                return;
+
+            QueryEndpoints(sessionHandle->sequencer, InputEndpointCapabilities, scope, currentInputEndpoints);
+            QueryEndpoints(sessionHandle->sequencer, OutputEndpointCapabilities, scope, currentOutputEndpoints);
+        }
+
+        UpdateCachedEndpoints(sessionHandle->inputEndpoints, currentInputEndpoints, scope, removedInputEndpoints, addedInputEndpoints);
+        UpdateCachedEndpoints(sessionHandle->outputEndpoints, currentOutputEndpoints, scope, removedOutputEndpoints, addedOutputEndpoints);
+    }
+
+    ReportEndpointsChanges<InputEndpointInfo>(sessionHandle, removedInputEndpoints, addedInputEndpoints, sessionHandle->inputEndpointCallback);
+    ReportEndpointsChanges<OutputEndpointInfo>(sessionHandle, removedOutputEndpoints, addedOutputEndpoints, sessionHandle->outputEndpointCallback);
 }
 
 bool IsVirtualDeviceActive(SessionHandle* sessionHandle, int port, VirtualDeviceInfo* virtualDeviceInfo)
@@ -1011,7 +1137,7 @@ void ReportDroppedEchoes(SessionHandle* sessionHandle, int droppedEchoesCount, i
 
     char buffer[256];
     snprintf(buffer, sizeof(buffer), "Failed to send data back from virtual device: %d event(s) dropped (%d)", droppedEchoesCount, lastError);
-    sessionHandle->configuration->activityCallback(buffer);
+    sessionHandle->activityCallback(buffer);
 }
 
 void ProcessPendingEchoes(SessionHandle* sessionHandle)
@@ -1041,7 +1167,7 @@ void HandleInputEndpointEvent(SessionHandle* sessionHandle, InputEndpointHandle*
         if (event->data.ext.len == 0 || event->data.ext.ptr == nullptr)
             return;
 
-        inputEndpointHandle->callback(static_cast<const unsigned char*>(event->data.ext.ptr), static_cast<int>(event->data.ext.len), timestamp);
+        inputEndpointHandle->callback(inputEndpointHandle->callbackContext, static_cast<const unsigned char*>(event->data.ext.ptr), static_cast<int>(event->data.ext.len), timestamp);
         return;
     }
 
@@ -1052,7 +1178,7 @@ void HandleInputEndpointEvent(SessionHandle* sessionHandle, InputEndpointHandle*
     if (bytesCount <= 0)
         return;
 
-    inputEndpointHandle->callback(buffer, static_cast<int>(bytesCount), timestamp);
+    inputEndpointHandle->callback(inputEndpointHandle->callbackContext, buffer, static_cast<int>(bytesCount), timestamp);
 }
 
 void HandleEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
@@ -1162,7 +1288,7 @@ void* SessionThreadRoutine(void* data)
             int inputResult = snd_seq_event_input(sessionHandle->sequencer, &event);
             if (inputResult == -ENOSPC)
             {
-                sessionHandle->configuration->activityCallback("Sequencer input buffer overrun");
+                sessionHandle->activityCallback("Sequencer input buffer overrun");
                 continue;
             }
 
@@ -1221,7 +1347,7 @@ API_EXPORT SESSION_OPENRESULT OpenSession_Lin(
 
     SessionHandle* sessionHandle = new SessionHandle();
 
-    sessionHandle->configuration = configuration;
+    sessionHandle->activityCallback = configuration->activityCallback;
     sessionHandle->inputEndpointCallback = inputEndpointCallback;
     sessionHandle->outputEndpointCallback = outputEndpointCallback;
 
@@ -1401,6 +1527,8 @@ API_EXPORT IN_OPENRESULT OpenInputEndpoint_Lin(
     InputEndpointInfo* info,
     SessionHandle* sessionHandle,
     BytesReceivedCallback callback,
+    ReleaseBytesReceivedCallbackContext releaseCallback,
+    void* callbackContext,
     void** handle,
     int* errorCode)
 {
@@ -1438,6 +1566,8 @@ API_EXPORT IN_OPENRESULT OpenInputEndpoint_Lin(
     inputEndpointHandle->sourcePort = info->port;
     inputEndpointHandle->port = port;
     inputEndpointHandle->callback = callback;
+    inputEndpointHandle->releaseCallback = releaseCallback;
+    inputEndpointHandle->callbackContext = callbackContext;
 
     sessionHandle->inputEndpointsHandles[port] = inputEndpointHandle;
 

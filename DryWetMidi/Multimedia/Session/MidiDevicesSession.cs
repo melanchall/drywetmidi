@@ -50,8 +50,10 @@ namespace Melanchall.DryWetMidi.Multimedia
                 {
                     if (_handle == null || _handle.IsInvalid)
                     {
-                        _inputEndpointCallback = InputEndpointCallback;
-                        _outputEndpointCallback = OutputEndpointCallback;
+                        var isLinux = CommonApi.Api_GetOsType() == CommonApi.OsType.Linux;
+
+                        _inputEndpointCallback = isLinux ? InputEndpointCallback_Lin : InputEndpointCallback;
+                        _outputEndpointCallback = isLinux ? OutputEndpointCallback_Lin : OutputEndpointCallback;
 
                         var processName = System.Diagnostics.Process.GetCurrentProcess().ProcessName;
                         var openResult = MidiDevicesSessionApi.Api_OpenSession($"DryWetMIDI: {processName}", MidiConfiguration.GetConfigurationHandle(), _inputEndpointCallback, _outputEndpointCallback, out var rawHandle, out var errorCode);
@@ -114,6 +116,44 @@ namespace Melanchall.DryWetMidi.Multimedia
                 handler.Invoke(null, info);
             else
                 OutputEndpointApi.Api_DeleteEndpointInfo(info);
+        }
+
+        private static void InputEndpointCallback_Lin(IntPtr info, MidiDevicesSessionApi.SESSION_CALLBACKOPERATION operation)
+        {
+            // An exception must not be propagated to the native session thread
+            try
+            {
+                InputEndpointCallback(info, operation);
+            }
+            catch (Exception ex)
+            {
+                ReportEndpointCallbackException(ex);
+            }
+        }
+
+        private static void OutputEndpointCallback_Lin(IntPtr info, MidiDevicesSessionApi.SESSION_CALLBACKOPERATION operation)
+        {
+            // An exception must not be propagated to the native session thread
+            try
+            {
+                OutputEndpointCallback(info, operation);
+            }
+            catch (Exception ex)
+            {
+                ReportEndpointCallbackException(ex);
+            }
+        }
+
+        private static void ReportEndpointCallbackException(Exception exception)
+        {
+            try
+            {
+                MidiConfiguration.ReportActivityMessage($"Endpoint added/removed handler failed: {exception}");
+            }
+            catch
+            {
+                // Exceptions thrown by activity message handlers are ignored for the same reason
+            }
         }
 
         #endregion
