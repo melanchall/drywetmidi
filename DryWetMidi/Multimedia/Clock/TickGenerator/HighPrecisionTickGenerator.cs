@@ -1,5 +1,6 @@
 ﻿using System;
 using Melanchall.DryWetMidi.Common;
+using Melanchall.DryWetMidi.Configuration;
 
 namespace Melanchall.DryWetMidi.Multimedia
 {
@@ -122,6 +123,26 @@ namespace Melanchall.DryWetMidi.Multimedia
             OnTick();
         }
 
+        private void OnTick_Lin()
+        {
+            // An exception must not be propagated to the native timer thread
+            try
+            {
+                OnTick();
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    MidiConfiguration.ReportActivityMessage($"Tick handler failed: {ex}");
+                }
+                catch
+                {
+                    // Exceptions thrown by activity message handlers are ignored for the same reason
+                }
+            }
+        }
+
         private void OnTick()
         {
             if (!IsRunning || _disposed)
@@ -173,7 +194,7 @@ namespace Melanchall.DryWetMidi.Multimedia
         private TickGeneratorApi.TG_STARTRESULT StartHighPrecisionTickGenerator_Lin(int intervalInMilliseconds, out IntPtr tickGeneratorInfo, out int errorCode)
         {
             // Linux native API uses the same callback contract as the macOS one
-            _tickCallback_Mac = OnTick_Mac;
+            _tickCallback_Mac = OnTick_Lin;
             return TickGeneratorApi.Api_StartHighPrecisionTickGenerator_Lin(
                 intervalInMilliseconds,
                 TickGeneratorSession.GetSessionHandle().DangerousGetHandle(),
