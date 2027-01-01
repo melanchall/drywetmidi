@@ -656,11 +656,14 @@ struct EndpointSnapshot
 typedef std::map<EndpointAddress, EndpointSnapshot> EndpointsSnapshots;
 
 struct InputEndpointHandle;
+struct OutputEndpointHandle;
 struct VirtualDeviceInfo;
 
-struct PendingEcho
+// Either an echo of a virtual device or an event sent by an output endpoint on the worker thread
+struct PendingEvent
 {
-    VirtualDeviceInfo* virtualDeviceInfo;
+    VirtualDeviceInfo* virtualDeviceInfo = nullptr;
+    OutputEndpointHandle* outputEndpointHandle = nullptr;
     snd_seq_event_t event;
     // Variable-length data of the event is owned here, since the sequencer
     // input buffer is reused by subsequent reads
@@ -688,12 +691,12 @@ struct SessionHandle
     std::mutex sequencerLock;
     bool sequencerClosed = false;
 
-    // Guards the handles maps and pending echoes; must never be held while
+    // Guards the handles maps and pending events; must never be held while
     // managed callbacks are invoked
     std::mutex dispatchLock;
     std::unordered_map<int, InputEndpointHandle*> inputEndpointsHandles;
     std::unordered_map<int, VirtualDeviceInfo*> virtualDevices;
-    std::deque<PendingEcho> pendingEchoes;
+    std::deque<PendingEvent> pendingEvents;
 
     // Used by the worker only once the session is opened
     EndpointsSnapshots inputEndpoints;
@@ -748,9 +751,9 @@ const unsigned int InputEndpointCapabilities = SND_SEQ_PORT_CAP_READ | SND_SEQ_P
 const unsigned int OutputEndpointCapabilities = SND_SEQ_PORT_CAP_WRITE | SND_SEQ_PORT_CAP_SUBS_WRITE;
 
 const int MaxSendAttemptsCount = 2000;
-const int MaxPendingEchoesCount = 10000;
-const uint64_t MaxPendingEchoAgeInNanoseconds = 1000000000ULL;
-const int PendingEchoesRetryIntervalMs = 1;
+const int MaxPendingEventsCount = 10000;
+const uint64_t MaxPendingEventAgeInNanoseconds = 1000000000ULL;
+const int PendingEventsRetryIntervalMs = 1;
 const int SysExChunkSize = 256;
 const int DecoderBufferSize = 256;
 const int ShortEventEncoderBufferSize = 16;
@@ -1061,101 +1064,122 @@ bool IsVirtualDeviceActive(SessionHandle* sessionHandle, int port, VirtualDevice
 
 // Must be called by the worker with dispatchLock held; a single attempt is made only,
 // since the worker must keep draining its own input to free memory pools
-int SendPendingEcho(SessionHandle* sessionHandle, PendingEcho& pendingEcho)
+int SendPendingEvent(SessionHandle* sessionHandle, PendingEvent& pendingEvent)
 {
-    if ((pendingEcho.event.flags & SND_SEQ_EVENT_LENGTH_MASK) == SND_SEQ_EVENT_LENGTH_VARIABLE)
+    if ((pendingEvent.event.flags & SND_SEQ_EVENT_LENGTH_MASK) == SND_SEQ_EVENT_LENGTH_VARIABLE)
     {
-        pendingEcho.event.data.ext.ptr = pendingEcho.data.data();
-        pendingEcho.event.data.ext.len = static_cast<unsigned int>(pendingEcho.data.size());
+        pendingEvent.event.data.ext.ptr = pendingEvent.data.data();
+        pendingEvent.event.data.ext.len = static_cast<unsigned int>(pendingEvent.data.size());
     }
 
-    return SendEvent(sessionHandle, &pendingEcho.event, 1);
+    return SendEvent(sessionHandle, &pendingEvent.event, 1);
+}
+
+bool IsPendingEventSourceActive(SessionHandle* sessionHandle, const PendingEvent& pendingEvent)
+{
+    // Events of an output endpoint are removed from the queue when the endpoint is closed
+    if (pendingEvent.virtualDeviceInfo == nullptr)
+        return true;
+
+    return IsVirtualDeviceActive(sessionHandle, pendingEvent.event.source.port, pendingEvent.virtualDeviceInfo);
 }
 
 // Must be called by the worker with dispatchLock held
-int FlushPendingEchoes(SessionHandle* sessionHandle, int& droppedEchoesCount)
+int FlushPendingEvents(SessionHandle* sessionHandle, int& droppedEventsCount)
 {
-    auto& pendingEchoes = sessionHandle->pendingEchoes;
+    auto& pendingEvents = sessionHandle->pendingEvents;
     uint64_t currentTimestamp = GetCurrentTimestampInNanoseconds();
     int lastError = 0;
 
-    while (!pendingEchoes.empty())
+    while (!pendingEvents.empty())
     {
-        PendingEcho& pendingEcho = pendingEchoes.front();
+        PendingEvent& pendingEvent = pendingEvents.front();
 
-        if (IsVirtualDeviceActive(sessionHandle, pendingEcho.event.source.port, pendingEcho.virtualDeviceInfo))
+        if (IsPendingEventSourceActive(sessionHandle, pendingEvent))
         {
-            int result = SendPendingEcho(sessionHandle, pendingEcho);
-            if (IsSendRetryable(result) && currentTimestamp - pendingEcho.queuedTimestamp < MaxPendingEchoAgeInNanoseconds)
+            int result = SendPendingEvent(sessionHandle, pendingEvent);
+            if (IsSendRetryable(result) && currentTimestamp - pendingEvent.queuedTimestamp < MaxPendingEventAgeInNanoseconds)
                 break;
 
             if (result < 0 && result != -ENODEV)
             {
-                droppedEchoesCount++;
+                droppedEventsCount++;
                 lastError = result;
             }
         }
 
-        pendingEchoes.pop_front();
+        pendingEvents.pop_front();
     }
 
     return lastError;
 }
 
-// Must be called by the worker with dispatchLock held
-int QueueEchoFromVirtualDevice(SessionHandle* sessionHandle, VirtualDeviceInfo* virtualDeviceInfo, snd_seq_event_t* event)
+// Must be called with dispatchLock held; the event is queued as is
+int QueuePendingEvent(
+    SessionHandle* sessionHandle,
+    VirtualDeviceInfo* virtualDeviceInfo,
+    OutputEndpointHandle* outputEndpointHandle,
+    const snd_seq_event_t* event)
 {
-    auto& pendingEchoes = sessionHandle->pendingEchoes;
+    auto& pendingEvents = sessionHandle->pendingEvents;
 
-    if (pendingEchoes.size() >= static_cast<size_t>(MaxPendingEchoesCount))
+    if (pendingEvents.size() >= static_cast<size_t>(MaxPendingEventsCount))
         return -ENOSPC;
 
-    pendingEchoes.emplace_back();
+    pendingEvents.emplace_back();
 
-    PendingEcho& pendingEcho = pendingEchoes.back();
-    pendingEcho.virtualDeviceInfo = virtualDeviceInfo;
-    pendingEcho.event = *event;
-    pendingEcho.queuedTimestamp = GetCurrentTimestampInNanoseconds();
+    PendingEvent& pendingEvent = pendingEvents.back();
+    pendingEvent.virtualDeviceInfo = virtualDeviceInfo;
+    pendingEvent.outputEndpointHandle = outputEndpointHandle;
+    pendingEvent.event = *event;
+    pendingEvent.queuedTimestamp = GetCurrentTimestampInNanoseconds();
 
     if ((event->flags & SND_SEQ_EVENT_LENGTH_MASK) == SND_SEQ_EVENT_LENGTH_VARIABLE && event->data.ext.ptr != nullptr)
     {
         const unsigned char* data = static_cast<const unsigned char*>(event->data.ext.ptr);
-        pendingEcho.data.assign(data, data + event->data.ext.len);
+        pendingEvent.data.assign(data, data + event->data.ext.len);
     }
-
-    snd_seq_ev_set_source(&pendingEcho.event, virtualDeviceInfo->port);
-    snd_seq_ev_set_subs(&pendingEcho.event);
-    snd_seq_ev_set_direct(&pendingEcho.event);
 
     return 0;
 }
 
-void ReportDroppedEchoes(SessionHandle* sessionHandle, int droppedEchoesCount, int lastError)
+// Must be called by the worker with dispatchLock held
+int QueueEchoFromVirtualDevice(SessionHandle* sessionHandle, VirtualDeviceInfo* virtualDeviceInfo, snd_seq_event_t* event)
 {
-    if (droppedEchoesCount == 0)
+    snd_seq_event_t echoEvent = *event;
+    snd_seq_ev_set_source(&echoEvent, virtualDeviceInfo->port);
+    snd_seq_ev_set_subs(&echoEvent);
+    snd_seq_ev_set_direct(&echoEvent);
+
+    return QueuePendingEvent(sessionHandle, virtualDeviceInfo, nullptr, &echoEvent);
+}
+
+void ReportDroppedEvents(SessionHandle* sessionHandle, int droppedEventsCount, int lastError)
+{
+    if (droppedEventsCount == 0)
         return;
 
     char buffer[256];
-    snprintf(buffer, sizeof(buffer), "Failed to send data back from virtual device: %d event(s) dropped (%d)", droppedEchoesCount, lastError);
+    snprintf(buffer, sizeof(buffer), "Failed to send queued data: %d event(s) dropped (%d)", droppedEventsCount, lastError);
     sessionHandle->activityCallback(buffer);
 }
 
-void ProcessPendingEchoes(SessionHandle* sessionHandle)
+void ProcessPendingEvents(SessionHandle* sessionHandle)
 {
-    int droppedEchoesCount = 0;
+    int droppedEventsCount = 0;
     int lastError;
 
     {
         std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
 
-        if (sessionHandle->pendingEchoes.empty())
+        if (sessionHandle->pendingEvents.empty())
             return;
 
-        lastError = FlushPendingEchoes(sessionHandle, droppedEchoesCount);
+        lastError = FlushPendingEvents(sessionHandle, droppedEventsCount);
     }
 
     // The activity callback calls managed code, so it's invoked outside of the lock
-    ReportDroppedEchoes(sessionHandle, droppedEchoesCount, lastError);
+    ReportDroppedEvents(sessionHandle, droppedEventsCount, lastError);
 }
 
 void HandleInputEndpointEvent(SessionHandle* sessionHandle, InputEndpointHandle* inputEndpointHandle, snd_seq_event_t* event)
@@ -1192,7 +1216,7 @@ void HandleEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
     }
 
     InputEndpointHandle* inputEndpointHandle = nullptr;
-    int droppedEchoesCount = 0;
+    int droppedEventsCount = 0;
     int lastError = 0;
 
     {
@@ -1217,11 +1241,11 @@ void HandleEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
             int queueResult = QueueEchoFromVirtualDevice(sessionHandle, virtualDeviceInfo, event);
             if (queueResult < 0)
             {
-                droppedEchoesCount++;
+                droppedEventsCount++;
                 lastError = queueResult;
             }
 
-            int flushResult = FlushPendingEchoes(sessionHandle, droppedEchoesCount);
+            int flushResult = FlushPendingEvents(sessionHandle, droppedEventsCount);
             if (flushResult < 0)
                 lastError = flushResult;
         }
@@ -1238,7 +1262,7 @@ void HandleEvent(SessionHandle* sessionHandle, snd_seq_event_t* event)
 
     // Managed code is called outside of the lock, so callbacks can open or close
     // endpoints and devices; the handle is kept alive by the reference taken above
-    ReportDroppedEchoes(sessionHandle, droppedEchoesCount, lastError);
+    ReportDroppedEvents(sessionHandle, droppedEventsCount, lastError);
 
     if (inputEndpointHandle == nullptr)
         return;
@@ -1266,7 +1290,7 @@ void* SessionThreadRoutine(void* data)
 
         {
             std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
-            pollTimeout = sessionHandle->pendingEchoes.empty() ? -1 : PendingEchoesRetryIntervalMs;
+            pollTimeout = sessionHandle->pendingEvents.empty() ? -1 : PendingEventsRetryIntervalMs;
         }
 
         int pollResult = poll(descriptors.data(), descriptors.size(), pollTimeout);
@@ -1299,12 +1323,12 @@ void* SessionThreadRoutine(void* data)
         }
 
         if (!sessionHandle->sessionClosed.load())
-            ProcessPendingEchoes(sessionHandle);
+            ProcessPendingEvents(sessionHandle);
     }
 
     {
         std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
-        sessionHandle->pendingEchoes.clear();
+        sessionHandle->pendingEvents.clear();
     }
 
     {
@@ -1810,6 +1834,17 @@ API_EXPORT OUT_CLOSERESULT CloseOutputEndpoint(void* handle, int* errorCode)
     OUT_CLOSERESULT result = OUT_CLOSERESULT_OK;
 
     {
+        std::lock_guard<std::mutex> dispatchLock(sessionHandle->dispatchLock);
+
+        // Queued events of the endpoint must not be sent from another endpoint which can get the same port later
+        auto& pendingEvents = sessionHandle->pendingEvents;
+        pendingEvents.erase(
+            std::remove_if(
+                pendingEvents.begin(),
+                pendingEvents.end(),
+                [outputEndpointHandle](const PendingEvent& pendingEvent) { return pendingEvent.outputEndpointHandle == outputEndpointHandle; }),
+            pendingEvents.end());
+
         std::lock_guard<std::mutex> lock(sessionHandle->sequencerLock);
 
         if (!sessionHandle->sequencerClosed)
@@ -1849,6 +1884,26 @@ int GetShortEventSize(unsigned char statusByte)
     return 1;
 }
 
+// The worker drains the session's own input, so it can't wait for memory pools to be freed
+// (e.g. when sending to a virtual device of the session from a callback); events which can't
+// be sent right away are queued then to be sent in order by the worker once input is drained
+int SendEventFromOutputEndpoint(SessionHandle* sessionHandle, OutputEndpointHandle* outputEndpointHandle, snd_seq_event_t* event)
+{
+    if (pthread_equal(pthread_self(), sessionHandle->thread) == 0)
+        return SendEvent(sessionHandle, event, MaxSendAttemptsCount);
+
+    std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
+
+    if (sessionHandle->pendingEvents.empty())
+    {
+        int result = SendEvent(sessionHandle, event, 1);
+        if (!IsSendRetryable(result))
+            return result;
+    }
+
+    return QueuePendingEvent(sessionHandle, nullptr, outputEndpointHandle, event);
+}
+
 API_EXPORT OUT_SENDSHORTRESULT SendShortEventToOutputEndpoint(void* handle, SessionHandle* sessionHandle, int message, int* errorCode)
 {
     *errorCode = 0;
@@ -1882,7 +1937,7 @@ API_EXPORT OUT_SENDSHORTRESULT SendShortEventToOutputEndpoint(void* handle, Sess
     snd_seq_ev_set_subs(&event);
     snd_seq_ev_set_direct(&event);
 
-    int result = SendEvent(pSessionHandle, &event, MaxSendAttemptsCount);
+    int result = SendEventFromOutputEndpoint(pSessionHandle, outputEndpointHandle, &event);
     if (result < 0)
     {
         *errorCode = -result;
@@ -1915,7 +1970,7 @@ API_EXPORT OUT_SENDSYSEXRESULT SendSysExEventToOutputEndpoint_Lin(void* handle, 
         snd_seq_ev_set_subs(&event);
         snd_seq_ev_set_direct(&event);
 
-        int result = SendEvent(sessionHandle, &event, MaxSendAttemptsCount);
+        int result = SendEventFromOutputEndpoint(sessionHandle, outputEndpointHandle, &event);
         if (result < 0)
         {
             *errorCode = -result;
@@ -2011,13 +2066,13 @@ API_EXPORT VIRTUAL_CLOSERESULT CloseVirtualDevice(VirtualDeviceInfo* info, int* 
         sessionHandle->virtualDevices.erase(info->port);
 
         // Echoes of the device must not be sent from another device which can get the same port later
-        auto& pendingEchoes = sessionHandle->pendingEchoes;
-        pendingEchoes.erase(
+        auto& pendingEvents = sessionHandle->pendingEvents;
+        pendingEvents.erase(
             std::remove_if(
-                pendingEchoes.begin(),
-                pendingEchoes.end(),
-                [info](const PendingEcho& pendingEcho) { return pendingEcho.virtualDeviceInfo == info; }),
-            pendingEchoes.end());
+                pendingEvents.begin(),
+                pendingEvents.end(),
+                [info](const PendingEvent& pendingEvent) { return pendingEvent.virtualDeviceInfo == info; }),
+            pendingEvents.end());
     }
 
     // Endpoints infos are owned by the endpoints of the virtual device
