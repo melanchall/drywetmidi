@@ -453,7 +453,14 @@ namespace Melanchall.DryWetMidi.Multimedia
             }
             catch (Exception ex)
             {
-                OnError(new NativeApiException("Failed to parse message.", ex));
+                try
+                {
+                    OnError(new NativeApiException("Failed to parse message.", ex));
+                }
+                catch
+                {
+                    // Exceptions thrown by error handlers are ignored for the same reason
+                }
             }
         }
 
