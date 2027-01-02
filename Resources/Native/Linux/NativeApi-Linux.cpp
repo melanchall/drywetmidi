@@ -881,24 +881,31 @@ int GetEventCellsCount(const snd_seq_event_t* event)
 // Must be called with sequencerLock held. If an event can't be put into the input pool of a client,
 // the kernel marks its input FIFO as overflowed and drops all the events in the FIFO on the next read.
 // So events to the session itself are sent only if there is enough room, leaving the reserve for
-// events of other clients
-bool HasInputPoolRoom(SessionHandle* sessionHandle, int requiredCellsCount)
+// events of other clients. Returns 0 if the event can be sent, -EAGAIN if there is no room now
+// and -ENOSPC if the event needs more cells than the entire pool holds, so it can never be delivered
+// without overflow
+int CheckInputPoolRoom(SessionHandle* sessionHandle, int requiredCellsCount)
 {
     if (requiredCellsCount <= 0)
-        return true;
+        return 0;
 
     snd_seq_client_pool_t* pool;
     snd_seq_client_pool_alloca(&pool);
 
     // The room can't be checked then, so the event is sent as is
     if (snd_seq_get_client_pool(sessionHandle->sequencer, pool) < 0)
-        return true;
+        return 0;
 
     int poolSize = static_cast<int>(snd_seq_client_pool_get_input_pool(pool));
+    if (requiredCellsCount > poolSize)
+        return -ENOSPC;
+
     int freeCellsCount = static_cast<int>(snd_seq_client_pool_get_input_free(pool));
     int reservedCellsCount = poolSize / InputPoolReservedCellsDivisor;
 
-    return freeCellsCount >= std::min(requiredCellsCount + reservedCellsCount, poolSize);
+    return freeCellsCount >= std::min(requiredCellsCount + reservedCellsCount, poolSize)
+        ? 0
+        : -EAGAIN;
 }
 
 // The sequencer lock is acquired per attempt only, so the session worker can
@@ -916,9 +923,9 @@ int SendEvent(SessionHandle* sessionHandle, snd_seq_event_t* event, int maxAttem
             if (sessionHandle->sequencerClosed)
                 return -ENODEV;
 
-            result = HasInputPoolRoom(sessionHandle, requiredInputCellsCount)
-                ? snd_seq_event_output_direct(sessionHandle->sequencer, event)
-                : -EAGAIN;
+            result = CheckInputPoolRoom(sessionHandle, requiredInputCellsCount);
+            if (result == 0)
+                result = snd_seq_event_output_direct(sessionHandle->sequencer, event);
         }
 
         if (result >= 0)
