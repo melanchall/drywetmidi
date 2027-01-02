@@ -1954,6 +1954,17 @@ int GetShortEventSize(unsigned char statusByte)
     return 1;
 }
 
+// Must be called with dispatchLock held
+bool HasPendingEvents(SessionHandle* sessionHandle, OutputEndpointHandle* outputEndpointHandle)
+{
+    const auto& pendingEvents = sessionHandle->pendingEvents;
+
+    return std::any_of(
+        pendingEvents.begin(),
+        pendingEvents.end(),
+        [outputEndpointHandle](const PendingEvent& pendingEvent) { return pendingEvent.outputEndpointHandle == outputEndpointHandle; });
+}
+
 // The worker drains the session's own input, so it can't wait for memory pools to be freed
 // (e.g. when sending to a virtual device of the session from a callback); events which can't
 // be sent right away are queued then to be sent in order by the worker once input is drained
@@ -1962,7 +1973,18 @@ int SendEventFromOutputEndpoint(SessionHandle* sessionHandle, OutputEndpointHand
     int requiredInputCellsCount = outputEndpointHandle->isSessionDestination ? GetEventCellsCount(event) : 0;
 
     if (pthread_equal(pthread_self(), sessionHandle->thread) == 0)
+    {
+        {
+            std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
+
+            // Events of the endpoint queued by the worker must be sent first, so the event is queued
+            // behind them; the queue is not empty then, so the worker keeps retrying it without a wake-up
+            if (HasPendingEvents(sessionHandle, outputEndpointHandle))
+                return QueuePendingEvent(sessionHandle, nullptr, outputEndpointHandle, event);
+        }
+
         return SendEvent(sessionHandle, event, MaxSendAttemptsCount, requiredInputCellsCount);
+    }
 
     std::lock_guard<std::mutex> lock(sessionHandle->dispatchLock);
 
