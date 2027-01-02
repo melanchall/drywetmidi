@@ -1722,6 +1722,7 @@ API_EXPORT IN_CONNECTRESULT ConnectToInputEndpoint(void* handle, SessionHandle* 
     InputEndpointHandle* inputEndpointHandle = static_cast<InputEndpointHandle*>(handle);
     SessionHandle* pSessionHandle = inputEndpointHandle->sessionHandle;
 
+    std::lock_guard<std::mutex> dispatchLock(pSessionHandle->dispatchLock);
     std::lock_guard<std::mutex> lock(pSessionHandle->sequencerLock);
 
     if (inputEndpointHandle->connected)
