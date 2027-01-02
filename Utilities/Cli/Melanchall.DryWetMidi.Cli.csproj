@@ -55,6 +55,8 @@
     <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(SolutionDir)Native\win_x64\</_DwmCliNativeDirectory>
     <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'win-arm64'">$(SolutionDir)Native\win_arm64\</_DwmCliNativeDirectory>
     <_DwmCliNativeDirectory Condition="$(RuntimeIdentifier.StartsWith('osx-'))">$(SolutionDir)Native\macos_x64_arm64\</_DwmCliNativeDirectory>
+    <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'linux-x64'">$(SolutionDir)Native\linux_x64\</_DwmCliNativeDirectory>
+    <_DwmCliNativeDirectory Condition="'$(RuntimeIdentifier)' == 'linux-arm64'">$(SolutionDir)Native\linux_arm64\</_DwmCliNativeDirectory>
   </PropertyGroup>
 
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win-'))">
@@ -65,6 +67,10 @@
 
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('osx-'))">
     <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Melanchall_DryWetMidi_Native.dylib" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('linux-'))">
+    <_DwmCliNativeFile Include="$(_DwmCliNativeDirectory)Melanchall_DryWetMidi_Native.so" />
   </ItemGroup>
 
   <ItemGroup>

@@ -159,8 +159,9 @@ jobs:
                     
                     $dllFile = Join-Path "$outputPath" "Melanchall_DryWetMidi_Native.dll"
                     $dylibFile = Join-Path "$outputPath" "Melanchall_DryWetMidi_Native.dylib"
+                    $soFile = Join-Path "$outputPath" "Melanchall_DryWetMidi_Native.so"
 
-                    if ((Test-Path $dllFile) -or (Test-Path $dylibFile)) {
+                    if ((Test-Path $dllFile) -or (Test-Path $dylibFile) -or (Test-Path $soFile)) {
                         Write-Output "Some native binaries exist."
                         exit 1
                     } else {

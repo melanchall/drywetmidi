@@ -60,6 +60,9 @@ namespace Melanchall.DryWetMidi.Multimedia
                 case CommonApi.OsType.Windows:
                     InitializeDevice_Win();
                     break;
+                case CommonApi.OsType.Linux:
+                    InitializeDevice_Lin();
+                    break;
                 default:
                     throw new InvalidOperationException($"Virtual device API is not available on {osType}.");
             }
@@ -270,6 +273,30 @@ namespace Melanchall.DryWetMidi.Multimedia
             try
             {
                 var result = VirtualDeviceApi.Api_OpenDevice_Win(Name, configuration, sessionHandle, out var deviceInfo, out var errorCode);
+                NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+
+                InitializeDevice(deviceInfo, configuration);
+                configurationReferenceAdded = false;
+            }
+            finally
+            {
+                if (configurationReferenceAdded)
+                    configuration.DangerousRelease();
+            }
+        }
+
+        [MemberNotNull(nameof(_handle), nameof(InputEndpoint), nameof(OutputEndpoint))]
+        private void InitializeDevice_Lin()
+        {
+            var sessionHandle = MidiDevicesSession.GetSessionHandle();
+            var configuration = MidiConfiguration.GetConfigurationHandle();
+            var configurationReferenceAdded = false;
+
+            configuration.DangerousAddRef(ref configurationReferenceAdded);
+
+            try
+            {
+                var result = VirtualDeviceApi.Api_OpenDevice_Lin(Name, configuration, sessionHandle, out var deviceInfo, out var errorCode);
                 NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
 
                 InitializeDevice(deviceInfo, configuration);

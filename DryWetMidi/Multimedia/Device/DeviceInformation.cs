@@ -66,7 +66,22 @@ namespace Melanchall.DryWetMidi.Multimedia
             if (string.IsNullOrWhiteSpace(id))
                 return null;
 
-            return DevicesCache.GetOrAdd(id, _ => new DeviceInformation(id, name, manufacturer, model, driverVersion));
+            // An identifier can be reused by another device or the device can be renamed
+            // (for example, ALSA sequencer client numbers), so outdated information is replaced
+            return DevicesCache.AddOrUpdate(
+                id,
+                _ => new DeviceInformation(id, name, manufacturer, model, driverVersion),
+                (_, cachedDeviceInformation) => cachedDeviceInformation.HasProperties(name, manufacturer, model, driverVersion)
+                    ? cachedDeviceInformation
+                    : new DeviceInformation(id, name, manufacturer, model, driverVersion));
+        }
+
+        private bool HasProperties(string name, string? manufacturer, string? model, string? driverVersion)
+        {
+            return Name == name &&
+                Manufacturer == manufacturer &&
+                Model == model &&
+                DriverVersion == driverVersion;
         }
 
         #endregion

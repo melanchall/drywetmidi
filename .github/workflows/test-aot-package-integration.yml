@@ -139,6 +139,13 @@ jobs:
         uses: ./.github/actions/create-ports-macos
         with:  
           enabled: 'true'
+
+      - name: Create MIDI ports (Linux)
+        # GitHub-hosted Ubuntu runners don't provide the ALSA sequencer, so multimedia checks are skipped there
+        if: runner.os == 'Linux' && !contains(matrix.appArguments, '--no-multimedia')
+        uses: ./.github/actions/create-ports-linux
+        with:
+          enabled: 'true'
       
       - name: Run app via dotnet
         shell: pwsh
@@ -193,7 +200,7 @@ jobs:
                   if ($IsWindows) {
                     & "$outputPath/DwmAotApp.exe"
                   } elseif ($IsLinux) {
-                    & "$outputPath/DwmAotApp" --no-multimedia
+                    & "$outputPath/DwmAotApp" ${{ matrix.appArguments }}
                   } else {
                     & "$outputPath/DwmAotApp"
                   }

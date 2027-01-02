@@ -200,7 +200,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 
         [TimingCritical]
-        [MacOnly]
+        [MacOrLinuxOnly]
         [Test]
         public void SendEventToVirtualDevice_SysEx_NotTerminated()
         {
@@ -270,6 +270,43 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         public void SendEventToVirtualDevice_Short_NonDefault(MidiEvent midiEvent)
         {
             SendEvents(new[] { midiEvent });
+        }
+
+        [Test]
+        public void TurnAllNotesOffOnVirtualDevice_FromEventReceivedHandler()
+        {
+            var expectedEventsCount = FourBitNumber.Values.Length * SevenBitNumber.Values.Length;
+
+            using (var triggerVirtualDevice = GetVirtualDevice())
+            using (var targetVirtualDevice = GetVirtualDevice())
+            {
+                var receivedEventsCount = 0;
+                targetVirtualDevice.InputEndpoint.EventReceived += (_, e) => Interlocked.Increment(ref receivedEventsCount);
+                targetVirtualDevice.InputEndpoint.StartEventsListening();
+
+                Exception handlerException = null;
+                triggerVirtualDevice.InputEndpoint.EventReceived += (_, e) =>
+                {
+                    try
+                    {
+                        targetVirtualDevice.OutputEndpoint.TurnAllNotesOff();
+                    }
+                    catch (Exception exception)
+                    {
+                        handlerException = exception;
+                    }
+                };
+                triggerVirtualDevice.InputEndpoint.StartEventsListening();
+
+                triggerVirtualDevice.OutputEndpoint.SendEvent(new NoteOnEvent());
+
+                var allEventsReceived = WaitOperations.Wait(
+                    () => Volatile.Read(ref receivedEventsCount) >= expectedEventsCount,
+                    TimeSpan.FromSeconds(10));
+
+                ClassicAssert.IsNull(handlerException, $"Exception has been thrown on sending from handler: {handlerException}.");
+                ClassicAssert.IsTrue(allEventsReceived, $"Not all events are received ({Volatile.Read(ref receivedEventsCount)} of {expectedEventsCount}).");
+            }
         }
 
         [Test]

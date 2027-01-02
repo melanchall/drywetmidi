@@ -19,5 +19,10 @@
         /// Windows MIDI Services on Windows.
         /// </summary>
         WindowsMidiServices = 2,
+
+        /// <summary>
+        /// ALSA sequencer on Linux.
+        /// </summary>
+        Alsa = 3,
     }
 }

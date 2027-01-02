@@ -19,7 +19,7 @@ The tool is available for the following operating systems and CPU architectures:
 * macOS: `x64` (Intel), `arm64` (Apple Silicon);
 * Linux: `x64`, `arm64`.
 
-Please note that `send`, `receive` and `list-endpoints` commands use [devices API](xref:a_develop_supported_os#multimedia-api) which is not supported on Linux.
+Please note that `send`, `receive` and `list-endpoints` commands use [devices API](xref:a_develop_supported_os#multimedia-api) which requires the ALSA sequencer on Linux (see the [Linux](xref:a_develop_supported_os#linux) section of the Supported OS article).
 
 If you have questions regarding the tool, please feel free to create an [issue](https://github.com/melanchall/drywetmidi/issues/new) or [discussion](https://github.com/melanchall/drywetmidi/discussions/new/choose) on GitHub, or send an email. Of course, you can see [the source code](https://github.com/melanchall/drywetmidi/tree/develop/Utilities/Cli) of the tool.
 

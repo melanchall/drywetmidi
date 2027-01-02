@@ -15,7 +15,8 @@ namespace Melanchall.DryWetMidi.Multimedia
         public enum OsType
         {
             Windows = 0,
-            MacOS = 1
+            MacOS = 1,
+            Linux = 2
         }
 
         #endregion

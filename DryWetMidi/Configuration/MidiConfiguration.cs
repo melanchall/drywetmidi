@@ -60,7 +60,12 @@ namespace Melanchall.DryWetMidi.Configuration
                         var errorCode = 0;
                         var rawHandle = IntPtr.Zero;
 
-                        _nativeApiActivityCallback = NativeApiActivityCallback;
+                        // The delegate is created once and kept for the process lifetime, since native
+                        // sessions can keep using it after the configuration is cleaned up
+                        _nativeApiActivityCallback ??= CommonApi.Api_GetOsType() == CommonApi.OsType.Linux
+                            ? NativeApiActivityCallback_Lin
+                            : NativeApiActivityCallback;
+
                         var result = MidiConfigurationApi.Api_GetConfiguration(UseWindowsMidiServices, _nativeApiActivityCallback, out rawHandle, out errorCode);
                         NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
 
@@ -145,14 +150,32 @@ namespace Melanchall.DryWetMidi.Configuration
             }
         }
 
-        private static void NativeApiActivityCallback(IntPtr record)
+        internal static void ReportActivityMessage(string text)
         {
-            var text = NativeApi.GetStringFromPointer(record);
-
             if (_deferredActivityMessages != null)
                 _deferredActivityMessages.Add(text);
             else
                 NativeApiMessageReceived?.Invoke(null, text);
+        }
+
+        private static void NativeApiActivityCallback(IntPtr record)
+        {
+            var text = NativeApi.GetStringFromPointer(record);
+            ReportActivityMessage(text);
+        }
+
+        private static void NativeApiActivityCallback_Lin(IntPtr record)
+        {
+            // The Linux backend reports activity from its native session thread too,
+            // so an exception must not be propagated to native code
+            try
+            {
+                NativeApiActivityCallback(record);
+            }
+            catch
+            {
+                // Exceptions thrown by activity message handlers can't be reported anywhere
+            }
         }
 
         #endregion

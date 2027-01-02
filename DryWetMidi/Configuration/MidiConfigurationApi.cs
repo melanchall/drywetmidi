@@ -53,6 +53,10 @@ namespace Melanchall.DryWetMidi.Configuration
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial CONFIGURATION_GETRESULT GetConfiguration_Lin(NativeApiActivityCallback activityCallback, out IntPtr configuration, out int errorCode);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial CONFIGURATION_CLEANUPRESULT CleanupConfiguration(IntPtr configuration);
 
         [LibraryImport(NativeApi.LibraryName)]
@@ -95,6 +99,9 @@ namespace Melanchall.DryWetMidi.Configuration
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern CONFIGURATION_GETRESULT GetConfiguration_Mac(NativeApiActivityCallback activityCallback, out IntPtr configuration, out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern CONFIGURATION_GETRESULT GetConfiguration_Lin(NativeApiActivityCallback activityCallback, out IntPtr configuration, out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern CONFIGURATION_CLEANUPRESULT CleanupConfiguration(IntPtr configuration);
@@ -150,6 +157,8 @@ namespace Melanchall.DryWetMidi.Configuration
                         return GetConfiguration_Win(useWms, activityCallback, out configurationLocal, out errorCodeLocal);
                     case CommonApi.OsType.MacOS:
                         return GetConfiguration_Mac(activityCallback, out configurationLocal, out errorCodeLocal);
+                    case CommonApi.OsType.Linux:
+                        return GetConfiguration_Lin(activityCallback, out configurationLocal, out errorCodeLocal);
                 }
 
                 throw new NotImplementedException($"OS type {osType} not supported.");

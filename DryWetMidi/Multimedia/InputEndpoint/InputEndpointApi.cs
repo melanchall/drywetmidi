@@ -26,6 +26,8 @@ namespace Melanchall.DryWetMidi.Multimedia
 
             IN_GETALLINFORESULT_ENDPOINTNOTFOUND = 101,
 
+            IN_GETALLINFORESULT_FAILEDQUERYSEQUENCER = 201,
+
             IN_GETALLINFORESULT_UNKNOWNERROR = 1000,
             IN_GETALLINFORESULT_UNKNOWNERRORONGETINFO = 1001,
         }
@@ -56,6 +58,9 @@ namespace Melanchall.DryWetMidi.Multimedia
             IN_OPENRESULT_WRONGTHREAD = 103,
             [NativeApi.NativeErrorType(NativeApi.NativeErrorType.NotPermitted)]
             IN_OPENRESULT_NOTPERMITTED = 104,
+
+            IN_OPENRESULT_FAILEDCREATEPORT = 201,
+
             IN_OPENRESULT_UNKNOWNERROR = 10000
         }
 
@@ -75,6 +80,7 @@ namespace Melanchall.DryWetMidi.Multimedia
             IN_CLOSERESULT_UNPREPAREBUFFER_UNKNOWNERROR = 1000,
             [NativeApi.NativeErrorType(NativeApi.NativeErrorType.WmsError)]
             IN_CLOSERESULT_UNKNOWNWMSERROR = 8,
+            IN_CLOSERESULT_FAILEDDELETEPORT = 201,
         }
 
         public enum IN_RENEWSYSEXBUFFERRESULT
@@ -103,7 +109,9 @@ namespace Melanchall.DryWetMidi.Multimedia
             [NativeApi.NativeErrorType(NativeApi.NativeErrorType.NotPermitted)]
             IN_CONNECTRESULT_NOTPERMITTED = 104,
             IN_CONNECTRESULT_UNKNOWNENDPOINT = 105,
-            IN_CONNECTRESULT_WRONGENDPOINT = 106
+            IN_CONNECTRESULT_WRONGENDPOINT = 106,
+
+            IN_CONNECTRESULT_FAILEDSUBSCRIBE = 201
         }
 
         public enum IN_DISCONNECTRESULT
@@ -118,7 +126,9 @@ namespace Melanchall.DryWetMidi.Multimedia
             IN_DISCONNECTRESULT_NOTPERMITTED = 104,
             IN_DISCONNECTRESULT_UNKNOWNENDPOINT = 105,
             IN_DISCONNECTRESULT_WRONGENDPOINT = 106,
-            IN_DISCONNECTRESULT_NOCONNECTION = 107
+            IN_DISCONNECTRESULT_NOCONNECTION = 107,
+
+            IN_DISCONNECTRESULT_FAILEDUNSUBSCRIBE = 201
         }
 
         public enum IN_GETEVENTDATARESULT
@@ -161,6 +171,19 @@ namespace Melanchall.DryWetMidi.Multimedia
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void BytesReceivedCallback(IntPtr bytes, int size, long timestamp);
 
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void BytesReceivedCallbackWithContext_Lin(IntPtr context, IntPtr bytes, int size, long timestamp);
+
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void ReleaseBytesReceivedCallbackContext_Lin(IntPtr context);
+
+        #endregion
+
+        #region Fields
+
+        private static readonly BytesReceivedCallbackWithContext_Lin BytesReceivedCallbackLin = InvokeBytesReceivedCallbackLin;
+        private static readonly ReleaseBytesReceivedCallbackContext_Lin ReleaseCallbackContextLin = ReleaseBytesReceivedCallbackContextLin;
+
         #endregion
 
         #region Extern functions
@@ -192,11 +215,26 @@ namespace Melanchall.DryWetMidi.Multimedia
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial IN_GETPROPERTYRESULT GetInputEndpointId_Lin(IntPtr info, out IntPtr value, out int errorCode);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial IN_OPENRESULT OpenInputEndpoint_Win(IntPtr info, MidiDevicesSessionHandle sessionHandle, Callback_Win callback, BytesReceivedCallback bytesReceivedCallback, int sysExBufferSize, int sysExBufferCount, out IntPtr handle, out int errorCode);
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static partial IN_OPENRESULT OpenInputEndpoint_Mac(IntPtr info, MidiDevicesSessionHandle sessionHandle, Callback_Mac callback, out IntPtr handle, out int errorCode);
+
+        [LibraryImport(NativeApi.LibraryName)]
+        [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static partial IN_OPENRESULT OpenInputEndpoint_Lin(
+            IntPtr info,
+            MidiDevicesSessionHandle sessionHandle,
+            BytesReceivedCallbackWithContext_Lin bytesReceivedCallback,
+            ReleaseBytesReceivedCallbackContext_Lin releaseCallback,
+            IntPtr callbackContext,
+            out IntPtr handle,
+            out int errorCode);
 
         [LibraryImport(NativeApi.LibraryName)]
         [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -249,10 +287,23 @@ namespace Melanchall.DryWetMidi.Multimedia
         private static extern IN_GETPROPERTYRESULT GetInputEndpointId_Mac(IntPtr info, out int value, out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IN_GETPROPERTYRESULT GetInputEndpointId_Lin(IntPtr info, out IntPtr value, out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern IN_OPENRESULT OpenInputEndpoint_Win(IntPtr info, MidiDevicesSessionHandle sessionHandle, Callback_Win callback, BytesReceivedCallback bytesReceivedCallback, int sysExBufferSize, int sysExBufferCount, out IntPtr handle, out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern IN_OPENRESULT OpenInputEndpoint_Mac(IntPtr info, MidiDevicesSessionHandle sessionHandle, Callback_Mac callback, out IntPtr handle, out int errorCode);
+
+        [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
+        private static extern IN_OPENRESULT OpenInputEndpoint_Lin(
+            IntPtr info,
+            MidiDevicesSessionHandle sessionHandle,
+            BytesReceivedCallbackWithContext_Lin bytesReceivedCallback,
+            ReleaseBytesReceivedCallbackContext_Lin releaseCallback,
+            IntPtr callbackContext,
+            out IntPtr handle,
+            out int errorCode);
 
         [DllImport(NativeApi.LibraryName, ExactSpelling = true, CallingConvention = CallingConvention.Cdecl)]
         private static extern IN_CLOSERESULT CloseInputEndpoint(IntPtr handle, out int errorCode);
@@ -335,6 +386,42 @@ namespace Melanchall.DryWetMidi.Multimedia
             errorCode = errorCodeLocal;
             
             return result;
+        }
+
+        public static IN_OPENRESULT Api_OpenEndpoint_Lin(IntPtr info, MidiDevicesSessionHandle sessionHandle, BytesReceivedCallback bytesReceivedCallback, out IntPtr handle, out int errorCode)
+        {
+            var handleLocal = IntPtr.Zero;
+            var errorCodeLocal = 0;
+
+            // The weak handle keeps the native context valid until all in-flight dispatches
+            // of incoming data are completed without preventing the endpoint finalization
+            var callbackHandle = GCHandle.Alloc(bytesReceivedCallback, GCHandleType.Weak);
+
+            try
+            {
+                var result = MidiOperationsExecutor.Instance.ExecuteOperation(() =>
+                    OpenInputEndpoint_Lin(
+                        info,
+                        sessionHandle,
+                        BytesReceivedCallbackLin,
+                        ReleaseCallbackContextLin,
+                        GCHandle.ToIntPtr(callbackHandle),
+                        out handleLocal,
+                        out errorCodeLocal));
+
+                if (result != IN_OPENRESULT.IN_OPENRESULT_OK)
+                    callbackHandle.Free();
+
+                handle = handleLocal;
+                errorCode = errorCodeLocal;
+
+                return result;
+            }
+            catch
+            {
+                callbackHandle.Free();
+                throw;
+            }
         }
 
         public static IN_CLOSERESULT Api_CloseEndpoint(IntPtr handle, out int errorCode)
@@ -477,6 +564,18 @@ namespace Melanchall.DryWetMidi.Multimedia
                 if (result == IN_GETPROPERTYRESULT.IN_GETPROPERTYRESULT_OK)
                     id = idValue.ToString();
             }
+            else if (osType == CommonApi.OsType.Linux)
+            {
+                var idPointer = IntPtr.Zero;
+
+                result = MidiOperationsExecutor.Instance.ExecuteOperation(() =>
+                    GetInputEndpointId_Lin(info, out idPointer, out errorCodeLocal));
+
+                errorCode = errorCodeLocal;
+
+                if (result == IN_GETPROPERTYRESULT.IN_GETPROPERTYRESULT_OK)
+                    id = NativeApi.GetStringFromPointer(idPointer);
+            }
             else
             {
                 throw new NotImplementedException($"Getting input endpoint ID is not implemented for {osType}.");
@@ -488,6 +587,17 @@ namespace Melanchall.DryWetMidi.Multimedia
         public static void Api_DeleteEndpointInfo(IntPtr info)
         {
             DeleteInputEndpointInfo(info);
+        }
+
+        private static void InvokeBytesReceivedCallbackLin(IntPtr context, IntPtr bytes, int size, long timestamp)
+        {
+            var callback = GCHandle.FromIntPtr(context).Target as BytesReceivedCallback;
+            callback?.Invoke(bytes, size, timestamp);
+        }
+
+        private static void ReleaseBytesReceivedCallbackContextLin(IntPtr context)
+        {
+            GCHandle.FromIntPtr(context).Free();
         }
 
         #endregion

@@ -83,3 +83,55 @@ jobs:
           name: Native_macOS_x64_arm64
           path: Resources/Native/macOS/Melanchall_DryWetMidi_Native.dylib
           if-no-files-found: error
+  build-so:
+    name: Build ${{ matrix.platform }} so
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - platform: x64
+            os: ubuntu-22.04
+            expected_machine: 'Advanced Micro Devices X86-64'
+            artifact_name: Native_Linux_x64
+          - platform: arm64
+            os: ubuntu-22.04-arm
+            expected_machine: 'AArch64'
+            artifact_name: Native_Linux_arm64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ALSA development files
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev
+
+      - name: Build so
+        run: |
+          cd Resources/Native/Linux
+          g++ -shared -fPIC -O2 -std=c++17 -fvisibility=hidden \
+            -Wall -Wextra -Wno-unused-parameter \
+            -static-libstdc++ -static-libgcc \
+            -Wl,--exclude-libs,ALL -Wl,--no-undefined -Wl,-soname,Melanchall_DryWetMidi_Native.so \
+            -o Melanchall_DryWetMidi_Native.so NativeApi-Linux.cpp \
+            -lasound -lpthread
+
+      - name: Print architecture
+        run: |
+          cd Resources/Native/Linux
+          file Melanchall_DryWetMidi_Native.so
+          machine=$(readelf -h Melanchall_DryWetMidi_Native.so | sed -n 's/^ *Machine: *//p')
+          echo "Machine: $machine"
+          if [ "$machine" != "${{ matrix.expected_machine }}" ]; then
+            echo "Expected machine '${{ matrix.expected_machine }}' but got '$machine'."
+            exit 1
+          fi
+          echo "Dependencies:"
+          readelf -d Melanchall_DryWetMidi_Native.so | grep NEEDED
+
+      - name: Upload so artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: Resources/Native/Linux/Melanchall_DryWetMidi_Native.so
+          if-no-files-found: error

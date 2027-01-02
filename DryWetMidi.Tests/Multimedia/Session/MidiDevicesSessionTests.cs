@@ -172,7 +172,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
         }
 
         [Test]
-        [MacOnly]
+        [MacOrLinuxOnly]
         [VirtualDeviceApiRequired]
         public void CheckMidiDevicesSession_CloseFromEndpointCallback()
         {

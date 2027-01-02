@@ -140,8 +140,8 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
 
             var survivingDevice = VirtualDevice.Create("WatcherSurvivor-" + Guid.NewGuid());
             var watchedName = "WatcherDevice-" + Guid.NewGuid();
-            var addedIds = new ConcurrentDictionary<string, byte>();
-            var removedIds = new ConcurrentDictionary<string, byte>();
+            var addedEndpointsKeys = new ConcurrentDictionary<string, byte>();
+            var removedEndpointsKeys = new ConcurrentDictionary<string, byte>();
             var callbackExceptions = new ConcurrentQueue<Exception>();
             var watcher = EndpointsWatcher.Instance;
             VirtualDevice watchedDevice = null;
@@ -169,9 +169,9 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                         outputEndpoint.SendEvent(new NoteOnEvent());
                     }
 
-                    var endpointId = eventArgs.Endpoint.Id;
+                    var endpointKey = GetEndpointKey(eventArgs.Endpoint);
                     eventArgs.Endpoint.Dispose();
-                    addedIds.TryAdd(endpointId, 0);
+                    addedEndpointsKeys.TryAdd(endpointKey, 0);
                 }
                 catch (Exception exception)
                 {
@@ -187,8 +187,8 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
             {
                 try
                 {
-                    var endpointId = eventArgs.Endpoint.Id;
-                    if (!addedIds.ContainsKey(endpointId))
+                    var endpointKey = GetEndpointKey(eventArgs.Endpoint);
+                    if (!addedEndpointsKeys.ContainsKey(endpointKey))
                         return;
 
                     EnumeratePublicEndpoints();
@@ -202,7 +202,7 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                     }
 
                     eventArgs.Endpoint.Dispose();
-                    removedIds.TryAdd(endpointId, 0);
+                    removedEndpointsKeys.TryAdd(endpointKey, 0);
                 }
                 catch (Exception exception)
                 {
@@ -225,10 +225,10 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                     creationTask.Wait(TimeSpan.FromSeconds(10)),
                     "Virtual creation blocked while a public Added handler reentered the native API.");
                 ClassicAssert.IsTrue(
-                    WaitOperations.Wait(() => addedIds.Count == 2 || !callbackExceptions.IsEmpty, TimeSpan.FromSeconds(10)),
+                    WaitOperations.Wait(() => addedEndpointsKeys.Count == 2 || !callbackExceptions.IsEmpty, TimeSpan.FromSeconds(10)),
                     "Added handlers did not finish enumeration, open, send and disposal within the bounded wait.");
                 ClassicAssert.IsTrue(callbackExceptions.IsEmpty, $"Added callback failed: {string.Join("; ", callbackExceptions)}.");
-                ClassicAssert.AreEqual(2, addedIds.Count, "Added callback did not exercise both input and output endpoints.");
+                ClassicAssert.AreEqual(2, addedEndpointsKeys.Count, "Added callback did not exercise both input and output endpoints.");
 
                 removalTask = Task.Run(() => watchedDevice.Dispose());
 
@@ -236,10 +236,10 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
                     removalTask.Wait(TimeSpan.FromSeconds(10)),
                     "Virtual removal blocked while a public Removed handler reentered the native API.");
                 ClassicAssert.IsTrue(
-                    WaitOperations.Wait(() => removedIds.Count == 2 || !callbackExceptions.IsEmpty, TimeSpan.FromSeconds(10)),
+                    WaitOperations.Wait(() => removedEndpointsKeys.Count == 2 || !callbackExceptions.IsEmpty, TimeSpan.FromSeconds(10)),
                     "Removed handlers did not finish enumeration and surviving-endpoint operations within the bounded wait.");
                 ClassicAssert.IsTrue(callbackExceptions.IsEmpty, $"Removed callback failed: {string.Join("; ", callbackExceptions)}.");
-                ClassicAssert.AreEqual(2, removedIds.Count, "Removed callback did not exercise both endpoint directions.");
+                ClassicAssert.AreEqual(2, removedEndpointsKeys.Count, "Removed callback did not exercise both endpoint directions.");
             }
             finally
             {
@@ -524,6 +524,13 @@ namespace Melanchall.DryWetMidi.Tests.Multimedia
             {
                 outputEndpoint.Dispose();
             }
+        }
+
+        private static string GetEndpointKey(MidiEndpoint endpoint)
+        {
+            // Input and output endpoints of the same device can have the same ID
+            // (for example, a duplex ALSA port on Linux), so the type is included
+            return $"{endpoint.GetType().Name}:{endpoint.Id}";
         }
 
         private static void DisposeCallbackEndpoint(MidiEndpoint endpoint, ConcurrentQueue<Exception> callbackExceptions)

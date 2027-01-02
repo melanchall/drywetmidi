@@ -371,6 +371,13 @@ namespace Melanchall.DryWetMidi.Multimedia
                             NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
                         }
                         break;
+                    case CommonApi.OsType.Linux:
+                        {
+                            _bytesReceivedCallback = OnBytesReceived_Lin;
+                            var result = InputEndpointApi.Api_OpenEndpoint_Lin(Handle.DangerousGetHandle(), sessionHandle, _bytesReceivedCallback, out rawHandle, out errorCode);
+                            NativeApiUtilities.HandleEndpointNativeApiResult(result, errorCode);
+                        }
+                        break;
                     default:
                         throw new NotSupportedException($"{_osType} API is not supported.");
                 }
@@ -434,6 +441,26 @@ namespace Melanchall.DryWetMidi.Multimedia
 #endif
 
                 HandleData(data, timestamp);
+            }
+        }
+
+        private void OnBytesReceived_Lin(IntPtr bytes, int size, long timestamp)
+        {
+            // An exception must not be propagated to the native session thread
+            try
+            {
+                OnBytesReceived(bytes, size, timestamp);
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    OnError(new NativeApiException("Failed to parse message.", ex));
+                }
+                catch
+                {
+                    // Exceptions thrown by error handlers are ignored for the same reason
+                }
             }
         }
 
